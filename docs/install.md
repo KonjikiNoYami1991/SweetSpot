@@ -14,7 +14,7 @@ Download the package for your browser from the [latest release](https://github.c
 |---|---|---|
 | [Chrome, Edge, Brave, Opera, Vivaldi](#chrome-edge-brave-opera-vivaldi) | `sweet-spot-<version>-chrome.zip` | Yes |
 | [Firefox](#firefox) | `sweet-spot-<version>-firefox.xpi` | **No**, it must be loaded again after every restart |
-| [Firefox Developer Edition, Nightly, ESR](#firefox-developer-edition-nightly-esr) | `sweet-spot-<version>-firefox.xpi` | Yes, after changing one setting |
+| [Firefox Developer Edition, Nightly, ESR](#firefox-developer-edition-nightly-esr) | `sweet-spot-<version>-firefox.xpi` | Yes, after setting `xpinstall.signatures.required` to `false` |
 | [Safari](#safari) | | Not supported |
 
 Sweet Spot is not in any browser store, so it does not update by itself.
@@ -61,8 +61,9 @@ You need Firefox 140 or later on a computer.
 
 These editions can install unsigned add-ons permanently. The setting applies to every add-on, so install only files that you trust.
 
-1. Open `about:config`, search for `xpinstall.signatures.required` and set it to **false**.
-2. Open `about:addons`, press the gear, choose **Install Add-on From File…** and select the `.xpi`.
+1. Type `about:config` in the address bar, press Enter and accept the warning.
+2. Search for `xpinstall.signatures.required`. If it says **true**, press the switch on the right so that it says **false**.
+3. Open `about:addons`, press the gear, choose **Install Add-on From File…** and select the `.xpi`.
 
 **Update.** Install the new `.xpi` over the old one. Your settings stay.
 

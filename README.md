@@ -64,7 +64,7 @@ Adjustable downmix, real upmix, virtual 7.1 for headphones and a VU meter on eve
 |---|---|
 | Chrome, Edge, Brave, Opera, Vivaldi | One zip for all, loaded as an unpacked extension. It stays installed |
 | Firefox | Temporary load only: **Firefox removes it when it closes**, because the package is not signed by Mozilla yet |
-| Firefox Developer Edition, Nightly, ESR | Permanent install after changing one setting |
+| Firefox Developer Edition, Nightly, ESR | Permanent install after setting `xpinstall.signatures.required` to `false` in `about:config` ([how](docs/install.md#firefox-developer-edition-nightly-esr)) |
 | Safari | Not supported, [here is why](docs/install.md#safari) |
 
 **[Step-by-step instructions for each browser](docs/install.md)**

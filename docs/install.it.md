@@ -14,7 +14,7 @@ Scarica il pacchetto per il tuo browser dall'[ultima release](https://github.com
 |---|---|---|
 | [Chrome, Edge, Brave, Opera, Vivaldi](#chrome-edge-brave-opera-vivaldi) | `sweet-spot-<versione>-chrome.zip` | Sì |
 | [Firefox](#firefox) | `sweet-spot-<versione>-firefox.xpi` | **No**, va ricaricata a ogni riavvio |
-| [Firefox Developer Edition, Nightly, ESR](#firefox-developer-edition-nightly-esr) | `sweet-spot-<versione>-firefox.xpi` | Sì, dopo aver cambiato un'impostazione |
+| [Firefox Developer Edition, Nightly, ESR](#firefox-developer-edition-nightly-esr) | `sweet-spot-<versione>-firefox.xpi` | Sì, dopo aver messo `xpinstall.signatures.required` su `false` |
 | [Safari](#safari) | | Non supportato |
 
 Sweet Spot non è in nessun negozio di estensioni, quindi non si aggiorna da sola.
@@ -61,8 +61,9 @@ Serve Firefox 140 o successivo, su computer.
 
 Queste edizioni possono installare in modo permanente componenti non firmati. L'impostazione vale per tutti i componenti, quindi installa solo file di cui ti fidi.
 
-1. Apri `about:config`, cerca `xpinstall.signatures.required` e impostalo su **false**.
-2. Apri `about:addons`, premi l'ingranaggio, scegli **Installa componente aggiuntivo da file…** e seleziona il file `.xpi`.
+1. Scrivi `about:config` nella barra degli indirizzi, premi Invio e accetta l'avviso.
+2. Cerca `xpinstall.signatures.required`. Se c'è scritto **true**, premi l'interruttore a destra finché non diventa **false**.
+3. Apri `about:addons`, premi l'ingranaggio, scegli **Installa componente aggiuntivo da file…** e seleziona il file `.xpi`.
 
 **Aggiornare.** Installa il nuovo `.xpi` sopra il vecchio. Le impostazioni restano.
 
