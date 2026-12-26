@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Kulaklık, hoparlör ve soundbar için surround sesi stereoya indirme ve stereoyu surround sese genişletme."
+ },
+ "turnOn": {
+  "message": "Aç"
+ },
+ "turnOff": {
+  "message": "Kapat"
+ },
+ "srcLabel": {
+  "message": "Kaynak"
+ },
+ "output": {
+  "message": "Çıkış"
+ },
+ "device": {
+  "message": "Çıkış aygıtı"
+ },
+ "preset": {
+  "message": "Ön ayar"
+ },
+ "reset": {
+  "message": "Sıfırla"
+ },
+ "import": {
+  "message": "İçe aktar"
+ },
+ "export": {
+  "message": "Dışa aktar"
+ },
+ "p_stereo": {
+  "message": "Stereo hoparlör"
+ },
+ "p_headphones": {
+  "message": "Kulaklık (sanal 7.1)"
+ },
+ "p_headset71": {
+  "message": "Kendi 7.1'i olan kulaklık"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "Yükseklik kanallı 5.1.4"
+ },
+ "pr_custom": {
+  "message": "Özel"
+ },
+ "pr_standard": {
+  "message": "Standart"
+ },
+ "pr_dialogue": {
+  "message": "Net diyaloglar"
+ },
+ "pr_movie": {
+  "message": "Film"
+ },
+ "pr_music": {
+  "message": "Müzik"
+ },
+ "pr_night": {
+  "message": "Gece"
+ },
+ "tab_main": {
+  "message": "Genel"
+ },
+ "tab_field": {
+  "message": "Ses alanı"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Ses düzeyi"
+ },
+ "width": {
+  "message": "Stereo genişliği"
+ },
+ "limiter": {
+  "message": "Sınırlayıcı (kırpılmayı önler)"
+ },
+ "engine": {
+  "message": "Mikser"
+ },
+ "source": {
+  "message": "Ses erişimi"
+ },
+ "source_auto": {
+  "message": "Otomatik"
+ },
+ "source_direct": {
+  "message": "Doğrudan"
+ },
+ "source_capture": {
+  "message": "Sekme yakalama"
+ },
+ "allSites": {
+  "message": "Gömülü oynatıcılar dahil tüm sitelerde çalış"
+ },
+ "noteStereo": {
+  "message": "Kaynak stereo olduğunda kullanılır."
+ },
+ "noteMulti": {
+  "message": "Kaynağın kanalı çıkıştan fazla olduğunda kullanılır."
+ },
+ "upMode": {
+  "message": "Mod"
+ },
+ "upMode_off": {
+  "message": "Kapalı"
+ },
+ "upMode_copy": {
+  "message": "Kopya"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Merkez ses düzeyi"
+ },
+ "upRear": {
+  "message": "Arka ses düzeyi"
+ },
+ "frontInRear": {
+  "message": "Arkada ön kanallar"
+ },
+ "rearInFront": {
+  "message": "Önde arka kanallar"
+ },
+ "upInvert": {
+  "message": "Arka fazı ters çevir"
+ },
+ "upHeight": {
+  "message": "Yükseklik ses düzeyi"
+ },
+ "rearDelay": {
+  "message": "Arka gecikme"
+ },
+ "fsCenter": {
+  "message": "Merkez görüntüsü"
+ },
+ "fsShift": {
+  "message": "Öne / arkaya kaydırma"
+ },
+ "fsDepth": {
+  "message": "Derinlik"
+ },
+ "fsWrap": {
+  "message": "Dairesel sarma"
+ },
+ "fsFocus": {
+  "message": "Odak"
+ },
+ "fsFrontSep": {
+  "message": "Ön ayrım"
+ },
+ "fsRearSep": {
+  "message": "Arka ayrım"
+ },
+ "downFront": {
+  "message": "Ön"
+ },
+ "downCenter": {
+  "message": "Merkez (diyalog)"
+ },
+ "downRear": {
+  "message": "Arka"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Otomatik normalleştirme"
+ },
+ "useSub": {
+  "message": "Subwoofer kullan"
+ },
+ "subUpVolume": {
+  "message": "Upmix ses düzeyi"
+ },
+ "bassRedir": {
+  "message": "Bas yönlendirme"
+ },
+ "bassFreq": {
+  "message": "Geçiş frekansı"
+ },
+ "satIntact": {
+  "message": "Uydu hoparlörlere dokunma"
+ },
+ "matrixHint": {
+  "message": "Satırlar çıkışlar, sütunlar kaynak kanallarıdır."
+ },
+ "matrixOff": {
+  "message": "Kullanılmıyor. Bu tabloyu kullanmak için Genel sekmesinde Matrix Mixer'ı seçin."
+ },
+ "stIdle": {
+  "message": "Bu sekmede kapalı."
+ },
+ "stDirect": {
+  "message": "Doğrudan erişim: özgün kanallar."
+ },
+ "stCapture": {
+  "message": "Sekme yakalama: Chrome en fazla stereo verir."
+ },
+ "stWaiting": {
+  "message": "Sesi başlatmak için sayfaya bir kez tıklayın."
+ },
+ "stSilent": {
+  "message": "Ses gelmiyor. Hiçbir şey duymuyorsanız sayfayı yenileyip Sekme yakalama'yı seçin."
+ },
+ "stShort": {
+  "message": "Tarayıcı bu aygıtta {1} görüyor, bu yüzden çıkış {2}."
+ },
+ "stLinux": {
+  "message": "Linux'ta kanal sayısını PipeWire veya PulseAudio'da ayarlayın."
+ },
+ "stPass": {
+  "message": "Kaynak ve çıkış aynı kanallara sahip: karıştırılacak bir şey yok."
+ },
+ "stUnsupported": {
+  "message": "Bu sayfa işlenemiyor."
+ },
+ "stNoDirect": {
+  "message": "Bu sayfa doğrudan erişime izin vermiyor. Otomatik veya Sekme yakalama'yı seçin."
+ },
+ "stBadFile": {
+  "message": "Bu dosyada geçerli ayar yok."
+ },
+ "stWindows": {
+  "message": "Windows'ta hoparlör kurulumunu Ses denetim masasından seçin."
+ },
+ "stDouble": {
+  "message": "Bu aygıt zaten {1} kabul ediyor. Kulaklığınız kendi 7.1'ini oluşturuyorsa etkiyi ikiye katlamamak için o profili seçin."
+ },
+ "testTitle": {
+  "message": "Kanal testi"
+ },
+ "testHint": {
+  "message": "Her düğme, geçerli ayarlarınızla 5.1 bir kaynağın tek kanalında gürültü çalar."
+ },
+ "stNoMedia": {
+  "message": "Burada kullanılabilir ses yok. Oynatmayı başlatıp yeniden deneyin. Yine olmazsa site sese erişimi engelliyordur."
+ },
+ "stSilentFx": {
+  "message": "Ses gelmiyor: site işlemeyi engelliyor olabilir. Kapatıp sayfayı yenileyin."
+ },
+ "tab_rules": {
+  "message": "Otomatik"
+ },
+ "ruleSite": {
+  "message": "Bu site"
+ },
+ "ruleTab": {
+  "message": "Bu sekme"
+ },
+ "ruleOther": {
+  "message": "Diğer siteler"
+ },
+ "rule_auto": {
+  "message": "Kurallara uy"
+ },
+ "rule_on": {
+  "message": "Her zaman açık"
+ },
+ "rule_off": {
+  "message": "Her zaman kapalı"
+ },
+ "rule_manual": {
+  "message": "Yalnızca ben açınca"
+ },
+ "ruleList": {
+  "message": "Kayıtlı siteler"
+ },
+ "ruleAdd": {
+  "message": "Ekle"
+ },
+ "ruleRemove": {
+  "message": "Kaldır"
+ },
+ "ruleTabHint": {
+  "message": "Bu sekme için seçim önceliklidir ve sekmeyi kapatana kadar, başka sitelerde bile geçerlidir."
+ },
+ "ruleAccess": {
+  "message": "Kendiliğinden başlamak için Sweet Spot'un bu sitelere erişmesi gerekir."
+ },
+ "ruleAllow": {
+  "message": "Erişime izin ver"
+ },
+ "stReady": {
+  "message": "Hazır: sayfa ses çalınca başlar."
+ },
+ "stRuleOff": {
+  "message": "Seçiminize göre burada her zaman kapalı."
+ },
+ "abTitle": {
+  "message": "Aynı ses yüksekliğinde özgün sesle karşılaştır"
+ },
+ "stBypass": {
+  "message": "Karşılaştırma: aynı ses yüksekliğinde özgün ses. Geri dönmek için yeniden A/B'ye basın."
+ },
+ "presetSave": {
+  "message": "Ön ayar olarak kaydet"
+ },
+ "presetName": {
+  "message": "Ön ayar adı"
+ },
+ "presetSaveDo": {
+  "message": "Kaydet"
+ },
+ "presetDelete": {
+  "message": "Bu ön ayarı sil"
+ },
+ "pr_mine": {
+  "message": "Ön ayarlarınız"
+ },
+ "rulePreset": {
+  "message": "Bu sitedeki ön ayar"
+ },
+ "rulePreset_none": {
+  "message": "Diğer yerlerdeki gibi"
+ },
+ "siteSound": {
+  "message": "Bu sitenin kendi sesi var: değişiklikler {1} sitesinde kalır."
+ },
+ "levelOn": {
+  "message": "Sabit ses düzeyi"
+ },
+ "levelTarget": {
+  "message": "Hedef ses yüksekliği"
+ },
+ "levelMax": {
+  "message": "En fazla yükseltme"
+ },
+ "calTitle": {
+  "message": "Hoparlör kalibrasyonu"
+ },
+ "calHint": {
+  "message": "Her zamanki yerinize oturun, her hoparlörü çalın ve hepsi eşit yükseklikte duyulana kadar ayarlayın. Yakın hoparlörler daha çok gecikme ister: metre başına yaklaşık 3 ms."
+ },
+ "calFor": {
+  "message": "Şunun için kayıtlı: {1}"
+ },
+ "calLevel": {
+  "message": "Düzey"
+ },
+ "calDelay": {
+  "message": "Gecikme"
+ },
+ "calCycle": {
+  "message": "Hepsini sırayla çal"
+ },
+ "calReset": {
+  "message": "Kalibrasyonu sıfırla"
+ },
+ "grp_speakers": {
+  "message": "Hoparlörler ve soundbar'lar"
+ },
+ "grp_headphones": {
+  "message": "Kulaklıklar"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 hoparlör"
+ },
+ "p_s30": {
+  "message": "3.0 hoparlör"
+ },
+ "p_s31": {
+  "message": "3.1 hoparlör"
+ },
+ "p_quad": {
+  "message": "4.0 hoparlör"
+ },
+ "p_s41": {
+  "message": "4.1 hoparlör"
+ },
+ "p_s50": {
+  "message": "5.0 hoparlör"
+ },
+ "p_s51": {
+  "message": "5.1 hoparlör"
+ },
+ "p_s71": {
+  "message": "7.1 hoparlör"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Ses alanı"
+ },
+ "downInvert": {
+  "message": "Arka fazı ters çevir"
+ },
+ "subVolume": {
+  "message": "Ses düzeyi"
+ }
+}

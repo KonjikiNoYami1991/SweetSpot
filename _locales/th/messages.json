@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "ดาวน์มิกซ์เสียงเซอร์ราวด์เป็นสเตอริโอ และอัปมิกซ์สเตอริโอเป็นเซอร์ราวด์ สำหรับหูฟัง ลำโพง และซาวด์บาร์"
+ },
+ "turnOn": {
+  "message": "เปิด"
+ },
+ "turnOff": {
+  "message": "ปิด"
+ },
+ "srcLabel": {
+  "message": "แหล่งเสียง"
+ },
+ "output": {
+  "message": "เอาต์พุต"
+ },
+ "device": {
+  "message": "อุปกรณ์เอาต์พุต"
+ },
+ "preset": {
+  "message": "ค่าที่ตั้งไว้"
+ },
+ "reset": {
+  "message": "รีเซ็ต"
+ },
+ "import": {
+  "message": "นำเข้า"
+ },
+ "export": {
+  "message": "ส่งออก"
+ },
+ "p_stereo": {
+  "message": "ลำโพงสเตอริโอ"
+ },
+ "p_headphones": {
+  "message": "หูฟัง (7.1 เสมือน)"
+ },
+ "p_headset71": {
+  "message": "หูฟังที่มี 7.1 ในตัว"
+ },
+ "p_soundbar": {
+  "message": "ซาวด์บาร์ (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 พร้อมช่องเสียงด้านสูง"
+ },
+ "pr_custom": {
+  "message": "กำหนดเอง"
+ },
+ "pr_standard": {
+  "message": "มาตรฐาน"
+ },
+ "pr_dialogue": {
+  "message": "บทพูดชัด"
+ },
+ "pr_movie": {
+  "message": "ภาพยนตร์"
+ },
+ "pr_music": {
+  "message": "เพลง"
+ },
+ "pr_night": {
+  "message": "กลางคืน"
+ },
+ "tab_main": {
+  "message": "หลัก"
+ },
+ "tab_field": {
+  "message": "สนามเสียง"
+ },
+ "tab_sub": {
+  "message": "ซับวูฟเฟอร์"
+ },
+ "volume": {
+  "message": "ระดับเสียง"
+ },
+ "width": {
+  "message": "ความกว้างสเตอริโอ"
+ },
+ "limiter": {
+  "message": "ลิมิตเตอร์ (กันเสียงแตก)"
+ },
+ "engine": {
+  "message": "มิกเซอร์"
+ },
+ "source": {
+  "message": "การเข้าถึงเสียง"
+ },
+ "source_auto": {
+  "message": "อัตโนมัติ"
+ },
+ "source_direct": {
+  "message": "โดยตรง"
+ },
+ "source_capture": {
+  "message": "จับเสียงแท็บ"
+ },
+ "allSites": {
+  "message": "ทำงานในทุกเว็บไซต์ รวมถึงเครื่องเล่นที่ฝังไว้"
+ },
+ "noteStereo": {
+  "message": "ใช้เมื่อแหล่งเสียงเป็นสเตอริโอ"
+ },
+ "noteMulti": {
+  "message": "ใช้เมื่อแหล่งเสียงมีช่องมากกว่าเอาต์พุต"
+ },
+ "upMode": {
+  "message": "โหมด"
+ },
+ "upMode_off": {
+  "message": "ปิด"
+ },
+ "upMode_copy": {
+  "message": "คัดลอก"
+ },
+ "upMode_surround": {
+  "message": "เซอร์ราวด์"
+ },
+ "upCenter": {
+  "message": "ระดับเสียงกลาง"
+ },
+ "upRear": {
+  "message": "ระดับเสียงหลัง"
+ },
+ "frontInRear": {
+  "message": "เสียงหน้าในลำโพงหลัง"
+ },
+ "rearInFront": {
+  "message": "เสียงหลังในลำโพงหน้า"
+ },
+ "upInvert": {
+  "message": "กลับเฟสเสียงหลัง"
+ },
+ "upHeight": {
+  "message": "ระดับเสียงด้านสูง"
+ },
+ "rearDelay": {
+  "message": "หน่วงเสียงหลัง"
+ },
+ "fsCenter": {
+  "message": "ภาพเสียงตรงกลาง"
+ },
+ "fsShift": {
+  "message": "เลื่อนหน้า / หลัง"
+ },
+ "fsDepth": {
+  "message": "ความลึก"
+ },
+ "fsWrap": {
+  "message": "การโอบล้อมเป็นวง"
+ },
+ "fsFocus": {
+  "message": "โฟกัส"
+ },
+ "fsFrontSep": {
+  "message": "การแยกเสียงหน้า"
+ },
+ "fsRearSep": {
+  "message": "การแยกเสียงหลัง"
+ },
+ "downFront": {
+  "message": "หน้า"
+ },
+ "downCenter": {
+  "message": "กลาง (บทพูด)"
+ },
+ "downRear": {
+  "message": "หลัง"
+ },
+ "downLfe": {
+  "message": "ซับวูฟเฟอร์ (LFE)"
+ },
+ "normalize": {
+  "message": "ปรับระดับอัตโนมัติ"
+ },
+ "useSub": {
+  "message": "ใช้ซับวูฟเฟอร์"
+ },
+ "subUpVolume": {
+  "message": "ระดับเสียงจากอัปมิกซ์"
+ },
+ "bassRedir": {
+  "message": "ส่งเสียงเบสไปซับวูฟเฟอร์"
+ },
+ "bassFreq": {
+  "message": "ความถี่จุดตัด"
+ },
+ "satIntact": {
+  "message": "คงลำโพงแซทเทิลไลต์ไว้ตามเดิม"
+ },
+ "matrixHint": {
+  "message": "แถวคือเอาต์พุต คอลัมน์คือช่องของแหล่งเสียง"
+ },
+ "matrixOff": {
+  "message": "ยังไม่ได้ใช้ เลือก Matrix Mixer ในแท็บหลักเพื่อใช้ตารางนี้"
+ },
+ "stIdle": {
+  "message": "ปิดอยู่ในแท็บนี้"
+ },
+ "stDirect": {
+  "message": "เข้าถึงโดยตรง: ช่องเสียงต้นฉบับ"
+ },
+ "stCapture": {
+  "message": "จับเสียงแท็บ: Chrome ให้ได้สูงสุดแค่สเตอริโอ"
+ },
+ "stWaiting": {
+  "message": "คลิกที่หน้าเว็บหนึ่งครั้งเพื่อเริ่มเสียง"
+ },
+ "stSilent": {
+  "message": "ไม่มีเสียงเข้ามา หากไม่ได้ยินอะไร ให้โหลดหน้าใหม่แล้วเลือกจับเสียงแท็บ"
+ },
+ "stShort": {
+  "message": "เบราว์เซอร์เห็น {1} บนอุปกรณ์นี้ เอาต์พุตจึงเป็น {2}"
+ },
+ "stLinux": {
+  "message": "บน Linux ให้ตั้งจำนวนช่องเสียงใน PipeWire หรือ PulseAudio"
+ },
+ "stPass": {
+  "message": "แหล่งเสียงและเอาต์พุตมีช่องเหมือนกัน จึงไม่มีอะไรให้มิกซ์"
+ },
+ "stUnsupported": {
+  "message": "ประมวลผลหน้านี้ไม่ได้"
+ },
+ "stNoDirect": {
+  "message": "หน้านี้ไม่อนุญาตให้เข้าถึงโดยตรง เลือกอัตโนมัติหรือจับเสียงแท็บ"
+ },
+ "stBadFile": {
+  "message": "ไฟล์นี้ไม่มีการตั้งค่าที่ถูกต้อง"
+ },
+ "stWindows": {
+  "message": "บน Windows ให้เลือกการตั้งค่าลำโพงในแผงควบคุมเสียง"
+ },
+ "stDouble": {
+  "message": "อุปกรณ์นี้รับ {1} อยู่แล้ว หากหูฟังสร้าง 7.1 เอง ให้เลือกโปรไฟล์นั้นเพื่อไม่ให้เอฟเฟกต์ซ้อนกัน"
+ },
+ "testTitle": {
+  "message": "ทดสอบช่องเสียง"
+ },
+ "testHint": {
+  "message": "แต่ละปุ่มเล่นเสียงรบกวนบนหนึ่งช่องของแหล่งเสียง 5.1 ตามการตั้งค่าปัจจุบันของคุณ"
+ },
+ "stNoMedia": {
+  "message": "ไม่มีเสียงที่ใช้ได้ที่นี่ เริ่มเล่นแล้วลองอีกครั้ง หากยังไม่ได้ แสดงว่าเว็บไซต์ปิดกั้นการเข้าถึงเสียง"
+ },
+ "stSilentFx": {
+  "message": "ไม่มีเสียงเข้ามา เว็บไซต์อาจปิดกั้นการประมวลผล ปิดแล้วโหลดหน้าใหม่"
+ },
+ "tab_rules": {
+  "message": "อัตโนมัติ"
+ },
+ "ruleSite": {
+  "message": "เว็บไซต์นี้"
+ },
+ "ruleTab": {
+  "message": "แท็บนี้"
+ },
+ "ruleOther": {
+  "message": "เว็บไซต์อื่น"
+ },
+ "rule_auto": {
+  "message": "ทำตามกฎ"
+ },
+ "rule_on": {
+  "message": "เปิดเสมอ"
+ },
+ "rule_off": {
+  "message": "ปิดเสมอ"
+ },
+ "rule_manual": {
+  "message": "เฉพาะเมื่อฉันเปิดเอง"
+ },
+ "ruleList": {
+  "message": "เว็บไซต์ที่บันทึกไว้"
+ },
+ "ruleAdd": {
+  "message": "เพิ่ม"
+ },
+ "ruleRemove": {
+  "message": "นำออก"
+ },
+ "ruleTabHint": {
+  "message": "ตัวเลือกของแท็บนี้มีความสำคัญสูงสุดและคงอยู่จนกว่าจะปิดแท็บ แม้ไปเว็บไซต์อื่น"
+ },
+ "ruleAccess": {
+  "message": "หากต้องการให้เริ่มเอง Sweet Spot ต้องเข้าถึงเว็บไซต์เหล่านี้ได้"
+ },
+ "ruleAllow": {
+  "message": "อนุญาตการเข้าถึง"
+ },
+ "stReady": {
+  "message": "พร้อม: จะเริ่มเมื่อหน้านี้เล่นเสียง"
+ },
+ "stRuleOff": {
+  "message": "ปิดเสมอที่นี่ตามที่คุณเลือก"
+ },
+ "abTitle": {
+  "message": "เทียบกับเสียงต้นฉบับที่ความดังเท่ากัน"
+ },
+ "stBypass": {
+  "message": "กำลังเทียบ: เสียงต้นฉบับที่ความดังเท่ากัน กด A/B อีกครั้งเพื่อกลับ"
+ },
+ "presetSave": {
+  "message": "บันทึกเป็นพรีเซ็ต"
+ },
+ "presetName": {
+  "message": "ชื่อพรีเซ็ต"
+ },
+ "presetSaveDo": {
+  "message": "บันทึก"
+ },
+ "presetDelete": {
+  "message": "ลบพรีเซ็ตนี้"
+ },
+ "pr_mine": {
+  "message": "พรีเซ็ตของคุณ"
+ },
+ "rulePreset": {
+  "message": "พรีเซ็ตบนเว็บไซต์นี้"
+ },
+ "rulePreset_none": {
+  "message": "เหมือนที่อื่น"
+ },
+ "siteSound": {
+  "message": "เว็บไซต์นี้มีเสียงของตัวเอง: การเปลี่ยนแปลงมีผลเฉพาะที่ {1}"
+ },
+ "levelOn": {
+  "message": "ระดับเสียงคงที่"
+ },
+ "levelTarget": {
+  "message": "ความดังเป้าหมาย"
+ },
+ "levelMax": {
+  "message": "เพิ่มเสียงสูงสุด"
+ },
+ "calTitle": {
+  "message": "ปรับเทียบลำโพง"
+ },
+ "calHint": {
+  "message": "นั่งที่ประจำ เล่นเสียงทีละลำโพง แล้วปรับจนทุกตัวดังเท่ากัน ลำโพงที่อยู่ใกล้ต้องหน่วงเวลามากกว่า: ประมาณ 3 ms ต่อเมตร"
+ },
+ "calFor": {
+  "message": "บันทึกสำหรับ: {1}"
+ },
+ "calLevel": {
+  "message": "ระดับ"
+ },
+ "calDelay": {
+  "message": "หน่วงเวลา"
+ },
+ "calCycle": {
+  "message": "เล่นทุกตัวตามลำดับ"
+ },
+ "calReset": {
+  "message": "รีเซ็ตการปรับเทียบ"
+ },
+ "grp_speakers": {
+  "message": "ลำโพงและซาวด์บาร์"
+ },
+ "grp_headphones": {
+  "message": "หูฟัง"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "ลำโพง 2.1"
+ },
+ "p_s30": {
+  "message": "ลำโพง 3.0"
+ },
+ "p_s31": {
+  "message": "ลำโพง 3.1"
+ },
+ "p_quad": {
+  "message": "ลำโพง 4.0"
+ },
+ "p_s41": {
+  "message": "ลำโพง 4.1"
+ },
+ "p_s50": {
+  "message": "ลำโพง 5.0"
+ },
+ "p_s51": {
+  "message": "ลำโพง 5.1"
+ },
+ "p_s71": {
+  "message": "ลำโพง 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "สนามเสียง"
+ },
+ "downInvert": {
+  "message": "กลับเฟสเสียงหลัง"
+ },
+ "subVolume": {
+  "message": "ระดับเสียง"
+ }
+}

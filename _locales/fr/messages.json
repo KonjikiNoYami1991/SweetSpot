@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix du surround vers la stéréo et upmix de la stéréo vers le surround, pour casques, enceintes et barres de son."
+ },
+ "turnOn": {
+  "message": "Activer"
+ },
+ "turnOff": {
+  "message": "Désactiver"
+ },
+ "srcLabel": {
+  "message": "Source"
+ },
+ "output": {
+  "message": "Sortie"
+ },
+ "device": {
+  "message": "Périphérique de sortie"
+ },
+ "preset": {
+  "message": "Préréglage"
+ },
+ "reset": {
+  "message": "Réinitialiser"
+ },
+ "import": {
+  "message": "Importer"
+ },
+ "export": {
+  "message": "Exporter"
+ },
+ "p_stereo": {
+  "message": "Enceintes stéréo"
+ },
+ "p_headphones": {
+  "message": "Casque (7.1 virtuel)"
+ },
+ "p_headset71": {
+  "message": "Casque avec son propre 7.1"
+ },
+ "p_soundbar": {
+  "message": "Barre de son (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 avec canaux de hauteur"
+ },
+ "pr_custom": {
+  "message": "Personnalisé"
+ },
+ "pr_standard": {
+  "message": "Standard"
+ },
+ "pr_dialogue": {
+  "message": "Dialogues clairs"
+ },
+ "pr_movie": {
+  "message": "Film"
+ },
+ "pr_music": {
+  "message": "Musique"
+ },
+ "pr_night": {
+  "message": "Nuit"
+ },
+ "tab_main": {
+  "message": "Principal"
+ },
+ "tab_field": {
+  "message": "Champ sonore"
+ },
+ "tab_sub": {
+  "message": "Caisson de basses"
+ },
+ "volume": {
+  "message": "Volume"
+ },
+ "width": {
+  "message": "Largeur stéréo"
+ },
+ "limiter": {
+  "message": "Limiteur (évite l'écrêtage)"
+ },
+ "engine": {
+  "message": "Mélangeur"
+ },
+ "source": {
+  "message": "Accès à l'audio"
+ },
+ "source_auto": {
+  "message": "Automatique"
+ },
+ "source_direct": {
+  "message": "Direct"
+ },
+ "source_capture": {
+  "message": "Capture d'onglet"
+ },
+ "allSites": {
+  "message": "Fonctionner sur tous les sites, lecteurs intégrés compris"
+ },
+ "noteStereo": {
+  "message": "Utilisé quand la source est en stéréo."
+ },
+ "noteMulti": {
+  "message": "Utilisé quand la source a plus de canaux que la sortie."
+ },
+ "upMode": {
+  "message": "Mode"
+ },
+ "upMode_off": {
+  "message": "Désactivé"
+ },
+ "upMode_copy": {
+  "message": "Copie"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Volume central"
+ },
+ "upRear": {
+  "message": "Volume arrière"
+ },
+ "frontInRear": {
+  "message": "Avant dans l'arrière"
+ },
+ "rearInFront": {
+  "message": "Arrière dans l'avant"
+ },
+ "upInvert": {
+  "message": "Inverser la phase arrière"
+ },
+ "upHeight": {
+  "message": "Volume de hauteur"
+ },
+ "rearDelay": {
+  "message": "Retard arrière"
+ },
+ "fsCenter": {
+  "message": "Image centrale"
+ },
+ "fsShift": {
+  "message": "Décalage avant / arrière"
+ },
+ "fsDepth": {
+  "message": "Profondeur"
+ },
+ "fsWrap": {
+  "message": "Enveloppement circulaire"
+ },
+ "fsFocus": {
+  "message": "Focalisation"
+ },
+ "fsFrontSep": {
+  "message": "Séparation avant"
+ },
+ "fsRearSep": {
+  "message": "Séparation arrière"
+ },
+ "downFront": {
+  "message": "Avant"
+ },
+ "downCenter": {
+  "message": "Centre (dialogues)"
+ },
+ "downRear": {
+  "message": "Arrière"
+ },
+ "downLfe": {
+  "message": "Caisson de basses (LFE)"
+ },
+ "normalize": {
+  "message": "Normalisation automatique"
+ },
+ "useSub": {
+  "message": "Utiliser le caisson de basses"
+ },
+ "subUpVolume": {
+  "message": "Volume de l'upmix"
+ },
+ "bassRedir": {
+  "message": "Redirection des basses"
+ },
+ "bassFreq": {
+  "message": "Fréquence de coupure"
+ },
+ "satIntact": {
+  "message": "Laisser les satellites intacts"
+ },
+ "matrixHint": {
+  "message": "Les lignes sont les sorties, les colonnes les canaux de la source."
+ },
+ "matrixOff": {
+  "message": "Non utilisé. Choisissez Matrix Mixer dans l'onglet Principal pour utiliser cette grille."
+ },
+ "stIdle": {
+  "message": "Désactivé sur cet onglet."
+ },
+ "stDirect": {
+  "message": "Accès direct : canaux d'origine."
+ },
+ "stCapture": {
+  "message": "Capture d'onglet : Chrome fournit au plus la stéréo."
+ },
+ "stWaiting": {
+  "message": "Cliquez une fois sur la page pour lancer le son."
+ },
+ "stSilent": {
+  "message": "Aucun son ne parvient. Si vous n'entendez rien, rechargez la page et choisissez Capture d'onglet."
+ },
+ "stShort": {
+  "message": "Le navigateur voit {1} sur ce périphérique, la sortie est donc en {2}."
+ },
+ "stLinux": {
+  "message": "Sous Linux, réglez le nombre de canaux dans PipeWire ou PulseAudio."
+ },
+ "stPass": {
+  "message": "Source et sortie ont les mêmes canaux : rien à mixer."
+ },
+ "stUnsupported": {
+  "message": "Cette page ne peut pas être traitée."
+ },
+ "stNoDirect": {
+  "message": "Cette page n'autorise pas l'accès direct. Choisissez Automatique ou Capture d'onglet."
+ },
+ "stBadFile": {
+  "message": "Ce fichier ne contient pas de réglages valides."
+ },
+ "stWindows": {
+  "message": "Sous Windows, choisissez la configuration des haut-parleurs dans le panneau Son."
+ },
+ "stDouble": {
+  "message": "Ce périphérique accepte déjà {1}. Si votre casque crée son propre 7.1, choisissez ce profil pour ne pas doubler l'effet."
+ },
+ "testTitle": {
+  "message": "Test des canaux"
+ },
+ "testHint": {
+  "message": "Chaque bouton joue un bruit sur un canal d'une source 5.1, avec vos réglages actuels."
+ },
+ "stNoMedia": {
+  "message": "Aucun audio utilisable ici. Lancez la lecture et réessayez. En cas de nouvel échec, le site bloque l'accès à l'audio."
+ },
+ "stSilentFx": {
+  "message": "Aucun son ne parvient : le site bloque peut-être le traitement. Désactivez et rechargez la page."
+ },
+ "tab_rules": {
+  "message": "Automatique"
+ },
+ "ruleSite": {
+  "message": "Ce site"
+ },
+ "ruleTab": {
+  "message": "Cet onglet"
+ },
+ "ruleOther": {
+  "message": "Autres sites"
+ },
+ "rule_auto": {
+  "message": "Suivre les règles"
+ },
+ "rule_on": {
+  "message": "Toujours activé"
+ },
+ "rule_off": {
+  "message": "Toujours désactivé"
+ },
+ "rule_manual": {
+  "message": "Seulement quand je l'active"
+ },
+ "ruleList": {
+  "message": "Sites enregistrés"
+ },
+ "ruleAdd": {
+  "message": "Ajouter"
+ },
+ "ruleRemove": {
+  "message": "Supprimer"
+ },
+ "ruleTabHint": {
+  "message": "Le choix pour cet onglet est prioritaire et dure jusqu'à sa fermeture, même sur d'autres sites."
+ },
+ "ruleAccess": {
+  "message": "Pour démarrer seul, Sweet Spot a besoin d'accéder à ces sites."
+ },
+ "ruleAllow": {
+  "message": "Autoriser l'accès"
+ },
+ "stReady": {
+  "message": "Prêt : démarre dès que la page émet du son."
+ },
+ "stRuleOff": {
+  "message": "Toujours désactivé ici, selon votre choix."
+ },
+ "abTitle": {
+  "message": "Comparer avec le son d'origine au même volume"
+ },
+ "stBypass": {
+  "message": "Comparaison : son d'origine au même volume. Appuyez de nouveau sur A/B pour revenir."
+ },
+ "presetSave": {
+  "message": "Enregistrer comme préréglage"
+ },
+ "presetName": {
+  "message": "Nom du préréglage"
+ },
+ "presetSaveDo": {
+  "message": "Enregistrer"
+ },
+ "presetDelete": {
+  "message": "Supprimer ce préréglage"
+ },
+ "pr_mine": {
+  "message": "Vos préréglages"
+ },
+ "rulePreset": {
+  "message": "Préréglage sur ce site"
+ },
+ "rulePreset_none": {
+  "message": "Comme ailleurs"
+ },
+ "siteSound": {
+  "message": "Ce site a son propre son : les modifications restent sur {1}."
+ },
+ "levelOn": {
+  "message": "Volume constant"
+ },
+ "levelTarget": {
+  "message": "Volume de référence"
+ },
+ "levelMax": {
+  "message": "Gain maximal"
+ },
+ "calTitle": {
+  "message": "Calibrage des enceintes"
+ },
+ "calHint": {
+  "message": "Installez-vous à votre place habituelle, testez chaque enceinte et réglez jusqu'à entendre le même volume partout. Les plus proches demandent plus de retard : environ 3 ms par mètre."
+ },
+ "calFor": {
+  "message": "Enregistré pour : {1}"
+ },
+ "calLevel": {
+  "message": "Niveau"
+ },
+ "calDelay": {
+  "message": "Retard"
+ },
+ "calCycle": {
+  "message": "Tester toutes à tour de rôle"
+ },
+ "calReset": {
+  "message": "Réinitialiser le calibrage"
+ },
+ "grp_speakers": {
+  "message": "Enceintes et barres de son"
+ },
+ "grp_headphones": {
+  "message": "Casques"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Enceintes 2.1"
+ },
+ "p_s30": {
+  "message": "Enceintes 3.0"
+ },
+ "p_s31": {
+  "message": "Enceintes 3.1"
+ },
+ "p_quad": {
+  "message": "Enceintes 4.0"
+ },
+ "p_s41": {
+  "message": "Enceintes 4.1"
+ },
+ "p_s50": {
+  "message": "Enceintes 5.0"
+ },
+ "p_s51": {
+  "message": "Enceintes 5.1"
+ },
+ "p_s71": {
+  "message": "Enceintes 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Champ sonore"
+ },
+ "downInvert": {
+  "message": "Inverser la phase arrière"
+ },
+ "subVolume": {
+  "message": "Volume"
+ }
+}

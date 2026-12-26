@@ -1,0 +1,121 @@
+Downmix surround ke stereo dan upmix stereo ke surround untuk headphone, speaker, dan soundbar.
+Aktifkan
+Matikan
+Sumber
+Keluaran
+Perangkat keluaran
+Prasetel
+Atur ulang
+Impor
+Ekspor
+Speaker stereo
+Headphone (7.1 virtual)
+Headset dengan 7.1 sendiri
+Speaker {1}
+Soundbar (5.1 / 7.1)
+5.1.4 dengan kanal ketinggian
+Kustom
+Standar
+Dialog jelas
+Film
+Musik
+Malam
+Utama
+Medan suara
+Subwoofer
+Volume
+Lebar stereo
+Limiter (mencegah pecah)
+Mixer
+Akses audio
+Otomatis
+Langsung
+Tangkapan tab
+Aktif di semua situs, termasuk pemutar tersemat
+Dipakai saat sumbernya stereo.
+Dipakai saat kanal sumber lebih banyak daripada keluaran.
+Mode
+Mati
+Salin
+Surround
+Volume tengah
+Volume belakang
+Depan di belakang
+Belakang di depan
+Balik fase belakang
+Volume ketinggian
+Tunda belakang
+Citra tengah
+Geser depan / belakang
+Kedalaman
+Lingkupan melingkar
+Fokus
+Pemisahan depan
+Pemisahan belakang
+Depan
+Tengah (dialog)
+Belakang
+Subwoofer (LFE)
+Normalisasi otomatis
+Gunakan subwoofer
+Volume hasil upmix
+Pengalihan bas
+Frekuensi crossover
+Biarkan satelit apa adanya
+Baris adalah keluaran, kolom adalah kanal sumber.
+Tidak dipakai. Pilih Matrix Mixer di tab Utama untuk memakai tabel ini.
+Mati di tab ini.
+Akses langsung: kanal asli.
+Tangkapan tab: Chrome memberi paling banyak stereo.
+Klik halaman sekali untuk memulai audio.
+Tidak ada suara yang masuk. Jika tidak terdengar apa pun, muat ulang halaman dan pilih Tangkapan tab.
+Browser melihat {1} pada perangkat ini, jadi keluarannya {2}.
+Di Linux, atur jumlah kanal di PipeWire atau PulseAudio.
+Sumber dan keluaran punya kanal yang sama: tidak ada yang perlu dicampur.
+Halaman ini tidak dapat diproses.
+Halaman ini tidak mengizinkan akses langsung. Pilih Otomatis atau Tangkapan tab.
+Berkas ini tidak berisi pengaturan yang valid.
+Di Windows, pilih konfigurasi speaker di panel kontrol Suara.
+Perangkat ini sudah menerima {1}. Jika headset membuat 7.1 sendiri, pilih profil itu agar efeknya tidak berganda.
+Uji kanal
+Setiap tombol memutar derau pada satu kanal sumber 5.1 dengan pengaturan Anda saat ini.
+Tidak ada audio yang bisa dipakai di sini. Mulai pemutaran lalu coba lagi. Jika tetap gagal, situs memblokir akses ke audionya.
+Tidak ada suara yang masuk: situs mungkin memblokir pemrosesan. Matikan lalu muat ulang halaman.
+Otomatis
+Situs ini
+Tab ini
+Situs lain
+Ikuti aturan
+Selalu aktif
+Selalu nonaktif
+Hanya saat saya aktifkan
+Situs tersimpan
+Tambah
+Hapus
+Pilihan untuk tab ini diutamakan dan berlaku sampai tab ditutup, bahkan di situs lain.
+Agar aktif sendiri, Sweet Spot memerlukan akses ke situs-situs ini.
+Izinkan akses
+Siap: mulai saat halaman memutar suara.
+Selalu nonaktif di sini, sesuai pilihan Anda.
+Bandingkan dengan suara asli pada kenyaringan yang sama
+Perbandingan: suara asli pada kenyaringan yang sama. Tekan A/B lagi untuk kembali.
+Simpan sebagai preset
+Nama preset
+Simpan
+Hapus preset ini
+Preset Anda
+Preset di situs ini
+Sama seperti lainnya
+Situs ini punya suara sendiri: perubahan hanya berlaku di {1}.
+Volume konstan
+Kenyaringan target
+Penguatan maksimum
+Kalibrasi speaker
+Duduk di tempat biasa, putar tiap speaker dan atur sampai semuanya terdengar sama keras. Speaker yang lebih dekat perlu penundaan lebih besar: sekitar 3 ms per meter.
+Disimpan untuk: {1}
+Level
+Penundaan
+Putar semua bergiliran
+Atur ulang kalibrasi
+Speaker dan soundbar
+Headphone

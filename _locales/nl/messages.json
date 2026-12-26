@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix van surround naar stereo en upmix van stereo naar surround, voor koptelefoons, speakers en soundbars."
+ },
+ "turnOn": {
+  "message": "Inschakelen"
+ },
+ "turnOff": {
+  "message": "Uitschakelen"
+ },
+ "srcLabel": {
+  "message": "Bron"
+ },
+ "output": {
+  "message": "Uitvoer"
+ },
+ "device": {
+  "message": "Uitvoerapparaat"
+ },
+ "preset": {
+  "message": "Voorinstelling"
+ },
+ "reset": {
+  "message": "Herstellen"
+ },
+ "import": {
+  "message": "Importeren"
+ },
+ "export": {
+  "message": "Exporteren"
+ },
+ "p_stereo": {
+  "message": "Stereospeakers"
+ },
+ "p_headphones": {
+  "message": "Koptelefoon (virtueel 7.1)"
+ },
+ "p_headset71": {
+  "message": "Headset met eigen 7.1"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 met hoogtekanalen"
+ },
+ "pr_custom": {
+  "message": "Aangepast"
+ },
+ "pr_standard": {
+  "message": "Standaard"
+ },
+ "pr_dialogue": {
+  "message": "Heldere dialogen"
+ },
+ "pr_movie": {
+  "message": "Film"
+ },
+ "pr_music": {
+  "message": "Muziek"
+ },
+ "pr_night": {
+  "message": "Nacht"
+ },
+ "tab_main": {
+  "message": "Algemeen"
+ },
+ "tab_field": {
+  "message": "Geluidsveld"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Volume"
+ },
+ "width": {
+  "message": "Stereobreedte"
+ },
+ "limiter": {
+  "message": "Limiter (voorkomt oversturing)"
+ },
+ "engine": {
+  "message": "Mixer"
+ },
+ "source": {
+  "message": "Audiotoegang"
+ },
+ "source_auto": {
+  "message": "Automatisch"
+ },
+ "source_direct": {
+  "message": "Direct"
+ },
+ "source_capture": {
+  "message": "Tabbladopname"
+ },
+ "allSites": {
+  "message": "Op alle sites gebruiken, ook bij ingesloten spelers"
+ },
+ "noteStereo": {
+  "message": "Wordt gebruikt als de bron stereo is."
+ },
+ "noteMulti": {
+  "message": "Wordt gebruikt als de bron meer kanalen heeft dan de uitvoer."
+ },
+ "upMode": {
+  "message": "Modus"
+ },
+ "upMode_off": {
+  "message": "Uit"
+ },
+ "upMode_copy": {
+  "message": "Kopie"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Volume midden"
+ },
+ "upRear": {
+  "message": "Volume achter"
+ },
+ "frontInRear": {
+  "message": "Voor in achter"
+ },
+ "rearInFront": {
+  "message": "Achter in voor"
+ },
+ "upInvert": {
+  "message": "Fase achter omkeren"
+ },
+ "upHeight": {
+  "message": "Hoogtevolume"
+ },
+ "rearDelay": {
+  "message": "Vertraging achter"
+ },
+ "fsCenter": {
+  "message": "Middenbeeld"
+ },
+ "fsShift": {
+  "message": "Verschuiving voor / achter"
+ },
+ "fsDepth": {
+  "message": "Diepte"
+ },
+ "fsWrap": {
+  "message": "Cirkelvormige omhulling"
+ },
+ "fsFocus": {
+  "message": "Focus"
+ },
+ "fsFrontSep": {
+  "message": "Scheiding voor"
+ },
+ "fsRearSep": {
+  "message": "Scheiding achter"
+ },
+ "downFront": {
+  "message": "Voor"
+ },
+ "downCenter": {
+  "message": "Midden (dialogen)"
+ },
+ "downRear": {
+  "message": "Achter"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Automatische normalisatie"
+ },
+ "useSub": {
+  "message": "Subwoofer gebruiken"
+ },
+ "subUpVolume": {
+  "message": "Upmixvolume"
+ },
+ "bassRedir": {
+  "message": "Basomleiding"
+ },
+ "bassFreq": {
+  "message": "Scheidingsfrequentie"
+ },
+ "satIntact": {
+  "message": "Satellieten ongewijzigd laten"
+ },
+ "matrixHint": {
+  "message": "Rijen zijn uitgangen, kolommen zijn bronkanalen."
+ },
+ "matrixOff": {
+  "message": "Niet in gebruik. Kies Matrix Mixer op het tabblad Algemeen om dit raster te gebruiken."
+ },
+ "stIdle": {
+  "message": "Uit op dit tabblad."
+ },
+ "stDirect": {
+  "message": "Directe toegang: originele kanalen."
+ },
+ "stCapture": {
+  "message": "Tabbladopname: Chrome levert hooguit stereo."
+ },
+ "stWaiting": {
+  "message": "Klik één keer op de pagina om het geluid te starten."
+ },
+ "stSilent": {
+  "message": "Er komt geen geluid binnen. Hoor je niets, laad de pagina dan opnieuw en kies Tabbladopname."
+ },
+ "stShort": {
+  "message": "De browser ziet {1} op dit apparaat, dus de uitvoer is {2}."
+ },
+ "stLinux": {
+  "message": "Stel op Linux het aantal kanalen in via PipeWire of PulseAudio."
+ },
+ "stPass": {
+  "message": "Bron en uitvoer hebben dezelfde kanalen: er valt niets te mixen."
+ },
+ "stUnsupported": {
+  "message": "Deze pagina kan niet worden verwerkt."
+ },
+ "stNoDirect": {
+  "message": "Deze pagina staat geen directe toegang toe. Kies Automatisch of Tabbladopname."
+ },
+ "stBadFile": {
+  "message": "Dit bestand bevat geen geldige instellingen."
+ },
+ "stWindows": {
+  "message": "Kies in Windows de luidsprekerconfiguratie in het configuratiescherm Geluid."
+ },
+ "stDouble": {
+  "message": "Dit apparaat accepteert al {1}. Maakt je headset zelf 7.1, kies dan dat profiel om het effect niet te verdubbelen."
+ },
+ "testTitle": {
+  "message": "Kanaaltest"
+ },
+ "testHint": {
+  "message": "Elke knop speelt ruis op één kanaal van een 5.1-bron, met je huidige instellingen."
+ },
+ "stNoMedia": {
+  "message": "Hier is geen bruikbare audio. Start het afspelen en probeer het opnieuw. Lukt het niet, dan blokkeert de site de audiotoegang."
+ },
+ "stSilentFx": {
+  "message": "Er komt geen geluid binnen: de site blokkeert mogelijk de verwerking. Schakel uit en laad de pagina opnieuw."
+ },
+ "tab_rules": {
+  "message": "Automatisch"
+ },
+ "ruleSite": {
+  "message": "Deze site"
+ },
+ "ruleTab": {
+  "message": "Dit tabblad"
+ },
+ "ruleOther": {
+  "message": "Andere sites"
+ },
+ "rule_auto": {
+  "message": "Regels volgen"
+ },
+ "rule_on": {
+  "message": "Altijd aan"
+ },
+ "rule_off": {
+  "message": "Altijd uit"
+ },
+ "rule_manual": {
+  "message": "Alleen als ik het aanzet"
+ },
+ "ruleList": {
+  "message": "Opgeslagen sites"
+ },
+ "ruleAdd": {
+  "message": "Toevoegen"
+ },
+ "ruleRemove": {
+  "message": "Verwijderen"
+ },
+ "ruleTabHint": {
+  "message": "De keuze voor dit tabblad gaat voor en geldt tot je het sluit, ook op andere sites."
+ },
+ "ruleAccess": {
+  "message": "Om vanzelf te starten heeft Sweet Spot toegang tot deze sites nodig."
+ },
+ "ruleAllow": {
+  "message": "Toegang geven"
+ },
+ "stReady": {
+  "message": "Klaar: start zodra de pagina geluid afspeelt."
+ },
+ "stRuleOff": {
+  "message": "Hier altijd uit, volgens jouw keuze."
+ },
+ "abTitle": {
+  "message": "Vergelijken met het originele geluid op gelijke luidheid"
+ },
+ "stBypass": {
+  "message": "Vergelijking: origineel geluid op gelijke luidheid. Druk opnieuw op A/B om terug te gaan."
+ },
+ "presetSave": {
+  "message": "Opslaan als preset"
+ },
+ "presetName": {
+  "message": "Naam van preset"
+ },
+ "presetSaveDo": {
+  "message": "Opslaan"
+ },
+ "presetDelete": {
+  "message": "Deze preset verwijderen"
+ },
+ "pr_mine": {
+  "message": "Jouw presets"
+ },
+ "rulePreset": {
+  "message": "Preset op deze site"
+ },
+ "rulePreset_none": {
+  "message": "Zoals elders"
+ },
+ "siteSound": {
+  "message": "Deze site heeft een eigen geluid: wijzigingen blijven op {1}."
+ },
+ "levelOn": {
+  "message": "Constant volume"
+ },
+ "levelTarget": {
+  "message": "Doelluidheid"
+ },
+ "levelMax": {
+  "message": "Maximale versterking"
+ },
+ "calTitle": {
+  "message": "Luidsprekers kalibreren"
+ },
+ "calHint": {
+  "message": "Ga op je vaste plek zitten, speel elke luidspreker af en stel bij tot alles even luid klinkt. Luidsprekers dichterbij hebben meer vertraging nodig: ongeveer 3 ms per meter."
+ },
+ "calFor": {
+  "message": "Opgeslagen voor: {1}"
+ },
+ "calLevel": {
+  "message": "Niveau"
+ },
+ "calDelay": {
+  "message": "Vertraging"
+ },
+ "calCycle": {
+  "message": "Alles om de beurt afspelen"
+ },
+ "calReset": {
+  "message": "Kalibratie herstellen"
+ },
+ "grp_speakers": {
+  "message": "Luidsprekers en soundbars"
+ },
+ "grp_headphones": {
+  "message": "Hoofdtelefoons"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1-speakers"
+ },
+ "p_s30": {
+  "message": "3.0-speakers"
+ },
+ "p_s31": {
+  "message": "3.1-speakers"
+ },
+ "p_quad": {
+  "message": "4.0-speakers"
+ },
+ "p_s41": {
+  "message": "4.1-speakers"
+ },
+ "p_s50": {
+  "message": "5.0-speakers"
+ },
+ "p_s51": {
+  "message": "5.1-speakers"
+ },
+ "p_s71": {
+  "message": "7.1-speakers"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Geluidsveld"
+ },
+ "downInvert": {
+  "message": "Fase achter omkeren"
+ },
+ "subVolume": {
+  "message": "Volume"
+ }
+}

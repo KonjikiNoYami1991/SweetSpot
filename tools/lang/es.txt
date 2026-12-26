@@ -1,0 +1,121 @@
+Downmix de envolvente a estéreo y upmix de estéreo a envolvente, para auriculares, altavoces y barras de sonido.
+Activar
+Desactivar
+Fuente
+Salida
+Dispositivo de salida
+Preajuste
+Restablecer
+Importar
+Exportar
+Altavoces estéreo
+Auriculares (7.1 virtual)
+Auriculares con 7.1 propio
+Altavoces {1}
+Barra de sonido (5.1 / 7.1)
+5.1.4 con canales de altura
+Personalizado
+Estándar
+Diálogos claros
+Película
+Música
+Noche
+Principal
+Campo sonoro
+Subwoofer
+Volumen
+Anchura estéreo
+Limitador (evita la saturación)
+Mezclador
+Acceso al audio
+Automático
+Directo
+Captura de pestaña
+Funcionar en todos los sitios, incluidos los reproductores incrustados
+Se usa cuando la fuente es estéreo.
+Se usa cuando la fuente tiene más canales que la salida.
+Modo
+Desactivado
+Copia
+Envolvente
+Volumen central
+Volumen trasero
+Delanteros en traseros
+Traseros en delanteros
+Invertir fase trasera
+Volumen de altura
+Retardo trasero
+Imagen central
+Desplazamiento adelante / atrás
+Profundidad
+Envoltura circular
+Enfoque
+Separación delantera
+Separación trasera
+Delanteros
+Central (diálogos)
+Traseros
+Subwoofer (LFE)
+Normalización automática
+Usar subwoofer
+Volumen del upmix
+Redirección de graves
+Frecuencia de corte
+Dejar intactos los satélites
+Las filas son salidas; las columnas, canales de la fuente.
+Sin usar. Elige Matrix Mixer en la pestaña Principal para usar esta tabla.
+Desactivado en esta pestaña.
+Acceso directo: canales originales.
+Captura de pestaña: Chrome da como máximo estéreo.
+Haz clic una vez en la página para iniciar el audio.
+No llega sonido. Si no oyes nada, recarga la página y elige Captura de pestaña.
+El navegador ve {1} en este dispositivo, así que la salida es {2}.
+En Linux, configura el número de canales en PipeWire o PulseAudio.
+Fuente y salida tienen los mismos canales: no hay nada que mezclar.
+Esta página no se puede procesar.
+Esta página no permite el acceso directo. Elige Automático o Captura de pestaña.
+Este archivo no contiene ajustes válidos.
+En Windows, elige la configuración de altavoces en el panel Sonido.
+Este dispositivo ya acepta {1}. Si tus auriculares crean su propio 7.1, elige ese perfil para no duplicar el efecto.
+Prueba de canales
+Cada botón reproduce ruido en un canal de una fuente 5.1 con tus ajustes actuales.
+No hay audio utilizable aquí. Inicia la reproducción e inténtalo de nuevo. Si sigue fallando, el sitio bloquea el acceso al audio.
+No llega sonido: el sitio puede bloquear el procesamiento. Desactiva y recarga la página.
+Automático
+Este sitio
+Esta pestaña
+Otros sitios
+Seguir las reglas
+Siempre activado
+Siempre desactivado
+Solo cuando yo lo active
+Sitios guardados
+Añadir
+Quitar
+La elección para esta pestaña tiene prioridad y dura hasta que la cierres, incluso en otros sitios.
+Para iniciarse solo, Sweet Spot necesita acceso a estos sitios.
+Permitir acceso
+Listo: empieza cuando la página reproduzca sonido.
+Aquí siempre desactivado, por elección tuya.
+Comparar con el sonido original al mismo volumen
+Comparación: sonido original al mismo volumen. Pulsa A/B otra vez para volver.
+Guardar como preajuste
+Nombre del preajuste
+Guardar
+Eliminar este preajuste
+Tus preajustes
+Preajuste en este sitio
+Igual que en los demás
+Este sitio tiene su propio sonido: los cambios se quedan en {1}.
+Volumen constante
+Volumen de referencia
+Aumento máximo
+Calibración de altavoces
+Siéntate en tu sitio habitual, haz sonar cada altavoz y ajusta hasta que todos suenen igual de fuerte. Los más cercanos necesitan más retardo: unos 3 ms por metro.
+Guardada para: {1}
+Nivel
+Retardo
+Reproducir todos por turno
+Restablecer calibración
+Altavoces y barras de sonido
+Auriculares

@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "সারাউন্ড থেকে স্টেরিওতে ডাউনমিক্স ও স্টেরিও থেকে সারাউন্ডে আপমিক্স: হেডফোন, স্পিকার ও সাউন্ডবারের জন্য।"
+ },
+ "turnOn": {
+  "message": "চালু করুন"
+ },
+ "turnOff": {
+  "message": "বন্ধ করুন"
+ },
+ "srcLabel": {
+  "message": "উৎস"
+ },
+ "output": {
+  "message": "আউটপুট"
+ },
+ "device": {
+  "message": "আউটপুট ডিভাইস"
+ },
+ "preset": {
+  "message": "প্রিসেট"
+ },
+ "reset": {
+  "message": "রিসেট"
+ },
+ "import": {
+  "message": "আমদানি"
+ },
+ "export": {
+  "message": "রপ্তানি"
+ },
+ "p_stereo": {
+  "message": "স্টেরিও স্পিকার"
+ },
+ "p_headphones": {
+  "message": "হেডফোন (ভার্চুয়াল 7.1)"
+ },
+ "p_headset71": {
+  "message": "নিজস্ব 7.1 যুক্ত হেডসেট"
+ },
+ "p_soundbar": {
+  "message": "সাউন্ডবার (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "উচ্চতা চ্যানেলসহ 5.1.4"
+ },
+ "pr_custom": {
+  "message": "কাস্টম"
+ },
+ "pr_standard": {
+  "message": "স্ট্যান্ডার্ড"
+ },
+ "pr_dialogue": {
+  "message": "স্পষ্ট সংলাপ"
+ },
+ "pr_movie": {
+  "message": "সিনেমা"
+ },
+ "pr_music": {
+  "message": "সঙ্গীত"
+ },
+ "pr_night": {
+  "message": "রাত"
+ },
+ "tab_main": {
+  "message": "প্রধান"
+ },
+ "tab_field": {
+  "message": "শব্দক্ষেত্র"
+ },
+ "tab_sub": {
+  "message": "সাবউফার"
+ },
+ "volume": {
+  "message": "ভলিউম"
+ },
+ "width": {
+  "message": "স্টেরিও প্রস্থ"
+ },
+ "limiter": {
+  "message": "লিমিটার (শব্দ ফাটা রোধ করে)"
+ },
+ "engine": {
+  "message": "মিক্সার"
+ },
+ "source": {
+  "message": "অডিও অ্যাক্সেস"
+ },
+ "source_auto": {
+  "message": "স্বয়ংক্রিয়"
+ },
+ "source_direct": {
+  "message": "সরাসরি"
+ },
+ "source_capture": {
+  "message": "ট্যাব ক্যাপচার"
+ },
+ "allSites": {
+  "message": "এম্বেড করা প্লেয়ারসহ সব সাইটে কাজ করুক"
+ },
+ "noteStereo": {
+  "message": "উৎস স্টেরিও হলে ব্যবহৃত হয়।"
+ },
+ "noteMulti": {
+  "message": "উৎসের চ্যানেল আউটপুটের চেয়ে বেশি হলে ব্যবহৃত হয়।"
+ },
+ "upMode": {
+  "message": "মোড"
+ },
+ "upMode_off": {
+  "message": "বন্ধ"
+ },
+ "upMode_copy": {
+  "message": "কপি"
+ },
+ "upMode_surround": {
+  "message": "সারাউন্ড"
+ },
+ "upCenter": {
+  "message": "কেন্দ্রের ভলিউম"
+ },
+ "upRear": {
+  "message": "পেছনের ভলিউম"
+ },
+ "frontInRear": {
+  "message": "পেছনে সামনের অংশ"
+ },
+ "rearInFront": {
+  "message": "সামনে পেছনের অংশ"
+ },
+ "upInvert": {
+  "message": "পেছনের ফেজ উল্টান"
+ },
+ "upHeight": {
+  "message": "উচ্চতার ভলিউম"
+ },
+ "rearDelay": {
+  "message": "পেছনের বিলম্ব"
+ },
+ "fsCenter": {
+  "message": "কেন্দ্রীয় ইমেজ"
+ },
+ "fsShift": {
+  "message": "সামনে / পেছনে সরানো"
+ },
+ "fsDepth": {
+  "message": "গভীরতা"
+ },
+ "fsWrap": {
+  "message": "বৃত্তাকার বেষ্টন"
+ },
+ "fsFocus": {
+  "message": "ফোকাস"
+ },
+ "fsFrontSep": {
+  "message": "সামনের পৃথকীকরণ"
+ },
+ "fsRearSep": {
+  "message": "পেছনের পৃথকীকরণ"
+ },
+ "downFront": {
+  "message": "সামনে"
+ },
+ "downCenter": {
+  "message": "কেন্দ্র (সংলাপ)"
+ },
+ "downRear": {
+  "message": "পেছনে"
+ },
+ "downLfe": {
+  "message": "সাবউফার (LFE)"
+ },
+ "normalize": {
+  "message": "স্বয়ংক্রিয় নরমালাইজেশন"
+ },
+ "useSub": {
+  "message": "সাবউফার ব্যবহার করুন"
+ },
+ "subUpVolume": {
+  "message": "আপমিক্স ভলিউম"
+ },
+ "bassRedir": {
+  "message": "বেস পুনর্নির্দেশ"
+ },
+ "bassFreq": {
+  "message": "ক্রসওভার ফ্রিকোয়েন্সি"
+ },
+ "satIntact": {
+  "message": "স্যাটেলাইট স্পিকার অপরিবর্তিত রাখুন"
+ },
+ "matrixHint": {
+  "message": "সারি হলো আউটপুট, কলাম হলো উৎসের চ্যানেল।"
+ },
+ "matrixOff": {
+  "message": "ব্যবহৃত হচ্ছে না। এই ছক ব্যবহার করতে প্রধান ট্যাবে Matrix Mixer বেছে নিন।"
+ },
+ "stIdle": {
+  "message": "এই ট্যাবে বন্ধ আছে।"
+ },
+ "stDirect": {
+  "message": "সরাসরি অ্যাক্সেস: মূল চ্যানেল।"
+ },
+ "stCapture": {
+  "message": "ট্যাব ক্যাপচার: Chrome সর্বোচ্চ স্টেরিও দেয়।"
+ },
+ "stWaiting": {
+  "message": "অডিও শুরু করতে পেজে একবার ক্লিক করুন।"
+ },
+ "stSilent": {
+  "message": "কোনো শব্দ আসছে না। কিছু শুনতে না পেলে পেজটি আবার লোড করে ট্যাব ক্যাপচার বেছে নিন।"
+ },
+ "stShort": {
+  "message": "ব্রাউজার এই ডিভাইসে {1} দেখছে, তাই আউটপুট {2}।"
+ },
+ "stLinux": {
+  "message": "Linux-এ PipeWire বা PulseAudio-তে চ্যানেলের সংখ্যা ঠিক করুন।"
+ },
+ "stPass": {
+  "message": "উৎস ও আউটপুটের চ্যানেল একই: মিক্স করার কিছু নেই।"
+ },
+ "stUnsupported": {
+  "message": "এই পেজটি প্রসেস করা যাচ্ছে না।"
+ },
+ "stNoDirect": {
+  "message": "এই পেজ সরাসরি অ্যাক্সেস দেয় না। স্বয়ংক্রিয় বা ট্যাব ক্যাপচার বেছে নিন।"
+ },
+ "stBadFile": {
+  "message": "এই ফাইলে বৈধ সেটিংস নেই।"
+ },
+ "stWindows": {
+  "message": "Windows-এ সাউন্ড কন্ট্রোল প্যানেলে স্পিকার সেটআপ বেছে নিন।"
+ },
+ "stDouble": {
+  "message": "এই ডিভাইস ইতিমধ্যেই {1} নেয়। হেডসেট নিজেই 7.1 তৈরি করলে প্রভাব দ্বিগুণ হওয়া এড়াতে সেই প্রোফাইল বেছে নিন।"
+ },
+ "testTitle": {
+  "message": "চ্যানেল পরীক্ষা"
+ },
+ "testHint": {
+  "message": "প্রতিটি বোতাম আপনার বর্তমান সেটিংসে 5.1 উৎসের একটি চ্যানেলে নয়েজ বাজায়।"
+ },
+ "stNoMedia": {
+  "message": "এখানে ব্যবহারযোগ্য অডিও নেই। প্লেব্যাক শুরু করে আবার চেষ্টা করুন। তাতেও না হলে সাইটটি অডিও অ্যাক্সেস আটকায়।"
+ },
+ "stSilentFx": {
+  "message": "কোনো শব্দ আসছে না: সাইটটি প্রসেসিং আটকাতে পারে। বন্ধ করে পেজটি আবার লোড করুন।"
+ },
+ "tab_rules": {
+  "message": "স্বয়ংক্রিয়"
+ },
+ "ruleSite": {
+  "message": "এই সাইট"
+ },
+ "ruleTab": {
+  "message": "এই ট্যাব"
+ },
+ "ruleOther": {
+  "message": "অন্যান্য সাইট"
+ },
+ "rule_auto": {
+  "message": "নিয়ম অনুযায়ী"
+ },
+ "rule_on": {
+  "message": "সবসময় চালু"
+ },
+ "rule_off": {
+  "message": "সবসময় বন্ধ"
+ },
+ "rule_manual": {
+  "message": "শুধু আমি চালু করলে"
+ },
+ "ruleList": {
+  "message": "সংরক্ষিত সাইট"
+ },
+ "ruleAdd": {
+  "message": "যোগ করুন"
+ },
+ "ruleRemove": {
+  "message": "সরান"
+ },
+ "ruleTabHint": {
+  "message": "এই ট্যাবের পছন্দ সবার আগে গণ্য হয় এবং ট্যাব বন্ধ না করা পর্যন্ত, অন্য সাইটেও, বজায় থাকে।"
+ },
+ "ruleAccess": {
+  "message": "নিজে থেকে শুরু হতে Sweet Spot-এর এই সাইটগুলোর অ্যাক্সেস দরকার।"
+ },
+ "ruleAllow": {
+  "message": "অ্যাক্সেস দিন"
+ },
+ "stReady": {
+  "message": "প্রস্তুত: পৃষ্ঠায় শব্দ বাজলেই শুরু হবে।"
+ },
+ "stRuleOff": {
+  "message": "আপনার পছন্দ অনুযায়ী এখানে সবসময় বন্ধ।"
+ },
+ "abTitle": {
+  "message": "একই উচ্চতায় মূল শব্দের সঙ্গে তুলনা করুন"
+ },
+ "stBypass": {
+  "message": "তুলনা: একই উচ্চতায় মূল শব্দ। ফিরে যেতে আবার A/B চাপুন।"
+ },
+ "presetSave": {
+  "message": "প্রিসেট হিসেবে সংরক্ষণ"
+ },
+ "presetName": {
+  "message": "প্রিসেটের নাম"
+ },
+ "presetSaveDo": {
+  "message": "সংরক্ষণ"
+ },
+ "presetDelete": {
+  "message": "এই প্রিসেট মুছুন"
+ },
+ "pr_mine": {
+  "message": "আপনার প্রিসেট"
+ },
+ "rulePreset": {
+  "message": "এই সাইটের প্রিসেট"
+ },
+ "rulePreset_none": {
+  "message": "অন্য জায়গার মতো"
+ },
+ "siteSound": {
+  "message": "এই সাইটের নিজস্ব শব্দ আছে: পরিবর্তন শুধু {1}-এ থাকবে।"
+ },
+ "levelOn": {
+  "message": "স্থির ভলিউম"
+ },
+ "levelTarget": {
+  "message": "লক্ষ্য ভলিউম"
+ },
+ "levelMax": {
+  "message": "সর্বোচ্চ বৃদ্ধি"
+ },
+ "calTitle": {
+  "message": "স্পিকার ক্যালিব্রেশন"
+ },
+ "calHint": {
+  "message": "আপনার স্বাভাবিক জায়গায় বসুন, প্রতিটি স্পিকার বাজান এবং সব সমান জোরে না শোনা পর্যন্ত ঠিক করুন। কাছের স্পিকারে বেশি বিলম্ব লাগে: প্রতি মিটারে প্রায় ৩ ms।"
+ },
+ "calFor": {
+  "message": "যার জন্য সংরক্ষিত: {1}"
+ },
+ "calLevel": {
+  "message": "মাত্রা"
+ },
+ "calDelay": {
+  "message": "বিলম্ব"
+ },
+ "calCycle": {
+  "message": "সব পালা করে বাজান"
+ },
+ "calReset": {
+  "message": "ক্যালিব্রেশন রিসেট"
+ },
+ "grp_speakers": {
+  "message": "স্পিকার ও সাউন্ডবার"
+ },
+ "grp_headphones": {
+  "message": "হেডফোন"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 স্পিকার"
+ },
+ "p_s30": {
+  "message": "3.0 স্পিকার"
+ },
+ "p_s31": {
+  "message": "3.1 স্পিকার"
+ },
+ "p_quad": {
+  "message": "4.0 স্পিকার"
+ },
+ "p_s41": {
+  "message": "4.1 স্পিকার"
+ },
+ "p_s50": {
+  "message": "5.0 স্পিকার"
+ },
+ "p_s51": {
+  "message": "5.1 স্পিকার"
+ },
+ "p_s71": {
+  "message": "7.1 স্পিকার"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "শব্দক্ষেত্র"
+ },
+ "downInvert": {
+  "message": "পেছনের ফেজ উল্টান"
+ },
+ "subVolume": {
+  "message": "ভলিউম"
+ }
+}

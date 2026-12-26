@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix de surround para estéreo e upmix de estéreo para surround, para fones, caixas de som e soundbars."
+ },
+ "turnOn": {
+  "message": "Ativar"
+ },
+ "turnOff": {
+  "message": "Desativar"
+ },
+ "srcLabel": {
+  "message": "Fonte"
+ },
+ "output": {
+  "message": "Saída"
+ },
+ "device": {
+  "message": "Dispositivo de saída"
+ },
+ "preset": {
+  "message": "Predefinição"
+ },
+ "reset": {
+  "message": "Redefinir"
+ },
+ "import": {
+  "message": "Importar"
+ },
+ "export": {
+  "message": "Exportar"
+ },
+ "p_stereo": {
+  "message": "Caixas estéreo"
+ },
+ "p_headphones": {
+  "message": "Fones (7.1 virtual)"
+ },
+ "p_headset71": {
+  "message": "Headset com 7.1 próprio"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 com canais de altura"
+ },
+ "pr_custom": {
+  "message": "Personalizado"
+ },
+ "pr_standard": {
+  "message": "Padrão"
+ },
+ "pr_dialogue": {
+  "message": "Diálogos claros"
+ },
+ "pr_movie": {
+  "message": "Filme"
+ },
+ "pr_music": {
+  "message": "Música"
+ },
+ "pr_night": {
+  "message": "Noite"
+ },
+ "tab_main": {
+  "message": "Principal"
+ },
+ "tab_field": {
+  "message": "Campo sonoro"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Volume"
+ },
+ "width": {
+  "message": "Largura estéreo"
+ },
+ "limiter": {
+  "message": "Limitador (evita distorção)"
+ },
+ "engine": {
+  "message": "Mixer"
+ },
+ "source": {
+  "message": "Acesso ao áudio"
+ },
+ "source_auto": {
+  "message": "Automático"
+ },
+ "source_direct": {
+  "message": "Direto"
+ },
+ "source_capture": {
+  "message": "Captura da guia"
+ },
+ "allSites": {
+  "message": "Funcionar em todos os sites, incluindo players incorporados"
+ },
+ "noteStereo": {
+  "message": "Usado quando a fonte é estéreo."
+ },
+ "noteMulti": {
+  "message": "Usado quando a fonte tem mais canais que a saída."
+ },
+ "upMode": {
+  "message": "Modo"
+ },
+ "upMode_off": {
+  "message": "Desligado"
+ },
+ "upMode_copy": {
+  "message": "Cópia"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Volume central"
+ },
+ "upRear": {
+  "message": "Volume traseiro"
+ },
+ "frontInRear": {
+  "message": "Frontais nos traseiros"
+ },
+ "rearInFront": {
+  "message": "Traseiros nos frontais"
+ },
+ "upInvert": {
+  "message": "Inverter fase traseira"
+ },
+ "upHeight": {
+  "message": "Volume de altura"
+ },
+ "rearDelay": {
+  "message": "Atraso traseiro"
+ },
+ "fsCenter": {
+  "message": "Imagem central"
+ },
+ "fsShift": {
+  "message": "Deslocamento frente / trás"
+ },
+ "fsDepth": {
+  "message": "Profundidade"
+ },
+ "fsWrap": {
+  "message": "Envolvimento circular"
+ },
+ "fsFocus": {
+  "message": "Foco"
+ },
+ "fsFrontSep": {
+  "message": "Separação frontal"
+ },
+ "fsRearSep": {
+  "message": "Separação traseira"
+ },
+ "downFront": {
+  "message": "Frontais"
+ },
+ "downCenter": {
+  "message": "Central (diálogos)"
+ },
+ "downRear": {
+  "message": "Traseiros"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Normalização automática"
+ },
+ "useSub": {
+  "message": "Usar subwoofer"
+ },
+ "subUpVolume": {
+  "message": "Volume do upmix"
+ },
+ "bassRedir": {
+  "message": "Redirecionamento de graves"
+ },
+ "bassFreq": {
+  "message": "Frequência de corte"
+ },
+ "satIntact": {
+  "message": "Manter os satélites intactos"
+ },
+ "matrixHint": {
+  "message": "As linhas são as saídas; as colunas, os canais da fonte."
+ },
+ "matrixOff": {
+  "message": "Fora de uso. Escolha Matrix Mixer na aba Principal para usar esta grade."
+ },
+ "stIdle": {
+  "message": "Desativado nesta guia."
+ },
+ "stDirect": {
+  "message": "Acesso direto: canais originais."
+ },
+ "stCapture": {
+  "message": "Captura da guia: o Chrome fornece no máximo estéreo."
+ },
+ "stWaiting": {
+  "message": "Clique uma vez na página para iniciar o áudio."
+ },
+ "stSilent": {
+  "message": "Nenhum som está chegando. Se você não ouvir nada, recarregue a página e escolha Captura da guia."
+ },
+ "stShort": {
+  "message": "O navegador vê {1} neste dispositivo, então a saída é {2}."
+ },
+ "stLinux": {
+  "message": "No Linux, defina o número de canais no PipeWire ou no PulseAudio."
+ },
+ "stPass": {
+  "message": "Fonte e saída têm os mesmos canais: não há nada para mixar."
+ },
+ "stUnsupported": {
+  "message": "Esta página não pode ser processada."
+ },
+ "stNoDirect": {
+  "message": "Esta página não permite acesso direto. Escolha Automático ou Captura da guia."
+ },
+ "stBadFile": {
+  "message": "Este arquivo não contém configurações válidas."
+ },
+ "stWindows": {
+  "message": "No Windows, escolha a configuração dos alto-falantes no painel Som."
+ },
+ "stDouble": {
+  "message": "Este dispositivo já aceita {1}. Se o headset cria o próprio 7.1, escolha esse perfil para não duplicar o efeito."
+ },
+ "testTitle": {
+  "message": "Teste de canais"
+ },
+ "testHint": {
+  "message": "Cada botão toca um ruído em um canal de uma fonte 5.1, com suas configurações atuais."
+ },
+ "stNoMedia": {
+  "message": "Não há áudio utilizável aqui. Inicie a reprodução e tente de novo. Se continuar falhando, o site bloqueia o acesso ao áudio."
+ },
+ "stSilentFx": {
+  "message": "Nenhum som está chegando: o site pode bloquear o processamento. Desative e recarregue a página."
+ },
+ "tab_rules": {
+  "message": "Automático"
+ },
+ "ruleSite": {
+  "message": "Este site"
+ },
+ "ruleTab": {
+  "message": "Esta aba"
+ },
+ "ruleOther": {
+  "message": "Outros sites"
+ },
+ "rule_auto": {
+  "message": "Seguir as regras"
+ },
+ "rule_on": {
+  "message": "Sempre ligado"
+ },
+ "rule_off": {
+  "message": "Sempre desligado"
+ },
+ "rule_manual": {
+  "message": "Só quando eu ligar"
+ },
+ "ruleList": {
+  "message": "Sites salvos"
+ },
+ "ruleAdd": {
+  "message": "Adicionar"
+ },
+ "ruleRemove": {
+  "message": "Remover"
+ },
+ "ruleTabHint": {
+  "message": "A escolha para esta aba tem prioridade e dura até você fechá-la, mesmo em outros sites."
+ },
+ "ruleAccess": {
+  "message": "Para iniciar sozinho, o Sweet Spot precisa de acesso a estes sites."
+ },
+ "ruleAllow": {
+  "message": "Permitir acesso"
+ },
+ "stReady": {
+  "message": "Pronto: começa quando a página tocar som."
+ },
+ "stRuleOff": {
+  "message": "Sempre desligado aqui, por sua escolha."
+ },
+ "abTitle": {
+  "message": "Comparar com o som original no mesmo volume"
+ },
+ "stBypass": {
+  "message": "Comparação: som original no mesmo volume. Pressione A/B de novo para voltar."
+ },
+ "presetSave": {
+  "message": "Salvar como predefinição"
+ },
+ "presetName": {
+  "message": "Nome da predefinição"
+ },
+ "presetSaveDo": {
+  "message": "Salvar"
+ },
+ "presetDelete": {
+  "message": "Excluir esta predefinição"
+ },
+ "pr_mine": {
+  "message": "Suas predefinições"
+ },
+ "rulePreset": {
+  "message": "Predefinição neste site"
+ },
+ "rulePreset_none": {
+  "message": "Igual aos demais"
+ },
+ "siteSound": {
+  "message": "Este site tem som próprio: as mudanças ficam em {1}."
+ },
+ "levelOn": {
+  "message": "Volume constante"
+ },
+ "levelTarget": {
+  "message": "Volume de referência"
+ },
+ "levelMax": {
+  "message": "Aumento máximo"
+ },
+ "calTitle": {
+  "message": "Calibração das caixas"
+ },
+ "calHint": {
+  "message": "Sente-se no lugar de sempre, toque cada caixa e ajuste até que todas soem com a mesma força. As mais próximas precisam de mais atraso: cerca de 3 ms por metro."
+ },
+ "calFor": {
+  "message": "Salva para: {1}"
+ },
+ "calLevel": {
+  "message": "Nível"
+ },
+ "calDelay": {
+  "message": "Atraso"
+ },
+ "calCycle": {
+  "message": "Tocar todas em sequência"
+ },
+ "calReset": {
+  "message": "Redefinir calibração"
+ },
+ "grp_speakers": {
+  "message": "Caixas e soundbars"
+ },
+ "grp_headphones": {
+  "message": "Fones de ouvido"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Caixas 2.1"
+ },
+ "p_s30": {
+  "message": "Caixas 3.0"
+ },
+ "p_s31": {
+  "message": "Caixas 3.1"
+ },
+ "p_quad": {
+  "message": "Caixas 4.0"
+ },
+ "p_s41": {
+  "message": "Caixas 4.1"
+ },
+ "p_s50": {
+  "message": "Caixas 5.0"
+ },
+ "p_s51": {
+  "message": "Caixas 5.1"
+ },
+ "p_s71": {
+  "message": "Caixas 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Campo sonoro"
+ },
+ "downInvert": {
+  "message": "Inverter fase traseira"
+ },
+ "subVolume": {
+  "message": "Volume"
+ }
+}

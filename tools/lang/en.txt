@@ -1,0 +1,121 @@
+Downmix surround to stereo and upmix stereo to surround, for headphones, speakers and soundbars.
+Turn on
+Turn off
+Source
+Output
+Output device
+Preset
+Reset
+Import
+Export
+Stereo speakers
+Headphones (virtual 7.1)
+Headset with its own 7.1
+{1} speakers
+Soundbar (5.1 / 7.1)
+5.1.4 with height channels
+Custom
+Standard
+Clear dialogue
+Movie
+Music
+Night
+Main
+Sound field
+Subwoofer
+Volume
+Stereo width
+Limiter (prevents clipping)
+Mixer
+Audio access
+Automatic
+Direct
+Tab capture
+Work on all sites, embedded players included
+Used when the source is stereo.
+Used when the source has more channels than the output.
+Mode
+Off
+Copy
+Surround
+Centre volume
+Rear volume
+Front in rear
+Rear in front
+Invert rear phase
+Height volume
+Rear delay
+Centre image
+Front / back shift
+Depth
+Circular wrap
+Focus
+Front separation
+Rear separation
+Front
+Centre (dialogue)
+Rear
+Subwoofer (LFE)
+Automatic normalisation
+Use subwoofer
+Upmixed volume
+Bass redirection
+Crossover frequency
+Leave satellites intact
+Rows are outputs, columns are source channels.
+Not in use. Choose Matrix Mixer in the Main tab to use this grid.
+Off on this tab.
+Direct access: original channels.
+Tab capture: Chrome gives stereo at most.
+Click once on the page to start the audio.
+No sound is arriving. If you hear nothing, reload the page and choose Tab capture.
+The browser sees {1} on this device, so the output is {2}.
+On Linux, set the channel count in PipeWire or PulseAudio.
+Source and output have the same channels: nothing to mix.
+This page can't be processed.
+This page doesn't allow direct access. Choose Automatic or Tab capture.
+This file is not a valid settings file.
+On Windows, choose the speaker setup in the Sound control panel.
+This device already takes {1}. If your headset makes its own 7.1, choose that profile to avoid doubling the effect.
+Channel test
+Each button plays noise on one channel of a 5.1 source, through your current settings.
+No usable audio here. Start playback and try again. If it still fails, the site blocks access to its audio.
+No sound is arriving: the site may block audio processing. Turn off and reload the page.
+Automatic
+This site
+This tab
+Other sites
+Follow the rules
+Always on
+Always off
+Only when I turn it on
+Saved sites
+Add
+Remove
+The choice for this tab comes first and lasts until you close it, even on other sites.
+To start by itself, Sweet Spot needs access to these sites.
+Allow access
+Ready: it starts when this page plays sound.
+Always off here, by your choice.
+Compare with the original sound at the same loudness
+Comparing: original sound at the same loudness. Press A/B again to go back.
+Save as preset
+Preset name
+Save
+Delete this preset
+Your presets
+Preset on this site
+Same as elsewhere
+This site has its own sound: changes stay on {1}.
+Constant volume
+Target loudness
+Maximum boost
+Speaker calibration
+Sit in your usual place, play each speaker and adjust until all sound equally loud. Closer speakers need more delay: about 3 ms per metre.
+Saved for: {1}
+Level
+Delay
+Play all in turn
+Reset calibration
+Speakers and soundbars
+Headphones

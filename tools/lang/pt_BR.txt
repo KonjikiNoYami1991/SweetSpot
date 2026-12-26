@@ -1,0 +1,121 @@
+Downmix de surround para estéreo e upmix de estéreo para surround, para fones, caixas de som e soundbars.
+Ativar
+Desativar
+Fonte
+Saída
+Dispositivo de saída
+Predefinição
+Redefinir
+Importar
+Exportar
+Caixas estéreo
+Fones (7.1 virtual)
+Headset com 7.1 próprio
+Caixas {1}
+Soundbar (5.1 / 7.1)
+5.1.4 com canais de altura
+Personalizado
+Padrão
+Diálogos claros
+Filme
+Música
+Noite
+Principal
+Campo sonoro
+Subwoofer
+Volume
+Largura estéreo
+Limitador (evita distorção)
+Mixer
+Acesso ao áudio
+Automático
+Direto
+Captura da guia
+Funcionar em todos os sites, incluindo players incorporados
+Usado quando a fonte é estéreo.
+Usado quando a fonte tem mais canais que a saída.
+Modo
+Desligado
+Cópia
+Surround
+Volume central
+Volume traseiro
+Frontais nos traseiros
+Traseiros nos frontais
+Inverter fase traseira
+Volume de altura
+Atraso traseiro
+Imagem central
+Deslocamento frente / trás
+Profundidade
+Envolvimento circular
+Foco
+Separação frontal
+Separação traseira
+Frontais
+Central (diálogos)
+Traseiros
+Subwoofer (LFE)
+Normalização automática
+Usar subwoofer
+Volume do upmix
+Redirecionamento de graves
+Frequência de corte
+Manter os satélites intactos
+As linhas são as saídas; as colunas, os canais da fonte.
+Fora de uso. Escolha Matrix Mixer na aba Principal para usar esta grade.
+Desativado nesta guia.
+Acesso direto: canais originais.
+Captura da guia: o Chrome fornece no máximo estéreo.
+Clique uma vez na página para iniciar o áudio.
+Nenhum som está chegando. Se você não ouvir nada, recarregue a página e escolha Captura da guia.
+O navegador vê {1} neste dispositivo, então a saída é {2}.
+No Linux, defina o número de canais no PipeWire ou no PulseAudio.
+Fonte e saída têm os mesmos canais: não há nada para mixar.
+Esta página não pode ser processada.
+Esta página não permite acesso direto. Escolha Automático ou Captura da guia.
+Este arquivo não contém configurações válidas.
+No Windows, escolha a configuração dos alto-falantes no painel Som.
+Este dispositivo já aceita {1}. Se o headset cria o próprio 7.1, escolha esse perfil para não duplicar o efeito.
+Teste de canais
+Cada botão toca um ruído em um canal de uma fonte 5.1, com suas configurações atuais.
+Não há áudio utilizável aqui. Inicie a reprodução e tente de novo. Se continuar falhando, o site bloqueia o acesso ao áudio.
+Nenhum som está chegando: o site pode bloquear o processamento. Desative e recarregue a página.
+Automático
+Este site
+Esta aba
+Outros sites
+Seguir as regras
+Sempre ligado
+Sempre desligado
+Só quando eu ligar
+Sites salvos
+Adicionar
+Remover
+A escolha para esta aba tem prioridade e dura até você fechá-la, mesmo em outros sites.
+Para iniciar sozinho, o Sweet Spot precisa de acesso a estes sites.
+Permitir acesso
+Pronto: começa quando a página tocar som.
+Sempre desligado aqui, por sua escolha.
+Comparar com o som original no mesmo volume
+Comparação: som original no mesmo volume. Pressione A/B de novo para voltar.
+Salvar como predefinição
+Nome da predefinição
+Salvar
+Excluir esta predefinição
+Suas predefinições
+Predefinição neste site
+Igual aos demais
+Este site tem som próprio: as mudanças ficam em {1}.
+Volume constante
+Volume de referência
+Aumento máximo
+Calibração das caixas
+Sente-se no lugar de sempre, toque cada caixa e ajuste até que todas soem com a mesma força. As mais próximas precisam de mais atraso: cerca de 3 ms por metro.
+Salva para: {1}
+Nível
+Atraso
+Tocar todas em sequência
+Redefinir calibração
+Caixas e soundbars
+Fones de ouvido

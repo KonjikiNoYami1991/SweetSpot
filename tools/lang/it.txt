@@ -1,0 +1,121 @@
+Downmix da surround a stereo e upmix da stereo a surround, per cuffie, casse e soundbar.
+Attiva
+Disattiva
+Sorgente
+Uscita
+Periferica di uscita
+Preset
+Ripristina
+Importa
+Esporta
+Casse stereo
+Cuffie (7.1 virtuale)
+Cuffie con 7.1 proprio
+Casse {1}
+Soundbar (5.1 / 7.1)
+5.1.4 con canali in altezza
+Personalizzato
+Standard
+Dialoghi chiari
+Film
+Musica
+Notte
+Principale
+Campo sonoro
+Subwoofer
+Volume
+Ampiezza stereo
+Limiter (evita il clipping)
+Mixer
+Accesso all'audio
+Automatico
+Diretto
+Cattura scheda
+Funziona su tutti i siti, player incorporati compresi
+Si usa quando la sorgente è stereo.
+Si usa quando la sorgente ha più canali dell'uscita.
+Modalità
+Spento
+Copia
+Surround
+Volume centrale
+Volume posteriori
+Anteriori nei posteriori
+Posteriori negli anteriori
+Inverti fase posteriori
+Volume altezza
+Ritardo posteriori
+Immagine centrale
+Spostamento avanti / indietro
+Profondità
+Avvolgimento circolare
+Focalizzazione
+Separazione anteriore
+Separazione posteriore
+Anteriori
+Centrale (dialoghi)
+Posteriori
+Subwoofer (LFE)
+Normalizzazione automatica
+Usa subwoofer
+Volume da upmix
+Reindirizzamento bassi
+Frequenza di taglio
+Lascia intatti i satelliti
+Le righe sono le uscite, le colonne i canali della sorgente.
+Non in uso. Scegli Matrix Mixer nella scheda Principale per usare questa griglia.
+Spento su questa scheda.
+Accesso diretto: canali originali.
+Cattura scheda: Chrome dà al massimo lo stereo.
+Fai un clic sulla pagina per far partire l'audio.
+Non arriva alcun suono. Se non senti nulla, ricarica la pagina e scegli Cattura scheda.
+Il browser vede {1} su questa periferica, quindi l'uscita è {2}.
+Su Linux imposta il numero di canali in PipeWire o PulseAudio.
+Sorgente e uscita hanno gli stessi canali: niente da mixare.
+Questa pagina non può essere elaborata.
+Questa pagina non permette l'accesso diretto. Scegli Automatico o Cattura scheda.
+Questo file non contiene impostazioni valide.
+Su Windows scegli la configurazione degli altoparlanti nel pannello Audio.
+Questa periferica accetta già {1}. Se le cuffie creano il proprio 7.1, scegli quel profilo per non raddoppiare l'effetto.
+Prova canali
+Ogni pulsante riproduce un rumore su un canale di una sorgente 5.1, con le tue impostazioni attuali.
+Qui non trovo audio utilizzabile. Avvia la riproduzione e riprova. Se non va, il sito blocca l'accesso all'audio.
+Non arriva alcun suono: il sito potrebbe bloccare l'elaborazione. Disattiva e ricarica la pagina.
+Automatico
+Questo sito
+Questa scheda
+Altri siti
+Segui le regole
+Sempre attivo
+Sempre spento
+Solo quando lo attivo io
+Siti salvati
+Aggiungi
+Rimuovi
+La scelta per questa scheda vince su tutto e dura finché non la chiudi, anche su altri siti.
+Per partire da solo, Sweet Spot ha bisogno dell'accesso a questi siti.
+Consenti
+Pronto: parte quando la pagina riproduce audio.
+Qui è sempre spento, per tua scelta.
+Confronta con il suono originale a pari volume
+Confronto: suono originale a pari volume. Premi di nuovo A/B per tornare indietro.
+Salva come preset
+Nome del preset
+Salva
+Elimina questo preset
+I tuoi preset
+Preset su questo sito
+Come altrove
+Questo sito ha un suono suo: le modifiche restano su {1}.
+Volume costante
+Volume di riferimento
+Aumento massimo
+Calibrazione casse
+Siediti al solito posto, fai suonare ogni cassa e regola finché sembrano tutte ugualmente forti. Le casse più vicine vogliono più ritardo: circa 3 ms al metro.
+Salvata per: {1}
+Livello
+Ritardo
+Suona tutte a turno
+Azzera calibrazione
+Casse e soundbar
+Cuffie

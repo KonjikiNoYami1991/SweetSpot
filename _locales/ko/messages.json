@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "서라운드를 스테레오로 다운믹스하고 스테레오를 서라운드로 업믹스합니다. 헤드폰, 스피커, 사운드바 지원."
+ },
+ "turnOn": {
+  "message": "켜기"
+ },
+ "turnOff": {
+  "message": "끄기"
+ },
+ "srcLabel": {
+  "message": "소스"
+ },
+ "output": {
+  "message": "출력"
+ },
+ "device": {
+  "message": "출력 장치"
+ },
+ "preset": {
+  "message": "프리셋"
+ },
+ "reset": {
+  "message": "초기화"
+ },
+ "import": {
+  "message": "가져오기"
+ },
+ "export": {
+  "message": "내보내기"
+ },
+ "p_stereo": {
+  "message": "스테레오 스피커"
+ },
+ "p_headphones": {
+  "message": "헤드폰(가상 7.1)"
+ },
+ "p_headset71": {
+  "message": "자체 7.1 지원 헤드셋"
+ },
+ "p_soundbar": {
+  "message": "사운드바(5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4(높이 채널 포함)"
+ },
+ "pr_custom": {
+  "message": "사용자 지정"
+ },
+ "pr_standard": {
+  "message": "표준"
+ },
+ "pr_dialogue": {
+  "message": "또렷한 대사"
+ },
+ "pr_movie": {
+  "message": "영화"
+ },
+ "pr_music": {
+  "message": "음악"
+ },
+ "pr_night": {
+  "message": "야간"
+ },
+ "tab_main": {
+  "message": "기본"
+ },
+ "tab_field": {
+  "message": "음장"
+ },
+ "tab_sub": {
+  "message": "서브우퍼"
+ },
+ "volume": {
+  "message": "볼륨"
+ },
+ "width": {
+  "message": "스테레오 폭"
+ },
+ "limiter": {
+  "message": "리미터(클리핑 방지)"
+ },
+ "engine": {
+  "message": "믹서"
+ },
+ "source": {
+  "message": "오디오 접근 방식"
+ },
+ "source_auto": {
+  "message": "자동"
+ },
+ "source_direct": {
+  "message": "직접"
+ },
+ "source_capture": {
+  "message": "탭 캡처"
+ },
+ "allSites": {
+  "message": "삽입된 플레이어를 포함한 모든 사이트에서 작동"
+ },
+ "noteStereo": {
+  "message": "소스가 스테레오일 때 사용됩니다."
+ },
+ "noteMulti": {
+  "message": "소스의 채널이 출력보다 많을 때 사용됩니다."
+ },
+ "upMode": {
+  "message": "모드"
+ },
+ "upMode_off": {
+  "message": "끔"
+ },
+ "upMode_copy": {
+  "message": "복사"
+ },
+ "upMode_surround": {
+  "message": "서라운드"
+ },
+ "upCenter": {
+  "message": "센터 볼륨"
+ },
+ "upRear": {
+  "message": "후방 볼륨"
+ },
+ "frontInRear": {
+  "message": "후방에 섞는 전방"
+ },
+ "rearInFront": {
+  "message": "전방에 섞는 후방"
+ },
+ "upInvert": {
+  "message": "후방 위상 반전"
+ },
+ "upHeight": {
+  "message": "높이 볼륨"
+ },
+ "rearDelay": {
+  "message": "후방 지연"
+ },
+ "fsCenter": {
+  "message": "센터 이미지"
+ },
+ "fsShift": {
+  "message": "앞 / 뒤 이동"
+ },
+ "fsDepth": {
+  "message": "깊이"
+ },
+ "fsWrap": {
+  "message": "원형 감싸기"
+ },
+ "fsFocus": {
+  "message": "포커스"
+ },
+ "fsFrontSep": {
+  "message": "전방 분리도"
+ },
+ "fsRearSep": {
+  "message": "후방 분리도"
+ },
+ "downFront": {
+  "message": "전방"
+ },
+ "downCenter": {
+  "message": "센터(대사)"
+ },
+ "downRear": {
+  "message": "후방"
+ },
+ "downLfe": {
+  "message": "서브우퍼(LFE)"
+ },
+ "normalize": {
+  "message": "자동 정규화"
+ },
+ "useSub": {
+  "message": "서브우퍼 사용"
+ },
+ "subUpVolume": {
+  "message": "업믹스 볼륨"
+ },
+ "bassRedir": {
+  "message": "저음 리디렉션"
+ },
+ "bassFreq": {
+  "message": "크로스오버 주파수"
+ },
+ "satIntact": {
+  "message": "위성 스피커는 그대로 두기"
+ },
+ "matrixHint": {
+  "message": "행은 출력, 열은 소스 채널입니다."
+ },
+ "matrixOff": {
+  "message": "사용 중이 아닙니다. 이 표를 쓰려면 기본 탭에서 Matrix Mixer를 선택하세요."
+ },
+ "stIdle": {
+  "message": "이 탭에서는 꺼져 있습니다."
+ },
+ "stDirect": {
+  "message": "직접 접근: 원본 채널입니다."
+ },
+ "stCapture": {
+  "message": "탭 캡처: Chrome은 최대 스테레오까지만 제공합니다."
+ },
+ "stWaiting": {
+  "message": "페이지를 한 번 클릭하면 소리가 시작됩니다."
+ },
+ "stSilent": {
+  "message": "소리가 들어오지 않습니다. 아무것도 들리지 않으면 페이지를 새로고침하고 탭 캡처를 선택하세요."
+ },
+ "stShort": {
+  "message": "브라우저가 이 장치에서 인식한 채널은 {1}이므로 출력은 {2}입니다."
+ },
+ "stLinux": {
+  "message": "Linux에서는 PipeWire 또는 PulseAudio에서 채널 수를 설정하세요."
+ },
+ "stPass": {
+  "message": "소스와 출력의 채널이 같아 믹스할 것이 없습니다."
+ },
+ "stUnsupported": {
+  "message": "이 페이지는 처리할 수 없습니다."
+ },
+ "stNoDirect": {
+  "message": "이 페이지는 직접 접근을 허용하지 않습니다. 자동 또는 탭 캡처를 선택하세요."
+ },
+ "stBadFile": {
+  "message": "이 파일에는 올바른 설정이 없습니다."
+ },
+ "stWindows": {
+  "message": "Windows에서는 소리 제어판에서 스피커 구성을 선택하세요."
+ },
+ "stDouble": {
+  "message": "이 장치는 이미 {1}을(를) 받습니다. 헤드셋이 자체 7.1을 만든다면 효과가 겹치지 않도록 그 프로필을 선택하세요."
+ },
+ "testTitle": {
+  "message": "채널 테스트"
+ },
+ "testHint": {
+  "message": "각 버튼은 현재 설정으로 5.1 소스의 한 채널에 잡음을 재생합니다."
+ },
+ "stNoMedia": {
+  "message": "사용할 수 있는 오디오가 없습니다. 재생을 시작한 뒤 다시 시도하세요. 그래도 안 되면 사이트가 오디오 접근을 막는 것입니다."
+ },
+ "stSilentFx": {
+  "message": "소리가 들어오지 않습니다. 사이트가 처리를 막고 있을 수 있습니다. 끄고 페이지를 새로고침하세요."
+ },
+ "tab_rules": {
+  "message": "자동"
+ },
+ "ruleSite": {
+  "message": "이 사이트"
+ },
+ "ruleTab": {
+  "message": "이 탭"
+ },
+ "ruleOther": {
+  "message": "다른 사이트"
+ },
+ "rule_auto": {
+  "message": "규칙 따르기"
+ },
+ "rule_on": {
+  "message": "항상 켜기"
+ },
+ "rule_off": {
+  "message": "항상 끄기"
+ },
+ "rule_manual": {
+  "message": "내가 켤 때만"
+ },
+ "ruleList": {
+  "message": "저장된 사이트"
+ },
+ "ruleAdd": {
+  "message": "추가"
+ },
+ "ruleRemove": {
+  "message": "제거"
+ },
+ "ruleTabHint": {
+  "message": "이 탭의 선택이 가장 우선하며, 다른 사이트로 이동해도 탭을 닫을 때까지 유지됩니다."
+ },
+ "ruleAccess": {
+  "message": "자동으로 시작하려면 이 사이트들에 대한 접근 권한이 필요합니다."
+ },
+ "ruleAllow": {
+  "message": "접근 허용"
+ },
+ "stReady": {
+  "message": "준비됨: 페이지에서 소리가 나면 시작합니다."
+ },
+ "stRuleOff": {
+  "message": "선택에 따라 여기서는 항상 꺼져 있습니다."
+ },
+ "abTitle": {
+  "message": "같은 음량으로 원래 소리와 비교"
+ },
+ "stBypass": {
+  "message": "비교 중: 같은 음량의 원래 소리. A/B를 다시 누르면 돌아갑니다."
+ },
+ "presetSave": {
+  "message": "프리셋으로 저장"
+ },
+ "presetName": {
+  "message": "프리셋 이름"
+ },
+ "presetSaveDo": {
+  "message": "저장"
+ },
+ "presetDelete": {
+  "message": "이 프리셋 삭제"
+ },
+ "pr_mine": {
+  "message": "내 프리셋"
+ },
+ "rulePreset": {
+  "message": "이 사이트의 프리셋"
+ },
+ "rulePreset_none": {
+  "message": "다른 곳과 동일"
+ },
+ "siteSound": {
+  "message": "이 사이트에는 자체 사운드가 있습니다. 변경 사항은 {1}에만 적용됩니다."
+ },
+ "levelOn": {
+  "message": "일정한 음량"
+ },
+ "levelTarget": {
+  "message": "목표 음량"
+ },
+ "levelMax": {
+  "message": "최대 증폭"
+ },
+ "calTitle": {
+  "message": "스피커 보정"
+ },
+ "calHint": {
+  "message": "평소 자리에 앉아 스피커를 하나씩 재생하고 모두 같은 크기로 들릴 때까지 조절하세요. 가까운 스피커일수록 지연이 더 필요합니다: 1m당 약 3ms."
+ },
+ "calFor": {
+  "message": "저장 대상: {1}"
+ },
+ "calLevel": {
+  "message": "레벨"
+ },
+ "calDelay": {
+  "message": "지연"
+ },
+ "calCycle": {
+  "message": "차례로 모두 재생"
+ },
+ "calReset": {
+  "message": "보정 초기화"
+ },
+ "grp_speakers": {
+  "message": "스피커 및 사운드바"
+ },
+ "grp_headphones": {
+  "message": "헤드폰"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 스피커"
+ },
+ "p_s30": {
+  "message": "3.0 스피커"
+ },
+ "p_s31": {
+  "message": "3.1 스피커"
+ },
+ "p_quad": {
+  "message": "4.0 스피커"
+ },
+ "p_s41": {
+  "message": "4.1 스피커"
+ },
+ "p_s50": {
+  "message": "5.0 스피커"
+ },
+ "p_s51": {
+  "message": "5.1 스피커"
+ },
+ "p_s71": {
+  "message": "7.1 스피커"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "음장"
+ },
+ "downInvert": {
+  "message": "후방 위상 반전"
+ },
+ "subVolume": {
+  "message": "볼륨"
+ }
+}

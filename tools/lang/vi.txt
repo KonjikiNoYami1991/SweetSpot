@@ -1,0 +1,121 @@
+Downmix âm thanh vòm xuống stereo và upmix stereo lên âm thanh vòm cho tai nghe, loa và soundbar.
+Bật
+Tắt
+Nguồn
+Đầu ra
+Thiết bị đầu ra
+Thiết lập sẵn
+Đặt lại
+Nhập
+Xuất
+Loa stereo
+Tai nghe (7.1 ảo)
+Tai nghe có sẵn 7.1
+Loa {1}
+Soundbar (5.1 / 7.1)
+5.1.4 có kênh trên cao
+Tùy chỉnh
+Tiêu chuẩn
+Lời thoại rõ
+Phim
+Nhạc
+Ban đêm
+Chính
+Trường âm
+Loa siêu trầm
+Âm lượng
+Độ rộng stereo
+Bộ giới hạn (chống vỡ tiếng)
+Bộ trộn
+Truy cập âm thanh
+Tự động
+Trực tiếp
+Thu âm thanh thẻ
+Hoạt động trên mọi trang, kể cả trình phát nhúng
+Dùng khi nguồn là stereo.
+Dùng khi nguồn có nhiều kênh hơn đầu ra.
+Chế độ
+Tắt
+Sao chép
+Âm thanh vòm
+Âm lượng giữa
+Âm lượng sau
+Kênh trước trong kênh sau
+Kênh sau trong kênh trước
+Đảo pha kênh sau
+Âm lượng kênh cao
+Độ trễ kênh sau
+Hình ảnh trung tâm
+Dịch trước / sau
+Độ sâu
+Bao quanh vòng tròn
+Tiêu điểm
+Độ tách trước
+Độ tách sau
+Trước
+Giữa (lời thoại)
+Sau
+Loa siêu trầm (LFE)
+Tự động chuẩn hóa
+Dùng loa siêu trầm
+Âm lượng upmix
+Chuyển hướng âm trầm
+Tần số cắt
+Giữ nguyên loa vệ tinh
+Hàng là đầu ra, cột là kênh nguồn.
+Chưa dùng. Chọn Matrix Mixer trong thẻ Chính để dùng bảng này.
+Đang tắt trên thẻ này.
+Truy cập trực tiếp: các kênh gốc.
+Thu âm thanh thẻ: Chrome chỉ cho tối đa stereo.
+Nhấp một lần vào trang để bắt đầu âm thanh.
+Không có âm thanh đến. Nếu bạn không nghe thấy gì, hãy tải lại trang và chọn Thu âm thanh thẻ.
+Trình duyệt thấy {1} trên thiết bị này nên đầu ra là {2}.
+Trên Linux, hãy đặt số kênh trong PipeWire hoặc PulseAudio.
+Nguồn và đầu ra có cùng số kênh: không có gì để trộn.
+Không thể xử lý trang này.
+Trang này không cho phép truy cập trực tiếp. Hãy chọn Tự động hoặc Thu âm thanh thẻ.
+Tệp này không chứa thiết lập hợp lệ.
+Trên Windows, hãy chọn cấu hình loa trong bảng điều khiển Âm thanh.
+Thiết bị này đã nhận {1}. Nếu tai nghe tự tạo 7.1, hãy chọn cấu hình đó để hiệu ứng không bị nhân đôi.
+Kiểm tra kênh
+Mỗi nút phát tiếng ồn trên một kênh của nguồn 5.1 với thiết lập hiện tại của bạn.
+Không có âm thanh dùng được ở đây. Hãy phát nội dung rồi thử lại. Nếu vẫn lỗi, trang web chặn truy cập âm thanh.
+Không có âm thanh đến: trang web có thể chặn xử lý. Hãy tắt rồi tải lại trang.
+Tự động
+Trang này
+Thẻ này
+Các trang khác
+Theo quy tắc
+Luôn bật
+Luôn tắt
+Chỉ khi tôi bật
+Trang đã lưu
+Thêm
+Xóa
+Lựa chọn cho thẻ này được ưu tiên và giữ đến khi bạn đóng thẻ, kể cả ở trang khác.
+Để tự khởi động, Sweet Spot cần quyền truy cập các trang này.
+Cho phép truy cập
+Sẵn sàng: bắt đầu khi trang phát âm thanh.
+Luôn tắt ở đây theo lựa chọn của bạn.
+So sánh với âm thanh gốc ở cùng độ lớn
+Đang so sánh: âm thanh gốc ở cùng độ lớn. Nhấn A/B lần nữa để quay lại.
+Lưu thành thiết lập
+Tên thiết lập
+Lưu
+Xóa thiết lập này
+Thiết lập của bạn
+Thiết lập trên trang này
+Như các trang khác
+Trang này có âm thanh riêng: thay đổi chỉ áp dụng cho {1}.
+Âm lượng ổn định
+Độ lớn mục tiêu
+Mức tăng tối đa
+Cân chỉnh loa
+Ngồi ở chỗ quen thuộc, phát từng loa và chỉnh đến khi tất cả nghe to như nhau. Loa gần hơn cần độ trễ lớn hơn: khoảng 3 ms mỗi mét.
+Đã lưu cho: {1}
+Mức
+Độ trễ
+Phát lần lượt tất cả
+Đặt lại cân chỉnh
+Loa và soundbar
+Tai nghe

@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix de envolvente a estéreo y upmix de estéreo a envolvente, para auriculares, altavoces y barras de sonido."
+ },
+ "turnOn": {
+  "message": "Activar"
+ },
+ "turnOff": {
+  "message": "Desactivar"
+ },
+ "srcLabel": {
+  "message": "Fuente"
+ },
+ "output": {
+  "message": "Salida"
+ },
+ "device": {
+  "message": "Dispositivo de salida"
+ },
+ "preset": {
+  "message": "Preajuste"
+ },
+ "reset": {
+  "message": "Restablecer"
+ },
+ "import": {
+  "message": "Importar"
+ },
+ "export": {
+  "message": "Exportar"
+ },
+ "p_stereo": {
+  "message": "Altavoces estéreo"
+ },
+ "p_headphones": {
+  "message": "Auriculares (7.1 virtual)"
+ },
+ "p_headset71": {
+  "message": "Auriculares con 7.1 propio"
+ },
+ "p_soundbar": {
+  "message": "Barra de sonido (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 con canales de altura"
+ },
+ "pr_custom": {
+  "message": "Personalizado"
+ },
+ "pr_standard": {
+  "message": "Estándar"
+ },
+ "pr_dialogue": {
+  "message": "Diálogos claros"
+ },
+ "pr_movie": {
+  "message": "Película"
+ },
+ "pr_music": {
+  "message": "Música"
+ },
+ "pr_night": {
+  "message": "Noche"
+ },
+ "tab_main": {
+  "message": "Principal"
+ },
+ "tab_field": {
+  "message": "Campo sonoro"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Volumen"
+ },
+ "width": {
+  "message": "Anchura estéreo"
+ },
+ "limiter": {
+  "message": "Limitador (evita la saturación)"
+ },
+ "engine": {
+  "message": "Mezclador"
+ },
+ "source": {
+  "message": "Acceso al audio"
+ },
+ "source_auto": {
+  "message": "Automático"
+ },
+ "source_direct": {
+  "message": "Directo"
+ },
+ "source_capture": {
+  "message": "Captura de pestaña"
+ },
+ "allSites": {
+  "message": "Funcionar en todos los sitios, incluidos los reproductores incrustados"
+ },
+ "noteStereo": {
+  "message": "Se usa cuando la fuente es estéreo."
+ },
+ "noteMulti": {
+  "message": "Se usa cuando la fuente tiene más canales que la salida."
+ },
+ "upMode": {
+  "message": "Modo"
+ },
+ "upMode_off": {
+  "message": "Desactivado"
+ },
+ "upMode_copy": {
+  "message": "Copia"
+ },
+ "upMode_surround": {
+  "message": "Envolvente"
+ },
+ "upCenter": {
+  "message": "Volumen central"
+ },
+ "upRear": {
+  "message": "Volumen trasero"
+ },
+ "frontInRear": {
+  "message": "Delanteros en traseros"
+ },
+ "rearInFront": {
+  "message": "Traseros en delanteros"
+ },
+ "upInvert": {
+  "message": "Invertir fase trasera"
+ },
+ "upHeight": {
+  "message": "Volumen de altura"
+ },
+ "rearDelay": {
+  "message": "Retardo trasero"
+ },
+ "fsCenter": {
+  "message": "Imagen central"
+ },
+ "fsShift": {
+  "message": "Desplazamiento adelante / atrás"
+ },
+ "fsDepth": {
+  "message": "Profundidad"
+ },
+ "fsWrap": {
+  "message": "Envoltura circular"
+ },
+ "fsFocus": {
+  "message": "Enfoque"
+ },
+ "fsFrontSep": {
+  "message": "Separación delantera"
+ },
+ "fsRearSep": {
+  "message": "Separación trasera"
+ },
+ "downFront": {
+  "message": "Delanteros"
+ },
+ "downCenter": {
+  "message": "Central (diálogos)"
+ },
+ "downRear": {
+  "message": "Traseros"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Normalización automática"
+ },
+ "useSub": {
+  "message": "Usar subwoofer"
+ },
+ "subUpVolume": {
+  "message": "Volumen del upmix"
+ },
+ "bassRedir": {
+  "message": "Redirección de graves"
+ },
+ "bassFreq": {
+  "message": "Frecuencia de corte"
+ },
+ "satIntact": {
+  "message": "Dejar intactos los satélites"
+ },
+ "matrixHint": {
+  "message": "Las filas son salidas; las columnas, canales de la fuente."
+ },
+ "matrixOff": {
+  "message": "Sin usar. Elige Matrix Mixer en la pestaña Principal para usar esta tabla."
+ },
+ "stIdle": {
+  "message": "Desactivado en esta pestaña."
+ },
+ "stDirect": {
+  "message": "Acceso directo: canales originales."
+ },
+ "stCapture": {
+  "message": "Captura de pestaña: Chrome da como máximo estéreo."
+ },
+ "stWaiting": {
+  "message": "Haz clic una vez en la página para iniciar el audio."
+ },
+ "stSilent": {
+  "message": "No llega sonido. Si no oyes nada, recarga la página y elige Captura de pestaña."
+ },
+ "stShort": {
+  "message": "El navegador ve {1} en este dispositivo, así que la salida es {2}."
+ },
+ "stLinux": {
+  "message": "En Linux, configura el número de canales en PipeWire o PulseAudio."
+ },
+ "stPass": {
+  "message": "Fuente y salida tienen los mismos canales: no hay nada que mezclar."
+ },
+ "stUnsupported": {
+  "message": "Esta página no se puede procesar."
+ },
+ "stNoDirect": {
+  "message": "Esta página no permite el acceso directo. Elige Automático o Captura de pestaña."
+ },
+ "stBadFile": {
+  "message": "Este archivo no contiene ajustes válidos."
+ },
+ "stWindows": {
+  "message": "En Windows, elige la configuración de altavoces en el panel Sonido."
+ },
+ "stDouble": {
+  "message": "Este dispositivo ya acepta {1}. Si tus auriculares crean su propio 7.1, elige ese perfil para no duplicar el efecto."
+ },
+ "testTitle": {
+  "message": "Prueba de canales"
+ },
+ "testHint": {
+  "message": "Cada botón reproduce ruido en un canal de una fuente 5.1 con tus ajustes actuales."
+ },
+ "stNoMedia": {
+  "message": "No hay audio utilizable aquí. Inicia la reproducción e inténtalo de nuevo. Si sigue fallando, el sitio bloquea el acceso al audio."
+ },
+ "stSilentFx": {
+  "message": "No llega sonido: el sitio puede bloquear el procesamiento. Desactiva y recarga la página."
+ },
+ "tab_rules": {
+  "message": "Automático"
+ },
+ "ruleSite": {
+  "message": "Este sitio"
+ },
+ "ruleTab": {
+  "message": "Esta pestaña"
+ },
+ "ruleOther": {
+  "message": "Otros sitios"
+ },
+ "rule_auto": {
+  "message": "Seguir las reglas"
+ },
+ "rule_on": {
+  "message": "Siempre activado"
+ },
+ "rule_off": {
+  "message": "Siempre desactivado"
+ },
+ "rule_manual": {
+  "message": "Solo cuando yo lo active"
+ },
+ "ruleList": {
+  "message": "Sitios guardados"
+ },
+ "ruleAdd": {
+  "message": "Añadir"
+ },
+ "ruleRemove": {
+  "message": "Quitar"
+ },
+ "ruleTabHint": {
+  "message": "La elección para esta pestaña tiene prioridad y dura hasta que la cierres, incluso en otros sitios."
+ },
+ "ruleAccess": {
+  "message": "Para iniciarse solo, Sweet Spot necesita acceso a estos sitios."
+ },
+ "ruleAllow": {
+  "message": "Permitir acceso"
+ },
+ "stReady": {
+  "message": "Listo: empieza cuando la página reproduzca sonido."
+ },
+ "stRuleOff": {
+  "message": "Aquí siempre desactivado, por elección tuya."
+ },
+ "abTitle": {
+  "message": "Comparar con el sonido original al mismo volumen"
+ },
+ "stBypass": {
+  "message": "Comparación: sonido original al mismo volumen. Pulsa A/B otra vez para volver."
+ },
+ "presetSave": {
+  "message": "Guardar como preajuste"
+ },
+ "presetName": {
+  "message": "Nombre del preajuste"
+ },
+ "presetSaveDo": {
+  "message": "Guardar"
+ },
+ "presetDelete": {
+  "message": "Eliminar este preajuste"
+ },
+ "pr_mine": {
+  "message": "Tus preajustes"
+ },
+ "rulePreset": {
+  "message": "Preajuste en este sitio"
+ },
+ "rulePreset_none": {
+  "message": "Igual que en los demás"
+ },
+ "siteSound": {
+  "message": "Este sitio tiene su propio sonido: los cambios se quedan en {1}."
+ },
+ "levelOn": {
+  "message": "Volumen constante"
+ },
+ "levelTarget": {
+  "message": "Volumen de referencia"
+ },
+ "levelMax": {
+  "message": "Aumento máximo"
+ },
+ "calTitle": {
+  "message": "Calibración de altavoces"
+ },
+ "calHint": {
+  "message": "Siéntate en tu sitio habitual, haz sonar cada altavoz y ajusta hasta que todos suenen igual de fuerte. Los más cercanos necesitan más retardo: unos 3 ms por metro."
+ },
+ "calFor": {
+  "message": "Guardada para: {1}"
+ },
+ "calLevel": {
+  "message": "Nivel"
+ },
+ "calDelay": {
+  "message": "Retardo"
+ },
+ "calCycle": {
+  "message": "Reproducir todos por turno"
+ },
+ "calReset": {
+  "message": "Restablecer calibración"
+ },
+ "grp_speakers": {
+  "message": "Altavoces y barras de sonido"
+ },
+ "grp_headphones": {
+  "message": "Auriculares"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Altavoces 2.1"
+ },
+ "p_s30": {
+  "message": "Altavoces 3.0"
+ },
+ "p_s31": {
+  "message": "Altavoces 3.1"
+ },
+ "p_quad": {
+  "message": "Altavoces 4.0"
+ },
+ "p_s41": {
+  "message": "Altavoces 4.1"
+ },
+ "p_s50": {
+  "message": "Altavoces 5.0"
+ },
+ "p_s51": {
+  "message": "Altavoces 5.1"
+ },
+ "p_s71": {
+  "message": "Altavoces 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Campo sonoro"
+ },
+ "downInvert": {
+  "message": "Invertir fase trasera"
+ },
+ "subVolume": {
+  "message": "Volumen"
+ }
+}

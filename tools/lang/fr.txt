@@ -1,0 +1,121 @@
+Downmix du surround vers la stéréo et upmix de la stéréo vers le surround, pour casques, enceintes et barres de son.
+Activer
+Désactiver
+Source
+Sortie
+Périphérique de sortie
+Préréglage
+Réinitialiser
+Importer
+Exporter
+Enceintes stéréo
+Casque (7.1 virtuel)
+Casque avec son propre 7.1
+Enceintes {1}
+Barre de son (5.1 / 7.1)
+5.1.4 avec canaux de hauteur
+Personnalisé
+Standard
+Dialogues clairs
+Film
+Musique
+Nuit
+Principal
+Champ sonore
+Caisson de basses
+Volume
+Largeur stéréo
+Limiteur (évite l'écrêtage)
+Mélangeur
+Accès à l'audio
+Automatique
+Direct
+Capture d'onglet
+Fonctionner sur tous les sites, lecteurs intégrés compris
+Utilisé quand la source est en stéréo.
+Utilisé quand la source a plus de canaux que la sortie.
+Mode
+Désactivé
+Copie
+Surround
+Volume central
+Volume arrière
+Avant dans l'arrière
+Arrière dans l'avant
+Inverser la phase arrière
+Volume de hauteur
+Retard arrière
+Image centrale
+Décalage avant / arrière
+Profondeur
+Enveloppement circulaire
+Focalisation
+Séparation avant
+Séparation arrière
+Avant
+Centre (dialogues)
+Arrière
+Caisson de basses (LFE)
+Normalisation automatique
+Utiliser le caisson de basses
+Volume de l'upmix
+Redirection des basses
+Fréquence de coupure
+Laisser les satellites intacts
+Les lignes sont les sorties, les colonnes les canaux de la source.
+Non utilisé. Choisissez Matrix Mixer dans l'onglet Principal pour utiliser cette grille.
+Désactivé sur cet onglet.
+Accès direct : canaux d'origine.
+Capture d'onglet : Chrome fournit au plus la stéréo.
+Cliquez une fois sur la page pour lancer le son.
+Aucun son ne parvient. Si vous n'entendez rien, rechargez la page et choisissez Capture d'onglet.
+Le navigateur voit {1} sur ce périphérique, la sortie est donc en {2}.
+Sous Linux, réglez le nombre de canaux dans PipeWire ou PulseAudio.
+Source et sortie ont les mêmes canaux : rien à mixer.
+Cette page ne peut pas être traitée.
+Cette page n'autorise pas l'accès direct. Choisissez Automatique ou Capture d'onglet.
+Ce fichier ne contient pas de réglages valides.
+Sous Windows, choisissez la configuration des haut-parleurs dans le panneau Son.
+Ce périphérique accepte déjà {1}. Si votre casque crée son propre 7.1, choisissez ce profil pour ne pas doubler l'effet.
+Test des canaux
+Chaque bouton joue un bruit sur un canal d'une source 5.1, avec vos réglages actuels.
+Aucun audio utilisable ici. Lancez la lecture et réessayez. En cas de nouvel échec, le site bloque l'accès à l'audio.
+Aucun son ne parvient : le site bloque peut-être le traitement. Désactivez et rechargez la page.
+Automatique
+Ce site
+Cet onglet
+Autres sites
+Suivre les règles
+Toujours activé
+Toujours désactivé
+Seulement quand je l'active
+Sites enregistrés
+Ajouter
+Supprimer
+Le choix pour cet onglet est prioritaire et dure jusqu'à sa fermeture, même sur d'autres sites.
+Pour démarrer seul, Sweet Spot a besoin d'accéder à ces sites.
+Autoriser l'accès
+Prêt : démarre dès que la page émet du son.
+Toujours désactivé ici, selon votre choix.
+Comparer avec le son d'origine au même volume
+Comparaison : son d'origine au même volume. Appuyez de nouveau sur A/B pour revenir.
+Enregistrer comme préréglage
+Nom du préréglage
+Enregistrer
+Supprimer ce préréglage
+Vos préréglages
+Préréglage sur ce site
+Comme ailleurs
+Ce site a son propre son : les modifications restent sur {1}.
+Volume constant
+Volume de référence
+Gain maximal
+Calibrage des enceintes
+Installez-vous à votre place habituelle, testez chaque enceinte et réglez jusqu'à entendre le même volume partout. Les plus proches demandent plus de retard : environ 3 ms par mètre.
+Enregistré pour : {1}
+Niveau
+Retard
+Tester toutes à tour de rôle
+Réinitialiser le calibrage
+Enceintes et barres de son
+Casques

@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "サラウンドをステレオにダウンミックス、ステレオをサラウンドにアップミックス。ヘッドホン、スピーカー、サウンドバーに対応。"
+ },
+ "turnOn": {
+  "message": "オンにする"
+ },
+ "turnOff": {
+  "message": "オフにする"
+ },
+ "srcLabel": {
+  "message": "ソース"
+ },
+ "output": {
+  "message": "出力"
+ },
+ "device": {
+  "message": "出力デバイス"
+ },
+ "preset": {
+  "message": "プリセット"
+ },
+ "reset": {
+  "message": "リセット"
+ },
+ "import": {
+  "message": "インポート"
+ },
+ "export": {
+  "message": "エクスポート"
+ },
+ "p_stereo": {
+  "message": "ステレオスピーカー"
+ },
+ "p_headphones": {
+  "message": "ヘッドホン(バーチャル 7.1)"
+ },
+ "p_headset71": {
+  "message": "7.1 機能内蔵ヘッドセット"
+ },
+ "p_soundbar": {
+  "message": "サウンドバー(5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4(ハイトチャンネル付き)"
+ },
+ "pr_custom": {
+  "message": "カスタム"
+ },
+ "pr_standard": {
+  "message": "標準"
+ },
+ "pr_dialogue": {
+  "message": "セリフ重視"
+ },
+ "pr_movie": {
+  "message": "映画"
+ },
+ "pr_music": {
+  "message": "音楽"
+ },
+ "pr_night": {
+  "message": "夜間"
+ },
+ "tab_main": {
+  "message": "メイン"
+ },
+ "tab_field": {
+  "message": "音場"
+ },
+ "tab_sub": {
+  "message": "サブウーファー"
+ },
+ "volume": {
+  "message": "音量"
+ },
+ "width": {
+  "message": "ステレオの広がり"
+ },
+ "limiter": {
+  "message": "リミッター(音割れ防止)"
+ },
+ "engine": {
+  "message": "ミキサー"
+ },
+ "source": {
+  "message": "音声の取得方法"
+ },
+ "source_auto": {
+  "message": "自動"
+ },
+ "source_direct": {
+  "message": "直接"
+ },
+ "source_capture": {
+  "message": "タブキャプチャ"
+ },
+ "allSites": {
+  "message": "埋め込みプレーヤーを含むすべてのサイトで動作"
+ },
+ "noteStereo": {
+  "message": "ソースがステレオのときに使われます。"
+ },
+ "noteMulti": {
+  "message": "ソースのチャンネル数が出力より多いときに使われます。"
+ },
+ "upMode": {
+  "message": "モード"
+ },
+ "upMode_off": {
+  "message": "オフ"
+ },
+ "upMode_copy": {
+  "message": "コピー"
+ },
+ "upMode_surround": {
+  "message": "サラウンド"
+ },
+ "upCenter": {
+  "message": "センター音量"
+ },
+ "upRear": {
+  "message": "リア音量"
+ },
+ "frontInRear": {
+  "message": "リアに混ぜるフロント"
+ },
+ "rearInFront": {
+  "message": "フロントに混ぜるリア"
+ },
+ "upInvert": {
+  "message": "リアの位相を反転"
+ },
+ "upHeight": {
+  "message": "ハイト音量"
+ },
+ "rearDelay": {
+  "message": "リアの遅延"
+ },
+ "fsCenter": {
+  "message": "センター定位"
+ },
+ "fsShift": {
+  "message": "前後シフト"
+ },
+ "fsDepth": {
+  "message": "奥行き"
+ },
+ "fsWrap": {
+  "message": "円形ラップ"
+ },
+ "fsFocus": {
+  "message": "フォーカス"
+ },
+ "fsFrontSep": {
+  "message": "フロントの分離"
+ },
+ "fsRearSep": {
+  "message": "リアの分離"
+ },
+ "downFront": {
+  "message": "フロント"
+ },
+ "downCenter": {
+  "message": "センター(セリフ)"
+ },
+ "downRear": {
+  "message": "リア"
+ },
+ "downLfe": {
+  "message": "サブウーファー(LFE)"
+ },
+ "normalize": {
+  "message": "自動ノーマライズ"
+ },
+ "useSub": {
+  "message": "サブウーファーを使う"
+ },
+ "subUpVolume": {
+  "message": "アップミックス分の音量"
+ },
+ "bassRedir": {
+  "message": "低音リダイレクト"
+ },
+ "bassFreq": {
+  "message": "クロスオーバー周波数"
+ },
+ "satIntact": {
+  "message": "サテライトはそのままにする"
+ },
+ "matrixHint": {
+  "message": "行は出力、列はソースのチャンネルです。"
+ },
+ "matrixOff": {
+  "message": "未使用です。この表を使うには「メイン」タブで Matrix Mixer を選んでください。"
+ },
+ "stIdle": {
+  "message": "このタブではオフです。"
+ },
+ "stDirect": {
+  "message": "直接取得:元のチャンネルのままです。"
+ },
+ "stCapture": {
+  "message": "タブキャプチャ:Chrome から得られるのは最大ステレオです。"
+ },
+ "stWaiting": {
+  "message": "ページを一度クリックすると音声が始まります。"
+ },
+ "stSilent": {
+  "message": "音声が届いていません。何も聞こえない場合はページを再読み込みし、「タブキャプチャ」を選んでください。"
+ },
+ "stShort": {
+  "message": "ブラウザがこのデバイスで認識しているのは {1} のため、出力は {2} です。"
+ },
+ "stLinux": {
+  "message": "Linux では PipeWire または PulseAudio でチャンネル数を設定してください。"
+ },
+ "stPass": {
+  "message": "ソースと出力のチャンネルが同じなので、ミックスするものはありません。"
+ },
+ "stUnsupported": {
+  "message": "このページは処理できません。"
+ },
+ "stNoDirect": {
+  "message": "このページは直接取得を許可していません。「自動」か「タブキャプチャ」を選んでください。"
+ },
+ "stBadFile": {
+  "message": "このファイルに有効な設定は含まれていません。"
+ },
+ "stWindows": {
+  "message": "Windows では「サウンド」コントロールパネルでスピーカー構成を選んでください。"
+ },
+ "stDouble": {
+  "message": "このデバイスはすでに {1} を受け付けています。ヘッドセット自体が 7.1 を作る場合は、効果が二重にならないようそのプロファイルを選んでください。"
+ },
+ "testTitle": {
+  "message": "チャンネルテスト"
+ },
+ "testHint": {
+  "message": "各ボタンは、現在の設定を通して 5.1 ソースの 1 チャンネルにノイズを流します。"
+ },
+ "stNoMedia": {
+  "message": "利用できる音声がありません。再生を始めてからもう一度お試しください。それでも失敗する場合は、サイトが音声の取得を禁止しています。"
+ },
+ "stSilentFx": {
+  "message": "音声が届いていません。サイトが処理を禁止している可能性があります。オフにしてページを再読み込みしてください。"
+ },
+ "tab_rules": {
+  "message": "自動"
+ },
+ "ruleSite": {
+  "message": "このサイト"
+ },
+ "ruleTab": {
+  "message": "このタブ"
+ },
+ "ruleOther": {
+  "message": "その他のサイト"
+ },
+ "rule_auto": {
+  "message": "ルールに従う"
+ },
+ "rule_on": {
+  "message": "常にオン"
+ },
+ "rule_off": {
+  "message": "常にオフ"
+ },
+ "rule_manual": {
+  "message": "自分でオンにしたときだけ"
+ },
+ "ruleList": {
+  "message": "保存したサイト"
+ },
+ "ruleAdd": {
+  "message": "追加"
+ },
+ "ruleRemove": {
+  "message": "削除"
+ },
+ "ruleTabHint": {
+  "message": "このタブの設定が最優先で、別のサイトに移っても、タブを閉じるまで続きます。"
+ },
+ "ruleAccess": {
+  "message": "自動で開始するには、これらのサイトへのアクセスが必要です。"
+ },
+ "ruleAllow": {
+  "message": "アクセスを許可"
+ },
+ "stReady": {
+  "message": "準備完了: ページで音が鳴ると始まります。"
+ },
+ "stRuleOff": {
+  "message": "設定により、ここでは常にオフです。"
+ },
+ "abTitle": {
+  "message": "元の音と同じ音量で比べる"
+ },
+ "stBypass": {
+  "message": "比較中: 同じ音量の元の音。もう一度 A/B を押すと戻ります。"
+ },
+ "presetSave": {
+  "message": "プリセットとして保存"
+ },
+ "presetName": {
+  "message": "プリセット名"
+ },
+ "presetSaveDo": {
+  "message": "保存"
+ },
+ "presetDelete": {
+  "message": "このプリセットを削除"
+ },
+ "pr_mine": {
+  "message": "自分のプリセット"
+ },
+ "rulePreset": {
+  "message": "このサイトのプリセット"
+ },
+ "rulePreset_none": {
+  "message": "他と同じ"
+ },
+ "siteSound": {
+  "message": "このサイトには専用の音があります。変更は {1} だけに適用されます。"
+ },
+ "levelOn": {
+  "message": "音量を一定にする"
+ },
+ "levelTarget": {
+  "message": "目標の音量"
+ },
+ "levelMax": {
+  "message": "最大の増幅"
+ },
+ "calTitle": {
+  "message": "スピーカーの調整"
+ },
+ "calHint": {
+  "message": "いつもの位置に座り、スピーカーを 1 つずつ鳴らして、すべて同じ大きさに聞こえるように調整します。近いスピーカーほど遅延が必要です(1 m あたり約 3 ms)。"
+ },
+ "calFor": {
+  "message": "保存先: {1}"
+ },
+ "calLevel": {
+  "message": "レベル"
+ },
+ "calDelay": {
+  "message": "遅延"
+ },
+ "calCycle": {
+  "message": "順番にすべて鳴らす"
+ },
+ "calReset": {
+  "message": "調整をリセット"
+ },
+ "grp_speakers": {
+  "message": "スピーカーとサウンドバー"
+ },
+ "grp_headphones": {
+  "message": "ヘッドホン"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 スピーカー"
+ },
+ "p_s30": {
+  "message": "3.0 スピーカー"
+ },
+ "p_s31": {
+  "message": "3.1 スピーカー"
+ },
+ "p_quad": {
+  "message": "4.0 スピーカー"
+ },
+ "p_s41": {
+  "message": "4.1 スピーカー"
+ },
+ "p_s50": {
+  "message": "5.0 スピーカー"
+ },
+ "p_s51": {
+  "message": "5.1 スピーカー"
+ },
+ "p_s71": {
+  "message": "7.1 スピーカー"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "音場"
+ },
+ "downInvert": {
+  "message": "リアの位相を反転"
+ },
+ "subVolume": {
+  "message": "音量"
+ }
+}

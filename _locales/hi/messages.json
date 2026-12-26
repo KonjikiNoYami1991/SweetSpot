@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "सराउंड को स्टीरियो में डाउनमिक्स और स्टीरियो को सराउंड में अपमिक्स करें: हेडफ़ोन, स्पीकर और साउंडबार के लिए।"
+ },
+ "turnOn": {
+  "message": "चालू करें"
+ },
+ "turnOff": {
+  "message": "बंद करें"
+ },
+ "srcLabel": {
+  "message": "स्रोत"
+ },
+ "output": {
+  "message": "आउटपुट"
+ },
+ "device": {
+  "message": "आउटपुट डिवाइस"
+ },
+ "preset": {
+  "message": "प्रीसेट"
+ },
+ "reset": {
+  "message": "रीसेट करें"
+ },
+ "import": {
+  "message": "आयात"
+ },
+ "export": {
+  "message": "निर्यात"
+ },
+ "p_stereo": {
+  "message": "स्टीरियो स्पीकर"
+ },
+ "p_headphones": {
+  "message": "हेडफ़ोन (वर्चुअल 7.1)"
+ },
+ "p_headset71": {
+  "message": "अपने 7.1 वाला हेडसेट"
+ },
+ "p_soundbar": {
+  "message": "साउंडबार (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "ऊँचाई चैनलों वाला 5.1.4"
+ },
+ "pr_custom": {
+  "message": "कस्टम"
+ },
+ "pr_standard": {
+  "message": "मानक"
+ },
+ "pr_dialogue": {
+  "message": "साफ़ संवाद"
+ },
+ "pr_movie": {
+  "message": "फ़िल्म"
+ },
+ "pr_music": {
+  "message": "संगीत"
+ },
+ "pr_night": {
+  "message": "रात"
+ },
+ "tab_main": {
+  "message": "मुख्य"
+ },
+ "tab_field": {
+  "message": "ध्वनि क्षेत्र"
+ },
+ "tab_sub": {
+  "message": "सबवूफ़र"
+ },
+ "volume": {
+  "message": "वॉल्यूम"
+ },
+ "width": {
+  "message": "स्टीरियो चौड़ाई"
+ },
+ "limiter": {
+  "message": "लिमिटर (आवाज़ फटने से रोकता है)"
+ },
+ "engine": {
+  "message": "मिक्सर"
+ },
+ "source": {
+  "message": "ऑडियो एक्सेस"
+ },
+ "source_auto": {
+  "message": "स्वचालित"
+ },
+ "source_direct": {
+  "message": "सीधा"
+ },
+ "source_capture": {
+  "message": "टैब कैप्चर"
+ },
+ "allSites": {
+  "message": "सभी साइटों पर काम करे, एम्बेड किए गए प्लेयर सहित"
+ },
+ "noteStereo": {
+  "message": "स्रोत स्टीरियो होने पर इस्तेमाल होता है।"
+ },
+ "noteMulti": {
+  "message": "स्रोत में आउटपुट से ज़्यादा चैनल होने पर इस्तेमाल होता है।"
+ },
+ "upMode": {
+  "message": "मोड"
+ },
+ "upMode_off": {
+  "message": "बंद"
+ },
+ "upMode_copy": {
+  "message": "कॉपी"
+ },
+ "upMode_surround": {
+  "message": "सराउंड"
+ },
+ "upCenter": {
+  "message": "सेंटर वॉल्यूम"
+ },
+ "upRear": {
+  "message": "पिछला वॉल्यूम"
+ },
+ "frontInRear": {
+  "message": "पिछले में अगला"
+ },
+ "rearInFront": {
+  "message": "अगले में पिछला"
+ },
+ "upInvert": {
+  "message": "पिछला फ़ेज़ उलटें"
+ },
+ "upHeight": {
+  "message": "ऊँचाई वॉल्यूम"
+ },
+ "rearDelay": {
+  "message": "पिछली देरी"
+ },
+ "fsCenter": {
+  "message": "सेंटर इमेज"
+ },
+ "fsShift": {
+  "message": "आगे / पीछे खिसकाव"
+ },
+ "fsDepth": {
+  "message": "गहराई"
+ },
+ "fsWrap": {
+  "message": "गोलाकार घेराव"
+ },
+ "fsFocus": {
+  "message": "फ़ोकस"
+ },
+ "fsFrontSep": {
+  "message": "अगला पृथक्करण"
+ },
+ "fsRearSep": {
+  "message": "पिछला पृथक्करण"
+ },
+ "downFront": {
+  "message": "अगला"
+ },
+ "downCenter": {
+  "message": "सेंटर (संवाद)"
+ },
+ "downRear": {
+  "message": "पिछला"
+ },
+ "downLfe": {
+  "message": "सबवूफ़र (LFE)"
+ },
+ "normalize": {
+  "message": "स्वचालित नॉर्मलाइज़ेशन"
+ },
+ "useSub": {
+  "message": "सबवूफ़र इस्तेमाल करें"
+ },
+ "subUpVolume": {
+  "message": "अपमिक्स वॉल्यूम"
+ },
+ "bassRedir": {
+  "message": "बास रीडायरेक्शन"
+ },
+ "bassFreq": {
+  "message": "क्रॉसओवर फ़्रीक्वेंसी"
+ },
+ "satIntact": {
+  "message": "सैटेलाइट स्पीकर जैसे हैं वैसे रखें"
+ },
+ "matrixHint": {
+  "message": "पंक्तियाँ आउटपुट हैं, कॉलम स्रोत के चैनल हैं।"
+ },
+ "matrixOff": {
+  "message": "इस्तेमाल में नहीं। यह तालिका इस्तेमाल करने के लिए मुख्य टैब में Matrix Mixer चुनें।"
+ },
+ "stIdle": {
+  "message": "इस टैब पर बंद है।"
+ },
+ "stDirect": {
+  "message": "सीधा एक्सेस: मूल चैनल।"
+ },
+ "stCapture": {
+  "message": "टैब कैप्चर: Chrome ज़्यादा से ज़्यादा स्टीरियो देता है।"
+ },
+ "stWaiting": {
+  "message": "ऑडियो शुरू करने के लिए पेज पर एक बार क्लिक करें।"
+ },
+ "stSilent": {
+  "message": "कोई आवाज़ नहीं आ रही। कुछ सुनाई न दे तो पेज फिर से लोड करें और टैब कैप्चर चुनें।"
+ },
+ "stShort": {
+  "message": "ब्राउज़र को इस डिवाइस पर {1} दिखता है, इसलिए आउटपुट {2} है।"
+ },
+ "stLinux": {
+  "message": "Linux पर PipeWire या PulseAudio में चैनलों की संख्या सेट करें।"
+ },
+ "stPass": {
+  "message": "स्रोत और आउटपुट के चैनल एक जैसे हैं: मिक्स करने को कुछ नहीं।"
+ },
+ "stUnsupported": {
+  "message": "इस पेज को प्रोसेस नहीं किया जा सकता।"
+ },
+ "stNoDirect": {
+  "message": "यह पेज सीधे एक्सेस की अनुमति नहीं देता। स्वचालित या टैब कैप्चर चुनें।"
+ },
+ "stBadFile": {
+  "message": "इस फ़ाइल में मान्य सेटिंग नहीं हैं।"
+ },
+ "stWindows": {
+  "message": "Windows पर साउंड कंट्रोल पैनल में स्पीकर सेटअप चुनें।"
+ },
+ "stDouble": {
+  "message": "यह डिवाइस पहले से {1} लेता है। अगर आपका हेडसेट खुद 7.1 बनाता है, तो असर दोगुना होने से बचाने के लिए वही प्रोफ़ाइल चुनें।"
+ },
+ "testTitle": {
+  "message": "चैनल जाँच"
+ },
+ "testHint": {
+  "message": "हर बटन आपकी मौजूदा सेटिंग के साथ 5.1 स्रोत के एक चैनल पर शोर बजाता है।"
+ },
+ "stNoMedia": {
+  "message": "यहाँ इस्तेमाल लायक ऑडियो नहीं है। प्लेबैक शुरू करके फिर कोशिश करें। फिर भी न चले तो साइट अपने ऑडियो का एक्सेस रोकती है।"
+ },
+ "stSilentFx": {
+  "message": "कोई आवाज़ नहीं आ रही: हो सकता है साइट प्रोसेसिंग रोकती हो। बंद करके पेज फिर से लोड करें।"
+ },
+ "tab_rules": {
+  "message": "स्वचालित"
+ },
+ "ruleSite": {
+  "message": "यह साइट"
+ },
+ "ruleTab": {
+  "message": "यह टैब"
+ },
+ "ruleOther": {
+  "message": "अन्य साइटें"
+ },
+ "rule_auto": {
+  "message": "नियमों के अनुसार"
+ },
+ "rule_on": {
+  "message": "हमेशा चालू"
+ },
+ "rule_off": {
+  "message": "हमेशा बंद"
+ },
+ "rule_manual": {
+  "message": "केवल जब मैं चालू करूँ"
+ },
+ "ruleList": {
+  "message": "सहेजी गई साइटें"
+ },
+ "ruleAdd": {
+  "message": "जोड़ें"
+ },
+ "ruleRemove": {
+  "message": "हटाएँ"
+ },
+ "ruleTabHint": {
+  "message": "इस टैब का चुनाव सबसे पहले माना जाता है और टैब बंद होने तक, अन्य साइटों पर भी, लागू रहता है।"
+ },
+ "ruleAccess": {
+  "message": "अपने आप शुरू होने के लिए Sweet Spot को इन साइटों की पहुँच चाहिए।"
+ },
+ "ruleAllow": {
+  "message": "पहुँच दें"
+ },
+ "stReady": {
+  "message": "तैयार: पेज पर आवाज़ चलते ही शुरू होगा।"
+ },
+ "stRuleOff": {
+  "message": "आपकी पसंद से यहाँ हमेशा बंद है।"
+ },
+ "abTitle": {
+  "message": "समान आवाज़ पर मूल ध्वनि से तुलना करें"
+ },
+ "stBypass": {
+  "message": "तुलना: समान आवाज़ पर मूल ध्वनि। वापस जाने के लिए A/B फिर दबाएँ।"
+ },
+ "presetSave": {
+  "message": "प्रीसेट के रूप में सहेजें"
+ },
+ "presetName": {
+  "message": "प्रीसेट का नाम"
+ },
+ "presetSaveDo": {
+  "message": "सहेजें"
+ },
+ "presetDelete": {
+  "message": "यह प्रीसेट हटाएँ"
+ },
+ "pr_mine": {
+  "message": "आपके प्रीसेट"
+ },
+ "rulePreset": {
+  "message": "इस साइट पर प्रीसेट"
+ },
+ "rulePreset_none": {
+  "message": "बाकी जगहों जैसा"
+ },
+ "siteSound": {
+  "message": "इस साइट की अपनी ध्वनि है: बदलाव केवल {1} पर रहेंगे।"
+ },
+ "levelOn": {
+  "message": "स्थिर वॉल्यूम"
+ },
+ "levelTarget": {
+  "message": "लक्ष्य वॉल्यूम"
+ },
+ "levelMax": {
+  "message": "अधिकतम बढ़ोतरी"
+ },
+ "calTitle": {
+  "message": "स्पीकर कैलिब्रेशन"
+ },
+ "calHint": {
+  "message": "अपनी सामान्य जगह बैठें, हर स्पीकर चलाएँ और तब तक समायोजित करें जब तक सब समान रूप से तेज़ न लगें। पास वाले स्पीकर को अधिक विलंब चाहिए: लगभग 3 ms प्रति मीटर।"
+ },
+ "calFor": {
+  "message": "इसके लिए सहेजा गया: {1}"
+ },
+ "calLevel": {
+  "message": "स्तर"
+ },
+ "calDelay": {
+  "message": "विलंब"
+ },
+ "calCycle": {
+  "message": "सभी को बारी-बारी चलाएँ"
+ },
+ "calReset": {
+  "message": "कैलिब्रेशन रीसेट करें"
+ },
+ "grp_speakers": {
+  "message": "स्पीकर और साउंडबार"
+ },
+ "grp_headphones": {
+  "message": "हेडफ़ोन"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 स्पीकर"
+ },
+ "p_s30": {
+  "message": "3.0 स्पीकर"
+ },
+ "p_s31": {
+  "message": "3.1 स्पीकर"
+ },
+ "p_quad": {
+  "message": "4.0 स्पीकर"
+ },
+ "p_s41": {
+  "message": "4.1 स्पीकर"
+ },
+ "p_s50": {
+  "message": "5.0 स्पीकर"
+ },
+ "p_s51": {
+  "message": "5.1 स्पीकर"
+ },
+ "p_s71": {
+  "message": "7.1 स्पीकर"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "ध्वनि क्षेत्र"
+ },
+ "downInvert": {
+  "message": "पिछला फ़ेज़ उलटें"
+ },
+ "subVolume": {
+  "message": "वॉल्यूम"
+ }
+}

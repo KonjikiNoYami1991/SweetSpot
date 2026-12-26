@@ -1,0 +1,121 @@
+Kulaklık, hoparlör ve soundbar için surround sesi stereoya indirme ve stereoyu surround sese genişletme.
+Aç
+Kapat
+Kaynak
+Çıkış
+Çıkış aygıtı
+Ön ayar
+Sıfırla
+İçe aktar
+Dışa aktar
+Stereo hoparlör
+Kulaklık (sanal 7.1)
+Kendi 7.1'i olan kulaklık
+{1} hoparlör
+Soundbar (5.1 / 7.1)
+Yükseklik kanallı 5.1.4
+Özel
+Standart
+Net diyaloglar
+Film
+Müzik
+Gece
+Genel
+Ses alanı
+Subwoofer
+Ses düzeyi
+Stereo genişliği
+Sınırlayıcı (kırpılmayı önler)
+Mikser
+Ses erişimi
+Otomatik
+Doğrudan
+Sekme yakalama
+Gömülü oynatıcılar dahil tüm sitelerde çalış
+Kaynak stereo olduğunda kullanılır.
+Kaynağın kanalı çıkıştan fazla olduğunda kullanılır.
+Mod
+Kapalı
+Kopya
+Surround
+Merkez ses düzeyi
+Arka ses düzeyi
+Arkada ön kanallar
+Önde arka kanallar
+Arka fazı ters çevir
+Yükseklik ses düzeyi
+Arka gecikme
+Merkez görüntüsü
+Öne / arkaya kaydırma
+Derinlik
+Dairesel sarma
+Odak
+Ön ayrım
+Arka ayrım
+Ön
+Merkez (diyalog)
+Arka
+Subwoofer (LFE)
+Otomatik normalleştirme
+Subwoofer kullan
+Upmix ses düzeyi
+Bas yönlendirme
+Geçiş frekansı
+Uydu hoparlörlere dokunma
+Satırlar çıkışlar, sütunlar kaynak kanallarıdır.
+Kullanılmıyor. Bu tabloyu kullanmak için Genel sekmesinde Matrix Mixer'ı seçin.
+Bu sekmede kapalı.
+Doğrudan erişim: özgün kanallar.
+Sekme yakalama: Chrome en fazla stereo verir.
+Sesi başlatmak için sayfaya bir kez tıklayın.
+Ses gelmiyor. Hiçbir şey duymuyorsanız sayfayı yenileyip Sekme yakalama'yı seçin.
+Tarayıcı bu aygıtta {1} görüyor, bu yüzden çıkış {2}.
+Linux'ta kanal sayısını PipeWire veya PulseAudio'da ayarlayın.
+Kaynak ve çıkış aynı kanallara sahip: karıştırılacak bir şey yok.
+Bu sayfa işlenemiyor.
+Bu sayfa doğrudan erişime izin vermiyor. Otomatik veya Sekme yakalama'yı seçin.
+Bu dosyada geçerli ayar yok.
+Windows'ta hoparlör kurulumunu Ses denetim masasından seçin.
+Bu aygıt zaten {1} kabul ediyor. Kulaklığınız kendi 7.1'ini oluşturuyorsa etkiyi ikiye katlamamak için o profili seçin.
+Kanal testi
+Her düğme, geçerli ayarlarınızla 5.1 bir kaynağın tek kanalında gürültü çalar.
+Burada kullanılabilir ses yok. Oynatmayı başlatıp yeniden deneyin. Yine olmazsa site sese erişimi engelliyordur.
+Ses gelmiyor: site işlemeyi engelliyor olabilir. Kapatıp sayfayı yenileyin.
+Otomatik
+Bu site
+Bu sekme
+Diğer siteler
+Kurallara uy
+Her zaman açık
+Her zaman kapalı
+Yalnızca ben açınca
+Kayıtlı siteler
+Ekle
+Kaldır
+Bu sekme için seçim önceliklidir ve sekmeyi kapatana kadar, başka sitelerde bile geçerlidir.
+Kendiliğinden başlamak için Sweet Spot'un bu sitelere erişmesi gerekir.
+Erişime izin ver
+Hazır: sayfa ses çalınca başlar.
+Seçiminize göre burada her zaman kapalı.
+Aynı ses yüksekliğinde özgün sesle karşılaştır
+Karşılaştırma: aynı ses yüksekliğinde özgün ses. Geri dönmek için yeniden A/B'ye basın.
+Ön ayar olarak kaydet
+Ön ayar adı
+Kaydet
+Bu ön ayarı sil
+Ön ayarlarınız
+Bu sitedeki ön ayar
+Diğer yerlerdeki gibi
+Bu sitenin kendi sesi var: değişiklikler {1} sitesinde kalır.
+Sabit ses düzeyi
+Hedef ses yüksekliği
+En fazla yükseltme
+Hoparlör kalibrasyonu
+Her zamanki yerinize oturun, her hoparlörü çalın ve hepsi eşit yükseklikte duyulana kadar ayarlayın. Yakın hoparlörler daha çok gecikme ister: metre başına yaklaşık 3 ms.
+Şunun için kayıtlı: {1}
+Düzey
+Gecikme
+Hepsini sırayla çal
+Kalibrasyonu sıfırla
+Hoparlörler ve soundbar'lar
+Kulaklıklar

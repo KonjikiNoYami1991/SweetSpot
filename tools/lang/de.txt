@@ -1,0 +1,121 @@
+Downmix von Surround auf Stereo und Upmix von Stereo auf Surround, für Kopfhörer, Lautsprecher und Soundbars.
+Einschalten
+Ausschalten
+Quelle
+Ausgabe
+Ausgabegerät
+Voreinstellung
+Zurücksetzen
+Importieren
+Exportieren
+Stereolautsprecher
+Kopfhörer (virtuelles 7.1)
+Headset mit eigenem 7.1
+{1}-Lautsprecher
+Soundbar (5.1 / 7.1)
+5.1.4 mit Höhenkanälen
+Eigene
+Standard
+Klare Dialoge
+Film
+Musik
+Nacht
+Allgemein
+Klangfeld
+Subwoofer
+Lautstärke
+Stereobreite
+Limiter (verhindert Übersteuern)
+Mixer
+Audiozugriff
+Automatisch
+Direkt
+Tab-Aufnahme
+Auf allen Websites nutzen, auch bei eingebetteten Playern
+Wird bei Stereoquellen verwendet.
+Wird verwendet, wenn die Quelle mehr Kanäle als die Ausgabe hat.
+Modus
+Aus
+Kopie
+Surround
+Center-Lautstärke
+Lautstärke hinten
+Vorne in hinten
+Hinten in vorne
+Phase hinten umkehren
+Höhenlautstärke
+Verzögerung hinten
+Center-Abbild
+Verschiebung vor / zurück
+Tiefe
+Kreisförmige Umhüllung
+Fokus
+Trennung vorne
+Trennung hinten
+Vorne
+Center (Dialoge)
+Hinten
+Subwoofer (LFE)
+Automatische Normalisierung
+Subwoofer verwenden
+Upmix-Lautstärke
+Bassumleitung
+Übergangsfrequenz
+Satelliten unverändert lassen
+Zeilen sind Ausgänge, Spalten sind Quellkanäle.
+Nicht aktiv. Wähle im Tab „Allgemein“ den Matrix Mixer, um diese Tabelle zu nutzen.
+In diesem Tab ausgeschaltet.
+Direktzugriff: Originalkanäle.
+Tab-Aufnahme: Chrome liefert höchstens Stereo.
+Klicke einmal auf die Seite, um den Ton zu starten.
+Es kommt kein Ton an. Wenn du nichts hörst, lade die Seite neu und wähle Tab-Aufnahme.
+Der Browser erkennt {1} an diesem Gerät, daher ist die Ausgabe {2}.
+Unter Linux stellst du die Kanalzahl in PipeWire oder PulseAudio ein.
+Quelle und Ausgabe haben dieselben Kanäle: Es gibt nichts zu mischen.
+Diese Seite kann nicht verarbeitet werden.
+Diese Seite erlaubt keinen Direktzugriff. Wähle Automatisch oder Tab-Aufnahme.
+Diese Datei enthält keine gültigen Einstellungen.
+Unter Windows wählst du die Lautsprecherkonfiguration in der Systemsteuerung „Sound“.
+Dieses Gerät nimmt bereits {1} an. Erzeugt dein Headset eigenes 7.1, wähle dieses Profil, damit der Effekt nicht doppelt wirkt.
+Kanaltest
+Jede Taste spielt Rauschen auf einem Kanal einer 5.1-Quelle mit deinen aktuellen Einstellungen.
+Hier gibt es kein nutzbares Audio. Starte die Wiedergabe und versuche es erneut. Klappt es nicht, sperrt die Website den Audiozugriff.
+Es kommt kein Ton an: Die Website sperrt womöglich die Verarbeitung. Schalte aus und lade die Seite neu.
+Automatik
+Diese Website
+Dieser Tab
+Andere Websites
+Regeln folgen
+Immer an
+Immer aus
+Nur wenn ich es einschalte
+Gespeicherte Websites
+Hinzufügen
+Entfernen
+Die Wahl für diesen Tab hat Vorrang und gilt bis zum Schließen, auch auf anderen Websites.
+Um von selbst zu starten, braucht Sweet Spot Zugriff auf diese Websites.
+Zugriff erlauben
+Bereit: startet, sobald die Seite Ton abspielt.
+Hier immer aus, wie von dir gewählt.
+Mit dem Originalton bei gleicher Lautstärke vergleichen
+Vergleich: Originalton bei gleicher Lautstärke. Erneut A/B drücken, um zurückzukehren.
+Als Preset speichern
+Name des Presets
+Speichern
+Dieses Preset löschen
+Eigene Presets
+Preset auf dieser Website
+Wie überall
+Diese Website hat ihren eigenen Klang: Änderungen bleiben auf {1}.
+Konstante Lautstärke
+Ziellautstärke
+Maximale Anhebung
+Lautsprecher einmessen
+Setz dich an deinen üblichen Platz, spiele jeden Lautsprecher ab und regle, bis alle gleich laut klingen. Nähere brauchen mehr Verzögerung: etwa 3 ms pro Meter.
+Gespeichert für: {1}
+Pegel
+Verzögerung
+Alle nacheinander abspielen
+Einmessung zurücksetzen
+Lautsprecher und Soundbars
+Kopfhörer

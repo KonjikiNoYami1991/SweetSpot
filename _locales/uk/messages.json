@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Даунмікс об'ємного звуку в стерео й апмікс стерео в об'ємний звук для навушників, колонок і саундбарів."
+ },
+ "turnOn": {
+  "message": "Увімкнути"
+ },
+ "turnOff": {
+  "message": "Вимкнути"
+ },
+ "srcLabel": {
+  "message": "Джерело"
+ },
+ "output": {
+  "message": "Вихід"
+ },
+ "device": {
+  "message": "Пристрій виведення"
+ },
+ "preset": {
+  "message": "Пресет"
+ },
+ "reset": {
+  "message": "Скинути"
+ },
+ "import": {
+  "message": "Імпорт"
+ },
+ "export": {
+  "message": "Експорт"
+ },
+ "p_stereo": {
+  "message": "Стереоколонки"
+ },
+ "p_headphones": {
+  "message": "Навушники (віртуальний 7.1)"
+ },
+ "p_headset71": {
+  "message": "Гарнітура з власним 7.1"
+ },
+ "p_soundbar": {
+  "message": "Саундбар (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 з каналами висоти"
+ },
+ "pr_custom": {
+  "message": "Власний"
+ },
+ "pr_standard": {
+  "message": "Стандартний"
+ },
+ "pr_dialogue": {
+  "message": "Чіткі діалоги"
+ },
+ "pr_movie": {
+  "message": "Кіно"
+ },
+ "pr_music": {
+  "message": "Музика"
+ },
+ "pr_night": {
+  "message": "Ніч"
+ },
+ "tab_main": {
+  "message": "Основне"
+ },
+ "tab_field": {
+  "message": "Звукове поле"
+ },
+ "tab_sub": {
+  "message": "Сабвуфер"
+ },
+ "volume": {
+  "message": "Гучність"
+ },
+ "width": {
+  "message": "Ширина стерео"
+ },
+ "limiter": {
+  "message": "Лімітер (захист від перевантаження)"
+ },
+ "engine": {
+  "message": "Мікшер"
+ },
+ "source": {
+  "message": "Доступ до звуку"
+ },
+ "source_auto": {
+  "message": "Автоматично"
+ },
+ "source_direct": {
+  "message": "Прямий"
+ },
+ "source_capture": {
+  "message": "Захоплення вкладки"
+ },
+ "allSites": {
+  "message": "Працювати на всіх сайтах, зокрема у вбудованих плеєрах"
+ },
+ "noteStereo": {
+  "message": "Використовується, коли джерело стерео."
+ },
+ "noteMulti": {
+  "message": "Використовується, коли джерело має більше каналів, ніж вихід."
+ },
+ "upMode": {
+  "message": "Режим"
+ },
+ "upMode_off": {
+  "message": "Вимк."
+ },
+ "upMode_copy": {
+  "message": "Копія"
+ },
+ "upMode_surround": {
+  "message": "Об'ємний звук"
+ },
+ "upCenter": {
+  "message": "Гучність центру"
+ },
+ "upRear": {
+  "message": "Гучність тилу"
+ },
+ "frontInRear": {
+  "message": "Фронт у тил"
+ },
+ "rearInFront": {
+  "message": "Тил у фронт"
+ },
+ "upInvert": {
+  "message": "Інвертувати фазу тилу"
+ },
+ "upHeight": {
+  "message": "Гучність висоти"
+ },
+ "rearDelay": {
+  "message": "Затримка тилу"
+ },
+ "fsCenter": {
+  "message": "Центральний образ"
+ },
+ "fsShift": {
+  "message": "Зсув вперед / назад"
+ },
+ "fsDepth": {
+  "message": "Глибина"
+ },
+ "fsWrap": {
+  "message": "Кругове охоплення"
+ },
+ "fsFocus": {
+  "message": "Фокус"
+ },
+ "fsFrontSep": {
+  "message": "Розділення фронту"
+ },
+ "fsRearSep": {
+  "message": "Розділення тилу"
+ },
+ "downFront": {
+  "message": "Фронт"
+ },
+ "downCenter": {
+  "message": "Центр (діалоги)"
+ },
+ "downRear": {
+  "message": "Тил"
+ },
+ "downLfe": {
+  "message": "Сабвуфер (LFE)"
+ },
+ "normalize": {
+  "message": "Автоматична нормалізація"
+ },
+ "useSub": {
+  "message": "Використовувати сабвуфер"
+ },
+ "subUpVolume": {
+  "message": "Гучність апміксу"
+ },
+ "bassRedir": {
+  "message": "Перенаправлення басів"
+ },
+ "bassFreq": {
+  "message": "Частота розділення"
+ },
+ "satIntact": {
+  "message": "Не змінювати сателіти"
+ },
+ "matrixHint": {
+  "message": "Рядки — виходи, стовпці — канали джерела."
+ },
+ "matrixOff": {
+  "message": "Не використовується. Виберіть Matrix Mixer на вкладці «Основне», щоб працювати з цією таблицею."
+ },
+ "stIdle": {
+  "message": "На цій вкладці вимкнено."
+ },
+ "stDirect": {
+  "message": "Прямий доступ: початкові канали."
+ },
+ "stCapture": {
+  "message": "Захоплення вкладки: Chrome дає щонайбільше стерео."
+ },
+ "stWaiting": {
+  "message": "Клацніть один раз на сторінці, щоб запустити звук."
+ },
+ "stSilent": {
+  "message": "Звук не надходить. Якщо нічого не чути, перезавантажте сторінку й виберіть «Захоплення вкладки»."
+ },
+ "stShort": {
+  "message": "Браузер бачить на цьому пристрої {1}, тому на виході {2}."
+ },
+ "stLinux": {
+  "message": "У Linux задайте кількість каналів у PipeWire або PulseAudio."
+ },
+ "stPass": {
+  "message": "Джерело й вихід мають однакові канали: мікшувати нічого."
+ },
+ "stUnsupported": {
+  "message": "Цю сторінку не можна обробити."
+ },
+ "stNoDirect": {
+  "message": "Ця сторінка не дозволяє прямий доступ. Виберіть «Автоматично» або «Захоплення вкладки»."
+ },
+ "stBadFile": {
+  "message": "Цей файл не містить правильних налаштувань."
+ },
+ "stWindows": {
+  "message": "У Windows виберіть конфігурацію колонок на панелі «Звук»."
+ },
+ "stDouble": {
+  "message": "Цей пристрій уже приймає {1}. Якщо гарнітура сама створює 7.1, виберіть цей профіль, щоб не подвоювати ефект."
+ },
+ "testTitle": {
+  "message": "Перевірка каналів"
+ },
+ "testHint": {
+  "message": "Кожна кнопка відтворює шум на одному каналі джерела 5.1 з поточними налаштуваннями."
+ },
+ "stNoMedia": {
+  "message": "Тут немає доступного звуку. Запустіть відтворення й спробуйте ще раз. Якщо не вийде, сайт блокує доступ до звуку."
+ },
+ "stSilentFx": {
+  "message": "Звук не надходить: сайт може блокувати обробку. Вимкніть і перезавантажте сторінку."
+ },
+ "tab_rules": {
+  "message": "Автоматично"
+ },
+ "ruleSite": {
+  "message": "Цей сайт"
+ },
+ "ruleTab": {
+  "message": "Ця вкладка"
+ },
+ "ruleOther": {
+  "message": "Інші сайти"
+ },
+ "rule_auto": {
+  "message": "За правилами"
+ },
+ "rule_on": {
+  "message": "Завжди увімкнено"
+ },
+ "rule_off": {
+  "message": "Завжди вимкнено"
+ },
+ "rule_manual": {
+  "message": "Лише вручну"
+ },
+ "ruleList": {
+  "message": "Збережені сайти"
+ },
+ "ruleAdd": {
+  "message": "Додати"
+ },
+ "ruleRemove": {
+  "message": "Вилучити"
+ },
+ "ruleTabHint": {
+  "message": "Вибір для цієї вкладки має перевагу й діє до її закриття, навіть на інших сайтах."
+ },
+ "ruleAccess": {
+  "message": "Щоб вмикатися автоматично, Sweet Spot потребує доступу до цих сайтів."
+ },
+ "ruleAllow": {
+  "message": "Дозволити доступ"
+ },
+ "stReady": {
+  "message": "Готово: увімкнеться, коли на сторінці з'явиться звук."
+ },
+ "stRuleOff": {
+  "message": "Тут завжди вимкнено за вашим вибором."
+ },
+ "abTitle": {
+  "message": "Порівняти з оригінальним звуком за тієї самої гучності"
+ },
+ "stBypass": {
+  "message": "Порівняння: оригінальний звук за тієї самої гучності. Натисніть A/B ще раз, щоб повернутися."
+ },
+ "presetSave": {
+  "message": "Зберегти як пресет"
+ },
+ "presetName": {
+  "message": "Назва пресету"
+ },
+ "presetSaveDo": {
+  "message": "Зберегти"
+ },
+ "presetDelete": {
+  "message": "Видалити цей пресет"
+ },
+ "pr_mine": {
+  "message": "Ваші пресети"
+ },
+ "rulePreset": {
+  "message": "Пресет на цьому сайті"
+ },
+ "rulePreset_none": {
+  "message": "Як усюди"
+ },
+ "siteSound": {
+  "message": "Цей сайт має власний звук: зміни діють лише на {1}."
+ },
+ "levelOn": {
+  "message": "Постійна гучність"
+ },
+ "levelTarget": {
+  "message": "Цільова гучність"
+ },
+ "levelMax": {
+  "message": "Максимальне підсилення"
+ },
+ "calTitle": {
+  "message": "Калібрування колонок"
+ },
+ "calHint": {
+  "message": "Сядьте на звичне місце, увімкніть кожну колонку й налаштуйте, щоб усі звучали однаково гучно. Ближчим колонкам потрібна більша затримка: приблизно 3 мс на метр."
+ },
+ "calFor": {
+  "message": "Збережено для: {1}"
+ },
+ "calLevel": {
+  "message": "Рівень"
+ },
+ "calDelay": {
+  "message": "Затримка"
+ },
+ "calCycle": {
+  "message": "Відтворити всі по черзі"
+ },
+ "calReset": {
+  "message": "Скинути калібрування"
+ },
+ "grp_speakers": {
+  "message": "Колонки та саундбари"
+ },
+ "grp_headphones": {
+  "message": "Навушники"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Колонки 2.1"
+ },
+ "p_s30": {
+  "message": "Колонки 3.0"
+ },
+ "p_s31": {
+  "message": "Колонки 3.1"
+ },
+ "p_quad": {
+  "message": "Колонки 4.0"
+ },
+ "p_s41": {
+  "message": "Колонки 4.1"
+ },
+ "p_s50": {
+  "message": "Колонки 5.0"
+ },
+ "p_s51": {
+  "message": "Колонки 5.1"
+ },
+ "p_s71": {
+  "message": "Колонки 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Звукове поле"
+ },
+ "downInvert": {
+  "message": "Інвертувати фазу тилу"
+ },
+ "subVolume": {
+  "message": "Гучність"
+ }
+}

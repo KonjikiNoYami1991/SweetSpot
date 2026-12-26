@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "將環繞聲降混為立體聲,將立體聲升混為環繞聲,適用於耳機、喇叭和聲霸。"
+ },
+ "turnOn": {
+  "message": "開啟"
+ },
+ "turnOff": {
+  "message": "關閉"
+ },
+ "srcLabel": {
+  "message": "音源"
+ },
+ "output": {
+  "message": "輸出"
+ },
+ "device": {
+  "message": "輸出裝置"
+ },
+ "preset": {
+  "message": "預設集"
+ },
+ "reset": {
+  "message": "重設"
+ },
+ "import": {
+  "message": "匯入"
+ },
+ "export": {
+  "message": "匯出"
+ },
+ "p_stereo": {
+  "message": "立體聲喇叭"
+ },
+ "p_headphones": {
+  "message": "耳機(虛擬 7.1)"
+ },
+ "p_headset71": {
+  "message": "內建 7.1 的耳機"
+ },
+ "p_soundbar": {
+  "message": "聲霸(5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "含高度聲道的 5.1.4"
+ },
+ "pr_custom": {
+  "message": "自訂"
+ },
+ "pr_standard": {
+  "message": "標準"
+ },
+ "pr_dialogue": {
+  "message": "清晰對白"
+ },
+ "pr_movie": {
+  "message": "電影"
+ },
+ "pr_music": {
+  "message": "音樂"
+ },
+ "pr_night": {
+  "message": "夜間"
+ },
+ "tab_main": {
+  "message": "主要"
+ },
+ "tab_field": {
+  "message": "聲場"
+ },
+ "tab_sub": {
+  "message": "重低音"
+ },
+ "volume": {
+  "message": "音量"
+ },
+ "width": {
+  "message": "立體聲寬度"
+ },
+ "limiter": {
+  "message": "限幅器(防止破音)"
+ },
+ "engine": {
+  "message": "混音器"
+ },
+ "source": {
+  "message": "音訊擷取方式"
+ },
+ "source_auto": {
+  "message": "自動"
+ },
+ "source_direct": {
+  "message": "直接"
+ },
+ "source_capture": {
+  "message": "分頁擷取"
+ },
+ "allSites": {
+  "message": "在所有網站上運作,包括嵌入式播放器"
+ },
+ "noteStereo": {
+  "message": "音源為立體聲時使用。"
+ },
+ "noteMulti": {
+  "message": "音源聲道多於輸出時使用。"
+ },
+ "upMode": {
+  "message": "模式"
+ },
+ "upMode_off": {
+  "message": "關閉"
+ },
+ "upMode_copy": {
+  "message": "複製"
+ },
+ "upMode_surround": {
+  "message": "環繞"
+ },
+ "upCenter": {
+  "message": "中置音量"
+ },
+ "upRear": {
+  "message": "後置音量"
+ },
+ "frontInRear": {
+  "message": "後置中混入前置"
+ },
+ "rearInFront": {
+  "message": "前置中混入後置"
+ },
+ "upInvert": {
+  "message": "反轉後置相位"
+ },
+ "upHeight": {
+  "message": "高度音量"
+ },
+ "rearDelay": {
+  "message": "後置延遲"
+ },
+ "fsCenter": {
+  "message": "中置音像"
+ },
+ "fsShift": {
+  "message": "前 / 後位移"
+ },
+ "fsDepth": {
+  "message": "深度"
+ },
+ "fsWrap": {
+  "message": "環形包圍"
+ },
+ "fsFocus": {
+  "message": "聚焦"
+ },
+ "fsFrontSep": {
+  "message": "前置分離度"
+ },
+ "fsRearSep": {
+  "message": "後置分離度"
+ },
+ "downFront": {
+  "message": "前置"
+ },
+ "downCenter": {
+  "message": "中置(對白)"
+ },
+ "downRear": {
+  "message": "後置"
+ },
+ "downLfe": {
+  "message": "重低音(LFE)"
+ },
+ "normalize": {
+  "message": "自動正規化"
+ },
+ "useSub": {
+  "message": "使用重低音"
+ },
+ "subUpVolume": {
+  "message": "升混音量"
+ },
+ "bassRedir": {
+  "message": "低音重新導向"
+ },
+ "bassFreq": {
+  "message": "分頻頻率"
+ },
+ "satIntact": {
+  "message": "保持衛星喇叭不變"
+ },
+ "matrixHint": {
+  "message": "列是輸出,欄是音源聲道。"
+ },
+ "matrixOff": {
+  "message": "未使用。請在「主要」分頁選擇 Matrix Mixer 以使用此表格。"
+ },
+ "stIdle": {
+  "message": "在此分頁上已關閉。"
+ },
+ "stDirect": {
+  "message": "直接擷取:原始聲道。"
+ },
+ "stCapture": {
+  "message": "分頁擷取:Chrome 最多提供立體聲。"
+ },
+ "stWaiting": {
+  "message": "請在頁面上點一下以啟動音訊。"
+ },
+ "stSilent": {
+  "message": "沒有收到聲音。如果聽不到任何聲音,請重新載入頁面並選擇「分頁擷取」。"
+ },
+ "stShort": {
+  "message": "瀏覽器在此裝置上偵測到 {1},因此輸出為 {2}。"
+ },
+ "stLinux": {
+  "message": "在 Linux 上,請在 PipeWire 或 PulseAudio 中設定聲道數。"
+ },
+ "stPass": {
+  "message": "音源與輸出的聲道相同:無需混音。"
+ },
+ "stUnsupported": {
+  "message": "無法處理此頁面。"
+ },
+ "stNoDirect": {
+  "message": "此頁面不允許直接擷取。請選擇「自動」或「分頁擷取」。"
+ },
+ "stBadFile": {
+  "message": "此檔案不包含有效設定。"
+ },
+ "stWindows": {
+  "message": "在 Windows 上,請在「聲音」控制台中選擇喇叭設定。"
+ },
+ "stDouble": {
+  "message": "此裝置已接受 {1}。如果耳機會自行產生 7.1,請選擇對應的設定檔,以免效果重複。"
+ },
+ "testTitle": {
+  "message": "聲道測試"
+ },
+ "testHint": {
+  "message": "每個按鈕會依目前設定,在 5.1 音源的一個聲道上播放雜訊。"
+ },
+ "stNoMedia": {
+  "message": "此處沒有可用的音訊。請開始播放後再試一次。如果仍然失敗,表示網站禁止擷取其音訊。"
+ },
+ "stSilentFx": {
+  "message": "沒有收到聲音:網站可能禁止處理音訊。請關閉並重新載入頁面。"
+ },
+ "tab_rules": {
+  "message": "自動"
+ },
+ "ruleSite": {
+  "message": "此網站"
+ },
+ "ruleTab": {
+  "message": "此分頁"
+ },
+ "ruleOther": {
+  "message": "其他網站"
+ },
+ "rule_auto": {
+  "message": "遵循規則"
+ },
+ "rule_on": {
+  "message": "一律開啟"
+ },
+ "rule_off": {
+  "message": "一律關閉"
+ },
+ "rule_manual": {
+  "message": "僅在我開啟時"
+ },
+ "ruleList": {
+  "message": "已儲存的網站"
+ },
+ "ruleAdd": {
+  "message": "新增"
+ },
+ "ruleRemove": {
+  "message": "移除"
+ },
+ "ruleTabHint": {
+  "message": "此分頁的選擇優先，即使前往其他網站，也會維持到分頁關閉。"
+ },
+ "ruleAccess": {
+  "message": "若要自動啟動，Sweet Spot 需要存取這些網站。"
+ },
+ "ruleAllow": {
+  "message": "允許存取"
+ },
+ "stReady": {
+  "message": "就緒：頁面播放聲音時啟動。"
+ },
+ "stRuleOff": {
+  "message": "依您的選擇，此處一律關閉。"
+ },
+ "abTitle": {
+  "message": "以相同響度與原聲比較"
+ },
+ "stBypass": {
+  "message": "正在比較：相同響度的原聲。再按一次 A/B 返回。"
+ },
+ "presetSave": {
+  "message": "儲存為預設"
+ },
+ "presetName": {
+  "message": "預設名稱"
+ },
+ "presetSaveDo": {
+  "message": "儲存"
+ },
+ "presetDelete": {
+  "message": "刪除此預設"
+ },
+ "pr_mine": {
+  "message": "我的預設"
+ },
+ "rulePreset": {
+  "message": "此網站的預設"
+ },
+ "rulePreset_none": {
+  "message": "與其他網站相同"
+ },
+ "siteSound": {
+  "message": "此網站有自己的聲音：變更僅用於 {1}。"
+ },
+ "levelOn": {
+  "message": "固定音量"
+ },
+ "levelTarget": {
+  "message": "目標響度"
+ },
+ "levelMax": {
+  "message": "最大提升"
+ },
+ "calTitle": {
+  "message": "喇叭校準"
+ },
+ "calHint": {
+  "message": "坐在平常的位置，逐一播放喇叭並調整，直到聽起來一樣大聲。較近的喇叭需要更多延遲：每公尺約 3 毫秒。"
+ },
+ "calFor": {
+  "message": "儲存用於：{1}"
+ },
+ "calLevel": {
+  "message": "音量"
+ },
+ "calDelay": {
+  "message": "延遲"
+ },
+ "calCycle": {
+  "message": "依序播放全部"
+ },
+ "calReset": {
+  "message": "重設校準"
+ },
+ "grp_speakers": {
+  "message": "喇叭與聲霸"
+ },
+ "grp_headphones": {
+  "message": "耳機"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 喇叭"
+ },
+ "p_s30": {
+  "message": "3.0 喇叭"
+ },
+ "p_s31": {
+  "message": "3.1 喇叭"
+ },
+ "p_quad": {
+  "message": "4.0 喇叭"
+ },
+ "p_s41": {
+  "message": "4.1 喇叭"
+ },
+ "p_s50": {
+  "message": "5.0 喇叭"
+ },
+ "p_s51": {
+  "message": "5.1 喇叭"
+ },
+ "p_s71": {
+  "message": "7.1 喇叭"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "聲場"
+ },
+ "downInvert": {
+  "message": "反轉後置相位"
+ },
+ "subVolume": {
+  "message": "音量"
+ }
+}

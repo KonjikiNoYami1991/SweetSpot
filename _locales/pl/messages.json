@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix z surround do stereo i upmix ze stereo do surround dla słuchawek, głośników i soundbarów."
+ },
+ "turnOn": {
+  "message": "Włącz"
+ },
+ "turnOff": {
+  "message": "Wyłącz"
+ },
+ "srcLabel": {
+  "message": "Źródło"
+ },
+ "output": {
+  "message": "Wyjście"
+ },
+ "device": {
+  "message": "Urządzenie wyjściowe"
+ },
+ "preset": {
+  "message": "Ustawienie"
+ },
+ "reset": {
+  "message": "Resetuj"
+ },
+ "import": {
+  "message": "Importuj"
+ },
+ "export": {
+  "message": "Eksportuj"
+ },
+ "p_stereo": {
+  "message": "Głośniki stereo"
+ },
+ "p_headphones": {
+  "message": "Słuchawki (wirtualne 7.1)"
+ },
+ "p_headset71": {
+  "message": "Słuchawki z własnym 7.1"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 z kanałami wysokości"
+ },
+ "pr_custom": {
+  "message": "Własne"
+ },
+ "pr_standard": {
+  "message": "Standardowe"
+ },
+ "pr_dialogue": {
+  "message": "Wyraźne dialogi"
+ },
+ "pr_movie": {
+  "message": "Film"
+ },
+ "pr_music": {
+  "message": "Muzyka"
+ },
+ "pr_night": {
+  "message": "Noc"
+ },
+ "tab_main": {
+  "message": "Główne"
+ },
+ "tab_field": {
+  "message": "Pole dźwiękowe"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Głośność"
+ },
+ "width": {
+  "message": "Szerokość stereo"
+ },
+ "limiter": {
+  "message": "Limiter (zapobiega przesterowaniu)"
+ },
+ "engine": {
+  "message": "Mikser"
+ },
+ "source": {
+  "message": "Dostęp do dźwięku"
+ },
+ "source_auto": {
+  "message": "Automatyczny"
+ },
+ "source_direct": {
+  "message": "Bezpośredni"
+ },
+ "source_capture": {
+  "message": "Przechwytywanie karty"
+ },
+ "allSites": {
+  "message": "Działaj na wszystkich stronach, także w osadzonych odtwarzaczach"
+ },
+ "noteStereo": {
+  "message": "Używane, gdy źródło jest stereo."
+ },
+ "noteMulti": {
+  "message": "Używane, gdy źródło ma więcej kanałów niż wyjście."
+ },
+ "upMode": {
+  "message": "Tryb"
+ },
+ "upMode_off": {
+  "message": "Wyłączony"
+ },
+ "upMode_copy": {
+  "message": "Kopia"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Głośność środka"
+ },
+ "upRear": {
+  "message": "Głośność tyłu"
+ },
+ "frontInRear": {
+  "message": "Przód w tyle"
+ },
+ "rearInFront": {
+  "message": "Tył w przodzie"
+ },
+ "upInvert": {
+  "message": "Odwróć fazę tyłu"
+ },
+ "upHeight": {
+  "message": "Głośność wysokości"
+ },
+ "rearDelay": {
+  "message": "Opóźnienie tyłu"
+ },
+ "fsCenter": {
+  "message": "Obraz centralny"
+ },
+ "fsShift": {
+  "message": "Przesunięcie przód / tył"
+ },
+ "fsDepth": {
+  "message": "Głębia"
+ },
+ "fsWrap": {
+  "message": "Zawinięcie kołowe"
+ },
+ "fsFocus": {
+  "message": "Skupienie"
+ },
+ "fsFrontSep": {
+  "message": "Separacja przodu"
+ },
+ "fsRearSep": {
+  "message": "Separacja tyłu"
+ },
+ "downFront": {
+  "message": "Przód"
+ },
+ "downCenter": {
+  "message": "Środek (dialogi)"
+ },
+ "downRear": {
+  "message": "Tył"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Automatyczna normalizacja"
+ },
+ "useSub": {
+  "message": "Używaj subwoofera"
+ },
+ "subUpVolume": {
+  "message": "Głośność z upmiksu"
+ },
+ "bassRedir": {
+  "message": "Przekierowanie basów"
+ },
+ "bassFreq": {
+  "message": "Częstotliwość podziału"
+ },
+ "satIntact": {
+  "message": "Pozostaw satelity bez zmian"
+ },
+ "matrixHint": {
+  "message": "Wiersze to wyjścia, kolumny to kanały źródła."
+ },
+ "matrixOff": {
+  "message": "Nieużywane. Wybierz Matrix Mixer na karcie Główne, aby użyć tej siatki."
+ },
+ "stIdle": {
+  "message": "Wyłączone na tej karcie."
+ },
+ "stDirect": {
+  "message": "Dostęp bezpośredni: oryginalne kanały."
+ },
+ "stCapture": {
+  "message": "Przechwytywanie karty: Chrome daje najwyżej stereo."
+ },
+ "stWaiting": {
+  "message": "Kliknij raz na stronie, aby uruchomić dźwięk."
+ },
+ "stSilent": {
+  "message": "Nie dociera żaden dźwięk. Jeśli nic nie słyszysz, odśwież stronę i wybierz Przechwytywanie karty."
+ },
+ "stShort": {
+  "message": "Przeglądarka widzi {1} na tym urządzeniu, więc wyjście to {2}."
+ },
+ "stLinux": {
+  "message": "W systemie Linux ustaw liczbę kanałów w PipeWire lub PulseAudio."
+ },
+ "stPass": {
+  "message": "Źródło i wyjście mają te same kanały: nie ma czego miksować."
+ },
+ "stUnsupported": {
+  "message": "Tej strony nie można przetworzyć."
+ },
+ "stNoDirect": {
+  "message": "Ta strona nie pozwala na dostęp bezpośredni. Wybierz Automatyczny lub Przechwytywanie karty."
+ },
+ "stBadFile": {
+  "message": "Ten plik nie zawiera prawidłowych ustawień."
+ },
+ "stWindows": {
+  "message": "W systemie Windows wybierz konfigurację głośników w panelu Dźwięk."
+ },
+ "stDouble": {
+  "message": "To urządzenie przyjmuje już {1}. Jeśli słuchawki tworzą własne 7.1, wybierz ten profil, aby nie podwajać efektu."
+ },
+ "testTitle": {
+  "message": "Test kanałów"
+ },
+ "testHint": {
+  "message": "Każdy przycisk odtwarza szum na jednym kanale źródła 5.1 z bieżącymi ustawieniami."
+ },
+ "stNoMedia": {
+  "message": "Brak dźwięku do przetworzenia. Uruchom odtwarzanie i spróbuj ponownie. Jeśli nie zadziała, strona blokuje dostęp do dźwięku."
+ },
+ "stSilentFx": {
+  "message": "Nie dociera żaden dźwięk: strona może blokować przetwarzanie. Wyłącz i odśwież stronę."
+ },
+ "tab_rules": {
+  "message": "Automatycznie"
+ },
+ "ruleSite": {
+  "message": "Ta witryna"
+ },
+ "ruleTab": {
+  "message": "Ta karta"
+ },
+ "ruleOther": {
+  "message": "Inne witryny"
+ },
+ "rule_auto": {
+  "message": "Według reguł"
+ },
+ "rule_on": {
+  "message": "Zawsze włączone"
+ },
+ "rule_off": {
+  "message": "Zawsze wyłączone"
+ },
+ "rule_manual": {
+  "message": "Tylko po ręcznym włączeniu"
+ },
+ "ruleList": {
+  "message": "Zapisane witryny"
+ },
+ "ruleAdd": {
+  "message": "Dodaj"
+ },
+ "ruleRemove": {
+  "message": "Usuń"
+ },
+ "ruleTabHint": {
+  "message": "Wybór dla tej karty ma pierwszeństwo i działa do jej zamknięcia, także na innych witrynach."
+ },
+ "ruleAccess": {
+  "message": "Aby uruchamiać się samodzielnie, Sweet Spot potrzebuje dostępu do tych witryn."
+ },
+ "ruleAllow": {
+  "message": "Zezwól na dostęp"
+ },
+ "stReady": {
+  "message": "Gotowe: ruszy, gdy strona odtworzy dźwięk."
+ },
+ "stRuleOff": {
+  "message": "Tutaj zawsze wyłączone, zgodnie z wyborem."
+ },
+ "abTitle": {
+  "message": "Porównaj z oryginalnym dźwiękiem przy tej samej głośności"
+ },
+ "stBypass": {
+  "message": "Porównanie: oryginalny dźwięk przy tej samej głośności. Naciśnij ponownie A/B, aby wrócić."
+ },
+ "presetSave": {
+  "message": "Zapisz jako preset"
+ },
+ "presetName": {
+  "message": "Nazwa presetu"
+ },
+ "presetSaveDo": {
+  "message": "Zapisz"
+ },
+ "presetDelete": {
+  "message": "Usuń ten preset"
+ },
+ "pr_mine": {
+  "message": "Twoje presety"
+ },
+ "rulePreset": {
+  "message": "Preset na tej witrynie"
+ },
+ "rulePreset_none": {
+  "message": "Jak wszędzie"
+ },
+ "siteSound": {
+  "message": "Ta witryna ma własny dźwięk: zmiany dotyczą tylko {1}."
+ },
+ "levelOn": {
+  "message": "Stała głośność"
+ },
+ "levelTarget": {
+  "message": "Głośność docelowa"
+ },
+ "levelMax": {
+  "message": "Maksymalne wzmocnienie"
+ },
+ "calTitle": {
+  "message": "Kalibracja głośników"
+ },
+ "calHint": {
+  "message": "Usiądź w stałym miejscu, włącz każdy głośnik i ustaw tak, by wszystkie brzmiały równie głośno. Bliższe głośniki wymagają większego opóźnienia: około 3 ms na metr."
+ },
+ "calFor": {
+  "message": "Zapisano dla: {1}"
+ },
+ "calLevel": {
+  "message": "Poziom"
+ },
+ "calDelay": {
+  "message": "Opóźnienie"
+ },
+ "calCycle": {
+  "message": "Odtwórz wszystkie po kolei"
+ },
+ "calReset": {
+  "message": "Resetuj kalibrację"
+ },
+ "grp_speakers": {
+  "message": "Głośniki i soundbary"
+ },
+ "grp_headphones": {
+  "message": "Słuchawki"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Głośniki 2.1"
+ },
+ "p_s30": {
+  "message": "Głośniki 3.0"
+ },
+ "p_s31": {
+  "message": "Głośniki 3.1"
+ },
+ "p_quad": {
+  "message": "Głośniki 4.0"
+ },
+ "p_s41": {
+  "message": "Głośniki 4.1"
+ },
+ "p_s50": {
+  "message": "Głośniki 5.0"
+ },
+ "p_s51": {
+  "message": "Głośniki 5.1"
+ },
+ "p_s71": {
+  "message": "Głośniki 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Pole dźwiękowe"
+ },
+ "downInvert": {
+  "message": "Odwróć fazę tyłu"
+ },
+ "subVolume": {
+  "message": "Głośność"
+ }
+}

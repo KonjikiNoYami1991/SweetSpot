@@ -1,0 +1,121 @@
+Downmix z surround do stereo i upmix ze stereo do surround dla słuchawek, głośników i soundbarów.
+Włącz
+Wyłącz
+Źródło
+Wyjście
+Urządzenie wyjściowe
+Ustawienie
+Resetuj
+Importuj
+Eksportuj
+Głośniki stereo
+Słuchawki (wirtualne 7.1)
+Słuchawki z własnym 7.1
+Głośniki {1}
+Soundbar (5.1 / 7.1)
+5.1.4 z kanałami wysokości
+Własne
+Standardowe
+Wyraźne dialogi
+Film
+Muzyka
+Noc
+Główne
+Pole dźwiękowe
+Subwoofer
+Głośność
+Szerokość stereo
+Limiter (zapobiega przesterowaniu)
+Mikser
+Dostęp do dźwięku
+Automatyczny
+Bezpośredni
+Przechwytywanie karty
+Działaj na wszystkich stronach, także w osadzonych odtwarzaczach
+Używane, gdy źródło jest stereo.
+Używane, gdy źródło ma więcej kanałów niż wyjście.
+Tryb
+Wyłączony
+Kopia
+Surround
+Głośność środka
+Głośność tyłu
+Przód w tyle
+Tył w przodzie
+Odwróć fazę tyłu
+Głośność wysokości
+Opóźnienie tyłu
+Obraz centralny
+Przesunięcie przód / tył
+Głębia
+Zawinięcie kołowe
+Skupienie
+Separacja przodu
+Separacja tyłu
+Przód
+Środek (dialogi)
+Tył
+Subwoofer (LFE)
+Automatyczna normalizacja
+Używaj subwoofera
+Głośność z upmiksu
+Przekierowanie basów
+Częstotliwość podziału
+Pozostaw satelity bez zmian
+Wiersze to wyjścia, kolumny to kanały źródła.
+Nieużywane. Wybierz Matrix Mixer na karcie Główne, aby użyć tej siatki.
+Wyłączone na tej karcie.
+Dostęp bezpośredni: oryginalne kanały.
+Przechwytywanie karty: Chrome daje najwyżej stereo.
+Kliknij raz na stronie, aby uruchomić dźwięk.
+Nie dociera żaden dźwięk. Jeśli nic nie słyszysz, odśwież stronę i wybierz Przechwytywanie karty.
+Przeglądarka widzi {1} na tym urządzeniu, więc wyjście to {2}.
+W systemie Linux ustaw liczbę kanałów w PipeWire lub PulseAudio.
+Źródło i wyjście mają te same kanały: nie ma czego miksować.
+Tej strony nie można przetworzyć.
+Ta strona nie pozwala na dostęp bezpośredni. Wybierz Automatyczny lub Przechwytywanie karty.
+Ten plik nie zawiera prawidłowych ustawień.
+W systemie Windows wybierz konfigurację głośników w panelu Dźwięk.
+To urządzenie przyjmuje już {1}. Jeśli słuchawki tworzą własne 7.1, wybierz ten profil, aby nie podwajać efektu.
+Test kanałów
+Każdy przycisk odtwarza szum na jednym kanale źródła 5.1 z bieżącymi ustawieniami.
+Brak dźwięku do przetworzenia. Uruchom odtwarzanie i spróbuj ponownie. Jeśli nie zadziała, strona blokuje dostęp do dźwięku.
+Nie dociera żaden dźwięk: strona może blokować przetwarzanie. Wyłącz i odśwież stronę.
+Automatycznie
+Ta witryna
+Ta karta
+Inne witryny
+Według reguł
+Zawsze włączone
+Zawsze wyłączone
+Tylko po ręcznym włączeniu
+Zapisane witryny
+Dodaj
+Usuń
+Wybór dla tej karty ma pierwszeństwo i działa do jej zamknięcia, także na innych witrynach.
+Aby uruchamiać się samodzielnie, Sweet Spot potrzebuje dostępu do tych witryn.
+Zezwól na dostęp
+Gotowe: ruszy, gdy strona odtworzy dźwięk.
+Tutaj zawsze wyłączone, zgodnie z wyborem.
+Porównaj z oryginalnym dźwiękiem przy tej samej głośności
+Porównanie: oryginalny dźwięk przy tej samej głośności. Naciśnij ponownie A/B, aby wrócić.
+Zapisz jako preset
+Nazwa presetu
+Zapisz
+Usuń ten preset
+Twoje presety
+Preset na tej witrynie
+Jak wszędzie
+Ta witryna ma własny dźwięk: zmiany dotyczą tylko {1}.
+Stała głośność
+Głośność docelowa
+Maksymalne wzmocnienie
+Kalibracja głośników
+Usiądź w stałym miejscu, włącz każdy głośnik i ustaw tak, by wszystkie brzmiały równie głośno. Bliższe głośniki wymagają większego opóźnienia: około 3 ms na metr.
+Zapisano dla: {1}
+Poziom
+Opóźnienie
+Odtwórz wszystkie po kolei
+Resetuj kalibrację
+Głośniki i soundbary
+Słuchawki

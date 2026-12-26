@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix surround to stereo and upmix stereo to surround, for headphones, speakers and soundbars."
+ },
+ "turnOn": {
+  "message": "Turn on"
+ },
+ "turnOff": {
+  "message": "Turn off"
+ },
+ "srcLabel": {
+  "message": "Source"
+ },
+ "output": {
+  "message": "Output"
+ },
+ "device": {
+  "message": "Output device"
+ },
+ "preset": {
+  "message": "Preset"
+ },
+ "reset": {
+  "message": "Reset"
+ },
+ "import": {
+  "message": "Import"
+ },
+ "export": {
+  "message": "Export"
+ },
+ "p_stereo": {
+  "message": "Stereo speakers"
+ },
+ "p_headphones": {
+  "message": "Headphones (virtual 7.1)"
+ },
+ "p_headset71": {
+  "message": "Headset with its own 7.1"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 with height channels"
+ },
+ "pr_custom": {
+  "message": "Custom"
+ },
+ "pr_standard": {
+  "message": "Standard"
+ },
+ "pr_dialogue": {
+  "message": "Clear dialogue"
+ },
+ "pr_movie": {
+  "message": "Movie"
+ },
+ "pr_music": {
+  "message": "Music"
+ },
+ "pr_night": {
+  "message": "Night"
+ },
+ "tab_main": {
+  "message": "Main"
+ },
+ "tab_field": {
+  "message": "Sound field"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Volume"
+ },
+ "width": {
+  "message": "Stereo width"
+ },
+ "limiter": {
+  "message": "Limiter (prevents clipping)"
+ },
+ "engine": {
+  "message": "Mixer"
+ },
+ "source": {
+  "message": "Audio access"
+ },
+ "source_auto": {
+  "message": "Automatic"
+ },
+ "source_direct": {
+  "message": "Direct"
+ },
+ "source_capture": {
+  "message": "Tab capture"
+ },
+ "allSites": {
+  "message": "Work on all sites, embedded players included"
+ },
+ "noteStereo": {
+  "message": "Used when the source is stereo."
+ },
+ "noteMulti": {
+  "message": "Used when the source has more channels than the output."
+ },
+ "upMode": {
+  "message": "Mode"
+ },
+ "upMode_off": {
+  "message": "Off"
+ },
+ "upMode_copy": {
+  "message": "Copy"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Centre volume"
+ },
+ "upRear": {
+  "message": "Rear volume"
+ },
+ "frontInRear": {
+  "message": "Front in rear"
+ },
+ "rearInFront": {
+  "message": "Rear in front"
+ },
+ "upInvert": {
+  "message": "Invert rear phase"
+ },
+ "upHeight": {
+  "message": "Height volume"
+ },
+ "rearDelay": {
+  "message": "Rear delay"
+ },
+ "fsCenter": {
+  "message": "Centre image"
+ },
+ "fsShift": {
+  "message": "Front / back shift"
+ },
+ "fsDepth": {
+  "message": "Depth"
+ },
+ "fsWrap": {
+  "message": "Circular wrap"
+ },
+ "fsFocus": {
+  "message": "Focus"
+ },
+ "fsFrontSep": {
+  "message": "Front separation"
+ },
+ "fsRearSep": {
+  "message": "Rear separation"
+ },
+ "downFront": {
+  "message": "Front"
+ },
+ "downCenter": {
+  "message": "Centre (dialogue)"
+ },
+ "downRear": {
+  "message": "Rear"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Automatic normalisation"
+ },
+ "useSub": {
+  "message": "Use subwoofer"
+ },
+ "subUpVolume": {
+  "message": "Upmixed volume"
+ },
+ "bassRedir": {
+  "message": "Bass redirection"
+ },
+ "bassFreq": {
+  "message": "Crossover frequency"
+ },
+ "satIntact": {
+  "message": "Leave satellites intact"
+ },
+ "matrixHint": {
+  "message": "Rows are outputs, columns are source channels."
+ },
+ "matrixOff": {
+  "message": "Not in use. Choose Matrix Mixer in the Main tab to use this grid."
+ },
+ "stIdle": {
+  "message": "Off on this tab."
+ },
+ "stDirect": {
+  "message": "Direct access: original channels."
+ },
+ "stCapture": {
+  "message": "Tab capture: Chrome gives stereo at most."
+ },
+ "stWaiting": {
+  "message": "Click once on the page to start the audio."
+ },
+ "stSilent": {
+  "message": "No sound is arriving. If you hear nothing, reload the page and choose Tab capture."
+ },
+ "stShort": {
+  "message": "The browser sees {1} on this device, so the output is {2}."
+ },
+ "stLinux": {
+  "message": "On Linux, set the channel count in PipeWire or PulseAudio."
+ },
+ "stPass": {
+  "message": "Source and output have the same channels: nothing to mix."
+ },
+ "stUnsupported": {
+  "message": "This page can't be processed."
+ },
+ "stNoDirect": {
+  "message": "This page doesn't allow direct access. Choose Automatic or Tab capture."
+ },
+ "stBadFile": {
+  "message": "This file is not a valid settings file."
+ },
+ "stWindows": {
+  "message": "On Windows, choose the speaker setup in the Sound control panel."
+ },
+ "stDouble": {
+  "message": "This device already takes {1}. If your headset makes its own 7.1, choose that profile to avoid doubling the effect."
+ },
+ "testTitle": {
+  "message": "Channel test"
+ },
+ "testHint": {
+  "message": "Each button plays noise on one channel of a 5.1 source, through your current settings."
+ },
+ "stNoMedia": {
+  "message": "No usable audio here. Start playback and try again. If it still fails, the site blocks access to its audio."
+ },
+ "stSilentFx": {
+  "message": "No sound is arriving: the site may block audio processing. Turn off and reload the page."
+ },
+ "tab_rules": {
+  "message": "Automatic"
+ },
+ "ruleSite": {
+  "message": "This site"
+ },
+ "ruleTab": {
+  "message": "This tab"
+ },
+ "ruleOther": {
+  "message": "Other sites"
+ },
+ "rule_auto": {
+  "message": "Follow the rules"
+ },
+ "rule_on": {
+  "message": "Always on"
+ },
+ "rule_off": {
+  "message": "Always off"
+ },
+ "rule_manual": {
+  "message": "Only when I turn it on"
+ },
+ "ruleList": {
+  "message": "Saved sites"
+ },
+ "ruleAdd": {
+  "message": "Add"
+ },
+ "ruleRemove": {
+  "message": "Remove"
+ },
+ "ruleTabHint": {
+  "message": "The choice for this tab comes first and lasts until you close it, even on other sites."
+ },
+ "ruleAccess": {
+  "message": "To start by itself, Sweet Spot needs access to these sites."
+ },
+ "ruleAllow": {
+  "message": "Allow access"
+ },
+ "stReady": {
+  "message": "Ready: it starts when this page plays sound."
+ },
+ "stRuleOff": {
+  "message": "Always off here, by your choice."
+ },
+ "abTitle": {
+  "message": "Compare with the original sound at the same loudness"
+ },
+ "stBypass": {
+  "message": "Comparing: original sound at the same loudness. Press A/B again to go back."
+ },
+ "presetSave": {
+  "message": "Save as preset"
+ },
+ "presetName": {
+  "message": "Preset name"
+ },
+ "presetSaveDo": {
+  "message": "Save"
+ },
+ "presetDelete": {
+  "message": "Delete this preset"
+ },
+ "pr_mine": {
+  "message": "Your presets"
+ },
+ "rulePreset": {
+  "message": "Preset on this site"
+ },
+ "rulePreset_none": {
+  "message": "Same as elsewhere"
+ },
+ "siteSound": {
+  "message": "This site has its own sound: changes stay on {1}."
+ },
+ "levelOn": {
+  "message": "Constant volume"
+ },
+ "levelTarget": {
+  "message": "Target loudness"
+ },
+ "levelMax": {
+  "message": "Maximum boost"
+ },
+ "calTitle": {
+  "message": "Speaker calibration"
+ },
+ "calHint": {
+  "message": "Sit in your usual place, play each speaker and adjust until all sound equally loud. Closer speakers need more delay: about 3 ms per metre."
+ },
+ "calFor": {
+  "message": "Saved for: {1}"
+ },
+ "calLevel": {
+  "message": "Level"
+ },
+ "calDelay": {
+  "message": "Delay"
+ },
+ "calCycle": {
+  "message": "Play all in turn"
+ },
+ "calReset": {
+  "message": "Reset calibration"
+ },
+ "grp_speakers": {
+  "message": "Speakers and soundbars"
+ },
+ "grp_headphones": {
+  "message": "Headphones"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "2.1 speakers"
+ },
+ "p_s30": {
+  "message": "3.0 speakers"
+ },
+ "p_s31": {
+  "message": "3.1 speakers"
+ },
+ "p_quad": {
+  "message": "4.0 speakers"
+ },
+ "p_s41": {
+  "message": "4.1 speakers"
+ },
+ "p_s50": {
+  "message": "5.0 speakers"
+ },
+ "p_s51": {
+  "message": "5.1 speakers"
+ },
+ "p_s71": {
+  "message": "7.1 speakers"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Sound field"
+ },
+ "downInvert": {
+  "message": "Invert rear phase"
+ },
+ "subVolume": {
+  "message": "Volume"
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix surround ke stereo dan upmix stereo ke surround untuk headphone, speaker, dan soundbar."
+ },
+ "turnOn": {
+  "message": "Aktifkan"
+ },
+ "turnOff": {
+  "message": "Matikan"
+ },
+ "srcLabel": {
+  "message": "Sumber"
+ },
+ "output": {
+  "message": "Keluaran"
+ },
+ "device": {
+  "message": "Perangkat keluaran"
+ },
+ "preset": {
+  "message": "Prasetel"
+ },
+ "reset": {
+  "message": "Atur ulang"
+ },
+ "import": {
+  "message": "Impor"
+ },
+ "export": {
+  "message": "Ekspor"
+ },
+ "p_stereo": {
+  "message": "Speaker stereo"
+ },
+ "p_headphones": {
+  "message": "Headphone (7.1 virtual)"
+ },
+ "p_headset71": {
+  "message": "Headset dengan 7.1 sendiri"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 dengan kanal ketinggian"
+ },
+ "pr_custom": {
+  "message": "Kustom"
+ },
+ "pr_standard": {
+  "message": "Standar"
+ },
+ "pr_dialogue": {
+  "message": "Dialog jelas"
+ },
+ "pr_movie": {
+  "message": "Film"
+ },
+ "pr_music": {
+  "message": "Musik"
+ },
+ "pr_night": {
+  "message": "Malam"
+ },
+ "tab_main": {
+  "message": "Utama"
+ },
+ "tab_field": {
+  "message": "Medan suara"
+ },
+ "tab_sub": {
+  "message": "Subwoofer"
+ },
+ "volume": {
+  "message": "Volume"
+ },
+ "width": {
+  "message": "Lebar stereo"
+ },
+ "limiter": {
+  "message": "Limiter (mencegah pecah)"
+ },
+ "engine": {
+  "message": "Mixer"
+ },
+ "source": {
+  "message": "Akses audio"
+ },
+ "source_auto": {
+  "message": "Otomatis"
+ },
+ "source_direct": {
+  "message": "Langsung"
+ },
+ "source_capture": {
+  "message": "Tangkapan tab"
+ },
+ "allSites": {
+  "message": "Aktif di semua situs, termasuk pemutar tersemat"
+ },
+ "noteStereo": {
+  "message": "Dipakai saat sumbernya stereo."
+ },
+ "noteMulti": {
+  "message": "Dipakai saat kanal sumber lebih banyak daripada keluaran."
+ },
+ "upMode": {
+  "message": "Mode"
+ },
+ "upMode_off": {
+  "message": "Mati"
+ },
+ "upMode_copy": {
+  "message": "Salin"
+ },
+ "upMode_surround": {
+  "message": "Surround"
+ },
+ "upCenter": {
+  "message": "Volume tengah"
+ },
+ "upRear": {
+  "message": "Volume belakang"
+ },
+ "frontInRear": {
+  "message": "Depan di belakang"
+ },
+ "rearInFront": {
+  "message": "Belakang di depan"
+ },
+ "upInvert": {
+  "message": "Balik fase belakang"
+ },
+ "upHeight": {
+  "message": "Volume ketinggian"
+ },
+ "rearDelay": {
+  "message": "Tunda belakang"
+ },
+ "fsCenter": {
+  "message": "Citra tengah"
+ },
+ "fsShift": {
+  "message": "Geser depan / belakang"
+ },
+ "fsDepth": {
+  "message": "Kedalaman"
+ },
+ "fsWrap": {
+  "message": "Lingkupan melingkar"
+ },
+ "fsFocus": {
+  "message": "Fokus"
+ },
+ "fsFrontSep": {
+  "message": "Pemisahan depan"
+ },
+ "fsRearSep": {
+  "message": "Pemisahan belakang"
+ },
+ "downFront": {
+  "message": "Depan"
+ },
+ "downCenter": {
+  "message": "Tengah (dialog)"
+ },
+ "downRear": {
+  "message": "Belakang"
+ },
+ "downLfe": {
+  "message": "Subwoofer (LFE)"
+ },
+ "normalize": {
+  "message": "Normalisasi otomatis"
+ },
+ "useSub": {
+  "message": "Gunakan subwoofer"
+ },
+ "subUpVolume": {
+  "message": "Volume hasil upmix"
+ },
+ "bassRedir": {
+  "message": "Pengalihan bas"
+ },
+ "bassFreq": {
+  "message": "Frekuensi crossover"
+ },
+ "satIntact": {
+  "message": "Biarkan satelit apa adanya"
+ },
+ "matrixHint": {
+  "message": "Baris adalah keluaran, kolom adalah kanal sumber."
+ },
+ "matrixOff": {
+  "message": "Tidak dipakai. Pilih Matrix Mixer di tab Utama untuk memakai tabel ini."
+ },
+ "stIdle": {
+  "message": "Mati di tab ini."
+ },
+ "stDirect": {
+  "message": "Akses langsung: kanal asli."
+ },
+ "stCapture": {
+  "message": "Tangkapan tab: Chrome memberi paling banyak stereo."
+ },
+ "stWaiting": {
+  "message": "Klik halaman sekali untuk memulai audio."
+ },
+ "stSilent": {
+  "message": "Tidak ada suara yang masuk. Jika tidak terdengar apa pun, muat ulang halaman dan pilih Tangkapan tab."
+ },
+ "stShort": {
+  "message": "Browser melihat {1} pada perangkat ini, jadi keluarannya {2}."
+ },
+ "stLinux": {
+  "message": "Di Linux, atur jumlah kanal di PipeWire atau PulseAudio."
+ },
+ "stPass": {
+  "message": "Sumber dan keluaran punya kanal yang sama: tidak ada yang perlu dicampur."
+ },
+ "stUnsupported": {
+  "message": "Halaman ini tidak dapat diproses."
+ },
+ "stNoDirect": {
+  "message": "Halaman ini tidak mengizinkan akses langsung. Pilih Otomatis atau Tangkapan tab."
+ },
+ "stBadFile": {
+  "message": "Berkas ini tidak berisi pengaturan yang valid."
+ },
+ "stWindows": {
+  "message": "Di Windows, pilih konfigurasi speaker di panel kontrol Suara."
+ },
+ "stDouble": {
+  "message": "Perangkat ini sudah menerima {1}. Jika headset membuat 7.1 sendiri, pilih profil itu agar efeknya tidak berganda."
+ },
+ "testTitle": {
+  "message": "Uji kanal"
+ },
+ "testHint": {
+  "message": "Setiap tombol memutar derau pada satu kanal sumber 5.1 dengan pengaturan Anda saat ini."
+ },
+ "stNoMedia": {
+  "message": "Tidak ada audio yang bisa dipakai di sini. Mulai pemutaran lalu coba lagi. Jika tetap gagal, situs memblokir akses ke audionya."
+ },
+ "stSilentFx": {
+  "message": "Tidak ada suara yang masuk: situs mungkin memblokir pemrosesan. Matikan lalu muat ulang halaman."
+ },
+ "tab_rules": {
+  "message": "Otomatis"
+ },
+ "ruleSite": {
+  "message": "Situs ini"
+ },
+ "ruleTab": {
+  "message": "Tab ini"
+ },
+ "ruleOther": {
+  "message": "Situs lain"
+ },
+ "rule_auto": {
+  "message": "Ikuti aturan"
+ },
+ "rule_on": {
+  "message": "Selalu aktif"
+ },
+ "rule_off": {
+  "message": "Selalu nonaktif"
+ },
+ "rule_manual": {
+  "message": "Hanya saat saya aktifkan"
+ },
+ "ruleList": {
+  "message": "Situs tersimpan"
+ },
+ "ruleAdd": {
+  "message": "Tambah"
+ },
+ "ruleRemove": {
+  "message": "Hapus"
+ },
+ "ruleTabHint": {
+  "message": "Pilihan untuk tab ini diutamakan dan berlaku sampai tab ditutup, bahkan di situs lain."
+ },
+ "ruleAccess": {
+  "message": "Agar aktif sendiri, Sweet Spot memerlukan akses ke situs-situs ini."
+ },
+ "ruleAllow": {
+  "message": "Izinkan akses"
+ },
+ "stReady": {
+  "message": "Siap: mulai saat halaman memutar suara."
+ },
+ "stRuleOff": {
+  "message": "Selalu nonaktif di sini, sesuai pilihan Anda."
+ },
+ "abTitle": {
+  "message": "Bandingkan dengan suara asli pada kenyaringan yang sama"
+ },
+ "stBypass": {
+  "message": "Perbandingan: suara asli pada kenyaringan yang sama. Tekan A/B lagi untuk kembali."
+ },
+ "presetSave": {
+  "message": "Simpan sebagai preset"
+ },
+ "presetName": {
+  "message": "Nama preset"
+ },
+ "presetSaveDo": {
+  "message": "Simpan"
+ },
+ "presetDelete": {
+  "message": "Hapus preset ini"
+ },
+ "pr_mine": {
+  "message": "Preset Anda"
+ },
+ "rulePreset": {
+  "message": "Preset di situs ini"
+ },
+ "rulePreset_none": {
+  "message": "Sama seperti lainnya"
+ },
+ "siteSound": {
+  "message": "Situs ini punya suara sendiri: perubahan hanya berlaku di {1}."
+ },
+ "levelOn": {
+  "message": "Volume konstan"
+ },
+ "levelTarget": {
+  "message": "Kenyaringan target"
+ },
+ "levelMax": {
+  "message": "Penguatan maksimum"
+ },
+ "calTitle": {
+  "message": "Kalibrasi speaker"
+ },
+ "calHint": {
+  "message": "Duduk di tempat biasa, putar tiap speaker dan atur sampai semuanya terdengar sama keras. Speaker yang lebih dekat perlu penundaan lebih besar: sekitar 3 ms per meter."
+ },
+ "calFor": {
+  "message": "Disimpan untuk: {1}"
+ },
+ "calLevel": {
+  "message": "Level"
+ },
+ "calDelay": {
+  "message": "Penundaan"
+ },
+ "calCycle": {
+  "message": "Putar semua bergiliran"
+ },
+ "calReset": {
+  "message": "Atur ulang kalibrasi"
+ },
+ "grp_speakers": {
+  "message": "Speaker dan soundbar"
+ },
+ "grp_headphones": {
+  "message": "Headphone"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Speaker 2.1"
+ },
+ "p_s30": {
+  "message": "Speaker 3.0"
+ },
+ "p_s31": {
+  "message": "Speaker 3.1"
+ },
+ "p_quad": {
+  "message": "Speaker 4.0"
+ },
+ "p_s41": {
+  "message": "Speaker 4.1"
+ },
+ "p_s50": {
+  "message": "Speaker 5.0"
+ },
+ "p_s51": {
+  "message": "Speaker 5.1"
+ },
+ "p_s71": {
+  "message": "Speaker 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Medan suara"
+ },
+ "downInvert": {
+  "message": "Balik fase belakang"
+ },
+ "subVolume": {
+  "message": "Volume"
+ }
+}

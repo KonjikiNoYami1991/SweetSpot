@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "تبدیل صدای فراگیر به استریو و استریو به صدای فراگیر، برای هدفون، بلندگو و ساندبار."
+ },
+ "turnOn": {
+  "message": "روشن کردن"
+ },
+ "turnOff": {
+  "message": "خاموش کردن"
+ },
+ "srcLabel": {
+  "message": "منبع"
+ },
+ "output": {
+  "message": "خروجی"
+ },
+ "device": {
+  "message": "دستگاه خروجی"
+ },
+ "preset": {
+  "message": "پیش‌تنظیم"
+ },
+ "reset": {
+  "message": "بازنشانی"
+ },
+ "import": {
+  "message": "درون‌ریزی"
+ },
+ "export": {
+  "message": "برون‌بری"
+ },
+ "p_stereo": {
+  "message": "بلندگوی استریو"
+ },
+ "p_headphones": {
+  "message": "هدفون (7.1 مجازی)"
+ },
+ "p_headset71": {
+  "message": "هدست با 7.1 داخلی"
+ },
+ "p_soundbar": {
+  "message": "ساندبار (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 با کانال‌های ارتفاع"
+ },
+ "pr_custom": {
+  "message": "سفارشی"
+ },
+ "pr_standard": {
+  "message": "استاندارد"
+ },
+ "pr_dialogue": {
+  "message": "گفتار واضح"
+ },
+ "pr_movie": {
+  "message": "فیلم"
+ },
+ "pr_music": {
+  "message": "موسیقی"
+ },
+ "pr_night": {
+  "message": "شب"
+ },
+ "tab_main": {
+  "message": "اصلی"
+ },
+ "tab_field": {
+  "message": "میدان صوتی"
+ },
+ "tab_sub": {
+  "message": "ساب‌ووفر"
+ },
+ "volume": {
+  "message": "بلندی صدا"
+ },
+ "width": {
+  "message": "پهنای استریو"
+ },
+ "limiter": {
+  "message": "محدودکننده (جلوگیری از اعوجاج)"
+ },
+ "engine": {
+  "message": "میکسر"
+ },
+ "source": {
+  "message": "دسترسی به صدا"
+ },
+ "source_auto": {
+  "message": "خودکار"
+ },
+ "source_direct": {
+  "message": "مستقیم"
+ },
+ "source_capture": {
+  "message": "ضبط برگه"
+ },
+ "allSites": {
+  "message": "کار در همه سایت‌ها، از جمله پخش‌کننده‌های جاسازی‌شده"
+ },
+ "noteStereo": {
+  "message": "وقتی منبع استریو باشد به کار می‌رود."
+ },
+ "noteMulti": {
+  "message": "وقتی کانال‌های منبع بیشتر از خروجی باشد به کار می‌رود."
+ },
+ "upMode": {
+  "message": "حالت"
+ },
+ "upMode_off": {
+  "message": "خاموش"
+ },
+ "upMode_copy": {
+  "message": "کپی"
+ },
+ "upMode_surround": {
+  "message": "فراگیر"
+ },
+ "upCenter": {
+  "message": "بلندی مرکز"
+ },
+ "upRear": {
+  "message": "بلندی عقب"
+ },
+ "frontInRear": {
+  "message": "جلو در عقب"
+ },
+ "rearInFront": {
+  "message": "عقب در جلو"
+ },
+ "upInvert": {
+  "message": "وارونه کردن فاز عقب"
+ },
+ "upHeight": {
+  "message": "بلندی ارتفاع"
+ },
+ "rearDelay": {
+  "message": "تأخیر عقب"
+ },
+ "fsCenter": {
+  "message": "تصویر مرکزی"
+ },
+ "fsShift": {
+  "message": "جابه‌جایی جلو / عقب"
+ },
+ "fsDepth": {
+  "message": "عمق"
+ },
+ "fsWrap": {
+  "message": "پوشش دایره‌ای"
+ },
+ "fsFocus": {
+  "message": "تمرکز"
+ },
+ "fsFrontSep": {
+  "message": "جداسازی جلو"
+ },
+ "fsRearSep": {
+  "message": "جداسازی عقب"
+ },
+ "downFront": {
+  "message": "جلو"
+ },
+ "downCenter": {
+  "message": "مرکز (گفتار)"
+ },
+ "downRear": {
+  "message": "عقب"
+ },
+ "downLfe": {
+  "message": "ساب‌ووفر (LFE)"
+ },
+ "normalize": {
+  "message": "نرمال‌سازی خودکار"
+ },
+ "useSub": {
+  "message": "استفاده از ساب‌ووفر"
+ },
+ "subUpVolume": {
+  "message": "بلندی صدای آپ‌میکس"
+ },
+ "bassRedir": {
+  "message": "هدایت بیس"
+ },
+ "bassFreq": {
+  "message": "فرکانس تقاطع"
+ },
+ "satIntact": {
+  "message": "دست نزدن به بلندگوهای ماهواره‌ای"
+ },
+ "matrixHint": {
+  "message": "ردیف‌ها خروجی و ستون‌ها کانال‌های منبع هستند."
+ },
+ "matrixOff": {
+  "message": "استفاده نمی‌شود. برای استفاده از این جدول، در زبانه اصلی Matrix Mixer را انتخاب کنید."
+ },
+ "stIdle": {
+  "message": "در این برگه خاموش است."
+ },
+ "stDirect": {
+  "message": "دسترسی مستقیم: کانال‌های اصلی."
+ },
+ "stCapture": {
+  "message": "ضبط برگه: Chrome حداکثر استریو می‌دهد."
+ },
+ "stWaiting": {
+  "message": "برای شروع صدا یک بار روی صفحه کلیک کنید."
+ },
+ "stSilent": {
+  "message": "صدایی نمی‌رسد. اگر چیزی نمی‌شنوید، صفحه را دوباره بارگیری و ضبط برگه را انتخاب کنید."
+ },
+ "stShort": {
+  "message": "مرورگر در این دستگاه {1} می‌بیند، پس خروجی {2} است."
+ },
+ "stLinux": {
+  "message": "در لینوکس تعداد کانال‌ها را در PipeWire یا PulseAudio تنظیم کنید."
+ },
+ "stPass": {
+  "message": "منبع و خروجی کانال‌های یکسان دارند: چیزی برای میکس نیست."
+ },
+ "stUnsupported": {
+  "message": "این صفحه را نمی‌توان پردازش کرد."
+ },
+ "stNoDirect": {
+  "message": "این صفحه اجازه دسترسی مستقیم نمی‌دهد. خودکار یا ضبط برگه را انتخاب کنید."
+ },
+ "stBadFile": {
+  "message": "این پرونده تنظیمات معتبری ندارد."
+ },
+ "stWindows": {
+  "message": "در ویندوز، پیکربندی بلندگو را در صفحه کنترل صدا انتخاب کنید."
+ },
+ "stDouble": {
+  "message": "این دستگاه از پیش {1} می‌پذیرد. اگر هدست خودش 7.1 می‌سازد، آن نمایه را انتخاب کنید تا اثر دوبرابر نشود."
+ },
+ "testTitle": {
+  "message": "آزمایش کانال‌ها"
+ },
+ "testHint": {
+  "message": "هر دکمه با تنظیمات کنونی شما روی یک کانال از منبع 5.1 نویز پخش می‌کند."
+ },
+ "stNoMedia": {
+  "message": "اینجا صدای قابل استفاده‌ای نیست. پخش را آغاز و دوباره تلاش کنید. اگر باز هم نشد، سایت دسترسی به صدا را بسته است."
+ },
+ "stSilentFx": {
+  "message": "صدایی نمی‌رسد: شاید سایت پردازش صدا را بسته باشد. خاموش کنید و صفحه را دوباره بارگیری کنید."
+ },
+ "tab_rules": {
+  "message": "خودکار"
+ },
+ "ruleSite": {
+  "message": "این سایت"
+ },
+ "ruleTab": {
+  "message": "این زبانه"
+ },
+ "ruleOther": {
+  "message": "سایت‌های دیگر"
+ },
+ "rule_auto": {
+  "message": "پیروی از قواعد"
+ },
+ "rule_on": {
+  "message": "همیشه روشن"
+ },
+ "rule_off": {
+  "message": "همیشه خاموش"
+ },
+ "rule_manual": {
+  "message": "فقط وقتی خودم روشن کنم"
+ },
+ "ruleList": {
+  "message": "سایت‌های ذخیره‌شده"
+ },
+ "ruleAdd": {
+  "message": "افزودن"
+ },
+ "ruleRemove": {
+  "message": "حذف"
+ },
+ "ruleTabHint": {
+  "message": "انتخاب این زبانه اولویت دارد و تا بستن آن، حتی در سایت‌های دیگر، برقرار است."
+ },
+ "ruleAccess": {
+  "message": "برای شروع خودکار، Sweet Spot به دسترسی به این سایت‌ها نیاز دارد."
+ },
+ "ruleAllow": {
+  "message": "اجازهٔ دسترسی"
+ },
+ "stReady": {
+  "message": "آماده: وقتی صفحه صدا پخش کند شروع می‌شود."
+ },
+ "stRuleOff": {
+  "message": "به انتخاب شما اینجا همیشه خاموش است."
+ },
+ "abTitle": {
+  "message": "مقایسه با صدای اصلی در همان بلندی"
+ },
+ "stBypass": {
+  "message": "مقایسه: صدای اصلی در همان بلندی. برای بازگشت دوباره A/B را بزنید."
+ },
+ "presetSave": {
+  "message": "ذخیره به‌عنوان پیش‌تنظیم"
+ },
+ "presetName": {
+  "message": "نام پیش‌تنظیم"
+ },
+ "presetSaveDo": {
+  "message": "ذخیره"
+ },
+ "presetDelete": {
+  "message": "حذف این پیش‌تنظیم"
+ },
+ "pr_mine": {
+  "message": "پیش‌تنظیم‌های شما"
+ },
+ "rulePreset": {
+  "message": "پیش‌تنظیم در این سایت"
+ },
+ "rulePreset_none": {
+  "message": "مانند جاهای دیگر"
+ },
+ "siteSound": {
+  "message": "این سایت صدای خودش را دارد: تغییرات فقط در {1} می‌ماند."
+ },
+ "levelOn": {
+  "message": "بلندی ثابت"
+ },
+ "levelTarget": {
+  "message": "بلندی هدف"
+ },
+ "levelMax": {
+  "message": "بیشترین تقویت"
+ },
+ "calTitle": {
+  "message": "تنظیم بلندگوها"
+ },
+ "calHint": {
+  "message": "در جای همیشگی بنشینید، هر بلندگو را پخش کنید و تنظیم کنید تا همه به یک اندازه بلند باشند. بلندگوهای نزدیک‌تر تأخیر بیشتری می‌خواهند: حدود ۳ میلی‌ثانیه برای هر متر."
+ },
+ "calFor": {
+  "message": "ذخیره‌شده برای: {1}"
+ },
+ "calLevel": {
+  "message": "سطح"
+ },
+ "calDelay": {
+  "message": "تأخیر"
+ },
+ "calCycle": {
+  "message": "پخش همه به‌نوبت"
+ },
+ "calReset": {
+  "message": "بازنشانی تنظیم بلندگوها"
+ },
+ "grp_speakers": {
+  "message": "بلندگوها و ساندبارها"
+ },
+ "grp_headphones": {
+  "message": "هدفون‌ها"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "بلندگوهای 2.1"
+ },
+ "p_s30": {
+  "message": "بلندگوهای 3.0"
+ },
+ "p_s31": {
+  "message": "بلندگوهای 3.1"
+ },
+ "p_quad": {
+  "message": "بلندگوهای 4.0"
+ },
+ "p_s41": {
+  "message": "بلندگوهای 4.1"
+ },
+ "p_s50": {
+  "message": "بلندگوهای 5.0"
+ },
+ "p_s51": {
+  "message": "بلندگوهای 5.1"
+ },
+ "p_s71": {
+  "message": "بلندگوهای 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "میدان صوتی"
+ },
+ "downInvert": {
+  "message": "وارونه کردن فاز عقب"
+ },
+ "subVolume": {
+  "message": "بلندی صدا"
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "Downmix âm thanh vòm xuống stereo và upmix stereo lên âm thanh vòm cho tai nghe, loa và soundbar."
+ },
+ "turnOn": {
+  "message": "Bật"
+ },
+ "turnOff": {
+  "message": "Tắt"
+ },
+ "srcLabel": {
+  "message": "Nguồn"
+ },
+ "output": {
+  "message": "Đầu ra"
+ },
+ "device": {
+  "message": "Thiết bị đầu ra"
+ },
+ "preset": {
+  "message": "Thiết lập sẵn"
+ },
+ "reset": {
+  "message": "Đặt lại"
+ },
+ "import": {
+  "message": "Nhập"
+ },
+ "export": {
+  "message": "Xuất"
+ },
+ "p_stereo": {
+  "message": "Loa stereo"
+ },
+ "p_headphones": {
+  "message": "Tai nghe (7.1 ảo)"
+ },
+ "p_headset71": {
+  "message": "Tai nghe có sẵn 7.1"
+ },
+ "p_soundbar": {
+  "message": "Soundbar (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 có kênh trên cao"
+ },
+ "pr_custom": {
+  "message": "Tùy chỉnh"
+ },
+ "pr_standard": {
+  "message": "Tiêu chuẩn"
+ },
+ "pr_dialogue": {
+  "message": "Lời thoại rõ"
+ },
+ "pr_movie": {
+  "message": "Phim"
+ },
+ "pr_music": {
+  "message": "Nhạc"
+ },
+ "pr_night": {
+  "message": "Ban đêm"
+ },
+ "tab_main": {
+  "message": "Chính"
+ },
+ "tab_field": {
+  "message": "Trường âm"
+ },
+ "tab_sub": {
+  "message": "Loa siêu trầm"
+ },
+ "volume": {
+  "message": "Âm lượng"
+ },
+ "width": {
+  "message": "Độ rộng stereo"
+ },
+ "limiter": {
+  "message": "Bộ giới hạn (chống vỡ tiếng)"
+ },
+ "engine": {
+  "message": "Bộ trộn"
+ },
+ "source": {
+  "message": "Truy cập âm thanh"
+ },
+ "source_auto": {
+  "message": "Tự động"
+ },
+ "source_direct": {
+  "message": "Trực tiếp"
+ },
+ "source_capture": {
+  "message": "Thu âm thanh thẻ"
+ },
+ "allSites": {
+  "message": "Hoạt động trên mọi trang, kể cả trình phát nhúng"
+ },
+ "noteStereo": {
+  "message": "Dùng khi nguồn là stereo."
+ },
+ "noteMulti": {
+  "message": "Dùng khi nguồn có nhiều kênh hơn đầu ra."
+ },
+ "upMode": {
+  "message": "Chế độ"
+ },
+ "upMode_off": {
+  "message": "Tắt"
+ },
+ "upMode_copy": {
+  "message": "Sao chép"
+ },
+ "upMode_surround": {
+  "message": "Âm thanh vòm"
+ },
+ "upCenter": {
+  "message": "Âm lượng giữa"
+ },
+ "upRear": {
+  "message": "Âm lượng sau"
+ },
+ "frontInRear": {
+  "message": "Kênh trước trong kênh sau"
+ },
+ "rearInFront": {
+  "message": "Kênh sau trong kênh trước"
+ },
+ "upInvert": {
+  "message": "Đảo pha kênh sau"
+ },
+ "upHeight": {
+  "message": "Âm lượng kênh cao"
+ },
+ "rearDelay": {
+  "message": "Độ trễ kênh sau"
+ },
+ "fsCenter": {
+  "message": "Hình ảnh trung tâm"
+ },
+ "fsShift": {
+  "message": "Dịch trước / sau"
+ },
+ "fsDepth": {
+  "message": "Độ sâu"
+ },
+ "fsWrap": {
+  "message": "Bao quanh vòng tròn"
+ },
+ "fsFocus": {
+  "message": "Tiêu điểm"
+ },
+ "fsFrontSep": {
+  "message": "Độ tách trước"
+ },
+ "fsRearSep": {
+  "message": "Độ tách sau"
+ },
+ "downFront": {
+  "message": "Trước"
+ },
+ "downCenter": {
+  "message": "Giữa (lời thoại)"
+ },
+ "downRear": {
+  "message": "Sau"
+ },
+ "downLfe": {
+  "message": "Loa siêu trầm (LFE)"
+ },
+ "normalize": {
+  "message": "Tự động chuẩn hóa"
+ },
+ "useSub": {
+  "message": "Dùng loa siêu trầm"
+ },
+ "subUpVolume": {
+  "message": "Âm lượng upmix"
+ },
+ "bassRedir": {
+  "message": "Chuyển hướng âm trầm"
+ },
+ "bassFreq": {
+  "message": "Tần số cắt"
+ },
+ "satIntact": {
+  "message": "Giữ nguyên loa vệ tinh"
+ },
+ "matrixHint": {
+  "message": "Hàng là đầu ra, cột là kênh nguồn."
+ },
+ "matrixOff": {
+  "message": "Chưa dùng. Chọn Matrix Mixer trong thẻ Chính để dùng bảng này."
+ },
+ "stIdle": {
+  "message": "Đang tắt trên thẻ này."
+ },
+ "stDirect": {
+  "message": "Truy cập trực tiếp: các kênh gốc."
+ },
+ "stCapture": {
+  "message": "Thu âm thanh thẻ: Chrome chỉ cho tối đa stereo."
+ },
+ "stWaiting": {
+  "message": "Nhấp một lần vào trang để bắt đầu âm thanh."
+ },
+ "stSilent": {
+  "message": "Không có âm thanh đến. Nếu bạn không nghe thấy gì, hãy tải lại trang và chọn Thu âm thanh thẻ."
+ },
+ "stShort": {
+  "message": "Trình duyệt thấy {1} trên thiết bị này nên đầu ra là {2}."
+ },
+ "stLinux": {
+  "message": "Trên Linux, hãy đặt số kênh trong PipeWire hoặc PulseAudio."
+ },
+ "stPass": {
+  "message": "Nguồn và đầu ra có cùng số kênh: không có gì để trộn."
+ },
+ "stUnsupported": {
+  "message": "Không thể xử lý trang này."
+ },
+ "stNoDirect": {
+  "message": "Trang này không cho phép truy cập trực tiếp. Hãy chọn Tự động hoặc Thu âm thanh thẻ."
+ },
+ "stBadFile": {
+  "message": "Tệp này không chứa thiết lập hợp lệ."
+ },
+ "stWindows": {
+  "message": "Trên Windows, hãy chọn cấu hình loa trong bảng điều khiển Âm thanh."
+ },
+ "stDouble": {
+  "message": "Thiết bị này đã nhận {1}. Nếu tai nghe tự tạo 7.1, hãy chọn cấu hình đó để hiệu ứng không bị nhân đôi."
+ },
+ "testTitle": {
+  "message": "Kiểm tra kênh"
+ },
+ "testHint": {
+  "message": "Mỗi nút phát tiếng ồn trên một kênh của nguồn 5.1 với thiết lập hiện tại của bạn."
+ },
+ "stNoMedia": {
+  "message": "Không có âm thanh dùng được ở đây. Hãy phát nội dung rồi thử lại. Nếu vẫn lỗi, trang web chặn truy cập âm thanh."
+ },
+ "stSilentFx": {
+  "message": "Không có âm thanh đến: trang web có thể chặn xử lý. Hãy tắt rồi tải lại trang."
+ },
+ "tab_rules": {
+  "message": "Tự động"
+ },
+ "ruleSite": {
+  "message": "Trang này"
+ },
+ "ruleTab": {
+  "message": "Thẻ này"
+ },
+ "ruleOther": {
+  "message": "Các trang khác"
+ },
+ "rule_auto": {
+  "message": "Theo quy tắc"
+ },
+ "rule_on": {
+  "message": "Luôn bật"
+ },
+ "rule_off": {
+  "message": "Luôn tắt"
+ },
+ "rule_manual": {
+  "message": "Chỉ khi tôi bật"
+ },
+ "ruleList": {
+  "message": "Trang đã lưu"
+ },
+ "ruleAdd": {
+  "message": "Thêm"
+ },
+ "ruleRemove": {
+  "message": "Xóa"
+ },
+ "ruleTabHint": {
+  "message": "Lựa chọn cho thẻ này được ưu tiên và giữ đến khi bạn đóng thẻ, kể cả ở trang khác."
+ },
+ "ruleAccess": {
+  "message": "Để tự khởi động, Sweet Spot cần quyền truy cập các trang này."
+ },
+ "ruleAllow": {
+  "message": "Cho phép truy cập"
+ },
+ "stReady": {
+  "message": "Sẵn sàng: bắt đầu khi trang phát âm thanh."
+ },
+ "stRuleOff": {
+  "message": "Luôn tắt ở đây theo lựa chọn của bạn."
+ },
+ "abTitle": {
+  "message": "So sánh với âm thanh gốc ở cùng độ lớn"
+ },
+ "stBypass": {
+  "message": "Đang so sánh: âm thanh gốc ở cùng độ lớn. Nhấn A/B lần nữa để quay lại."
+ },
+ "presetSave": {
+  "message": "Lưu thành thiết lập"
+ },
+ "presetName": {
+  "message": "Tên thiết lập"
+ },
+ "presetSaveDo": {
+  "message": "Lưu"
+ },
+ "presetDelete": {
+  "message": "Xóa thiết lập này"
+ },
+ "pr_mine": {
+  "message": "Thiết lập của bạn"
+ },
+ "rulePreset": {
+  "message": "Thiết lập trên trang này"
+ },
+ "rulePreset_none": {
+  "message": "Như các trang khác"
+ },
+ "siteSound": {
+  "message": "Trang này có âm thanh riêng: thay đổi chỉ áp dụng cho {1}."
+ },
+ "levelOn": {
+  "message": "Âm lượng ổn định"
+ },
+ "levelTarget": {
+  "message": "Độ lớn mục tiêu"
+ },
+ "levelMax": {
+  "message": "Mức tăng tối đa"
+ },
+ "calTitle": {
+  "message": "Cân chỉnh loa"
+ },
+ "calHint": {
+  "message": "Ngồi ở chỗ quen thuộc, phát từng loa và chỉnh đến khi tất cả nghe to như nhau. Loa gần hơn cần độ trễ lớn hơn: khoảng 3 ms mỗi mét."
+ },
+ "calFor": {
+  "message": "Đã lưu cho: {1}"
+ },
+ "calLevel": {
+  "message": "Mức"
+ },
+ "calDelay": {
+  "message": "Độ trễ"
+ },
+ "calCycle": {
+  "message": "Phát lần lượt tất cả"
+ },
+ "calReset": {
+  "message": "Đặt lại cân chỉnh"
+ },
+ "grp_speakers": {
+  "message": "Loa và soundbar"
+ },
+ "grp_headphones": {
+  "message": "Tai nghe"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "Loa 2.1"
+ },
+ "p_s30": {
+  "message": "Loa 3.0"
+ },
+ "p_s31": {
+  "message": "Loa 3.1"
+ },
+ "p_quad": {
+  "message": "Loa 4.0"
+ },
+ "p_s41": {
+  "message": "Loa 4.1"
+ },
+ "p_s50": {
+  "message": "Loa 5.0"
+ },
+ "p_s51": {
+  "message": "Loa 5.1"
+ },
+ "p_s71": {
+  "message": "Loa 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "Trường âm"
+ },
+ "downInvert": {
+  "message": "Đảo pha kênh sau"
+ },
+ "subVolume": {
+  "message": "Âm lượng"
+ }
+}

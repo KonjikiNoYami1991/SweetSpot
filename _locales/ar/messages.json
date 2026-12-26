@@ -1,0 +1,407 @@
+{
+ "appDesc": {
+  "message": "تحويل الصوت المحيطي إلى ستيريو والستيريو إلى صوت محيطي، لسماعات الرأس ومكبرات الصوت والساوند بار."
+ },
+ "turnOn": {
+  "message": "تشغيل"
+ },
+ "turnOff": {
+  "message": "إيقاف"
+ },
+ "srcLabel": {
+  "message": "المصدر"
+ },
+ "output": {
+  "message": "الخرج"
+ },
+ "device": {
+  "message": "جهاز الإخراج"
+ },
+ "preset": {
+  "message": "إعداد مسبق"
+ },
+ "reset": {
+  "message": "إعادة الضبط"
+ },
+ "import": {
+  "message": "استيراد"
+ },
+ "export": {
+  "message": "تصدير"
+ },
+ "p_stereo": {
+  "message": "مكبرات ستيريو"
+ },
+ "p_headphones": {
+  "message": "سماعة رأس (7.1 افتراضي)"
+ },
+ "p_headset71": {
+  "message": "سماعة رأس بنظام 7.1 خاص بها"
+ },
+ "p_soundbar": {
+  "message": "ساوند بار (5.1 / 7.1)"
+ },
+ "p_s514": {
+  "message": "5.1.4 مع قنوات الارتفاع"
+ },
+ "pr_custom": {
+  "message": "مخصص"
+ },
+ "pr_standard": {
+  "message": "قياسي"
+ },
+ "pr_dialogue": {
+  "message": "حوار واضح"
+ },
+ "pr_movie": {
+  "message": "فيلم"
+ },
+ "pr_music": {
+  "message": "موسيقى"
+ },
+ "pr_night": {
+  "message": "ليلي"
+ },
+ "tab_main": {
+  "message": "الرئيسية"
+ },
+ "tab_field": {
+  "message": "المجال الصوتي"
+ },
+ "tab_sub": {
+  "message": "مضخم الصوت"
+ },
+ "volume": {
+  "message": "مستوى الصوت"
+ },
+ "width": {
+  "message": "عرض الستيريو"
+ },
+ "limiter": {
+  "message": "المحدِّد (يمنع التشويه)"
+ },
+ "engine": {
+  "message": "المازج"
+ },
+ "source": {
+  "message": "الوصول إلى الصوت"
+ },
+ "source_auto": {
+  "message": "تلقائي"
+ },
+ "source_direct": {
+  "message": "مباشر"
+ },
+ "source_capture": {
+  "message": "التقاط علامة التبويب"
+ },
+ "allSites": {
+  "message": "العمل على جميع المواقع، بما فيها المشغلات المضمّنة"
+ },
+ "noteStereo": {
+  "message": "يُستخدم عندما يكون المصدر ستيريو."
+ },
+ "noteMulti": {
+  "message": "يُستخدم عندما تكون قنوات المصدر أكثر من قنوات الخرج."
+ },
+ "upMode": {
+  "message": "الوضع"
+ },
+ "upMode_off": {
+  "message": "متوقف"
+ },
+ "upMode_copy": {
+  "message": "نسخ"
+ },
+ "upMode_surround": {
+  "message": "محيطي"
+ },
+ "upCenter": {
+  "message": "مستوى القناة الوسطى"
+ },
+ "upRear": {
+  "message": "مستوى القنوات الخلفية"
+ },
+ "frontInRear": {
+  "message": "الأمامية في الخلفية"
+ },
+ "rearInFront": {
+  "message": "الخلفية في الأمامية"
+ },
+ "upInvert": {
+  "message": "عكس طور القنوات الخلفية"
+ },
+ "upHeight": {
+  "message": "مستوى قنوات الارتفاع"
+ },
+ "rearDelay": {
+  "message": "تأخير القنوات الخلفية"
+ },
+ "fsCenter": {
+  "message": "الصورة الوسطى"
+ },
+ "fsShift": {
+  "message": "إزاحة للأمام / للخلف"
+ },
+ "fsDepth": {
+  "message": "العمق"
+ },
+ "fsWrap": {
+  "message": "الالتفاف الدائري"
+ },
+ "fsFocus": {
+  "message": "التركيز"
+ },
+ "fsFrontSep": {
+  "message": "الفصل الأمامي"
+ },
+ "fsRearSep": {
+  "message": "الفصل الخلفي"
+ },
+ "downFront": {
+  "message": "الأمامية"
+ },
+ "downCenter": {
+  "message": "الوسطى (الحوار)"
+ },
+ "downRear": {
+  "message": "الخلفية"
+ },
+ "downLfe": {
+  "message": "مضخم الصوت (LFE)"
+ },
+ "normalize": {
+  "message": "تسوية تلقائية"
+ },
+ "useSub": {
+  "message": "استخدام مضخم الصوت"
+ },
+ "subUpVolume": {
+  "message": "مستوى الصوت الموسَّع"
+ },
+ "bassRedir": {
+  "message": "إعادة توجيه الجهير"
+ },
+ "bassFreq": {
+  "message": "تردد التقاطع"
+ },
+ "satIntact": {
+  "message": "ترك السماعات الفرعية كما هي"
+ },
+ "matrixHint": {
+  "message": "الصفوف هي المخارج، والأعمدة هي قنوات المصدر."
+ },
+ "matrixOff": {
+  "message": "غير مستخدم. اختر Matrix Mixer من تبويب الرئيسية لاستخدام هذا الجدول."
+ },
+ "stIdle": {
+  "message": "متوقف في علامة التبويب هذه."
+ },
+ "stDirect": {
+  "message": "وصول مباشر: القنوات الأصلية."
+ },
+ "stCapture": {
+  "message": "التقاط علامة التبويب: يوفر Chrome الستيريو كحد أقصى."
+ },
+ "stWaiting": {
+  "message": "انقر مرة واحدة على الصفحة لبدء الصوت."
+ },
+ "stSilent": {
+  "message": "لا يصل أي صوت. إذا كنت لا تسمع شيئًا، فأعد تحميل الصفحة واختر التقاط علامة التبويب."
+ },
+ "stShort": {
+  "message": "يرى المتصفح {1} على هذا الجهاز، لذلك فإن الخرج هو {2}."
+ },
+ "stLinux": {
+  "message": "على Linux، اضبط عدد القنوات في PipeWire أو PulseAudio."
+ },
+ "stPass": {
+  "message": "للمصدر والخرج القنوات نفسها: لا يوجد ما يُمزج."
+ },
+ "stUnsupported": {
+  "message": "لا يمكن معالجة هذه الصفحة."
+ },
+ "stNoDirect": {
+  "message": "لا تسمح هذه الصفحة بالوصول المباشر. اختر تلقائي أو التقاط علامة التبويب."
+ },
+ "stBadFile": {
+  "message": "لا يحتوي هذا الملف على إعدادات صالحة."
+ },
+ "stWindows": {
+  "message": "على Windows، اختر إعداد السماعات من لوحة التحكم بالصوت."
+ },
+ "stDouble": {
+  "message": "يقبل هذا الجهاز {1} بالفعل. إذا كانت سماعتك تنشئ 7.1 بنفسها، فاختر ذلك الإعداد حتى لا يتضاعف التأثير."
+ },
+ "testTitle": {
+  "message": "اختبار القنوات"
+ },
+ "testHint": {
+  "message": "يشغّل كل زر ضوضاء على قناة واحدة من مصدر 5.1 وفق إعداداتك الحالية."
+ },
+ "stNoMedia": {
+  "message": "لا يوجد صوت قابل للاستخدام هنا. ابدأ التشغيل ثم حاول مجددًا. إذا استمر الفشل، فالموقع يمنع الوصول إلى صوته."
+ },
+ "stSilentFx": {
+  "message": "لا يصل أي صوت: قد يمنع الموقع معالجة الصوت. أوقف الإضافة وأعد تحميل الصفحة."
+ },
+ "tab_rules": {
+  "message": "تلقائي"
+ },
+ "ruleSite": {
+  "message": "هذا الموقع"
+ },
+ "ruleTab": {
+  "message": "علامة التبويب هذه"
+ },
+ "ruleOther": {
+  "message": "المواقع الأخرى"
+ },
+ "rule_auto": {
+  "message": "اتباع القواعد"
+ },
+ "rule_on": {
+  "message": "مفعّل دائمًا"
+ },
+ "rule_off": {
+  "message": "متوقف دائمًا"
+ },
+ "rule_manual": {
+  "message": "فقط عندما أشغّله"
+ },
+ "ruleList": {
+  "message": "المواقع المحفوظة"
+ },
+ "ruleAdd": {
+  "message": "إضافة"
+ },
+ "ruleRemove": {
+  "message": "إزالة"
+ },
+ "ruleTabHint": {
+  "message": "اختيار علامة التبويب هذه له الأولوية ويستمر حتى إغلاقها، حتى في مواقع أخرى."
+ },
+ "ruleAccess": {
+  "message": "لكي يبدأ Sweet Spot تلقائيًا يحتاج إلى الوصول إلى هذه المواقع."
+ },
+ "ruleAllow": {
+  "message": "السماح بالوصول"
+ },
+ "stReady": {
+  "message": "جاهز: يبدأ عندما تشغّل الصفحة صوتًا."
+ },
+ "stRuleOff": {
+  "message": "متوقف هنا دائمًا حسب اختيارك."
+ },
+ "abTitle": {
+  "message": "قارن بالصوت الأصلي عند مستوى الصوت نفسه"
+ },
+ "stBypass": {
+  "message": "مقارنة: الصوت الأصلي عند المستوى نفسه. اضغط A/B مرة أخرى للعودة."
+ },
+ "presetSave": {
+  "message": "حفظ كإعداد مسبق"
+ },
+ "presetName": {
+  "message": "اسم الإعداد"
+ },
+ "presetSaveDo": {
+  "message": "حفظ"
+ },
+ "presetDelete": {
+  "message": "حذف هذا الإعداد"
+ },
+ "pr_mine": {
+  "message": "إعداداتك"
+ },
+ "rulePreset": {
+  "message": "الإعداد في هذا الموقع"
+ },
+ "rulePreset_none": {
+  "message": "كما في غيره"
+ },
+ "siteSound": {
+  "message": "لهذا الموقع صوته الخاص: تبقى التغييرات على {1}."
+ },
+ "levelOn": {
+  "message": "مستوى صوت ثابت"
+ },
+ "levelTarget": {
+  "message": "مستوى الصوت المستهدف"
+ },
+ "levelMax": {
+  "message": "أقصى رفع"
+ },
+ "calTitle": {
+  "message": "معايرة السماعات"
+ },
+ "calHint": {
+  "message": "اجلس في مكانك المعتاد وشغّل كل سماعة واضبطها حتى تبدو كلها بالقوة نفسها. السماعات الأقرب تحتاج إلى تأخير أكبر: نحو 3 مللي ثانية لكل متر."
+ },
+ "calFor": {
+  "message": "محفوظة لـ: {1}"
+ },
+ "calLevel": {
+  "message": "المستوى"
+ },
+ "calDelay": {
+  "message": "التأخير"
+ },
+ "calCycle": {
+  "message": "تشغيل الكل بالتتابع"
+ },
+ "calReset": {
+  "message": "إعادة ضبط المعايرة"
+ },
+ "grp_speakers": {
+  "message": "السماعات ومكبرات الصوت الشريطية"
+ },
+ "grp_headphones": {
+  "message": "سماعات الرأس"
+ },
+ "appName": {
+  "message": "Sweet Spot"
+ },
+ "p_s21": {
+  "message": "مكبرات 2.1"
+ },
+ "p_s30": {
+  "message": "مكبرات 3.0"
+ },
+ "p_s31": {
+  "message": "مكبرات 3.1"
+ },
+ "p_quad": {
+  "message": "مكبرات 4.0"
+ },
+ "p_s41": {
+  "message": "مكبرات 4.1"
+ },
+ "p_s50": {
+  "message": "مكبرات 5.0"
+ },
+ "p_s51": {
+  "message": "مكبرات 5.1"
+ },
+ "p_s71": {
+  "message": "مكبرات 7.1"
+ },
+ "tab_upmix": {
+  "message": "Upmix"
+ },
+ "tab_downmix": {
+  "message": "Downmix"
+ },
+ "tab_matrix": {
+  "message": "Matrix"
+ },
+ "upMode_freesurround": {
+  "message": "المجال الصوتي"
+ },
+ "downInvert": {
+  "message": "عكس طور القنوات الخلفية"
+ },
+ "subVolume": {
+  "message": "مستوى الصوت"
+ }
+}
