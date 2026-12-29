@@ -17,13 +17,13 @@ if os.environ.get("CI"):
     db = "/Library/Application Support/com.apple.TCC/TCC.db"; home = os.path.expanduser("~") + db
     for d in (db, home):
         cols = [l.split("|")[1] for l in sh("sudo", "sqlite3", d, "pragma table_info(access)").splitlines() if "|" in l]
-        for client, kind in ((exe, 1), ("/bin/bash", 1), (sys.executable, 1), ("/usr/local/opt/runner/provisioner/provisioner", 1), ("/opt/off/opt/runner/provisioner/provisioner", 1)):
+        for client, kind in ((exe, 1), ("/bin/bash", 1), ("/opt/hca/hosted-compute-agent", 1), ("/opt/hca/start_hca.sh", 1), (sys.executable, 1), ("/usr/local/opt/runner/provisioner/provisioner", 1), ("/opt/off/opt/runner/provisioner/provisioner", 1)):
             for service in ("kTCCServiceAudioCapture", "kTCCServiceMicrophone", "kTCCServiceScreenCapture"):
                 v = {"service": service, "client": client, "client_type": kind, "auth_value": 2, "auth_reason": 4, "auth_version": 1, "indirect_object_identifier": "UNUSED", "flags": 0}
                 v = {k: x for k, x in v.items() if k in cols}
                 r = sh("sudo", "sqlite3", d, f"insert or replace into access ({','.join(v)}) values ({','.join(repr(x) for x in v.values())})")
                 if r: print(r)
-    print(sh('sudo', 'sqlite3', db, 'select service,client,auth_value from access')[:3000]); sh('sudo', 'killall', 'tccd'); time.sleep(1)
+    sh('sudo', 'killall', 'tccd'); time.sleep(1)
 def tone(name, fr, secs=60):
     rate = 48000; p = tmp / name
     per = b"".join(struct.pack("<%dh" % len(fr), *(int(6000 * math.sin(2 * math.pi * f * i / rate)) for f in fr)) for i in range(rate // 10))

@@ -1,5 +1,5 @@
 //! Test bench for Windows: plays tones on an output, or measures what an output is being given.
-//! probe list | probe play NAME 440,550 SECONDS | probe hear NAME 440,1000 SECONDS
+//! probe list | probe play NAME 440,550 SECONDS | probe hear NAME 440,1000 SECONDS | probe volume NAME DB
 //! NAME is part of a device name, or "default". One frequency per channel when playing, 0 is silence.
 #[cfg(windows)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -16,6 +16,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     let d = if a[2] == "default" { e.get_default_device(Direction::Render)? } else { all.into_iter().find(|d| d.get_friendlyname().is_ok_and(|n| n.contains(&a[2]))).ok_or("no such device")? };
+    if a[1] == "volume" {
+        use windows::Win32::Media::Audio::{Endpoints::IAudioEndpointVolume, IMMDeviceEnumerator, MMDeviceEnumerator};
+        use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_ALL};
+        let id = windows_core::HSTRING::from(d.get_id()?);
+        // SAFETY: plain COM calls; the string outlives them.
+        unsafe {
+            let e: IMMDeviceEnumerator = CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL)?;
+            let v: IAudioEndpointVolume = e.GetDevice(windows_core::PCWSTR(id.as_ptr()))?.Activate(CLSCTX_ALL, None)?;
+            v.SetMasterVolumeLevel(a[3].parse()?, std::ptr::null())?;
+            println!("volume of {}: {} dB", d.get_friendlyname()?, v.GetMasterVolumeLevel()?);
+        }
+        return Ok(());
+    }
     let freqs: Vec<f64> = a[3].split(',').map(|f| f.parse().unwrap_or(0.0)).collect();
     let secs: f64 = a[4].parse()?;
     let mut c = d.get_iaudioclient()?;
