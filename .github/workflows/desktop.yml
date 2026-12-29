@@ -42,7 +42,7 @@ jobs:
         include:
           # The oldest system with a recent enough PipeWire, so that the packages start on newer ones too.
           - { os: ubuntu-24.04, container: "debian:12", args: "--bundles deb,rpm,appimage" }
-          - { os: macos-latest, args: "--target universal-apple-darwin --bundles dmg" }
+          - { os: macos-15-intel, args: "--target universal-apple-darwin --bundles dmg" }
           - { os: windows-latest, args: "--bundles nsis" }
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container }}
@@ -60,7 +60,7 @@ jobs:
           echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
         working-directory: .
       - if: runner.os == 'macOS'
-        run: rustup target add x86_64-apple-darwin
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
       - run: mkdir -p web && npx --yes @tauri-apps/cli@2 build ${{ matrix.args }} -- --locked
         working-directory: desktop/app
       # Install the package as a person would, open the app and look at it.
