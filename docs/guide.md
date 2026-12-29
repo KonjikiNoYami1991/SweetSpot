@@ -10,7 +10,7 @@ Every section of the extension and every control in it.
 
 </div>
 
-This guide describes version 0.5.0. Names, ranges and starting values are the ones you see in the panel.
+This guide describes version 0.6.0. Names, ranges and starting values are the ones you see in the panel.
 
 ## Contents
 

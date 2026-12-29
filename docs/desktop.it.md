@@ -1,0 +1,120 @@
+<div align="center">
+
+<img src="../icons/128.png" width="72" alt="Icona di Sweet Spot">
+
+# Sweet Spot per il computer
+
+[English](desktop.md) · **Italiano** · [← README](../README.it.md)
+
+</div>
+
+Lo stesso motore audio dell'estensione, per tutto ciò che il computer suona: lettori, giochi, chiamate, browser. Scegli tu quali programmi ci passano.
+
+<p align="center"><img src="desktop-main.it.png" width="420" alt="La finestra dell'app con indicatori, profilo, preset e periferica"> <img src="desktop-programs.it.png" width="420" alt="La scheda Programmi: ogni programma segue la regola generale, oppure è sempre attivo o sempre spento"></p>
+
+> [!NOTE]
+> È una prima versione, provata con periferiche simulate. Guarda [cosa è stato provato](#cosa-è-stato-provato).
+
+## App o estensione?
+
+| | App | Estensione |
+|---|---|---|
+| Agisce su | Ogni programma | I siti, una scheda alla volta |
+| Scegli | Programmi | Siti e schede |
+| Canali | Fino a 12 (7.1.4) su Linux e macOS, quanti ne offre la periferica su Windows | Fino a 12 in Chromium, 8 in Firefox |
+| 5.1 vero dai siti di streaming | Solo se il browser lo manda | Sì, dove il sito lo permette |
+| Serve | Un'installazione, e su Windows un cavo virtuale | Solo il browser |
+
+Puoi tenerle entrambe. **Nella scheda Programmi dell'app metti il browser su Sempre spento se lì lavora l'estensione**, altrimenti il suo audio viene elaborato due volte.
+
+## Installazione
+
+Scarica il pacchetto per il tuo sistema dalla [pagina delle release](https://github.com/KonjikiNoYami1991/SweetSpot/releases).
+
+### Linux
+
+Serve PipeWire 0.3.65 o successivo con WirePlumber, lo standard delle distribuzioni desktop attuali. I sistemi che usano ancora PulseAudio non sono supportati.
+
+| Pacchetto | Per |
+|---|---|
+| `.deb` | Debian 12, Ubuntu 24.04 e successive, Mint 22 |
+| `.rpm` | Fedora, openSUSE |
+| `.AppImage` | Tutte le altre. Rendilo eseguibile e aprilo |
+
+Premi **Attiva**. Compare una periferica chiamata *Sweet Spot*, che diventa l'uscita del sistema. Quando spegni o chiudi l'app torna l'uscita di prima.
+
+### Windows
+
+Servono Windows 10 versione 2004 o successiva e un cavo virtuale. Windows permette a un programma di ascoltare un'uscita ma non di zittirla, quindi i programmi devono suonare su un'uscita che tu non senti.
+
+1. Installa [VB-CABLE](https://vb-audio.com/Cable/) e riavvia. VB-CABLE è di VB-Audio (www.vb-cable.com). VB-CABLE is a donationware, all participations are welcome.
+2. Apri il programma di installazione di Sweet Spot. **Non è firmato**, quindi Windows mostra *PC protetto da Windows*: scegli **Ulteriori informazioni**, poi **Esegui comunque**.
+3. Per le sorgenti surround apri `mmsys.cpl`, seleziona **CABLE Input**, premi **Configura** e scegli 7.1 o 5.1. Fai lo stesso per le tue casse.
+4. Premi **Attiva**. L'app rende il cavo l'uscita predefinita e suona sulla periferica che stavi usando.
+
+Niente cavo? Può prenderne il posto un'uscita vera che non usi, per esempio un'ottica o una HDMI libera: sceglila in **Preleva da**.
+
+Se l'app si interrompe all'improvviso, il cavo resta l'uscita predefinita e non senti nulla. Riapri l'app: rimette a posto la tua uscita.
+
+### macOS
+
+Serve macOS 14.2 o successivo. Non servono driver.
+
+1. Apri il `.dmg` e trascina Sweet Spot in Applicazioni.
+2. **L'app non è autenticata da Apple**, quindi la prima volta macOS la blocca. Apri **Impostazioni di Sistema > Privacy e sicurezza** e premi **Apri comunque**.
+3. Premi **Attiva** e consenti la registrazione dell'audio di sistema. Sweet Spot usa il suono solo per elaborarlo e riprodurlo: non salva e non invia nulla.
+
+Se hai rifiutato per errore, consentilo in **Impostazioni di Sistema > Privacy e sicurezza > Registrazione schermo e audio di sistema**.
+
+Con un'uscita stereo i programmi mandano già stereo. Per ricevere 5.1 o 7.1 veri installa [BlackHole](https://github.com/ExistentialAudio/BlackHole), rendilo l'uscita del sistema e scegli cuffie o casse in **Riproduci su**.
+
+## Come si usa
+
+Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](guide.it.md). Queste parti sono diverse.
+
+| Comando | Cosa fa |
+|---|---|
+| **Riproduci su** | La periferica che suona il risultato. *Come il sistema* segue quella che avevi |
+| **Preleva da** (Windows, macOS) | L'uscita su cui suonano i programmi. *Automatico* trova il cavo |
+| **Avvia con il computer** | Apre l'app nascosta, con l'audio come l'avevi lasciato |
+| **Programmi > Altri programmi** | Cosa succede ai programmi senza una scelta propria |
+| **Programmi > l'elenco** | *Sempre attivo* o *Sempre spento* per un programma. Ha effetto mentre suona |
+
+- **Per elaborare un solo programma** metti *Altri programmi* su Sempre spento e quel programma su *Sempre attivo*.
+- **Ogni periferica ricorda il suo profilo.** Colleghi le cuffie e torna il loro.
+- **Chiudere la finestra** lascia l'audio attivo. Per fermarlo usa **Esci** nell'icona vicino all'orologio. Se il tuo desktop Linux non mostra quelle icone, riapri l'app per riavere la finestra.
+- **`Alt+Shift+B`** confronta con l'originale da qualsiasi programma, su Windows e macOS.
+
+## Limiti noti
+
+- **Ritardo.** L'upmix con campo sonoro aggiunge circa 43 ms, più i buffer della periferica. Per giochi o chiamate escludi il programma, oppure scegli un altro tipo di upmix.
+- **I flussi Dolby Atmos e DTS:X** non vengono decodificati. I lettori devono mandare canali normali (PCM), quindi spegni il passthrough.
+- **I servizi protetti** come Netflix potrebbero restare muti su Windows e macOS. Non ancora provato: se succede, escludi il programma.
+- **La modalità esclusiva** di Windows salta l'app. Spegnila nel lettore.
+- **La scelta dei programmi su Windows** usa la stessa funzione non documentata del mixer volume di sistema. Un aggiornamento di Windows potrebbe romperla, e in quel caso l'app te lo dice.
+
+## Cosa è stato provato
+
+| | Stato |
+|---|---|
+| Motore audio | Confrontato con quello dell'estensione su 160 impostazioni a caso: stessi campioni |
+| Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
+| Windows e macOS | In prova sulle macchine di GitHub |
+| Cuffie, casse e soundbar vere | Non ancora provate |
+
+## Compilarla
+
+Servono Rust e Node.js. Su Linux anche `libpipewire-0.3-dev`, `clang` e `libwebkit2gtk-4.1-dev`.
+
+```sh
+cd desktop
+cargo test --release                      # il motore, confrontato campione per campione con l'estensione
+python3 test/linux.py                     # tutto il percorso su periferiche finte (dopo cargo build --release --examples)
+cd app && mkdir -p web && npx @tauri-apps/cli@2 build
+```
+
+| Percorso | Cosa fa |
+|---|---|
+| `desktop/core` | Il motore audio |
+| `desktop/sys` | PipeWire, Core Audio e WASAPI |
+| `desktop/app` | Finestra, icona, pacchetti. Il pannello viene da `ui/` |

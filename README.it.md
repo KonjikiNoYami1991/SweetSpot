@@ -4,11 +4,11 @@
 
 # Sweet Spot
 
-**Da surround a stereo e da stereo a surround, direttamente nel browser.**
+**Da surround a stereo e da stereo a surround, nel browser e in ogni programma.**
 
-Downmix regolabile, upmix vero, 7.1 virtuale in cuffia e un VU meter per ogni canale.
+Downmix regolabile, upmix vero, 7.1.4 virtuale in cuffia e un VU meter per ogni canale.
 
-**[Scarica](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest)** · **[Installa](docs/install.it.md)** · **[Guida a ogni comando](docs/guide.it.md)**
+**[Scarica](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest)** · **[Installa l'estensione](docs/install.it.md)** · **[App per computer](docs/desktop.it.md)** · **[Guida a ogni comando](docs/guide.it.md)**
 
 [English](README.md) · **Italiano**
 
@@ -26,7 +26,10 @@ Downmix regolabile, upmix vero, 7.1 virtuale in cuffia e un VU meter per ogni ca
 </table>
 
 > [!NOTE]
-> La versione 0.5.0 è un prototipo. Prima di farci affidamento guarda [cosa è stato provato](#cosa-è-stato-provato).
+> La versione 0.6.0 è un prototipo. Prima di farci affidamento guarda [cosa è stato provato](#cosa-è-stato-provato).
+
+> [!TIP]
+> **Novità: Sweet Spot è anche un'app per Linux, Windows e macOS.** Agisce su tutto l'audio del computer e scegli tu quali programmi includere o escludere. [Scopri l'app](docs/desktop.it.md). Questa pagina parla dell'estensione per browser.
 
 ## Indice
 
@@ -45,8 +48,8 @@ Downmix regolabile, upmix vero, 7.1 virtuale in cuffia e un VU meter per ogni ca
 
 - **Downmix sotto il tuo controllo.** Regoli anteriori, centrale, posteriori e subwoofer quando il 5.1 o il 7.1 diventa stereo. Se i dialoghi sono bassi, alza il centrale.
 - **Upmix che ascolta.** Il campo sonoro colloca ogni frequenza in base a livello e fase: le voci restano davanti, l'ambiente va ai lati e dietro.
-- **7.1 virtuale con qualsiasi cuffia.** Lo calcola il browser, senza software del produttore.
-- **Profili per ogni periferica.** Cuffie, soundbar, stereo, 2.1, 3.0, 3.1, 4.0, 4.1, 5.0, 5.1, 7.1 e 5.1.4.
+- **7.1.4 virtuale con qualsiasi cuffia.** Dodici casse attorno e sopra di te, calcolate con misure d'orecchio del MIT Media Lab. Nessun software del produttore.
+- **Profili per ogni periferica.** Cuffie, soundbar, stereo, 2.1, 3.0, 3.1, 4.0, 4.1, 5.0, 5.1, 7.1, 5.1.4 e 7.1.4.
 - **I tuoi preset.** Salvali con un nome e dai a ogni sito il suo suono.
 - **Confronto A/B onesto.** Passi all'originale a pari volume con `Alt+Shift+B`.
 - **Volume costante.** Pubblicità e nuovi video non ti fanno più saltare, e le scene sussurrate restano sussurrate.
@@ -74,11 +77,11 @@ Downmix regolabile, upmix vero, 7.1 virtuale in cuffia e un VU meter per ogni ca
 | Hai | Scegli | Ottieni |
 |---|---|---|
 | Casse stereo | Casse stereo | Downmix regolabile |
-| Cuffie normali | Cuffie (7.1 virtuale) | 7.1 calcolato per due orecchie |
+| Cuffie normali | Cuffie (7.1.4 virtuale) | 7.1.4 calcolato per due orecchie |
 | Cuffie o driver che creano già il 7.1 | Cuffie con 7.1 proprio | 7.1 o stereo puro, per non raddoppiare l'effetto |
 | Un impianto qualsiasi, da 2.1 a 7.1 | Il profilo casse corrispondente | Un segnale per cassa |
 | Una soundbar | Soundbar (5.1 / 7.1) | 5.1 o 7.1; l'altezza la aggiunge la barra, se sa farlo |
-| Una periferica che accetta 10 canali PCM | 5.1.4 con canali in altezza | Canali in altezza veri |
+| Una periferica che accetta 10 o 12 canali PCM | 5.1.4 o 7.1.4 con canali in altezza | Canali in altezza veri |
 
 Se la periferica accetta meno canali del profilo, il pannello lo dice e l'uscita si adegua.
 
@@ -170,7 +173,7 @@ Tutto il codice è originale. FreeSurround è software GPL: sono stati usati com
 
 - **Se il sito manda stereo, la sorgente è stereo.** YouTube non elenca i browser tra i dispositivi con 5.1. L'upmix simula lo spazio, non recupera un mix mai arrivato.
 - **Accesso diretto** conserva i canali originali. Non funziona se il sito serve l'audio da un altro dominio senza permesso (CORS).
-- **Firefox si ferma a 8 canali.** Accetta periferiche da 10 ma non ci suona nulla, quindi il 5.1.4 diventa 7.1.
+- **Firefox si ferma a 8 canali.** Accetta periferiche da 10 ma non ci suona nulla, quindi 5.1.4 e 7.1.4 diventano 7.1. Il 7.1.4 virtuale in cuffia funziona.
 - **Cattura scheda** è la riserva solo di Chrome. Chrome fornisce al massimo lo stereo, quindi va bene per l'upmix, non per un vero downmix. Può disturbare lo schermo intero.
 - **Ritardo.** L'upmix con campo sonoro aggiunge circa 43 ms.
 - **Dopo aver disattivato** l'accesso diretto, ricarica la pagina per riavere il downmix del browser.
@@ -179,9 +182,9 @@ Tutto il codice è originale. FreeSurround è software GPL: sono stati usati com
 
 | | Stato |
 |---|---|
-| Chromium su Linux, segnali di test, uscite virtuali da stereo a 5.1.4 | Provato |
+| Chromium su Linux, segnali di test, uscite virtuali da stereo a 7.1.4 | Provato |
 | Motore di Firefox (Floorp 12.21, Gecko 162) su Linux, stessi segnali, uscite da 2.1 a 7.1 | Provato |
-| Firefox originale di Mozilla | Non ancora provato |
+| Firefox 161 originale di Mozilla su Linux: una pagina vera, in stereo e in cuffia | Provato |
 | PulseAudio | Provato |
 | Impostazioni di PipeWire | Ricavate dal codice sorgente, non eseguite |
 | Windows, macOS | Non ancora provati |
@@ -198,6 +201,7 @@ Nessuna dipendenza. In Chrome carica la cartella così com'è; per Firefox esegu
 
 ```sh
 node --test test/*.test.js       # prove di motore audio, regole e guida
+python3 test/firefox.py          # l'estensione impacchettata in Firefox, registrata (Linux)
 python3 tools/build-locales.py   # rigenera _locales/ da tools/lang/
 python3 tools/build-zip.py       # crea lo zip per Chrome e l'xpi per Firefox in dist/
 ```
@@ -206,6 +210,7 @@ python3 tools/build-zip.py       # crea lo zip per Chrome e l'xpi per Firefox in
 |---|---|
 | `lib/worklet.js` | Mixer, campo sonoro, limiter e VU meter, nel thread audio |
 | `lib/engine.js` | Grafo audio, instradamento, resa in cuffia |
+| `lib/hrir.js` | Come una testa sente ogni cassa virtuale |
 | `lib/defaults.js` | Impostazioni, intervalli, preset, profili |
 | `lib/rules.js`, `auto.js` | Avvio automatico: quale scelta vince e il controllo su ogni pagina |
 | `content.js` | Accesso diretto all'audio della pagina |
@@ -213,10 +218,11 @@ python3 tools/build-zip.py       # crea lo zip per Chrome e l'xpi per Firefox in
 | `ui/` | Pannello, finestra VU meter, prova canali |
 | `lib/sound.js` | Preset personali, preset per sito e calibrazione: cosa vale dove |
 | `docs/guide.md`, `docs/guide.it.md` | La guida. Una prova la confronta con i comandi reali |
+| `desktop/` | L'[app per computer](docs/desktop.it.md) |
 | `tools/lang/` | Traduzioni, una stringa per riga |
 
 ## Licenza
 
 Copyright (C) 2026 SweetSpot contributors.
 
-Sweet Spot è software libero: puoi ridistribuirlo e modificarlo secondo i termini della [GNU General Public License, versione 3](LICENSE) (testo ufficiale in inglese). È fornito senza alcuna garanzia. Non include codice di terzi.
+Sweet Spot è software libero: puoi ridistribuirlo e modificarlo secondo i termini della [GNU General Public License, versione 3](LICENSE) (testo ufficiale in inglese). È fornito senza alcuna garanzia. Le casse virtuali usano le [risposte della testa KEMAR](https://sound.media.mit.edu/resources/KEMAR.html) misurate da Bill Gardner e Keith Martin, MIT Media Lab, 1994, fornite senza restrizioni d'uso. L'estensione non include altro materiale di terzi; le librerie dell'app sono elencate in `desktop/Cargo.lock`.

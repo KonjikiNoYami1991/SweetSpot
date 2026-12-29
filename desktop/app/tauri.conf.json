@@ -14,7 +14,7 @@
     "targets": ["deb", "rpm", "appimage", "dmg", "nsis"],
     "category": "Music",
     "copyright": "Sweet Spot contributors",
-    "license": "GPL-3.0-or-later",
+    "license": "GPL-3.0-only",
     "licenseFile": "../../LICENSE",
     "homepage": "https://github.com/KonjikiNoYami1991/SweetSpot",
     "publisher": "Sweet Spot contributors",

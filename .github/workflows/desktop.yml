@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: desktop
-  cancel-in-progress: true
 env:
   CARGO_TERM_COLOR: never
 defaults:
@@ -43,18 +40,25 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The oldest system still served by GitHub, so that the packages start on older ones too.
-          - { os: ubuntu-22.04, args: "--bundles deb,rpm,appimage" }
+          # The oldest system with a recent enough PipeWire, so that the packages start on newer ones too.
+          - { os: ubuntu-24.04, container: "debian:12", args: "--bundles deb,rpm,appimage" }
           - { os: macos-latest, args: "--target universal-apple-darwin --bundles dmg" }
           - { os: windows-latest, args: "--bundles nsis" }
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev clang libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils libfuse2
+        run: |
+          apt-get update
+          apt-get install -y curl build-essential file rpm libpipewire-0.3-dev clang libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev patchelf xdg-utils
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
+        working-directory: .
       - if: runner.os == 'macOS'
         run: rustup target add x86_64-apple-darwin
       - run: mkdir -p web && npx --yes @tauri-apps/cli@2 build ${{ matrix.args }} -- --locked

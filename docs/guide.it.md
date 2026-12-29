@@ -10,7 +10,7 @@ Ogni sezione dell'estensione e ogni comando che contiene.
 
 </div>
 
-Questa guida descrive la versione 0.5.0. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola.
+Questa guida descrive la versione 0.6.0. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola.
 
 ## Indice
 
