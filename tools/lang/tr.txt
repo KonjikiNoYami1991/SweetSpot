@@ -9,7 +9,7 @@ Sıfırla
 İçe aktar
 Dışa aktar
 Stereo hoparlör
-Kulaklık (sanal 7.1)
+Kulaklık (sanal 7.1.4)
 Kendi 7.1'i olan kulaklık
 {1} hoparlör
 Soundbar (5.1 / 7.1)

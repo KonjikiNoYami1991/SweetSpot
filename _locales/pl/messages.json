@@ -33,7 +33,7 @@
   "message": "Głośniki stereo"
  },
  "p_headphones": {
-  "message": "Słuchawki (wirtualne 7.1)"
+  "message": "Słuchawki (wirtualne 7.1.4)"
  },
  "p_headset71": {
   "message": "Słuchawki z własnym 7.1"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "Głośniki 7.1"
+ },
+ "p_s714": {
+  "message": "7.1.4 z kanałami wysokości"
  },
  "tab_upmix": {
   "message": "Upmix"

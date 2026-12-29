@@ -33,7 +33,7 @@
   "message": "Loa stereo"
  },
  "p_headphones": {
-  "message": "Tai nghe (7.1 ảo)"
+  "message": "Tai nghe (7.1.4 ảo)"
  },
  "p_headset71": {
   "message": "Tai nghe có sẵn 7.1"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "Loa 7.1"
+ },
+ "p_s714": {
+  "message": "7.1.4 có kênh trên cao"
  },
  "tab_upmix": {
   "message": "Upmix"

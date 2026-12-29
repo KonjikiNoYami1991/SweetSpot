@@ -33,7 +33,7 @@
   "message": "Stereolautsprecher"
  },
  "p_headphones": {
-  "message": "Kopfhörer (virtuelles 7.1)"
+  "message": "Kopfhörer (virtuelles 7.1.4)"
  },
  "p_headset71": {
   "message": "Headset mit eigenem 7.1"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "7.1-Lautsprecher"
+ },
+ "p_s714": {
+  "message": "7.1.4 mit Höhenkanälen"
  },
  "tab_upmix": {
   "message": "Upmix"

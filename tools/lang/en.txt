@@ -9,7 +9,7 @@ Reset
 Import
 Export
 Stereo speakers
-Headphones (virtual 7.1)
+Headphones (virtual 7.1.4)
 Headset with its own 7.1
 {1} speakers
 Soundbar (5.1 / 7.1)

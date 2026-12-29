@@ -25,7 +25,7 @@ fn main() {
         let s = fs::read_to_string(&f).unwrap();
         // The stand-in for the browser comes first, the app's texts right after the extension's.
         let s = s.replacen("<script src=\"../lib/defaults.js\">", "<script src=\"shim.js\"></script>\n<script src=\"strings.js\"></script>\n<script src=\"../lib/defaults.js\">", 1);
-        let s = s.replace("<script src=\"../lib/engine.js\"></script>\n", "");
+        let s = s.replace("<script src=\"../lib/hrir.js\"></script>\n", "").replace("<script src=\"../lib/engine.js\"></script>\n", "");
         let s = s.replace("<script src=\"i18n.js\"></script>", "<script src=\"i18n.js\"></script>\n<script src=\"after.js\"></script>");
         let s = if s.contains("rules.js") { s } else { s.replace("<script src=\"../lib/defaults.js\"></script>", "<script src=\"../lib/defaults.js\"></script>\n<script src=\"../lib/rules.js\"></script>\n<script src=\"../lib/sound.js\"></script>") };
         assert!(s.contains("shim.js") && s.contains("after.js"), "{page}.html changed shape");

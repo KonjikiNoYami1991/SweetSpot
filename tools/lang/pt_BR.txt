@@ -9,7 +9,7 @@ Redefinir
 Importar
 Exportar
 Caixas estéreo
-Fones (7.1 virtual)
+Fones (7.1.4 virtual)
 Headset com 7.1 próprio
 Caixas {1}
 Soundbar (5.1 / 7.1)

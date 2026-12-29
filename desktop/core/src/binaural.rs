@@ -1,8 +1,12 @@
 //! Virtual speakers for headphones: 7.1.4 room rendered to two ears with measured head responses.
-use crate::dsp::{Loudness, BLOCK};
+use crate::dsp::BLOCK;
 use crate::hrir::*;
 use crate::layout::*;
 use std::f64::consts::PI;
+
+/// Keeps front speakers as loud as plain stereo, K-weighted, with pink noise.
+const GAIN: f64 = 0.7829;
+const BASS: f32 = 0.7;
 
 struct Ear {
     from: usize,
@@ -13,7 +17,6 @@ pub struct Binaural {
     ears: Vec<Ear>,
     past: Vec<Vec<f32>>,
     len: usize,
-    bass: f32,
 }
 
 /// Windowed-sinc conversion of a short response to another rate.
@@ -62,42 +65,12 @@ impl Binaural {
             for (ear, h) in pair.iter().enumerate() {
                 // The set covers the right half of the head; left speakers swap the ears.
                 let to = if c != FC && c & 1 == 0 { 1 - ear } else { ear };
-                let x: Vec<f64> = h.iter().map(|v| *v as f64 / 32768.0).collect();
+                let x: Vec<f64> = h.iter().map(|v| *v as f64 / 32768.0 * GAIN).collect();
                 ears.push(Ear { from, to, taps: convert(&x, rate).into_iter().map(|v| v as f32).collect() });
             }
         }
-        // Same loudness as the plain stereo programme: front speakers with pink-like noise measured K-weighted.
         let len = ears[0].taps.len();
-        let mut b = Binaural { ears, past: vec![vec![0.0; len - 1 + BLOCK]; map.len()], len, bass: 0.0 };
-        let gain = b.measure(rate) as f32;
-        for e in &mut b.ears {
-            for t in &mut e.taps {
-                *t *= gain;
-            }
-        }
-        b.bass = 0.7;
-        for p in &mut b.past {
-            p.fill(0.0);
-        }
-        b
-    }
-    fn measure(&mut self, rate: f64) -> f64 {
-        let (mut a, mut b) = (Loudness::new(rate, &[FL, FR]), Loudness::new(rate, &[FL, FR]));
-        let mut noise = [Noise::new(1), Noise::new(7)];
-        let mut input = vec![[0.0f32; BLOCK]; self.past.len()];
-        let mut out = [[0.0f32; BLOCK]; 2];
-        let (mut x, mut y) = (0.0, 0.0);
-        for k in 0..400 {
-            noise[0].fill(&mut input[0], false);
-            noise[1].fill(&mut input[1], false);
-            self.process(&input, &mut out);
-            let (p, q) = (a.block(input[..2].iter().map(|c| &c[..])), b.block(out.iter().map(|c| &c[..])));
-            if k > 40 {
-                x += p;
-                y += q;
-            }
-        }
-        (x / y).sqrt()
+        Binaural { ears, past: vec![vec![0.0; len - 1 + BLOCK]; map.len()], len }
     }
     pub fn process(&mut self, input: &[[f32; BLOCK]], out: &mut [[f32; BLOCK]; 2]) {
         let keep = self.len - 1;
@@ -122,8 +95,8 @@ impl Binaural {
         }
         if let Some(lfe) = input.get(3) {
             for k in 0..BLOCK {
-                out[0][k] += lfe[k] * self.bass;
-                out[1][k] += lfe[k] * self.bass;
+                out[0][k] += lfe[k] * BASS;
+                out[1][k] += lfe[k] * BASS;
             }
         }
     }

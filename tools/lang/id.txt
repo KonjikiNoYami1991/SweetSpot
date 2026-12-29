@@ -9,7 +9,7 @@ Atur ulang
 Impor
 Ekspor
 Speaker stereo
-Headphone (7.1 virtual)
+Headphone (7.1.4 virtual)
 Headset dengan 7.1 sendiri
 Speaker {1}
 Soundbar (5.1 / 7.1)

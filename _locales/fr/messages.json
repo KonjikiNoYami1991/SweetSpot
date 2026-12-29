@@ -33,7 +33,7 @@
   "message": "Enceintes stéréo"
  },
  "p_headphones": {
-  "message": "Casque (7.1 virtuel)"
+  "message": "Casque (7.1.4 virtuel)"
  },
  "p_headset71": {
   "message": "Casque avec son propre 7.1"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "Enceintes 7.1"
+ },
+ "p_s714": {
+  "message": "7.1.4 avec canaux de hauteur"
  },
  "tab_upmix": {
   "message": "Upmix"

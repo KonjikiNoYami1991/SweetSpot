@@ -33,7 +33,7 @@
   "message": "Stereo hoparlör"
  },
  "p_headphones": {
-  "message": "Kulaklık (sanal 7.1)"
+  "message": "Kulaklık (sanal 7.1.4)"
  },
  "p_headset71": {
   "message": "Kendi 7.1'i olan kulaklık"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "7.1 hoparlör"
+ },
+ "p_s714": {
+  "message": "Yükseklik kanallı 7.1.4"
  },
  "tab_upmix": {
   "message": "Upmix"

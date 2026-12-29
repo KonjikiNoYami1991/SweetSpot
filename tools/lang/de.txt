@@ -9,7 +9,7 @@ Zurücksetzen
 Importieren
 Exportieren
 Stereolautsprecher
-Kopfhörer (virtuelles 7.1)
+Kopfhörer (virtuelles 7.1.4)
 Headset mit eigenem 7.1
 {1}-Lautsprecher
 Soundbar (5.1 / 7.1)

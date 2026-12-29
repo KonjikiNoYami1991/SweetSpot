@@ -9,7 +9,7 @@ Thiết lập sẵn
 Nhập
 Xuất
 Loa stereo
-Tai nghe (7.1 ảo)
+Tai nghe (7.1.4 ảo)
 Tai nghe có sẵn 7.1
 Loa {1}
 Soundbar (5.1 / 7.1)

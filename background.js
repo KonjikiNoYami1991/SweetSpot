@@ -1,7 +1,7 @@
 // Chrome runs this as a service worker, Firefox as an event page that already loaded these.
 if (typeof importScripts === 'function') importScripts('lib/defaults.js', 'lib/rules.js', 'lib/sound.js');
 const CAN_CAPTURE = !!(chrome.tabCapture && chrome.offscreen); // Chrome only
-const FILES = ['lib/defaults.js', 'lib/rules.js', 'lib/sound.js', 'lib/engine.js', 'content.js'];
+const FILES = ['lib/defaults.js', 'lib/rules.js', 'lib/sound.js', 'lib/hrir.js', 'lib/engine.js', 'content.js'];
 const NS = globalThis.SweetSpot;
 const stored = async () => NS.cleanAll(await chrome.storage.local.get(NS.STORES));
 const paramsOf = async (tabId) => NS.paramsFor(await stored(), await hostOfTab(tabId));

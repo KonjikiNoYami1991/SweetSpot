@@ -33,7 +33,7 @@
   "message": "스테레오 스피커"
  },
  "p_headphones": {
-  "message": "헤드폰(가상 7.1)"
+  "message": "헤드폰(가상 7.1.4)"
  },
  "p_headset71": {
   "message": "자체 7.1 지원 헤드셋"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "7.1 스피커"
+ },
+ "p_s714": {
+  "message": "7.1.4(높이 채널 포함)"
  },
  "tab_upmix": {
   "message": "Upmix"

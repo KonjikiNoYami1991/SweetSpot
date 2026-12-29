@@ -9,7 +9,7 @@ Resetuj
 Importuj
 Eksportuj
 Głośniki stereo
-Słuchawki (wirtualne 7.1)
+Słuchawki (wirtualne 7.1.4)
 Słuchawki z własnym 7.1
 Głośniki {1}
 Soundbar (5.1 / 7.1)

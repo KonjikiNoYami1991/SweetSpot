@@ -33,7 +33,7 @@
   "message": "立体声音箱"
  },
  "p_headphones": {
-  "message": "耳机(虚拟 7.1)"
+  "message": "耳机(虚拟 7.1.4)"
  },
  "p_headset71": {
   "message": "自带 7.1 的耳机"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "7.1 音箱"
+ },
+ "p_s714": {
+  "message": "带高度声道的 7.1.4"
  },
  "tab_upmix": {
   "message": "Upmix"

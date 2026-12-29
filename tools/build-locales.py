@@ -21,7 +21,7 @@ for f in files:
     if len(s["appDesc"]) > 132: print(f.stem, "appDesc too long", len(s["appDesc"])); bad = 1
     sp = s.pop("p_speakers")
     s |= {"appName": "Sweet Spot", **{k: sp.replace("{1}", v) for k, v in {"p_s21": "2.1", "p_s30": "3.0", "p_s31": "3.1", "p_quad": "4.0", "p_s41": "4.1", "p_s50": "5.0", "p_s51": "5.1", "p_s71": "7.1"}.items()},
-          "tab_upmix": "Upmix", "tab_downmix": "Downmix", "tab_matrix": "Matrix", "upMode_freesurround": s["tab_field"], "downInvert": s["upInvert"], "subVolume": s["volume"]}
+          "p_s714": s["p_s514"].replace("5.1.4", "7.1.4"), "tab_upmix": "Upmix", "tab_downmix": "Downmix", "tab_matrix": "Matrix", "upMode_freesurround": s["tab_field"], "downInvert": s["upInvert"], "subVolume": s["volume"]}
     out = root.parent / "_locales" / f.stem; out.mkdir(parents=True, exist_ok=True)
     (out / "messages.json").write_text(json.dumps({k: {"message": v} for k, v in s.items()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(files), "languages"); sys.exit(bad)

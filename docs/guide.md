@@ -42,7 +42,7 @@ This guide describes version 0.5.0. Names, ranges and starting values are the on
 
 | Source and output | What happens | Tabs that matter |
 |---|---|---|
-| Stereo to more channels, or to virtual 7.1 headphones | Upmix | Upmix, Sound field, Subwoofer |
+| Stereo to more channels, or to virtual 7.1.4 headphones | Upmix | Upmix, Sound field, Subwoofer |
 | 5.1 or 7.1 to fewer channels | Downmix | Downmix, and Subwoofer if the output has one |
 | Same channels on both sides | The channels are not remixed | Main, Subwoofer |
 | Any, with **Matrix Mixer** selected | Your own grid | Matrix |
@@ -65,7 +65,7 @@ Changes are heard at once and saved automatically. **Double-click a slider** to 
 | **A/B** | Switches to the original sound at the same loudness, see [A/B comparison](#ab-comparison) |
 | **Turn on / Turn off** | Starts or stops processing in this tab. It also clears a fixed choice for the tab, see [Automatic](#automatic) |
 | **Source** | Channels that arrive from the page, with one meter each |
-| **Output** | Channels sent to the device, with one meter each. With headphones it reads `7.1 → 2.0` and the meters show the eight virtual speakers |
+| **Output** | Channels sent to the device, with one meter each. With headphones it reads `7.1.4 → 2.0` and the meters show the twelve virtual speakers |
 | Word in the middle | What is happening: **Upmix**, **Downmix**, **Matrix Mixer**, or **=** when nothing is remixed. With **Constant volume** on, the gain in use appears below it |
 | Line below | The current state or a warning, see [Messages](#messages) |
 
@@ -89,7 +89,7 @@ This tells Sweet Spot what to send. If the device takes fewer channels, the outp
 | Profile | Sends | Choose it for |
 |---|---|---|
 | **Stereo speakers** | 2.0 | Two speakers, or anything that accepts only stereo. This is the starting choice |
-| **Headphones (virtual 7.1)** | 2.0, rendered from a virtual 7.1 room | Ordinary headphones |
+| **Headphones (virtual 7.1.4)** | 2.0, rendered from a virtual 7.1.4 room | Ordinary headphones |
 | **Headset with its own 7.1** | 7.1, else 5.1, else 2.0 | A headset or driver that does its own surround |
 | **2.1 speakers** | 2.1, else 2.0 | Two speakers and a subwoofer |
 | **3.0 speakers** | 3.0, else 2.0 | Left, centre and right |
@@ -101,6 +101,7 @@ This tells Sweet Spot what to send. If the device takes fewer channels, the outp
 | **7.1 speakers** | 7.1, else 5.1, else 2.0 | A 7.1 system |
 | **Soundbar (5.1 / 7.1)** | 7.1, else 5.1, else 2.0 | A soundbar. Unlike **7.1 speakers**, it does not warn you at 5.1 |
 | **5.1.4 with height channels** | 5.1.4, else 7.1, 5.1 or 2.0 | A device that accepts 10 separate channels. Firefox stops at 7.1 |
+| **7.1.4 with height channels** | 7.1.4, else 5.1.4, 7.1, 5.1 or 2.0 | A device that accepts 12 separate channels. Firefox stops at 7.1 |
 
 **About 2.1, 3.0, 3.1, 4.1 and 5.0.** Browsers have no dependable way to send these layouts, so Sweet Spot opens a 5.1 stream and leaves the missing speakers silent. Set the system to 5.1, even if some speakers are not there. What they would have played is not simply dropped:
 
@@ -114,7 +115,7 @@ These levels are in the [Downmix](#downmix) tab. If your 2.1 set has a single st
 
 Sources with 3 channels are read as 3.0 and sources with 5 as 5.0, which is how the common formats use them.
 
-**About virtual 7.1.** Eight virtual speakers stand around your head: front at 30°, sides at 100°, back at 145°, plus centre and subwoofer. Stereo is upmixed to them first, so the Upmix, Sound field and Subwoofer tabs all work with headphones. The Downmix levels for front, centre and rear have no effect there, because every channel has its own virtual speaker.
+**About virtual 7.1.4.** Twelve virtual speakers stand around your head: front at 30°, sides at 100°, back at 145°, four above you, plus centre and subwoofer. How a head hears each one comes from [measurements by the MIT Media Lab](https://sound.media.mit.edu/resources/KEMAR.html). Set **Height volume** to 0 if you prefer nothing above. Stereo is upmixed to them first, so the Upmix, Sound field and Subwoofer tabs all work with headphones. The Downmix levels for front, centre and rear have no effect there, because every channel has its own virtual speaker.
 
 ## Presets
 
@@ -184,7 +185,7 @@ Louder almost always seems better. **A/B** plays the original sound at the same 
 
 ## Upmix
 
-Turns a stereo source into surround. It needs an output with more than two channels, or the virtual 7.1 headphones.
+Turns a stereo source into surround. It needs an output with more than two channels, or the virtual 7.1.4 headphones.
 
 <img src="guide/en/upmix.png" width="440" alt="Upmix tab">
 
@@ -222,7 +223,7 @@ Turns a stereo source into surround. It needs an output with more than two chann
 
 Three details:
 
-- **Height volume** needs the **5.1.4 with height channels** profile and a real 10-channel output, so it does nothing in Firefox.
+- **Height volume** needs headphones with virtual 7.1.4, or the **5.1.4** or **7.1.4 with height channels** profile on a real output with 10 or 12 channels. Firefox has it with headphones only.
 - **Rear delay** also acts on 5.1 and 7.1 sources.
 - With a 5.1 source on a 7.1 output, any mode except **Off** shares the surround between the side and back speakers. With **Off**, only the sides play.
 
@@ -267,7 +268,7 @@ With the starting values and normalisation on, 5.1 to stereo comes out about 7.7
 
 ## Subwoofer
 
-Works when the output has a subwoofer channel: 5.1, 7.1, 5.1.4 and virtual headphones. It has no effect on stereo or 4.0.
+Works when the output has a subwoofer channel: 5.1, 7.1, 5.1.4, 7.1.4 and virtual headphones. It has no effect on stereo or 4.0.
 
 <img src="guide/en/subwoofer.png" width="440" alt="Subwoofer tab">
 
@@ -295,7 +296,7 @@ A free routing grid. It works only with **Mixer** set to **Matrix Mixer** in the
 
 - **Example: 5.1 to stereo.** In row FL set FL 1, FC 0.71, SL 0.71. In row FR set FR 1, FC 0.71, SR 0.71.
 - **Example: swap left and right.** In row FL set FL 0, FR 1. In row FR set FL 1, FR 0.
-- Rows for speakers your output lacks are ignored. TFL, TFR, TBL and TBR appear only with the 5.1.4 profile.
+- Rows for speakers your output lacks are ignored. TFL, TFR, TBL and TBR appear only with the 5.1.4, 7.1.4 and headphones profiles.
 - A stereo source has only the FL and FR columns.
 - **Volume** and **Limiter** still work. Upmix, Sound field, Downmix, Subwoofer and Stereo width do not.
 

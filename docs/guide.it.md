@@ -42,7 +42,7 @@ Questa guida descrive la versione 0.5.0. Nomi, intervalli e valori iniziali sono
 
 | Sorgente e uscita | Cosa succede | Schede che contano |
 |---|---|---|
-| Da stereo a più canali, o alle cuffie con 7.1 virtuale | Upmix | Upmix, Campo sonoro, Subwoofer |
+| Da stereo a più canali, o alle cuffie con 7.1.4 virtuale | Upmix | Upmix, Campo sonoro, Subwoofer |
 | Da 5.1 o 7.1 a meno canali | Downmix | Downmix, e Subwoofer se l'uscita ne ha uno |
 | Stessi canali da entrambe le parti | I canali non vengono rimescolati | Principale, Subwoofer |
 | Qualsiasi, con **Matrix Mixer** scelto | La tua griglia | Matrix |
@@ -65,7 +65,7 @@ Le modifiche si sentono subito e si salvano da sole. **Fai doppio clic su un cur
 | **A/B** | Passa al suono originale a pari volume, vedi [Confronto A/B](#confronto-ab) |
 | **Attiva / Disattiva** | Avvia o ferma l'elaborazione in questa scheda. Annulla anche la scelta fissa per la scheda, vedi [Automatico](#automatico) |
 | **Sorgente** | I canali che arrivano dalla pagina, con un indicatore ciascuno |
-| **Uscita** | I canali mandati alla periferica, con un indicatore ciascuno. In cuffia leggi `7.1 → 2.0` e gli indicatori mostrano le otto casse virtuali |
+| **Uscita** | I canali mandati alla periferica, con un indicatore ciascuno. In cuffia leggi `7.1.4 → 2.0` e gli indicatori mostrano le dodici casse virtuali |
 | Parola al centro | Cosa sta succedendo: **Upmix**, **Downmix**, **Matrix Mixer**, oppure **=** se non si rimescola nulla. Con **Volume costante** attivo, sotto compare la correzione in uso |
 | Riga sotto | Lo stato attuale o un avviso, vedi [Messaggi](#messaggi) |
 
@@ -89,7 +89,7 @@ Dice a Sweet Spot cosa mandare. Se la periferica accetta meno canali, l'uscita s
 | Profilo | Manda | Sceglilo per |
 |---|---|---|
 | **Casse stereo** | 2.0 | Due casse, o qualunque cosa accetti solo lo stereo. È la scelta iniziale |
-| **Cuffie (7.1 virtuale)** | 2.0, ricavato da una stanza 7.1 virtuale | Cuffie normali |
+| **Cuffie (7.1.4 virtuale)** | 2.0, ricavato da una stanza 7.1.4 virtuale | Cuffie normali |
 | **Cuffie con 7.1 proprio** | 7.1, altrimenti 5.1, altrimenti 2.0 | Cuffie o driver che creano già il surround |
 | **Casse 2.1** | 2.1, altrimenti 2.0 | Due casse e un subwoofer |
 | **Casse 3.0** | 3.0, altrimenti 2.0 | Sinistra, centrale e destra |
@@ -101,6 +101,7 @@ Dice a Sweet Spot cosa mandare. Se la periferica accetta meno canali, l'uscita s
 | **Casse 7.1** | 7.1, altrimenti 5.1, altrimenti 2.0 | Un impianto 7.1 |
 | **Soundbar (5.1 / 7.1)** | 7.1, altrimenti 5.1, altrimenti 2.0 | Una soundbar. A differenza di **Casse 7.1**, con il 5.1 non ti avvisa |
 | **5.1.4 con canali in altezza** | 5.1.4, altrimenti 7.1, 5.1 o 2.0 | Una periferica che accetta 10 canali separati. Firefox si ferma al 7.1 |
+| **7.1.4 con canali in altezza** | 7.1.4, altrimenti 5.1.4, 7.1, 5.1 o 2.0 | Una periferica che accetta 12 canali separati. Firefox si ferma al 7.1 |
 
 **2.1, 3.0, 3.1, 4.1 e 5.0.** I browser non hanno un modo affidabile per mandare queste disposizioni, quindi Sweet Spot apre un flusso 5.1 e lascia mute le casse che mancano. Imposta il sistema su 5.1, anche se alcune casse non ci sono. Quello che avrebbero suonato non viene semplicemente buttato:
 
@@ -114,7 +115,7 @@ Questi livelli sono nella scheda [Downmix](#downmix). Se il tuo impianto 2.1 ha 
 
 Le sorgenti con 3 canali sono lette come 3.0 e quelle con 5 come 5.0, perché così le usano i formati comuni.
 
-**Il 7.1 virtuale.** Otto casse virtuali stanno attorno alla testa: anteriori a 30°, laterali a 100°, posteriori a 145°, più centrale e subwoofer. Lo stereo passa prima dall'upmix, quindi in cuffia funzionano le schede Upmix, Campo sonoro e Subwoofer. I livelli di anteriori, centrale e posteriori della scheda Downmix lì non hanno effetto, perché ogni canale ha la sua cassa virtuale.
+**Il 7.1.4 virtuale.** Dodici casse virtuali stanno attorno alla testa: anteriori a 30°, laterali a 100°, posteriori a 145°, quattro sopra di te, più centrale e subwoofer. Come una testa sente ciascuna viene dalle [misure del MIT Media Lab](https://sound.media.mit.edu/resources/KEMAR.html). Metti **Volume altezza** a 0 se sopra non vuoi nulla. Lo stereo passa prima dall'upmix, quindi in cuffia funzionano le schede Upmix, Campo sonoro e Subwoofer. I livelli di anteriori, centrale e posteriori della scheda Downmix lì non hanno effetto, perché ogni canale ha la sua cassa virtuale.
 
 ## Preset
 
@@ -184,7 +185,7 @@ Quasi sempre ciò che suona più forte sembra migliore. **A/B** riproduce il suo
 
 ## Upmix
 
-Trasforma una sorgente stereo in surround. Serve un'uscita con più di due canali, oppure le cuffie con 7.1 virtuale.
+Trasforma una sorgente stereo in surround. Serve un'uscita con più di due canali, oppure le cuffie con 7.1.4 virtuale.
 
 <img src="guide/it/upmix.png" width="440" alt="Scheda Upmix">
 
@@ -222,7 +223,7 @@ Trasforma una sorgente stereo in surround. Serve un'uscita con più di due canal
 
 Tre dettagli:
 
-- **Volume altezza** richiede il profilo **5.1.4 con canali in altezza** e una vera uscita a 10 canali, quindi in Firefox non fa nulla.
+- **Volume altezza** richiede le cuffie con 7.1.4 virtuale, oppure il profilo **5.1.4** o **7.1.4 con canali in altezza** su una vera uscita a 10 o 12 canali. In Firefox agisce solo in cuffia.
 - **Ritardo posteriori** agisce anche sulle sorgenti 5.1 e 7.1.
 - Con una sorgente 5.1 su un'uscita 7.1, ogni modalità tranne **Spento** divide il surround tra casse laterali e posteriori. Con **Spento** suonano solo le laterali.
 
@@ -267,7 +268,7 @@ Con i valori iniziali e la normalizzazione attiva, da 5.1 a stereo il suono scen
 
 ## Subwoofer
 
-Funziona quando l'uscita ha un canale subwoofer: 5.1, 7.1, 5.1.4 e cuffie virtuali. Con lo stereo e il 4.0 non ha effetto.
+Funziona quando l'uscita ha un canale subwoofer: 5.1, 7.1, 5.1.4, 7.1.4 e cuffie virtuali. Con lo stereo e il 4.0 non ha effetto.
 
 <img src="guide/it/subwoofer.png" width="440" alt="Scheda Subwoofer">
 
@@ -295,7 +296,7 @@ Una griglia di instradamento libera. Funziona solo con **Mixer** impostato su **
 
 - **Esempio: da 5.1 a stereo.** Nella riga FL metti FL 1, FC 0,71, SL 0,71. Nella riga FR metti FR 1, FC 0,71, SR 0,71.
 - **Esempio: scambiare sinistra e destra.** Nella riga FL metti FL 0, FR 1. Nella riga FR metti FL 1, FR 0.
-- Le righe delle casse che la tua uscita non ha vengono ignorate. TFL, TFR, TBL e TBR compaiono solo con il profilo 5.1.4.
+- Le righe delle casse che la tua uscita non ha vengono ignorate. TFL, TFR, TBL e TBR compaiono solo con i profili 5.1.4, 7.1.4 e cuffie.
 - Una sorgente stereo ha solo le colonne FL e FR.
 - **Volume** e **Limiter** restano attivi. Upmix, Campo sonoro, Downmix, Subwoofer e Ampiezza stereo no.
 

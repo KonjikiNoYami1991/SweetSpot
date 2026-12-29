@@ -17,7 +17,7 @@ for (let n = 0; n < 160; n++) {
   s.matrix = s.matrix.map((r) => r.map((v) => (rnd() < 0.3 ? rnd() * 2 - 1 : v)));
   s.profile = keys[n % keys.length];
   const p = { ...clean(s), calibration: { FL: [-3 + rnd() * 6, rnd() * 5], SL: [2, 3.3], FC: [-1, 0] } };
-  const inN = IN[Math.floor(rnd() * IN.length)], max = [2, 6, 8, 10][Math.floor(rnd() * 4)], r = route(p.profile, max), SR = [44100, 48000, 96000][n % 3];
+  const inN = IN[Math.floor(rnd() * IN.length)], max = [2, 6, 8, 10, 12][Math.floor(rnd() * 5)], r = route(p.profile, max), SR = [44100, 48000, 96000][n % 3];
   const e = new MixEngine(SR, p, r.bus, r.device, r.speakers), o = new OutStage(SR, r.device, { on: p.limiter, calibration: p.calibration, bypass: false });
   const input = [], output = [], f = Array.from({ length: inN }, () => 50 + rnd() * 3000), g = Array.from({ length: inN }, () => rnd() * 0.8);
   for (let b = 0; b < T; b++) {

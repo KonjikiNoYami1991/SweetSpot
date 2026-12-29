@@ -33,7 +33,7 @@
   "message": "Speaker stereo"
  },
  "p_headphones": {
-  "message": "Headphone (7.1 virtual)"
+  "message": "Headphone (7.1.4 virtual)"
  },
  "p_headset71": {
   "message": "Headset dengan 7.1 sendiri"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "Speaker 7.1"
+ },
+ "p_s714": {
+  "message": "7.1.4 dengan kanal ketinggian"
  },
  "tab_upmix": {
   "message": "Upmix"

@@ -75,7 +75,7 @@ test('limiter never exceeds the ceiling', () => {
   assert.ok(worst <= 0.9771, String(worst));
 });
 test('imported settings are clamped', () => { const s = clean({ volume: 999, profile: 'x', upMode: 'copy', matrix: [[9]], evil: 1 }); assert.equal(s.volume, 12); assert.equal(s.profile, 'stereo'); assert.equal(s.upMode, 'copy'); assert.equal(s.matrix[0][0], 2); assert.ok(!('evil' in s)); });
-test('routing falls back to what the device accepts', () => { assert.deepEqual((({ device, bus, virtual, short }) => ({ device, bus, virtual, short }))(route('s514', 8)), { device: 8, bus: 8, virtual: false, short: true }); assert.equal(route('headphones', 2).bus, 8); assert.equal(route('soundbar', 6).device, 6); assert.equal(route('soundbar', 6).short, false); assert.equal(route('soundbar', 2).short, true); });
+test('routing falls back to what the device accepts', () => { assert.deepEqual((({ device, bus, virtual, short }) => ({ device, bus, virtual, short }))(route('s514', 8)), { device: 8, bus: 8, virtual: false, short: true }); assert.equal(route('headphones', 2).bus, 12); assert.equal(route('soundbar', 6).device, 6); assert.equal(route('soundbar', 6).short, false); assert.equal(route('soundbar', 2).short, true); assert.equal(route('s714', 12).name, '7.1.4'); assert.equal(route('s714', 10).device, 10); });
 test('meter: full-scale sine reads 0 dB, rises to 99 % in 300 ms, peak falls 20 dB/s', () => {
   const m = new Meter(SR), db = (v) => 20 * Math.log10(v), feed = (secs, a) => { for (let b = 0; b < secs * SR / 128; b++) m.feed([Float32Array.from({ length: 128 }, (_, k) => tone(1000, b * 128 + k, a))]); };
   feed(0.3, 1); const v = m.read(1).vu[0]; assert.ok(v * v > 0.98 && v * v < 1, `${v}`);

@@ -9,7 +9,7 @@ Ripristina
 Importa
 Esporta
 Casse stereo
-Cuffie (7.1 virtuale)
+Cuffie (7.1.4 virtuale)
 Cuffie con 7.1 proprio
 Casse {1}
 Soundbar (5.1 / 7.1)

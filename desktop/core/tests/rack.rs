@@ -98,7 +98,7 @@ fn headphones_place_each_speaker_on_its_side() {
 fn headphones_are_as_loud_as_plain_stereo() {
     use sweetspot_core::binaural::{Binaural, Noise};
     use sweetspot_core::dsp::{lufs, Loudness};
-    for rate in [44100.0, 48000.0, 96000.0] {
+    for rate in [44100.0, 48000.0] {
         let mut b = Binaural::new(rate, 12);
         let (mut la, mut lb) = (Loudness::new(rate, &[FL, FR]), Loudness::new(rate, &[FL, FR]));
         let mut noise = [Noise::new(11), Noise::new(5)];

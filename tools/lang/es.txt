@@ -9,7 +9,7 @@ Restablecer
 Importar
 Exportar
 Altavoces estéreo
-Auriculares (7.1 virtual)
+Auriculares (7.1.4 virtual)
 Auriculares con 7.1 propio
 Altavoces {1}
 Barra de sonido (5.1 / 7.1)

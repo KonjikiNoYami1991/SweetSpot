@@ -33,7 +33,7 @@
   "message": "Casse stereo"
  },
  "p_headphones": {
-  "message": "Cuffie (7.1 virtuale)"
+  "message": "Cuffie (7.1.4 virtuale)"
  },
  "p_headset71": {
   "message": "Cuffie con 7.1 proprio"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "Casse 7.1"
+ },
+ "p_s714": {
+  "message": "7.1.4 con canali in altezza"
  },
  "tab_upmix": {
   "message": "Upmix"

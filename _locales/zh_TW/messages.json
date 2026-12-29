@@ -33,7 +33,7 @@
   "message": "立體聲喇叭"
  },
  "p_headphones": {
-  "message": "耳機(虛擬 7.1)"
+  "message": "耳機(虛擬 7.1.4)"
  },
  "p_headset71": {
   "message": "內建 7.1 的耳機"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "7.1 喇叭"
+ },
+ "p_s714": {
+  "message": "含高度聲道的 7.1.4"
  },
  "tab_upmix": {
   "message": "Upmix"

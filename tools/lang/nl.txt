@@ -9,7 +9,7 @@ Herstellen
 Importeren
 Exporteren
 Stereospeakers
-Koptelefoon (virtueel 7.1)
+Koptelefoon (virtueel 7.1.4)
 Headset met eigen 7.1
 {1}-speakers
 Soundbar (5.1 / 7.1)

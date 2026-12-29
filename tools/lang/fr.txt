@@ -9,7 +9,7 @@ Réinitialiser
 Importer
 Exporter
 Enceintes stéréo
-Casque (7.1 virtuel)
+Casque (7.1.4 virtuel)
 Casque avec son propre 7.1
 Enceintes {1}
 Barre de son (5.1 / 7.1)

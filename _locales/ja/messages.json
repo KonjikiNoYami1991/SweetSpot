@@ -33,7 +33,7 @@
   "message": "ステレオスピーカー"
  },
  "p_headphones": {
-  "message": "ヘッドホン(バーチャル 7.1)"
+  "message": "ヘッドホン(バーチャル 7.1.4)"
  },
  "p_headset71": {
   "message": "7.1 機能内蔵ヘッドセット"
@@ -385,6 +385,9 @@
  },
  "p_s71": {
   "message": "7.1 スピーカー"
+ },
+ "p_s714": {
+  "message": "7.1.4(ハイトチャンネル付き)"
  },
  "tab_upmix": {
   "message": "Upmix"

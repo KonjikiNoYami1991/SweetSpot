@@ -103,7 +103,7 @@ const matrix = () => {
       bound.push(() => { inp.value = +s.matrix[r][c].toFixed(3); inp.className = s.matrix[r][c] ? '' : 'zero'; });
       return el('td', {}, inp);
     }));
-    if (r >= 8) bound.push(() => { tr.hidden = !['s514', 's714'].includes(s.profile); });
+    if (r >= 8) bound.push(() => { tr.hidden = !['s514', 's714', 'headphones'].includes(s.profile); });
     return tr;
   });
   const off = el('p', { className: 'note' });
