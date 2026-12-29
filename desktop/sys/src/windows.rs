@@ -167,6 +167,10 @@ fn positions(mask: u32, n: usize) -> Positions {
     (0..18).filter(|b| mask >> b & 1 == 1).map(|b| BITS[b]).collect()
 }
 
+fn data(name: &str) -> Option<PathBuf> {
+    std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("Sweet Spot").join(name))
+}
+
 /// Remembers the output to give back, on disk too: if we are killed, the cable would stay the default
 /// and the computer would seem mute. The next start puts it right.
 struct Before {
@@ -175,7 +179,7 @@ struct Before {
 }
 impl Before {
     fn load() -> Self {
-        let file = std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("Sweet Spot").join("default-output.txt"));
+        let file = data("default-output.txt");
         let id = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
         Before { file, id }
     }
@@ -296,14 +300,26 @@ fn speak(d: &Out, mut host: Host, mut from: Follower, gain: &AtomicU32, stop: &A
     Ok(client.stop_stream()?)
 }
 
-#[derive(Default)]
 struct Programs {
     seen: BTreeMap<String, String>,
     /// Processes we sent elsewhere.
     moved: BTreeSet<u32>,
     moved_to: String,
+    /// Windows remembers a program's output even after it ends: these still have one from us.
+    kept: BTreeSet<String>,
 }
 impl Programs {
+    fn load() -> Self {
+        let kept = data("programs.txt").and_then(|f| std::fs::read_to_string(f).ok()).map(|s| s.lines().map(String::from).collect()).unwrap_or_default();
+        Programs { seen: BTreeMap::new(), moved: BTreeSet::new(), moved_to: String::new(), kept }
+    }
+    fn keep(&mut self, app: &str, yes: bool) {
+        let changed = if yes { self.kept.insert(app.into()) } else { self.kept.remove(app) };
+        if let Some(f) = data("programs.txt").filter(|_| changed) {
+            let _ = f.parent().map(std::fs::create_dir_all);
+            let _ = std::fs::write(f, self.kept.iter().map(|a| format!("{a}\n")).collect::<String>());
+        }
+    }
     /// (process, program, playing)
     fn list(&mut self, e: &DeviceEnumerator) -> Vec<(u32, String, bool)> {
         let me = std::process::id();
@@ -330,12 +346,14 @@ impl Programs {
         let mut problem = None;
         for (pid, app, _) in list {
             let out = !rules.treats(&app.to_lowercase());
-            if out == self.moved.contains(pid) {
+            if out == self.moved.contains(pid) && (out || !self.kept.contains(app)) {
                 continue;
             }
             match send(*pid, out.then_some(to)) {
-                Ok(()) if out => drop(self.moved.insert(*pid)),
-                Ok(()) => drop(self.moved.remove(pid)),
+                Ok(()) => {
+                    if out { self.moved.insert(*pid) } else { self.moved.remove(pid) };
+                    self.keep(app, out);
+                }
                 Err(e) => problem = Some(Problem::Apps(format!("{app}: {e}"))),
             }
         }
@@ -344,7 +362,9 @@ impl Programs {
     }
     fn release(&mut self) {
         for p in std::mem::take(&mut self.moved) {
-            let _ = send(p, None);
+            if let (Ok(()), Some(app)) = (send(p, None), program(p)) {
+                self.keep(&app, false);
+            }
         }
     }
 }
@@ -355,7 +375,7 @@ pub fn run(shared: Arc<Shared>) {
     }
     let mut before = Before::load();
     let mut chain: Option<Chain> = None;
-    let mut programs = Programs::default();
+    let mut programs = Programs::load();
     let mut wait = Instant::now();
     let mut failure: Option<Problem> = None;
     let e = loop {

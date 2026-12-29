@@ -42,7 +42,7 @@ Copy-Item $probe target\release\examples\good.exe -Force; Copy-Item $probe targe
 function Play($who, $freqs, $secs) { Start-Process "target\release\examples\$who.exe" -ArgumentList "play", "default", $freqs, $secs -PassThru -NoNewWindow }
 $on = @{ on = $true; capture = $cable.id; output = $speak.id }
 Say @{ params = @{ profile = "stereo"; upMode = "off" } }; Say @{ setup = $on }; Start-Sleep 3
-$p = Play good "440,550" 60; Start-Sleep 2
+$p = Play good "440,550" 120; Start-Sleep 2
 $s, $st = Show
 Check "runs, on the chosen devices" ($s.running -and $s.output -eq $speak.id -and $s.capture -eq $cable.id) ($s.problem | ConvertTo-Json -Compress)
 Check "sees the program" ($s.apps | Where-Object { $_.id -eq "good" -and $_.playing }) ($s.apps | ConvertTo-Json -Compress)
@@ -51,11 +51,13 @@ Check "sound arrives, sides apart" ([Math]::Abs($h[0][0]) -lt 0.5 -and $h[0][1] 
 Write-Host "-- one program left out"
 Say @{ setup = $on + @{ rules = @{ others = $true; apps = @{ other = $false } } } }
 Say @{ params = @{ profile = "stereo"; upMode = "off"; volume = -12 } }
-$q = Play other "1000,1100" 40; Start-Sleep 4
+# The probe never looks for a new output while it plays, as some programs do: it has to start again.
+$q = Play other "1000,1100" 90; Start-Sleep 3; $q.Kill(); Start-Sleep 1; $q = Play other "1000,1100" 90; Start-Sleep 3
 $s, $st = Show; Check "no complaint" (-not $s.problem) ($s.problem | ConvertTo-Json -Compress)
 $h = Hear $speak.name "440,1000"
 Check "left-out program untouched, the other 12 dB down" ([Math]::Abs($h[0][1]) -lt 0.5 -and [Math]::Abs($h[0][0] + 12) -lt 0.7) ""
-Say @{ setup = $on }; Start-Sleep 3
+# Let back in while it is not running: Windows would send it to the old output again.
+$q.Kill(); Start-Sleep 1; Say @{ setup = $on }; $q = Play other "1000,1100" 90; Start-Sleep 3; $q.Kill(); Start-Sleep 1; $q = Play other "1000,1100" 90; Start-Sleep 3
 $h = Hear $speak.name "440,1000"; Check "let back in" ([Math]::Abs($h[0][1] + 12) -lt 0.7) ""
 Write-Host "-- volume keys: they move the cable's volume, and must count once"
 Say @{ params = @{ profile = "stereo"; upMode = "off" } }; & $probe volume $cable.name -12; Start-Sleep 2
