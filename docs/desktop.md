@@ -81,6 +81,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 | **Programs > the list** | *Always on* or *Always off* for one program. It takes effect while it plays |
 
 - **To process one program only,** set *Other programs* to *Always off* and that program to *Always on*.
+- **On Windows some programs change output only when they start again.** If your choice has no effect, restart the program.
 - **Each device remembers its profile.** Plug in the headphones and their profile comes back.
 - **Closing the window** leaves the sound on. Use **Quit** in the icon near the clock to stop. If your Linux desktop has no such icons, open the app again to get the window back.
 - **`Alt+Shift+B`** compares with the original from any program on Windows and macOS.
@@ -99,7 +100,9 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 |---|---|
 | Sound engine | Compared with the extension's on 160 random settings: same samples |
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
-| Windows and macOS | Being tested on GitHub's machines |
+| Windows, with two virtual cables: sides, levels, volume, choosing programs | Tested on GitHub's machines. Not on a real PC yet |
+| macOS 26, with a virtual device: levels, choosing programs | Tested on GitHub's machines. Not on a real Mac yet |
+| Sources with more than two channels on Windows and macOS, the installers and the window there | Not tested yet |
 | Real headphones, speakers and soundbars | Not tested yet |
 
 ## Build it

@@ -81,6 +81,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 | **Programmi > l'elenco** | *Sempre attivo* o *Sempre spento* per un programma. Ha effetto mentre suona |
 
 - **Per elaborare un solo programma** metti *Altri programmi* su Sempre spento e quel programma su *Sempre attivo*.
+- **Su Windows alcuni programmi cambiano uscita solo quando ripartono.** Se la tua scelta non ha effetto, riavvia il programma.
 - **Ogni periferica ricorda il suo profilo.** Colleghi le cuffie e torna il loro.
 - **Chiudere la finestra** lascia l'audio attivo. Per fermarlo usa **Esci** nell'icona vicino all'orologio. Se il tuo desktop Linux non mostra quelle icone, riapri l'app per riavere la finestra.
 - **`Alt+Shift+B`** confronta con l'originale da qualsiasi programma, su Windows e macOS.
@@ -99,7 +100,9 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 |---|---|
 | Motore audio | Confrontato con quello dell'estensione su 160 impostazioni a caso: stessi campioni |
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
-| Windows e macOS | In prova sulle macchine di GitHub |
+| Windows, con due cavi virtuali: lati, livelli, volume, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un PC vero |
+| macOS 26, con una periferica virtuale: livelli, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un Mac vero |
+| Sorgenti con più di due canali su Windows e macOS, i pacchetti e la finestra su quei sistemi | Non ancora provati |
 | Cuffie, casse e soundbar vere | Non ancora provate |
 
 ## Compilarla
