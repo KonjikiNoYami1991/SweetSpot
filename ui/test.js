@@ -64,7 +64,7 @@ const table = () => { silence();
 };
 const show = () => {
   const r = chain.route, key = `${all.settings.profile} ${r.ends}`;
-  $('route').textContent = `5.1 → ${r.virtual ? '7.1 → 2.0' : r.name}`;
+  $('route').textContent = `5.1 → ${r.virtual ? `${NS.NAMES[r.bus]} → 2.0` : r.name}`;
   if (key !== shown) { shown = key; uncycle(); silence(); table(); }
 };
 $('cycle').onclick = () => {

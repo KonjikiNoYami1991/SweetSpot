@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
+use std::time::{Duration, Instant};
 use sweetspot_core::params::Params;
 use sweetspot_core::rack::{Host, Positions, Remote, Status, Tone};
 
@@ -127,7 +128,7 @@ impl Shared {
 
 pub struct System {
     shared: Arc<Shared>,
-    thread: Option<std::thread::JoinHandle<()>>,
+    thread: Mutex<Option<std::thread::JoinHandle<()>>>,
 }
 impl Default for System {
     fn default() -> Self {
@@ -144,7 +145,7 @@ impl System {
         });
         let s = shared.clone();
         let thread = std::thread::Builder::new().name("sweet-spot".into()).spawn(move || backend::run(s)).ok();
-        System { shared, thread }
+        System { shared, thread: Mutex::new(thread) }
     }
     pub fn apply(&self, s: Setup) {
         *lock(&self.shared.setup) = s;
@@ -180,15 +181,22 @@ impl System {
         lock(&self.shared.sound).remote.as_ref().and_then(|r| r.status())
     }
     /// Gives the sound back to the system and waits until it is done.
-    pub fn close(&mut self) {
+    pub fn shut(&self) {
         self.shared.quit.store(true, Ordering::Relaxed);
-        if let Some(t) = self.thread.take() {
-            let _ = t.join();
+        if let Some(t) = lock(&self.thread).take() {
+            // A system call can be stuck, for one waiting for the person to grant a permission.
+            let until = Instant::now() + Duration::from_secs(3);
+            while !t.is_finished() && Instant::now() < until {
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            if t.is_finished() {
+                let _ = t.join();
+            }
         }
     }
 }
 impl Drop for System {
     fn drop(&mut self) {
-        self.close();
+        self.shut();
     }
 }

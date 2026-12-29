@@ -306,7 +306,7 @@ pub fn run(shared: Arc<Shared>) {
     let mut seen: BTreeMap<String, ()> = BTreeMap::new();
     let mut deaf: Option<Instant> = None;
     let mut wait = Instant::now();
-    let mut failure = None;
+    let (mut failure, mut allowed) = (None, false);
     while !shared.quitting() {
         autoreleasepool(|_| {
             let (setup, outs, procs) = (shared.setup(), outputs(), processes());
@@ -334,8 +334,12 @@ pub fn run(shared: Arc<Shared>) {
                     if !same && Instant::now() >= wait {
                         chain = None;
                         failure = None;
+                        if !allowed {
+                            // The very first time macOS asks the person, and may hold us here until they answer.
+                            lock(&shared.snap).problem = Some(Problem::Permission);
+                        }
                         match open(&shared, out, cap, hears, rate) {
-                            Ok(c) => chain = Some(c),
+                            Ok(c) => (chain, allowed) = (Some(c), true),
                             Err(e) => {
                                 shared.unplug();
                                 failure = Some(e);

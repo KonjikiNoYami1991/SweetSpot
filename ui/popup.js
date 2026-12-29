@@ -1,4 +1,6 @@
 const { FIELDS, clean, PRESETS, PROFILES, SHARED, STORES, without, presetName, presetSound, cleanAll, siteOf, settingsFor, hostOf, cleanRules, siteKey, origin } = globalThis.SweetSpot;
+// The desktop app shows this same panel. It brings its own page for programs and devices.
+const APP = globalThis.SweetSpotApp || null;
 const t = I18N.t, $ = (id) => document.getElementById(id);
 const CH = ['FL', 'FR', 'FC', 'LFE', 'BL', 'BR', 'SL', 'SR', 'TFL', 'TFR', 'TBL', 'TBR'];
 const LAYOUT = globalThis.SweetSpot.NAMES;
@@ -101,7 +103,7 @@ const matrix = () => {
       bound.push(() => { inp.value = +s.matrix[r][c].toFixed(3); inp.className = s.matrix[r][c] ? '' : 'zero'; });
       return el('td', {}, inp);
     }));
-    if (r >= 8) bound.push(() => { tr.hidden = s.profile !== 's514'; });
+    if (r >= 8) bound.push(() => { tr.hidden = !['s514', 's714'].includes(s.profile); });
     return tr;
   });
   const off = el('p', { className: 'note' });
@@ -191,10 +193,10 @@ const build = () => {
   $('profile').replaceChildren(...['speakers', 'headphones'].map((g) => el('optgroup', { label: t(`grp_${g}`) }, ...Object.keys(PROFILES).filter((p) => PROFILES[p].group === g).map((p) => el('option', { value: p, textContent: t(`p_${p}`) })))));
   $('ab').title = t('abTitle'); $('ab').setAttribute('aria-label', t('abTitle')); $('keep').title = t('presetSave'); $('keep').setAttribute('aria-label', t('presetSave'));
   $('forget').title = t('presetDelete'); $('forget').setAttribute('aria-label', t('presetDelete')); $('name').placeholder = t('presetName'); $('name').setAttribute('aria-label', t('presetName'));
-  $('tabs').replaceChildren(...Object.keys(TABS).map((v) => { const b = el('button', { type: 'button', textContent: t(`tab_${v}`), onclick: () => show(v) }); b.setAttribute('role', 'tab'); b.dataset.v = v; return b; }));
+  $('tabs').replaceChildren(...Object.keys(TABS).map((v) => { const b = el('button', { type: 'button', textContent: t(APP && v === 'rules' ? 'tab_apps' : `tab_${v}`), onclick: () => show(v) }); b.setAttribute('role', 'tab'); b.dataset.v = v; return b; }));
   $('panels').replaceChildren(...Object.entries(TABS).map(([v, list]) => {
-    const kids = v === 'matrix' ? matrix() : v === 'rules' ? automatic() : list.map((x) => (typeof x === 'string' ? el('p', { className: 'note', textContent: t(x.slice(1)) }) : control(...x)));
-    if (v === 'main') kids.push(allSites());
+    const kids = v === 'matrix' ? matrix() : v === 'rules' ? (APP ? APP.programs({ el, t, bound }) : automatic()) : list.map((x) => (typeof x === 'string' ? el('p', { className: 'note', textContent: t(x.slice(1)) }) : control(...x)));
+    if (v === 'main') kids.push(...(APP ? APP.devices({ el, t, bound }) : [allSites()]));
     const p = el('section', {}, ...kids); p.setAttribute('role', 'tabpanel'); p.dataset.v = v; return p;
   }));
   show(view);
@@ -210,12 +212,13 @@ const poll = async () => {
   if (on !== !!st) power(!!st);
   const m = st && st.meter, r = st && st.route;
   $('srcN').textContent = m && m.srcN ? LAYOUT[m.srcN] || m.srcN : '–';
-  $('outN').textContent = r ? (r.virtual ? '7.1 → 2.0' : r.name) : '–';
+  $('outN').textContent = r ? (r.virtual ? `${LAYOUT[r.bus]} → 2.0` : r.name) : '–';
   const word = m ? { upmix: 'Upmix', downmix: 'Downmix', matrix: 'Matrix Mixer', pass: '=' }[m.kind] : '';
   const gain = m && m.level !== null && m.level !== undefined ? `${m.level > 0 ? '+' : ''}${m.level.toFixed(1)} dB` : '';
   $('kind').replaceChildren(word, ...(gain ? [el('small', { textContent: gain })] : []));
   inVu.draw(m && m.input); outVu.draw(m && m.output, r && r.speakers);
   $('ab').setAttribute('aria-pressed', !!(st && st.bypass));
+  if (APP && !error) return say(...APP.say(t, st));
   if (!st) return say(t(error || (here.on === false && ['site', 'lock'].includes(here.why) ? 'stRuleOff' : 'stIdle')), !!error);
   if (st.bypass) return say(t('stBypass'), true);
   if (st.refused) return say(t('stNoMedia'), true);
@@ -251,12 +254,17 @@ const poll = async () => {
     $('power').disabled = false; await reload(); poll();
   };
   $('reset').onclick = () => { if (site) all.siteSound[site].edits = {}; else all.settings = clean({ profile: s.profile }); store(); };
-  $('export').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ ...all.settings, rules, presets: all.presets, siteSound: all.siteSound, calibration: all.calibration }, null, 2)], { type: 'application/json' })), download: 'sweet-spot.json' }); a.click(); };
+  $('export').onclick = () => {
+    const text = JSON.stringify({ ...all.settings, rules, presets: all.presets, siteSound: all.siteSound, calibration: all.calibration }, null, 2);
+    if (APP) return APP.save(text);
+    el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: 'sweet-spot.json' }).click();
+  };
   $('vu').onclick = () => chrome.windows.create({ url: chrome.runtime.getURL(`ui/vu.html?tab=${tab}`), type: 'popup', width: 640, height: 360 });
   $('test').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('ui/test.html') });
   $('import').onclick = () => $('file').click();
   $('file').onchange = async () => { try { const data = JSON.parse(await $('file').files[0].text()); if (!data || typeof data !== 'object') throw 0; const got = { settings: clean(data) }; for (const k of ['presets', 'siteSound', 'calibration']) if (data[k]) got[k] = cleanAll(data)[k]; if (data.rules) got.rules = cleanRules(data.rules); await chrome.storage.local.set(got); await reload(); error = null; } catch { error = 'stBadFile'; } $('file').value = ''; poll(); };
   $('tabs').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const l = Object.keys(TABS), rtl = document.documentElement.dir === 'rtl' ? -1 : 1; show(l[(l.indexOf(view) + d * rtl + l.length) % l.length]); $('tabs').querySelector('[aria-selected=true]').focus(); };
   build();
+  if (APP) APP.changed(reload); // another output device, with a profile of its own
   poll(); setInterval(poll, 100);
 })();

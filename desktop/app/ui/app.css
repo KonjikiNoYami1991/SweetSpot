@@ -1,0 +1,5 @@
+body:not(.vu) { width: auto; max-width: 640px; min-height: 100vh; margin: 0 auto; }
+body { user-select: none; -webkit-user-select: none; cursor: default; }
+input[type=text], input[type=number] { user-select: text; -webkit-user-select: text; }
+#sites.apps { max-height: 240px; margin-bottom: 8px; }
+#sites.apps select { flex: none; width: 190px; }

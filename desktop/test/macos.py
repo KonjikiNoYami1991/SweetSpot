@@ -23,6 +23,7 @@ if os.environ.get("CI"):
                 v = {k: x for k, x in v.items() if k in cols}
                 r = sh("sudo", "sqlite3", d, f"insert or replace into access ({','.join(v)}) values ({','.join(repr(x) for x in v.values())})")
                 if r: print(r)
+    print(sh('sudo', 'sqlite3', db, 'select service,client,auth_value from access')[:3000]); sh('sudo', 'killall', 'tccd'); time.sleep(1)
 def tone(name, fr, secs=60):
     rate = 48000; p = tmp / name
     per = b"".join(struct.pack("<%dh" % len(fr), *(int(6000 * math.sin(2 * math.pi * f * i / rate)) for f in fr)) for i in range(rate // 10))
@@ -36,6 +37,10 @@ time.sleep(1); s, st = show(); print(json.dumps(s, indent=1))
 check("sees outputs", len(s["devices"]) > 0)
 play = subprocess.Popen(["afplay", tone("a.wav", [440, 550])]); time.sleep(1.5)
 say(params={"profile": "stereo", "upMode": "off", "volume": -6}); say(setup={"on": True}); time.sleep(3)
+if os.environ.get('CI'):
+    print(sh('sudo', 'sample', str(app.pid), '1')[:6000])
+    print(sh('log', 'show', '--last', '20s', '--style', 'compact', '--predicate', 'subsystem == "com.apple.TCC" AND eventMessage CONTAINS "AudioCapture"')[-5000:])
+
 s, st = show(); print(st); check("runs", s["running"], json.dumps(s["problem"])); check("sees the program", any(a["id"] == "afplay" and a["playing"] for a in s["apps"]), str(s["apps"]))
 def levels(st, which):
     import re
@@ -46,5 +51,5 @@ check("plays it 6 dB down", o and abs(o[0] + 20.7) < 1, str([round(x, 1) for x i
 say(setup={"on": True, "rules": {"others": True, "apps": {"afplay": False}}}); time.sleep(3); s, st = show(); i = levels(st, "input"); check("left out: not heard any more", s["running"] and i and i[0] < -90, str(i[:2]))
 say(setup={"on": True, "rules": {"others": False, "apps": {"afplay": True}}}); time.sleep(3); s, st = show(); i = levels(st, "input"); check("only this one: heard again", i and abs(i[0] + 14.7) < 1, str(i[:2]))
 say(setup={"on": False}); time.sleep(1); s, st = show(); check("off", not s["running"])
-say(quit=1); app.wait(5); play.kill(); shutil.rmtree(tmp, ignore_errors=True)
+say(quit=1); app.wait(10); play.kill(); shutil.rmtree(tmp, ignore_errors=True)
 print(len(failed), "failed"); sys.exit(bool(failed))

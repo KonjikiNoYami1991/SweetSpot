@@ -1,5 +1,5 @@
-# End-to-end check on Windows, meant for a throw-away machine: it installs VB-CABLE, whose two outputs
-# ("CABLE Input" and "CABLE In 16 Ch") stand in for the cable and the speakers.
+# End-to-end check on Windows, meant for a throw-away machine: it installs VB-CABLE, and Scream
+# (an output with nothing behind it) to stand in for the speakers.
 $ErrorActionPreference = "Stop"
 $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples\probe.exe"
 Start-Service Audiosrv
@@ -11,6 +11,13 @@ if (-not ((& $probe list) -match "CABLE")) {
     if ($c) { Export-Certificate -Cert $c -FilePath $env:TEMP\vb.cer | Out-Null; Import-Certificate $env:TEMP\vb.cer -CertStoreLocation Cert:\LocalMachine\TrustedPublisher | Out-Null }
   }
   Start-Process $env:TEMP\vb\VBCABLE_Setup_x64.exe -ArgumentList "-i", "-h" -Wait -NoNewWindow
+  Invoke-WebRequest https://github.com/duncanthrax/scream/releases/download/4.0/Scream4.0.zip -OutFile $env:TEMP\sc.zip
+  Expand-Archive $env:TEMP\sc.zip $env:TEMP\sc -Force
+  $dir = (Get-ChildItem $env:TEMP\sc -Recurse -Filter Scream.inf | Where-Object { $_.FullName -match "x64" } | Select-Object -First 1).DirectoryName
+  Export-Certificate -Cert (Get-AuthenticodeSignature "$dir\Scream.sys").SignerCertificate -FilePath $env:TEMP\sc.cer | Out-Null
+  Import-Certificate $env:TEMP\sc.cer -CertStoreLocation Cert:\LocalMachine\TrustedPublisher | Out-Null
+  $devcon = (Get-ChildItem $env:TEMP\sc -Recurse -Filter "devcon*x64*.exe" | Select-Object -First 1).FullName
+  & $devcon install "$dir\Scream.inf" "*Scream"
   Start-Sleep 4; Restart-Service Audiosrv -Force; Start-Sleep 3
 }
 Write-Host "-- devices"; & $probe list
@@ -25,7 +32,7 @@ function Show() { Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | Conve
 Start-Sleep 2
 $s, $st = Show; $s | ConvertTo-Json -Depth 5 | Write-Host
 $cable = $s.devices | Where-Object { $_.name -like "CABLE Input*" } | Select-Object -First 1
-$speak = $s.devices | Where-Object { $_.name -like "*16*" } | Select-Object -First 1
+$speak = $s.devices | Where-Object { $_.name -like "*Scream*" } | Select-Object -First 1
 Check "two outputs" ($cable -and $speak) "$($cable.name) / $($speak.name), $($speak.channels) channels"
 if (-not ($cable -and $speak)) { $app.Kill(); exit 1 }
 Copy-Item $probe target\release\examples\good.exe -Force; Copy-Item $probe target\release\examples\other.exe -Force

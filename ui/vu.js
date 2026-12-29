@@ -6,7 +6,7 @@ const poll = async () => {
   const st = await chrome.runtime.sendMessage({ to: 'background', cmd: 'status', tabId }).catch(() => null);
   const m = st && st.meter, r = st && st.route;
   $('srcN').textContent = m && m.srcN ? LAYOUT[m.srcN] || m.srcN : '–';
-  $('outN').textContent = r ? (r.virtual ? '7.1 → 2.0' : r.name) : '–';
+  $('outN').textContent = r ? (r.virtual ? `${LAYOUT[r.bus]} → 2.0` : r.name) : '–';
   inVu.draw(m && m.input); outVu.draw(m && m.output, r && r.speakers);
   setTimeout(poll, 80);
 };

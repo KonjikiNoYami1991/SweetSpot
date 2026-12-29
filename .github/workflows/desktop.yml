@@ -37,3 +37,33 @@ jobs:
         run: ./test/windows.ps1
       - if: runner.os == 'macOS'
         run: python3 test/macos.py
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest system still served by GitHub, so that the packages start on older ones too.
+          - { os: ubuntu-22.04, args: "--bundles deb,rpm,appimage" }
+          - { os: macos-latest, args: "--target universal-apple-darwin --bundles dmg" }
+          - { os: windows-latest, args: "--bundles nsis" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev clang libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils libfuse2
+      - if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin
+      - run: npx --yes @tauri-apps/cli@2 build ${{ matrix.args }} -- --locked
+        working-directory: desktop/app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            desktop/target/**/bundle/**/*.deb
+            desktop/target/**/bundle/**/*.rpm
+            desktop/target/**/bundle/**/*.AppImage
+            desktop/target/**/bundle/**/*.dmg
+            desktop/target/**/bundle/**/*-setup.exe
