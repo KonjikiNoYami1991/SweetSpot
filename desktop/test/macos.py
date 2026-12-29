@@ -37,10 +37,6 @@ time.sleep(1); s, st = show(); print(json.dumps(s, indent=1))
 check("sees outputs", len(s["devices"]) > 0)
 play = subprocess.Popen(["afplay", tone("a.wav", [440, 550])]); time.sleep(1.5)
 say(params={"profile": "stereo", "upMode": "off", "volume": -6}); say(setup={"on": True}); time.sleep(3)
-if os.environ.get('CI'):
-    print(sh('sudo', 'sample', str(app.pid), '1')[:6000])
-    print(sh('log', 'show', '--last', '20s', '--style', 'compact', '--predicate', 'subsystem == "com.apple.TCC" AND eventMessage CONTAINS "AudioCapture"')[-5000:])
-
 s, st = show(); print(st); check("runs", s["running"], json.dumps(s["problem"])); check("sees the program", any(a["id"] == "afplay" and a["playing"] for a in s["apps"]), str(s["apps"]))
 def levels(st, which):
     import re

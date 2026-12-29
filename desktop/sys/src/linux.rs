@@ -14,7 +14,7 @@ use pw::types::ObjectType;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use sweetspot_core::layout::*;
 use sweetspot_core::rack::standard;
 
@@ -22,6 +22,7 @@ const SINK: &str = "sweet-spot";
 const PLAY: &str = "sweet-spot-output";
 const RATE: u32 = 48000;
 const IN: usize = 8;
+const SETTLE: Duration = Duration::from_millis(500);
 /// PipeWire's names for our positions, in the order of `SPEAKERS`.
 const NAMES: [&str; NB] = ["FL", "FR", "FC", "LFE", "RL", "RR", "SL", "SR", "TFL", "TFR", "TRL", "TRR"];
 const IDS: [u32; NB] = [
@@ -73,6 +74,7 @@ struct Entry {
     _stream: StreamRc,
 }
 struct Exit {
+    since: Instant,
     target: String,
     pos: Vec<String>,
     _listener: StreamListener<(Host, rtrb::Consumer<f32>, Vec<f32>)>,
@@ -214,7 +216,7 @@ fn leave(core: &pw::core::CoreRc, shared: &Shared, entry: &mut Entry, target: &s
     let f = format(&ids);
     let flags = StreamFlags::AUTOCONNECT | StreamFlags::MAP_BUFFERS | StreamFlags::RT_PROCESS;
     play.connect(Direction::Output, None, flags, &mut [Pod::from_bytes(&f).expect("our own pod")])?;
-    Ok(Exit { target: target.into(), pos: pos.to_vec(), _listener: listener, _stream: play })
+    Ok(Exit { since: Instant::now(), target: target.into(), pos: pos.to_vec(), _listener: listener, _stream: play })
 }
 
 /// PipeWire fills all of a 7.1 output from a stereo programme by itself. That is our job.
@@ -362,7 +364,10 @@ impl Driver {
                         if w.configured.as_deref() != Some(SINK) {
                             w.set_default(Some(SINK));
                         }
-                        self.sort(w, &setup.rules, &s.serial);
+                        // A player moved in the same instant as the output can stop delivering sound (seen
+                        // with PipeWire 1.0.5), so programs move once the new output has settled.
+                        let settled = self.exit.as_ref().is_some_and(|e| e.since.elapsed() > SETTLE);
+                        self.sort(w, &setup.rules, &s.serial, settled);
                     }
                 }
                 Some(_) => {} // its ports are on their way
@@ -385,7 +390,7 @@ impl Driver {
         self.entry = Some(entry);
         Ok(())
     }
-    fn sort(&mut self, w: &mut World, rules: &Rules, serial: &str) {
+    fn sort(&mut self, w: &mut World, rules: &Rules, serial: &str, settled: bool) {
         let mut moves = Vec::new();
         for (id, s) in &mut w.streams {
             let want = (!rules.treats(&s.info.borrow().0)).then(|| serial.to_string());
@@ -393,7 +398,7 @@ impl Driver {
                 upmix(&s.node, false);
                 s.untouched = false;
             }
-            if s.sent != want {
+            if settled && s.sent != want {
                 moves.push((*id, want.clone()));
                 s.sent = want;
             }

@@ -111,11 +111,11 @@ try:
     q.terminate()
 
     print("-- heights, tones, headphones")
-    say(setup={"on": True, "output": "height"}, params={"profile": "s514", "upMode": "surround", "upHeight": 1, "frontInRear": 0.5}); time.sleep(1)
+    say(setup={"on": True, "output": "height"}, params={"profile": "s514", "upMode": "surround", "upHeight": 1, "frontInRear": 0.5}); time.sleep(1.5)
     x = record("height", 10); check("height speakers play", all(level(x[c], 440 if c % 2 == 0 else 550) > -45 for c in range(6, 10)), str([round(level(x[c], 440)) for c in range(10)]))
     say(tone=["speaker", 9]); time.sleep(0.5); x = record("height", 10)
     rms = [math.sqrt(sum(v * v for v in c[-RATE // 2:]) / (RATE // 2)) for c in x]; check("test tone only on TFR", rms[7] > 0.02 and max(rms[:7] + rms[8:]) < 1e-6, str([round(r, 4) for r in rms]))
-    say(tone=None); say(setup={"on": True, "output": "stereo"}, params={"profile": "headphones", "upMode": "off"}); time.sleep(1)
+    say(tone=None); say(setup={"on": True, "output": "stereo"}, params={"profile": "headphones", "upMode": "off"}); time.sleep(1.5)
     x = record("stereo", 2); d = level(x[0], 440) - level(x[1], 440); check("headphones: left speaker louder in the left ear, heard by both", 1 < d < 30, f"{d:.1f} dB")
 
     print("-- the person changes the default output while it runs")

@@ -1,5 +1,5 @@
-# End-to-end check on Windows, meant for a throw-away machine: it installs VB-CABLE
-# twice, the second one to stand in for the speakers. Scream's package only brings devcon.
+# End-to-end check on Windows, meant for a throw-away machine: it installs VB-CABLE,
+# and Hi-Fi Cable to stand in for the speakers.
 $ErrorActionPreference = "Stop"
 $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples\probe.exe"
 Start-Service Audiosrv
@@ -17,13 +17,10 @@ function Install($exe, $with) {
 if (-not ((& $probe list) -match "CABLE")) {
   $ProgressPreference = "SilentlyContinue"
   Invoke-WebRequest https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip -OutFile $env:TEMP\vb.zip
-  Invoke-WebRequest https://github.com/duncanthrax/scream/releases/download/4.0/Scream4.0.zip -OutFile $env:TEMP\sc.zip
-  & $probe list | Out-Null
-  foreach ($z in "vb", "sc") { Expand-Archive $env:TEMP\$z.zip $env:TEMP\$z -Force; Trust $env:TEMP\$z }
+  Invoke-WebRequest https://download.vb-audio.com/Download_CABLE/HiFiCableAsioBridgeSetup_v1007.zip -OutFile $env:TEMP\hf.zip
+  foreach ($z in "vb", "hf") { Expand-Archive $env:TEMP\$z.zip $env:TEMP\$z -Force; Trust $env:TEMP\$z }
   Install $env:TEMP\vb\VBCABLE_Setup_x64.exe @("-i", "-h")
-  # A second cable, by hand: Windows tells them apart by their id.
-  $devcon = (Get-ChildItem $env:TEMP\sc -Recurse -Filter "devcon*x64*.exe" | Select-Object -First 1).FullName
-  Install $devcon @("install", "$env:TEMP\vb\vbMmeCable64_win10.inf", "VBAudioVACWDM")
+  Install $env:TEMP\hf\HiFiCableAsioBridgeSetup.exe @("-i", "-h")
   Start-Sleep 4; Restart-Service Audiosrv -Force; Start-Sleep 3
 }
 Write-Host "-- devices"; & $probe list
@@ -38,9 +35,9 @@ function Show() { Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | Conve
 Start-Sleep 2
 $s, $st = Show; $s | ConvertTo-Json -Depth 5 | Write-Host
 $cable = $s.devices | Where-Object { $_.name -like "CABLE Input*" } | Select-Object -First 1
-$speak = $s.devices | Where-Object { $_.name -like "CABLE Input*" } | Select-Object -Skip 1 -First 1
+$speak = $s.devices | Where-Object { $_.name -match "Hi-?Fi" } | Select-Object -First 1
 Check "two outputs" ($cable -and $speak) "$($cable.name) / $($speak.name), $($speak.channels) channels"
-if (-not ($cable -and $speak)) { $app.Kill(); Get-PnpDevice -Class MEDIA | Format-Table -AutoSize | Out-String | Write-Host; Get-Content C:\Windows\INF\setupapi.dev.log -Tail 60 | Write-Host; exit 1 }
+if (-not ($cable -and $speak)) { $app.Kill(); Get-PnpDevice -Class MEDIA | Format-Table -AutoSize | Out-String | Write-Host; Get-Content C:\Windows\INF\setupapi.dev.log -Tail 25 | Write-Host; exit 1 }
 Copy-Item $probe target\release\examples\good.exe -Force; Copy-Item $probe target\release\examples\other.exe -Force
 function Play($who, $freqs, $secs) { Start-Process "target\release\examples\$who.exe" -ArgumentList "play", "default", $freqs, $secs -PassThru -NoNewWindow }
 $on = @{ on = $true; capture = $cable.id; output = $speak.id }

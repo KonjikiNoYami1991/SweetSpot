@@ -276,7 +276,8 @@ fn open(shared: &Shared, out: &Out, cap: &Out, hears: Hears, rate: f64) -> Resul
         (kAudioAggregateDeviceMainSubDeviceKey, text(&out.uid)),
         (kAudioAggregateDeviceIsPrivateKey, yes(true)),
         (kAudioAggregateDeviceIsStackedKey, yes(false)),
-        (kAudioAggregateDeviceTapAutoStartKey, yes(true)),
+        // Runs even when no program plays: the test tones need it.
+        (kAudioAggregateDeviceTapAutoStartKey, yes(false)),
         (kAudioAggregateDeviceSubDeviceListKey, list(dict(&[(kAudioSubDeviceUIDKey, text(&out.uid))]))),
         (kAudioAggregateDeviceTapListKey, list(dict(&[(kAudioSubTapUIDKey, text(&tap_uid.to_string())), (kAudioSubTapDriftCompensationKey, yes(true))]))),
     ]);

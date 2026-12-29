@@ -70,6 +70,6 @@ jobs:
           path: |
             desktop/target/**/bundle/**/*.deb
             desktop/target/**/bundle/**/*.rpm
-            desktop/target/**/bundle/**/*.AppImage
+            desktop/target/**/bundle/appimage/Sweet*.AppImage
             desktop/target/**/bundle/**/*.dmg
             desktop/target/**/bundle/**/*-setup.exe
