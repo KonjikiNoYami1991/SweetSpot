@@ -102,7 +102,8 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
 | Windows, with two virtual cables: sides, levels, volume, choosing programs | Tested on GitHub's machines. Not on a real PC yet |
 | macOS 26, with a virtual device: levels, choosing programs | Tested on GitHub's machines. Not on a real Mac yet |
-| Sources with more than two channels on Windows and macOS, the installers and the window there | Not tested yet |
+| Packages for Windows, macOS and Linux (AppImage) | Installed and opened |
+| Sources with more than two channels on Windows and macOS | Not tested yet |
 | Real headphones, speakers and soundbars | Not tested yet |
 
 ## Build it

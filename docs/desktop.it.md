@@ -102,7 +102,8 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
 | Windows, con due cavi virtuali: lati, livelli, volume, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un PC vero |
 | macOS 26, con una periferica virtuale: livelli, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un Mac vero |
-| Sorgenti con più di due canali su Windows e macOS, i pacchetti e la finestra su quei sistemi | Non ancora provati |
+| Pacchetti per Windows, macOS e Linux (AppImage) | Installati e aperti |
+| Sorgenti con più di due canali su Windows e macOS | Non ancora provate |
 | Cuffie, casse e soundbar vere | Non ancora provate |
 
 ## Compilarla
