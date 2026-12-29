@@ -1,0 +1,470 @@
+//! WASAPI. Windows lets nobody but a signed driver change the sound on its way to a device, so the
+//! programs play to an output that nobody listens to: a software cable such as VB-CABLE, or any
+//! spare output. We pick the sound up there and play it on the real one.
+//!
+//! Two interfaces used here are not documented by Microsoft, though its own settings pages and many
+//! programs rely on them: choosing the default output, and the output of a single program. If a
+//! Windows update takes them away the sound still works and both choices remain in Settings.
+#![allow(non_snake_case)] // the system's own names
+use crate::*;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
+use std::sync::atomic::AtomicU32;
+use std::time::{Duration, Instant};
+use sweetspot_core::layout::*;
+use sweetspot_core::rack::standard;
+use sweetspot_core::resample::Follower;
+use wasapi::{DeviceEnumerator, Direction, SampleType, SessionState, StreamMode, WaveFormat};
+use windows::Win32::Foundation::CloseHandle;
+use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
+use windows::Win32::Media::Audio::{IMMDeviceEnumerator, MMDeviceEnumerator};
+use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_ALL, COINIT_MULTITHREADED};
+use windows::Win32::System::Threading::{AvSetMmThreadCharacteristicsW, OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
+use windows::Win32::System::WinRT::RoGetActivationFactory;
+use windows_core::{interface, IUnknown, GUID, HRESULT, HSTRING, PCWSTR, PWSTR};
+
+const RENDER: i32 = 0;
+/// Console and multimedia. Calls keep their own device: nobody wants a film mix on a phone call.
+const ROLES: [i32; 2] = [0, 1];
+
+const POLICY_CLIENT: GUID = GUID::from_u128(0x870af99c_171d_4f9e_af0d_e63df40c2bc9);
+#[interface("f8679f50-850a-41cf-9c72-430f290290c8")]
+unsafe trait IPolicyConfig: IUnknown {
+    fn u1(&self) -> HRESULT;
+    fn u2(&self) -> HRESULT;
+    fn u3(&self) -> HRESULT;
+    fn u4(&self) -> HRESULT;
+    fn u5(&self) -> HRESULT;
+    fn u6(&self) -> HRESULT;
+    fn u7(&self) -> HRESULT;
+    fn u8(&self) -> HRESULT;
+    fn u9(&self) -> HRESULT;
+    fn u10(&self) -> HRESULT;
+    fn SetDefaultEndpoint(&self, id: PCWSTR, role: i32) -> HRESULT;
+}
+macro_rules! app_policy {
+    ($name:ident, $iid:literal) => {
+        #[interface($iid)]
+        unsafe trait $name: IUnknown {
+            // The three methods every WinRT object starts with, then nineteen for phone calls and ringers.
+            fn i1(&self) -> HRESULT;
+            fn i2(&self) -> HRESULT;
+            fn i3(&self) -> HRESULT;
+            fn v1(&self) -> HRESULT;
+            fn v2(&self) -> HRESULT;
+            fn v3(&self) -> HRESULT;
+            fn v4(&self) -> HRESULT;
+            fn v5(&self) -> HRESULT;
+            fn v6(&self) -> HRESULT;
+            fn v7(&self) -> HRESULT;
+            fn v8(&self) -> HRESULT;
+            fn v9(&self) -> HRESULT;
+            fn v10(&self) -> HRESULT;
+            fn v11(&self) -> HRESULT;
+            fn v12(&self) -> HRESULT;
+            fn v13(&self) -> HRESULT;
+            fn v14(&self) -> HRESULT;
+            fn v15(&self) -> HRESULT;
+            fn v16(&self) -> HRESULT;
+            fn v17(&self) -> HRESULT;
+            fn v18(&self) -> HRESULT;
+            fn v19(&self) -> HRESULT;
+            fn SetPersistedDefaultAudioEndpoint(&self, pid: u32, flow: i32, role: i32, id: *mut core::ffi::c_void) -> HRESULT;
+        }
+    };
+}
+app_policy!(IAppPolicy11, "ab3d4648-e242-459f-b02f-541c70306324"); // Windows 10 21H2 and later
+app_policy!(IAppPolicy10, "2a59116d-6c4f-45e0-a74f-707e3fef9258");
+
+fn set_default(id: &str) -> windows_core::Result<()> {
+    let w = HSTRING::from(id);
+    // SAFETY: the interface has had this shape since Windows 7; the string outlives the calls.
+    unsafe {
+        let p: IPolicyConfig = CoCreateInstance(&POLICY_CLIENT, None, CLSCTX_ALL)?;
+        for r in ROLES {
+            p.SetDefaultEndpoint(PCWSTR(w.as_ptr()), r).ok()?;
+        }
+    }
+    Ok(())
+}
+/// Sends one process to a device; `None` lets it follow the default again.
+fn send(pid: u32, id: Option<&str>) -> windows_core::Result<()> {
+    let class = HSTRING::from("Windows.Media.Internal.AudioPolicyConfig");
+    let h = id.map(|i| HSTRING::from(format!(r"\\?\SWD#MMDEVAPI#{i}#{{e6327cad-dcec-4949-ae8a-991e976a79d2}}"))).unwrap_or_default();
+    // SAFETY: an HSTRING is one pointer, borrowed for the call.
+    unsafe {
+        let raw: *mut core::ffi::c_void = std::mem::transmute_copy(&h);
+        let each = |f: &dyn Fn(i32) -> HRESULT| ROLES.iter().try_for_each(|r| f(*r).ok());
+        match RoGetActivationFactory::<IAppPolicy11>(&class) {
+            Ok(p) => each(&|r| p.SetPersistedDefaultAudioEndpoint(pid, RENDER, r, raw)),
+            Err(_) => {
+                let p = RoGetActivationFactory::<IAppPolicy10>(&class)?;
+                each(&|r| p.SetPersistedDefaultAudioEndpoint(pid, RENDER, r, raw))
+            }
+        }
+    }
+}
+/// Volume of an output as a gain, 0 when muted.
+fn volume(id: &str) -> Option<f32> {
+    let w = HSTRING::from(id);
+    unsafe {
+        let e: IMMDeviceEnumerator = CoCreateInstance(&MMDeviceEnumerator, None, CLSCTX_ALL).ok()?;
+        let v: IAudioEndpointVolume = e.GetDevice(PCWSTR(w.as_ptr())).ok()?.Activate(CLSCTX_ALL, None).ok()?;
+        if v.GetMute().ok()?.as_bool() {
+            return Some(0.0);
+        }
+        Some(10f32.powf(v.GetMasterVolumeLevel().ok()? / 20.0))
+    }
+}
+fn program(pid: u32) -> Option<String> {
+    if pid == 0 {
+        return None; // system sounds
+    }
+    let mut buf = [0u16; 1024];
+    let mut n = buf.len() as u32;
+    unsafe {
+        let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
+        let r = QueryFullProcessImageNameW(h, PROCESS_NAME_WIN32, PWSTR(buf.as_mut_ptr()), &mut n);
+        let _ = CloseHandle(h);
+        r.ok()?;
+    }
+    let path = String::from_utf16_lossy(&buf[..n as usize]);
+    let file = path.rsplit('\\').next()?;
+    let name = file.strip_suffix(".exe").or_else(|| file.strip_suffix(".EXE")).unwrap_or(file);
+    Some(name.to_string())
+}
+
+#[derive(Clone, PartialEq)]
+struct Out {
+    id: String,
+    name: String,
+    rate: u32,
+    channels: usize,
+    mask: u32,
+    cable: bool,
+}
+fn outputs(e: &DeviceEnumerator) -> Vec<Out> {
+    let Ok(all) = e.get_device_collection(Direction::Render) else { return Vec::new() };
+    all.into_iter()
+        .flatten()
+        .filter_map(|d| {
+            let f = d.get_iaudioclient().ok()?.get_mixformat().ok()?;
+            let name = d.get_friendlyname().ok()?;
+            let low = name.to_lowercase();
+            let cable = low.contains("vb-audio") || low.contains("cable") || low.contains("virtual");
+            Some(Out { id: d.get_id().ok()?, name, rate: f.get_samplespersec(), channels: f.get_nchannels() as usize, mask: f.get_dwchannelmask(), cable })
+        })
+        .collect()
+}
+/// Speaker of each channel, from the bits of the channel mask, which are in stream order.
+fn positions(mask: u32, n: usize) -> Positions {
+    const BITS: [Option<usize>; 18] = [
+        Some(FL), Some(FR), Some(FC), Some(LFE), Some(BL), Some(BR), None, None, None, Some(SL), Some(SR), None, Some(TFL), None, Some(TFR), Some(TBL), None, Some(TBR),
+    ];
+    if mask.count_ones() as usize != n || n < 2 {
+        return standard(n);
+    }
+    (0..18).filter(|b| mask >> b & 1 == 1).map(|b| BITS[b]).collect()
+}
+
+/// Remembers the output to give back, on disk too: if we are killed, the cable would stay the default
+/// and the computer would seem mute. The next start puts it right.
+struct Before {
+    file: Option<PathBuf>,
+    id: Option<String>,
+}
+impl Before {
+    fn load() -> Self {
+        let file = std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("Sweet Spot").join("default-output.txt"));
+        let id = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
+        Before { file, id }
+    }
+    fn keep(&mut self, id: String) {
+        if let Some(f) = &self.file {
+            let _ = f.parent().map(std::fs::create_dir_all);
+            let _ = std::fs::write(f, &id);
+        }
+        self.id = Some(id);
+    }
+    fn take(&mut self) -> Option<String> {
+        if let Some(f) = &self.file {
+            let _ = std::fs::remove_file(f);
+        }
+        self.id.take()
+    }
+}
+
+struct Chain {
+    out: Out,
+    cap: Out,
+    stop: Arc<AtomicBool>,
+    gain: Arc<AtomicU32>,
+    failed: Arc<Mutex<Option<String>>>,
+    threads: Vec<std::thread::JoinHandle<()>>,
+}
+impl Drop for Chain {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::Relaxed);
+        for t in self.threads.drain(..) {
+            let _ = t.join();
+        }
+    }
+}
+type Res = Result<(), Box<dyn std::error::Error>>;
+fn thread(name: &str, stop: &Arc<AtomicBool>, failed: &Arc<Mutex<Option<String>>>, f: impl FnOnce(&AtomicBool) -> Res + Send + 'static) -> Option<std::thread::JoinHandle<()>> {
+    let (stop, failed) = (stop.clone(), failed.clone());
+    std::thread::Builder::new()
+        .name(name.into())
+        .spawn(move || {
+            unsafe {
+                let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+                let mut task = 0;
+                let _ = AvSetMmThreadCharacteristicsW(&HSTRING::from("Pro Audio"), &mut task);
+            }
+            if let Err(e) = f(&stop) {
+                *lock(&failed) = Some(e.to_string());
+            }
+        })
+        .ok()
+}
+fn open(shared: &Shared, out: &Out, cap: &Out) -> Chain {
+    let (n_in, n_out) = (cap.channels, out.channels);
+    let host = shared.host(out.rate as f64, positions(cap.mask, n_in), positions(out.mask, n_out));
+    let (tx, rx) = rtrb::RingBuffer::new(n_in * 48000);
+    let follower = Follower::new(rx, n_in, cap.rate as f64, out.rate as f64, cap.rate as usize / 40); // 25 ms in reserve
+    let (stop, failed, gain) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)), Arc::new(AtomicU32::new(1f32.to_bits())));
+    let (c, o, g) = (cap.clone(), out.clone(), gain.clone());
+    let threads = [thread("sweet-spot-in", &stop, &failed, move |s| listen(&c, tx, s)), thread("sweet-spot-out", &stop, &failed, move |s| speak(&o, host, follower, &g, s))];
+    Chain { out: out.clone(), cap: cap.clone(), stop, gain, failed, threads: threads.into_iter().flatten().collect() }
+}
+fn listen(d: &Out, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
+    let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
+    let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
+    client.initialize_client(&f, Direction::Capture, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 1_000_000 }, None)?;
+    let event = client.set_get_eventhandle()?;
+    let capture = client.get_audiocaptureclient()?;
+    let mut buf = vec![0u8; client.get_buffer_size()? as usize * f.get_blockalign() as usize];
+    client.start_stream()?;
+    while !stop.load(Ordering::Relaxed) {
+        // Nothing arrives while nothing plays, so waiting in vain is normal.
+        let _ = event.wait_for_event(100);
+        while capture.get_next_packet_size()?.unwrap_or(0) > 0 {
+            let (frames, _) = capture.read_from_device(&mut buf)?;
+            let x = &buf[..frames as usize * f.get_blockalign() as usize];
+            if tx.slots() * 4 >= x.len() {
+                for v in x.chunks_exact(4) {
+                    let _ = tx.push(f32::from_le_bytes([v[0], v[1], v[2], v[3]]));
+                }
+            }
+        }
+    }
+    Ok(client.stop_stream()?)
+}
+fn speak(d: &Out, mut host: Host, mut from: Follower, gain: &AtomicU32, stop: &AtomicBool) -> Res {
+    let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
+    let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
+    client.initialize_client(&f, Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
+    let event = client.set_get_eventhandle()?;
+    let render = client.get_audiorenderclient()?;
+    let (n_in, n_out) = host.channels();
+    let room = client.get_buffer_size()? as usize;
+    let (mut x, mut y, mut raw) = (vec![0.0f32; (room + 256) * n_in], vec![0.0f32; room * n_out], Vec::with_capacity(room * n_out * 4));
+    let mut g = f32::from_bits(gain.load(Ordering::Relaxed));
+    client.start_stream()?;
+    while !stop.load(Ordering::Relaxed) {
+        let frames = client.get_available_space_in_frames()? as usize;
+        if frames > 0 {
+            let want = host.wants(frames);
+            from.read(&mut x[..want * n_in]);
+            host.push(&x[..want * n_in]);
+            let y = &mut y[..frames * n_out];
+            host.pull(y);
+            let to = f32::from_bits(gain.load(Ordering::Relaxed));
+            let step = (to - g) / frames as f32;
+            raw.clear();
+            for f in y.chunks_exact(n_out) {
+                g += step;
+                for v in f {
+                    raw.extend_from_slice(&(v * g).to_le_bytes());
+                }
+            }
+            g = to;
+            render.write_to_device(&raw, None)?;
+        }
+        event.wait_for_event(1000)?;
+    }
+    Ok(client.stop_stream()?)
+}
+
+#[derive(Default)]
+struct Programs {
+    seen: BTreeMap<String, String>,
+    /// Processes we sent elsewhere.
+    moved: BTreeSet<u32>,
+    moved_to: String,
+}
+impl Programs {
+    /// (process, program, playing)
+    fn list(&mut self, e: &DeviceEnumerator) -> Vec<(u32, String, bool)> {
+        let me = std::process::id();
+        let mut all: BTreeMap<u32, bool> = BTreeMap::new();
+        if let Ok(devices) = e.get_device_collection(Direction::Render) {
+            for d in devices.into_iter().flatten() {
+                let Ok(s) = d.get_iaudiosessionmanager().and_then(|m| m.get_audiosessionenumerator()) else { continue };
+                for i in 0..s.get_count().unwrap_or(0) {
+                    let Ok(c) = s.get_session(i) else { continue };
+                    let (Ok(pid), Ok(state)) = (c.get_process_id(), c.get_state()) else { continue };
+                    if pid != me {
+                        *all.entry(pid).or_default() |= state == SessionState::Active;
+                    }
+                }
+            }
+        }
+        all.into_iter().filter_map(|(pid, on)| Some((pid, program(pid)?, on))).collect()
+    }
+    fn sort(&mut self, list: &[(u32, String, bool)], rules: &Rules, to: &str) -> Option<Problem> {
+        if self.moved_to != to {
+            self.moved.clear(); // send them again, to the new device
+            self.moved_to = to.into();
+        }
+        let mut problem = None;
+        for (pid, app, _) in list {
+            let out = !rules.treats(&app.to_lowercase());
+            if out == self.moved.contains(pid) {
+                continue;
+            }
+            match send(*pid, out.then_some(to)) {
+                Ok(()) if out => drop(self.moved.insert(*pid)),
+                Ok(()) => drop(self.moved.remove(pid)),
+                Err(e) => problem = Some(Problem::Apps(format!("{app}: {e}"))),
+            }
+        }
+        self.moved.retain(|p| list.iter().any(|(q, ..)| q == p));
+        problem
+    }
+    fn release(&mut self) {
+        for p in std::mem::take(&mut self.moved) {
+            let _ = send(p, None);
+        }
+    }
+}
+
+pub fn run(shared: Arc<Shared>) {
+    unsafe {
+        let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+    }
+    let mut before = Before::load();
+    let mut chain: Option<Chain> = None;
+    let mut programs = Programs::default();
+    let mut wait = Instant::now();
+    let mut failure: Option<Problem> = None;
+    let e = loop {
+        match DeviceEnumerator::new() {
+            Ok(e) => break e,
+            Err(e) => *lock(&shared.snap) = Snapshot { problem: Some(Problem::Service(e.to_string())), ..Default::default() },
+        }
+        if shared.quitting() {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(500));
+    };
+    if !shared.setup().on {
+        if let Some(id) = before.take() {
+            let _ = set_default(&id); // left over from a run that did not end well
+        }
+    }
+    loop {
+        let quit = shared.quitting();
+        let mut setup = shared.setup();
+        setup.on &= !quit;
+        let outs = outputs(&e);
+        let default = e.get_default_device(Direction::Render).and_then(|d| d.get_id()).unwrap_or_default();
+        let by = |id: &str| outs.iter().find(|d| d.id == id);
+        let mut problem = None;
+        let list = programs.list(&e);
+        // The chosen source if it is there, otherwise a cable.
+        let cap = setup.capture.as_deref().and_then(by).or_else(|| outs.iter().find(|d| d.cable && Some(&d.id) != setup.output.as_ref()));
+        let system = if cap.is_some_and(|c| c.id == default) { before.id.clone() } else { Some(default.clone()) };
+        if setup.on {
+            let Some(cap) = cap else {
+                (chain, problem) = (None, Some(Problem::Cable));
+                shared.unplug();
+                programs.release();
+                if let Some(id) = before.take() {
+                    let _ = set_default(&id);
+                }
+                report(&shared, &outs, &list, &mut programs, system, &chain, problem);
+                std::thread::sleep(Duration::from_millis(300));
+                continue;
+            };
+            // A default chosen while we run is a request to play there.
+            if default != cap.id && !default.is_empty() && before.id.as_ref() != Some(&default) {
+                before.keep(default.clone());
+            }
+            let ok = |d: &&Out| d.id != cap.id;
+            let out = setup.output.as_deref().and_then(by).filter(ok).or_else(|| before.id.as_deref().and_then(by).filter(ok)).or_else(|| outs.iter().find(|d| d.id != cap.id && !d.cable)).or_else(|| outs.iter().find(ok));
+            if let Some(out) = out {
+                if let Some(f) = chain.as_ref().and_then(|c| lock(&c.failed).take()) {
+                    chain = None;
+                    failure = Some(Problem::Service(f));
+                    wait = Instant::now() + Duration::from_secs(1); // a device in trouble gets a moment
+                }
+                if chain.as_ref().is_none_or(|c| c.out != *out || c.cap != *cap) && Instant::now() >= wait {
+                    drop(chain.take()); // the old threads must let go of the devices first
+                    chain = Some(open(&shared, out, cap));
+                    wait = Instant::now() + Duration::from_secs(1);
+                } else if chain.is_some() && Instant::now() >= wait {
+                    failure = None;
+                }
+                problem = failure.clone();
+                if default != cap.id {
+                    if let Err(e) = set_default(&cap.id) {
+                        problem = Some(Problem::Service(format!("default output: {e}")));
+                    }
+                }
+                if let Some(c) = &chain {
+                    c.gain.store(volume(&cap.id).unwrap_or(1.0).to_bits(), Ordering::Relaxed);
+                }
+                problem = programs.sort(&list, &setup.rules, &out.id).or(problem);
+            } else {
+                chain = None;
+                shared.unplug();
+                problem = Some(Problem::Output);
+            }
+        } else {
+            if chain.take().is_some() {
+                shared.unplug();
+            }
+            programs.release();
+            failure = None;
+            if let Some(id) = before.take() {
+                let _ = set_default(&id);
+            }
+        }
+        report(&shared, &outs, &list, &mut programs, system, &chain, problem);
+        if quit {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+}
+fn report(shared: &Shared, outs: &[Out], list: &[(u32, String, bool)], programs: &mut Programs, system: Option<String>, chain: &Option<Chain>, problem: Option<Problem>) {
+    for (_, name, _) in list {
+        programs.seen.entry(name.to_lowercase()).or_insert_with(|| name.clone());
+    }
+    let apps = programs.seen.iter().map(|(id, name)| App { id: id.clone(), name: name.clone(), playing: list.iter().any(|(_, n, on)| *on && n.to_lowercase() == *id) }).collect();
+    let devices = outs.iter().map(|d| Device { id: d.id.clone(), name: d.name.clone(), channels: d.channels, default: Some(&d.id) == system.as_ref(), cable: d.cable }).collect();
+    *lock(&shared.snap) = Snapshot { devices, apps, running: chain.is_some(), output: chain.as_ref().map(|c| c.out.id.clone()), capture: chain.as_ref().map(|c| c.cap.id.clone()), problem };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn masks_name_the_speakers() {
+        assert_eq!(positions(0x3f, 6), [FL, FR, FC, LFE, BL, BR].map(Some).to_vec());
+        assert_eq!(positions(0x60f, 6), [FL, FR, FC, LFE, SL, SR].map(Some).to_vec());
+        assert_eq!(positions(0x2d63f, 12)[8..], [TFL, TFR, TBL, TBR].map(Some));
+        assert_eq!(positions(0, 2), [FL, FR].map(Some).to_vec());
+    }
+}
