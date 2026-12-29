@@ -77,7 +77,7 @@ jobs:
         run: |
           hdiutil attach -nobrowse -mountpoint /tmp/dmg target/universal-apple-darwin/release/bundle/dmg/*.dmg
           cp -R "/tmp/dmg/Sweet Spot.app" /Applications/
-          codesign -dv "/Applications/Sweet Spot.app" 2>&1; lipo -archs "/Applications/Sweet Spot.app/Contents/MacOS/sweet-spot"
+          codesign -d --entitlements - "/Applications/Sweet Spot.app" 2>&1; lipo -archs "/Applications/Sweet Spot.app/Contents/MacOS/sweet-spot"
           open "/Applications/Sweet Spot.app"; sleep 10; screencapture -x window.png; pgrep -l sweet-spot
       - uses: actions/upload-artifact@v4
         if: runner.os != 'Linux' && !cancelled()
