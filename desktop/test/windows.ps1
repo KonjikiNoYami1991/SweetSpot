@@ -4,11 +4,11 @@ $ErrorActionPreference = "Stop"
 $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples\probe.exe"
 Start-Service Audiosrv
 if (-not ((& $probe list) -match "CABLE")) {
-  Invoke-WebRequest https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip -OutFile $env:TEMP\vb.zip
+  Invoke-WebRequest https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip -OutFile $env:TEMP\vb.zip
   Expand-Archive $env:TEMP\vb.zip $env:TEMP\vb -Force
-  Get-ChildItem $env:TEMP\vb\*.cat | ForEach-Object {
+  Get-ChildItem $env:TEMP\vb\*win10.cat | ForEach-Object {
     $c = (Get-AuthenticodeSignature $_).SignerCertificate
-    if ($c) { Export-Certificate $c -FilePath $env:TEMP\vb.cer | Out-Null; Import-Certificate $env:TEMP\vb.cer -CertStoreLocation Cert:\LocalMachine\TrustedPublisher | Out-Null }
+    if ($c) { Export-Certificate -Cert $c -FilePath $env:TEMP\vb.cer | Out-Null; Import-Certificate $env:TEMP\vb.cer -CertStoreLocation Cert:\LocalMachine\TrustedPublisher | Out-Null }
   }
   Start-Process $env:TEMP\vb\VBCABLE_Setup_x64.exe -ArgumentList "-i", "-h" -Wait -NoNewWindow
   Start-Sleep 4; Restart-Service Audiosrv -Force; Start-Sleep 3
