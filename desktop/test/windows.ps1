@@ -24,6 +24,15 @@ if (-not ((& $probe list) -match "CABLE")) {
   Start-Sleep 4; Restart-Service Audiosrv -Force; Start-Sleep 3
 }
 Write-Host "-- devices"; & $probe list
+Write-Host "-- does Windows give us a program's sound before or after its volume?"
+Copy-Item $probe target\release\examples\tapped.exe -Force
+$t = Start-Process target\release\examples\tapped.exe -ArgumentList "play", "CABLE Input", "440,550", 90 -PassThru -NoNewWindow
+$t6 = Start-Process target\release\examples\tapped.exe -ArgumentList "play", "CABLE Input", "440,550,660,770,880,990", 90 -PassThru -NoNewWindow
+Start-Sleep 2; Write-Host "plain"; & $probe tap $t.Id "440,550" 2 2; Write-Host "six channels"; & $probe tap $t6.Id "440,550,660,770,880,990" 2 6; $t6.Kill()
+foreach ($x in @("simple", 0.1), @("simple", 0.0001), @("simple", 1), @("mute", 1), @("mute", 0), @("channels", 0.1), @("channels", 0.0001), @("channels", 0), @("channels", 1)) {
+  & $probe session $t.Id $x[0] $x[1]; Start-Sleep -Milliseconds 300; & $probe tap $t.Id "440,550" 1 2; Write-Host "  on the device:"; & $probe hear "CABLE Input" "440,550" 1
+}
+$t.Kill()
 $script:bad = 0
 function Check($name, $ok, $detail) { if ($ok) { Write-Host "ok   $name $detail" } else { Write-Host "FAIL $name $detail"; $script:bad++ } }
 # Levels as a table: [channel][frequency], 0 dB = as loud as it was played.
