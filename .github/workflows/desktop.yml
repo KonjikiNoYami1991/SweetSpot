@@ -68,6 +68,8 @@ jobs:
         shell: pwsh
         run: |
           Start-Process (Get-ChildItem target\release\bundle\nsis\*-setup.exe).FullName -ArgumentList "/S" -Wait
+          $r = Start-Process "$env:LOCALAPPDATA\Sweet Spot\sweet-spot.exe" -ArgumentList "--restore" -PassThru
+          if (-not $r.WaitForExit(15000)) { throw "--restore should do its work and leave" }
           $app = Start-Process "$env:LOCALAPPDATA\Sweet Spot\sweet-spot.exe" -PassThru; Start-Sleep 12
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = [Drawing.Bitmap]::new($b.Width, $b.Height)
