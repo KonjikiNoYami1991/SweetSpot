@@ -18,6 +18,15 @@ mod backend;
 #[path = "windows.rs"]
 mod backend;
 
+/// Call it first thing in `main`, and leave if it says so: on Windows the program starts a second copy
+/// of itself, whose only work is to give the other programs their volume back if the first one is killed.
+pub fn guard() -> bool {
+    #[cfg(windows)]
+    return backend::guard();
+    #[cfg(not(windows))]
+    false
+}
+
 /// Which programs go through Sweet Spot. Programs are named by `App::id`.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[serde(default)]
@@ -68,8 +77,6 @@ pub struct App {
 pub enum Problem {
     /// The system's audio service cannot be reached.
     Service(String),
-    /// Windows: there is no second output to pick the sound up from.
-    Cable,
     /// macOS: the permission to record system audio is missing.
     Permission,
     /// No device to play on.

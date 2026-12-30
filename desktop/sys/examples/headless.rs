@@ -5,6 +5,9 @@ use sweetspot_core::rack::Tone;
 use sweetspot_sys::System;
 
 fn main() {
+    if sweetspot_sys::guard() {
+        return;
+    }
     let sys = System::new();
     for line in std::io::stdin().lock().lines().map_while(Result::ok) {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line) else {

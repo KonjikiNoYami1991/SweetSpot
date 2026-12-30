@@ -1,7 +1,10 @@
+#![allow(non_snake_case)] // the system's own names
 //! Test bench for Windows: plays tones on an output, or measures what an output is being given.
 //! probe list | probe play NAME 440,550 SECONDS | probe hear NAME 440,1000 SECONDS | probe volume NAME DB
 //! probe tap PID 440,1000 SECONDS CHANNELS | probe session PID simple|channels|mute VALUE
 //! `tap` measures what a single program plays, `session` changes its volume as the mixer would.
+//! probe layout NAME CHANNELS | probe default NAME: as in the sound settings.
+//! `play` takes two more: seconds to fade in, and a tone that a copy of itself, started 5 s later, plays the same way.
 //! NAME is part of a device name, or "default". One frequency per channel when playing, 0 is silence.
 #[cfg(windows)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -37,6 +40,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let (one, many) = (s.cast::<ISimpleAudioVolume>()?, s.cast::<IChannelAudioVolume>()?);
                     match a[3].as_str() {
                         "simple" => one.SetMasterVolume(v, std::ptr::null())?,
+                        "hold" => {
+                            // Turns it down, waits for the program to end, and only then turns it up again.
+                            let c = s.cast::<IAudioSessionControl2>()?;
+                            many.SetAllVolumes(&[1e-4; 2], std::ptr::null())?;
+                            while c.GetState()? != AudioSessionStateExpired {
+                                std::thread::sleep(std::time::Duration::from_millis(50));
+                            }
+                            println!("ended; {:?}", many.SetAllVolumes(&[1.0; 2], std::ptr::null()));
+                            std::thread::sleep(std::time::Duration::from_millis(500));
+                            return Ok(());
+                        }
                         "mute" => one.SetMute(v != 0.0, std::ptr::null())?,
                         _ => {
                             let x = vec![v; many.GetChannelCount()? as usize];
@@ -57,6 +71,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return listen(c, &a, n, 48000);
     }
     let d = if a[2] == "default" { e.get_default_device(Direction::Render)? } else { all.into_iter().find(|d| d.get_friendlyname().is_ok_and(|n| n.contains(&a[2]))).ok_or("no such device")? };
+    if a[1] == "layout" || a[1] == "default" {
+        let id = windows_core::HSTRING::from(d.get_id()?);
+        let id = windows_core::PCWSTR(id.as_ptr());
+        // SAFETY: the shape of this interface has not changed since Windows 7.
+        unsafe {
+            let p: IPolicyConfig = windows::Win32::System::Com::CoCreateInstance(&windows_core::GUID::from_u128(0x870af99c_171d_4f9e_af0d_e63df40c2bc9), None, windows::Win32::System::Com::CLSCTX_ALL)?;
+            if a[1] == "default" {
+                (0..3).try_for_each(|r| p.SetDefaultEndpoint(id, r).ok())?;
+            } else {
+                let n: usize = a[3].parse()?;
+                // WAVEFORMATEXTENSIBLE, byte by byte.
+                let format = |bits: usize, tag: u8| {
+                    let mut b = Vec::new();
+                    let mut w = |v: usize, len: usize| b.extend_from_slice(&v.to_le_bytes()[..len]);
+                    let align = n * bits / 8;
+                    [(0xfffe, 2), (n, 2), (48000, 4), (48000 * align, 4), (align, 2), (bits, 2), (22, 2), (bits, 2), (if n == 2 { 3 } else { 0x3f }, 4)].map(|(v, l)| w(v, l));
+                    b.extend_from_slice(&[tag, 0, 0, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0xaa, 0, 0x38, 0x9b, 0x71]);
+                    b
+                };
+                p.SetDeviceFormat(id, format(16, 1).as_ptr().cast(), format(32, 3).as_ptr().cast()).ok()?;
+            }
+        }
+        return Ok(());
+    }
     if a[1] == "volume" {
         use windows::Win32::Media::Audio::{Endpoints::IAudioEndpointVolume, IMMDeviceEnumerator, MMDeviceEnumerator};
         use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_ALL};
@@ -83,13 +121,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         c.initialize_client(&f, Direction::Render, StreamMode::PollingShared { autoconvert: true, buffer_duration_hns: 2_000_000 }, None)?;
         let r = c.get_audiorenderclient()?;
         c.start_stream()?;
+        let fade: f64 = a.get(5).map_or(Ok(0.0), |f| f.parse())?;
+        let born = std::time::Instant::now();
+        let mut child = a.get(6);
         let mut t = 0u64;
         while std::time::Instant::now() < end {
+            if let Some(f) = child.filter(|_| born.elapsed().as_secs() >= 5) {
+                std::process::Command::new(std::env::current_exe()?).args(["play", &a[2], f, "20", &a[5]]).spawn()?;
+                child = None;
+            }
             let k = c.get_available_space_in_frames()?;
             let mut b = Vec::new();
             for i in 0..k as u64 {
                 for f in &freqs {
-                    b.extend_from_slice(&((0.2 * (tau * f * (t + i) as f64 / rate as f64).sin()) as f32).to_le_bytes());
+                    b.extend_from_slice(&((0.2 * if fade > 0.0 { ((t + i) as f64 / rate as f64 / fade).min(1.0) } else { 1.0 } * (tau * f * (t + i) as f64 / rate as f64).sin()) as f32).to_le_bytes());
                 }
             }
             t += k as u64;
@@ -103,6 +148,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return listen(c, &a, n, rate);
     }
     Ok(())
+}
+#[cfg(windows)]
+#[windows_core::interface("f8679f50-850a-41cf-9c72-430f290290c8")]
+unsafe trait IPolicyConfig: windows_core::IUnknown {
+    fn u1(&self) -> windows_core::HRESULT;
+    fn u2(&self) -> windows_core::HRESULT;
+    fn u3(&self) -> windows_core::HRESULT;
+    fn SetDeviceFormat(&self, id: windows_core::PCWSTR, device: *const windows::Win32::Media::Audio::WAVEFORMATEX, mix: *const windows::Win32::Media::Audio::WAVEFORMATEX) -> windows_core::HRESULT;
+    fn u5(&self) -> windows_core::HRESULT;
+    fn u6(&self) -> windows_core::HRESULT;
+    fn u7(&self) -> windows_core::HRESULT;
+    fn u8(&self) -> windows_core::HRESULT;
+    fn u9(&self) -> windows_core::HRESULT;
+    fn u10(&self) -> windows_core::HRESULT;
+    fn SetDefaultEndpoint(&self, id: windows_core::PCWSTR, role: i32) -> windows_core::HRESULT;
 }
 #[cfg(windows)]
 fn listen(c: wasapi::AudioClient, a: &[String], n: usize, rate: usize) -> Result<(), Box<dyn std::error::Error>> {
@@ -119,8 +179,9 @@ fn listen(c: wasapi::AudioClient, a: &[String], n: usize, rate: usize) -> Result
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
     let x: Vec<f32> = q.make_contiguous().chunks_exact(4).map(|b| f32::from_le_bytes(b.try_into().unwrap())).collect();
-    let x = &x[x.len() / n / 2 * n..];
-    println!("{} frames", x.len() / n);
+    // `watch` keeps the beginning, `hear` lets things settle.
+    let x = if a[1] == "watch" { &x[..] } else { &x[x.len() / n / 2 * n..] };
+    println!("{} frames, peak {:.3}", x.len() / n, x.iter().fold(0.0f32, |a, b| a.max(b.abs())));
     for ch in 0..n {
         let l: Vec<String> = freqs
             .iter()

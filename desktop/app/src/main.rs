@@ -232,6 +232,9 @@ fn follow_device(handle: AppHandle) {
 }
 
 fn main() {
+    if sweetspot_sys::guard() {
+        return;
+    }
     let hidden = std::env::args().any(|a| a == "--hidden");
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|h, _, _| open(h, "popup", true)))

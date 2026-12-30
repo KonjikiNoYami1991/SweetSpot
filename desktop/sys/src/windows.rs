@@ -1,10 +1,11 @@
-//! WASAPI. Windows lets nobody but a signed driver change the sound on its way to a device, so the
-//! programs play to an output that nobody listens to: a software cable such as VB-CABLE, or any
-//! spare output. We pick the sound up there and play it on the real one.
+//! WASAPI. Windows lets nobody but a signed driver change the sound on its way to a device. There are
+//! two ways around it. The usual one needs nothing installed: we pick up each program by itself while
+//! it plays too low to be heard, see `tap.rs`. The other is for who chooses it in "Pick up from": the
+//! programs play to an output that nobody listens to, a software cable or any spare one, and we pick
+//! the sound up there. It can carry more channels than the speakers have.
 //!
-//! Two interfaces used here are not documented by Microsoft, though its own settings pages and many
-//! programs rely on them: choosing the default output, and the output of a single program. If a
-//! Windows update takes them away the sound still works and both choices remain in Settings.
+//! Two interfaces used for the second way are not documented by Microsoft, though its own settings
+//! pages and many programs rely on them: choosing the default output, and the output of a program.
 #![allow(non_snake_case)] // the system's own names
 use crate::*;
 use std::collections::{BTreeMap, BTreeSet};
@@ -22,6 +23,10 @@ use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_ALL, 
 use windows::Win32::System::Threading::{AvSetMmThreadCharacteristicsW, OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows::Win32::System::WinRT::RoGetActivationFactory;
 use windows_core::{interface, IUnknown, GUID, HRESULT, HSTRING, PCWSTR, PWSTR};
+
+#[path = "tap.rs"]
+mod tap;
+pub use tap::guard;
 
 const RENDER: i32 = 0;
 /// Console and multimedia. Calls keep their own device: nobody wants a film mix on a phone call.
@@ -198,9 +203,18 @@ impl Before {
     }
 }
 
+/// What the output plays: the cable, or one source for each program.
+pub struct Mix {
+    rate: f64,
+    from: Vec<(u32, Follower)>,
+}
+type Sources = Arc<Mutex<Mix>>;
+
 struct Chain {
     out: Out,
     cap: Out,
+    /// Without a cable: the programs we pick up.
+    taps: Option<tap::Taps>,
     stop: Arc<AtomicBool>,
     gain: Arc<AtomicU32>,
     failed: Arc<Mutex<Option<String>>>,
@@ -208,6 +222,7 @@ struct Chain {
 }
 impl Drop for Chain {
     fn drop(&mut self) {
+        self.taps = None; // first of all, the programs get their volume back
         self.stop.store(true, Ordering::Relaxed);
         for t in self.threads.drain(..) {
             let _ = t.join();
@@ -231,15 +246,22 @@ fn thread(name: &str, stop: &Arc<AtomicBool>, failed: &Arc<Mutex<Option<String>>
         })
         .ok()
 }
-fn open(shared: &Shared, out: &Out, cap: &Out) -> Chain {
+fn open(shared: &Shared, out: &Out, cap: &Out, direct: bool) -> Chain {
     let (n_in, n_out) = (cap.channels, out.channels);
     let host = shared.host(out.rate as f64, positions(cap.mask, n_in), positions(out.mask, n_out));
-    let (tx, rx) = rtrb::RingBuffer::new(n_in * 48000);
-    let follower = Follower::new(rx, n_in, cap.rate as f64, out.rate as f64, cap.rate as usize / 40); // 25 ms in reserve
+    let from: Sources = Arc::new(Mutex::new(Mix { rate: out.rate as f64, from: Vec::new() }));
     let (stop, failed, gain) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)), Arc::new(AtomicU32::new(1f32.to_bits())));
-    let (c, o, g) = (cap.clone(), out.clone(), gain.clone());
-    let threads = [thread("sweet-spot-in", &stop, &failed, move |s| listen(&c, tx, s)), thread("sweet-spot-out", &stop, &failed, move |s| speak(&o, host, follower, &g, s))];
-    Chain { out: out.clone(), cap: cap.clone(), stop, gain, failed, threads: threads.into_iter().flatten().collect() }
+    let mut threads = Vec::new();
+    if !direct {
+        let (tx, rx) = rtrb::RingBuffer::new(n_in * 48000);
+        let follower = Follower::new(rx, n_in, cap.rate as f64, out.rate as f64, cap.rate as usize / 40); // 25 ms in reserve
+        lock(&from).from.push((0, follower));
+        let c = cap.clone();
+        threads.extend(thread("sweet-spot-in", &stop, &failed, move |s| listen(&c, tx, s)));
+    }
+    let (o, g, f) = (out.clone(), gain.clone(), from.clone());
+    threads.extend(thread("sweet-spot-out", &stop, &failed, move |s| speak(&o, host, &f, &g, s)));
+    Chain { out: out.clone(), cap: cap.clone(), taps: direct.then(|| tap::Taps::new(cap, from)), stop, gain, failed, threads }
 }
 fn listen(d: &Out, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
     let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
@@ -264,7 +286,7 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
     }
     Ok(client.stop_stream()?)
 }
-fn speak(d: &Out, mut host: Host, mut from: Follower, gain: &AtomicU32, stop: &AtomicBool) -> Res {
+fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &AtomicBool) -> Res {
     let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
     let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
     client.initialize_client(&f, Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
@@ -272,15 +294,20 @@ fn speak(d: &Out, mut host: Host, mut from: Follower, gain: &AtomicU32, stop: &A
     let render = client.get_audiorenderclient()?;
     let (n_in, n_out) = host.channels();
     let room = client.get_buffer_size()? as usize;
-    let (mut x, mut y, mut raw) = (vec![0.0f32; (room + 256) * n_in], vec![0.0f32; room * n_out], Vec::with_capacity(room * n_out * 4));
+    let (mut x, mut one, mut y, mut raw) = (vec![0.0f32; (room + 256) * n_in], vec![0.0f32; (room + 256) * n_in], vec![0.0f32; room * n_out], Vec::with_capacity(room * n_out * 4));
     let mut g = f32::from_bits(gain.load(Ordering::Relaxed));
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
         let frames = client.get_available_space_in_frames()? as usize;
         if frames > 0 {
             let want = host.wants(frames);
-            from.read(&mut x[..want * n_in]);
-            host.push(&x[..want * n_in]);
+            let (x, one) = (&mut x[..want * n_in], &mut one[..want * n_in]);
+            x.fill(0.0);
+            for (_, f) in &mut lock(from).from {
+                f.read(one);
+                x.iter_mut().zip(&*one).for_each(|(x, v)| *x += v);
+            }
+            host.push(x);
             let y = &mut y[..frames * n_out];
             host.pull(y);
             let to = f32::from_bits(gain.load(Ordering::Relaxed));
@@ -393,6 +420,7 @@ pub fn run(shared: Arc<Shared>) {
             let _ = set_default(&id); // left over from a run that did not end well
         }
     }
+    tap::restore(); // the same, for programs left turned down
     loop {
         let quit = shared.quitting();
         let mut setup = shared.setup();
@@ -402,12 +430,25 @@ pub fn run(shared: Arc<Shared>) {
         let by = |id: &str| outs.iter().find(|d| d.id == id);
         let mut problem = None;
         let list = programs.list(&e);
-        // The chosen source if it is there, otherwise a cable.
-        let cap = setup.capture.as_deref().and_then(by).or_else(|| outs.iter().find(|d| d.cable && Some(&d.id) != setup.output.as_ref()));
-        let system = if cap.is_some_and(|c| c.id == default) { before.id.clone() } else { Some(default.clone()) };
+        // The chosen source if it is there and is not the output, otherwise the programs one by one.
+        let cable = setup.capture.as_deref().filter(|c| Some(*c) != setup.output.as_deref()).and_then(by).filter(|_| outs.len() > 1);
+        if setup.on && cable.is_none() {
+            // Whatever the cable needed is undone, and stays so.
+            if chain.as_ref().is_some_and(|c| c.taps.is_none()) {
+                chain = None;
+            }
+            programs.sort(&list, &Rules::default(), "");
+            if let Some(id) = before.take() {
+                let _ = set_default(&id);
+                continue;
+            }
+        }
+        let direct = cable.is_none();
+        let cap = cable.or_else(|| by(&default));
+        let system = if !direct && cap.is_some_and(|c| c.id == default) { before.id.clone() } else { Some(default.clone()) };
         if setup.on {
             let Some(cap) = cap else {
-                (chain, problem) = (None, Some(Problem::Cable));
+                (chain, problem) = (None, Some(Problem::Output));
                 shared.unplug();
                 programs.release();
                 if let Some(id) = before.take() {
@@ -418,34 +459,39 @@ pub fn run(shared: Arc<Shared>) {
                 continue;
             };
             // A default chosen while we run is a request to play there.
-            if default != cap.id && !default.is_empty() && before.id.as_ref() != Some(&default) {
+            if !direct && default != cap.id && !default.is_empty() && before.id.as_ref() != Some(&default) {
                 before.keep(default.clone());
             }
-            let ok = |d: &&Out| d.id != cap.id;
-            let out = setup.output.as_deref().and_then(by).filter(ok).or_else(|| before.id.as_deref().and_then(by).filter(ok)).or_else(|| outs.iter().find(|d| d.id != cap.id && !d.cable)).or_else(|| outs.iter().find(ok));
+            let ok = |d: &&Out| direct || d.id != cap.id;
+            let out = setup.output.as_deref().and_then(by).filter(ok).or(direct.then_some(cap)).or_else(|| before.id.as_deref().and_then(by).filter(ok)).or_else(|| outs.iter().find(|d| d.id != cap.id && !d.cable)).or_else(|| outs.iter().find(ok));
             if let Some(out) = out {
                 if let Some(f) = chain.as_ref().and_then(|c| lock(&c.failed).take()) {
                     chain = None;
                     failure = Some(Problem::Service(f));
                     wait = Instant::now() + Duration::from_secs(1); // a device in trouble gets a moment
                 }
-                if chain.as_ref().is_none_or(|c| c.out != *out || c.cap != *cap) && Instant::now() >= wait {
+                if chain.as_ref().is_none_or(|c| c.out != *out || c.cap != *cap || c.taps.is_some() != direct) && Instant::now() >= wait {
                     drop(chain.take()); // the old threads must let go of the devices first
-                    chain = Some(open(&shared, out, cap));
+                    chain = Some(open(&shared, out, cap, direct));
                     wait = Instant::now() + Duration::from_secs(1);
                 } else if chain.is_some() && Instant::now() >= wait {
                     failure = None;
                 }
                 problem = failure.clone();
-                if default != cap.id {
+                if !direct && default != cap.id {
                     if let Err(e) = set_default(&cap.id) {
                         problem = Some(Problem::Service(format!("default output: {e}")));
                     }
                 }
-                if let Some(c) = &chain {
-                    c.gain.store(volume(&cap.id).unwrap_or(1.0).to_bits(), Ordering::Relaxed);
+                if let Some(c) = &mut chain {
+                    // The volume keys move the device the programs play to. Ours follows, unless it is the same.
+                    let g = if out.id == cap.id { 1.0 } else { volume(&cap.id).unwrap_or(1.0) };
+                    c.gain.store(g.to_bits(), Ordering::Relaxed);
+                    problem = c.taps.as_mut().and_then(|t| t.follow(&setup.rules)).or(problem);
                 }
-                problem = programs.sort(&list, &setup.rules, &out.id).or(problem);
+                if !direct {
+                    problem = programs.sort(&list, &setup.rules, &out.id).or(problem);
+                }
             } else {
                 chain = None;
                 shared.unplug();
@@ -465,7 +511,7 @@ pub fn run(shared: Arc<Shared>) {
         if quit {
             return;
         }
-        std::thread::sleep(Duration::from_millis(200));
+        std::thread::park_timeout(Duration::from_millis(200)); // sooner if a program wants to play
     }
 }
 fn report(shared: &Shared, outs: &[Out], list: &[(u32, String, bool)], programs: &mut Programs, system: Option<String>, chain: &Option<Chain>, problem: Option<Problem>) {
@@ -474,7 +520,7 @@ fn report(shared: &Shared, outs: &[Out], list: &[(u32, String, bool)], programs:
     }
     let apps = programs.seen.iter().map(|(id, name)| App { id: id.clone(), name: name.clone(), playing: list.iter().any(|(_, n, on)| *on && n.to_lowercase() == *id) }).collect();
     let devices = outs.iter().map(|d| Device { id: d.id.clone(), name: d.name.clone(), channels: d.channels, default: Some(&d.id) == system.as_ref(), cable: d.cable }).collect();
-    *lock(&shared.snap) = Snapshot { devices, apps, running: chain.is_some(), output: chain.as_ref().map(|c| c.out.id.clone()), capture: chain.as_ref().map(|c| c.cap.id.clone()), problem };
+    *lock(&shared.snap) = Snapshot { devices, apps, running: chain.is_some(), output: chain.as_ref().map(|c| c.out.id.clone()), capture: chain.as_ref().filter(|c| c.taps.is_none()).map(|c| c.cap.id.clone()), problem };
 }
 
 #[cfg(test)]
