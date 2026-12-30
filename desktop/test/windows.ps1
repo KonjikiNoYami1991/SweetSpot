@@ -1,4 +1,4 @@
-# End-to-end check on Windows, meant for a throw-away machine: it installs VB-CABLE,
+# End-to-end check on Windows, meant for a throw-away machine: it installs VB-CABLE
 # and Hi-Fi Cable to stand in for the speakers.
 $ErrorActionPreference = "Stop"
 $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples\probe.exe"

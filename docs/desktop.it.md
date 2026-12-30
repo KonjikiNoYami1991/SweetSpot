@@ -23,7 +23,7 @@ Lo stesso motore audio dell'estensione, per tutto ciò che il computer suona: le
 | Scegli | Programmi | Siti e schede |
 | Canali | Fino a 12 (7.1.4) su Linux e macOS, quanti ne offre la periferica su Windows | Fino a 12 in Chromium, 8 in Firefox |
 | 5.1 vero dai siti di streaming | Solo se il browser lo manda | Sì, dove il sito lo permette |
-| Serve | Un'installazione, e su Windows un cavo virtuale | Solo il browser |
+| Serve | Un'installazione | Solo il browser |
 
 Puoi tenerle entrambe. **Nella scheda Programmi dell'app metti il browser su Sempre spento se lì lavora l'estensione**, altrimenti il suo audio viene elaborato due volte.
 
@@ -45,16 +45,15 @@ Premi **Attiva**. Compare una periferica chiamata *Sweet Spot*, che diventa l'us
 
 ### Windows
 
-Servono Windows 10 versione 2004 o successiva e un cavo virtuale. Windows permette a un programma di ascoltare un'uscita ma non di zittirla, quindi i programmi devono suonare su un'uscita che tu non senti.
+Serve Windows 10 versione 2004 o successiva. Non servono driver né cavi virtuali.
 
-1. Installa [VB-CABLE](https://vb-audio.com/Cable/) e riavvia. VB-CABLE è di VB-Audio (www.vb-cable.com). VB-CABLE is a donationware, all participations are welcome.
-2. Apri il programma di installazione di Sweet Spot. **Non è firmato**, quindi Windows mostra *PC protetto da Windows*: scegli **Ulteriori informazioni**, poi **Esegui comunque**.
-3. Per le sorgenti surround apri `mmsys.cpl`, seleziona **CABLE Input**, premi **Configura** e scegli 7.1 o 5.1. Fai lo stesso per le tue casse.
-4. Premi **Attiva**. L'app rende il cavo l'uscita predefinita e suona sulla periferica che stavi usando.
+1. Apri il programma di installazione. **Non è firmato**, quindi Windows mostra *PC protetto da Windows*: scegli **Ulteriori informazioni**, poi **Esegui comunque**.
+2. Per il surround apri `mmsys.cpl`, seleziona le tue casse, premi **Configura** e scegli 5.1 o 7.1. I programmi mandano solo i canali impostati lì.
+3. Premi **Attiva**.
 
-Niente cavo? Può prenderne il posto un'uscita vera che non usi, per esempio un'ottica o una HDMI libera: sceglila in **Preleva da**.
+Con l'app attiva ogni programma suona 80 dB più piano, troppo piano per sentirlo, e l'app ne riproduce l'audio a livello pieno. Quando la spegni, la chiudi o si interrompe all'improvviso, i programmi riprendono il loro volume. Se spegni il computer con l'app attiva, all'accesso successivo Windows la avvia una volta per fare lo stesso. Se un programma dovesse restare muto, apri Sweet Spot.
 
-Se l'app si interrompe all'improvviso, il cavo resta l'uscita predefinita e non senti nulla. Riapri l'app: rimette a posto la tua uscita.
+**Film in 5.1 con cuffie stereo.** I programmi vedono una periferica stereo e mandano stereo. Per avere tutti i canali devono suonare su un'uscita surround: una vera che non usi, per esempio una HDMI libera, o un cavo virtuale come [VB-CABLE](https://vb-audio.com/Cable/). Impostala su 5.1 o 7.1 in `mmsys.cpl` e sceglila in **Preleva da**. È facoltativo.
 
 ### macOS
 
@@ -75,24 +74,27 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 | Comando | Cosa fa |
 |---|---|
 | **Riproduci su** | La periferica che suona il risultato. *Come il sistema* segue quella che avevi |
-| **Preleva da** (Windows, macOS) | L'uscita su cui suonano i programmi. *Automatico* trova il cavo |
+| **Preleva da** (Windows, macOS) | L'uscita su cui suonano i programmi. *Automatico* va bene quasi sempre: su Windows preleva ogni programma da solo |
 | **Avvia con il computer** | Apre l'app nascosta, con l'audio come l'avevi lasciato |
 | **Programmi > Altri programmi** | Cosa succede ai programmi senza una scelta propria |
 | **Programmi > l'elenco** | *Sempre attivo* o *Sempre spento* per un programma. Ha effetto mentre suona |
 
 - **Per elaborare un solo programma** metti *Altri programmi* su Sempre spento e quel programma su *Sempre attivo*.
-- **Su Windows alcuni programmi cambiano uscita solo quando ripartono.** Se la tua scelta non ha effetto, riavvia il programma.
+- **Se su Windows hai scelto un'uscita in Preleva da,** alcuni programmi seguono la tua scelta solo quando ripartono.
 - **Ogni periferica ricorda il suo profilo.** Colleghi le cuffie e torna il loro.
 - **Chiudere la finestra** lascia l'audio attivo. Per fermarlo usa **Esci** nell'icona vicino all'orologio. Se il tuo desktop Linux non mostra quelle icone, riapri l'app per riavere la finestra.
 - **`Alt+Shift+B`** confronta con l'originale da qualsiasi programma, su Windows e macOS.
 
 ## Limiti noti
 
-- **Ritardo.** L'upmix con campo sonoro aggiunge circa 43 ms, più i buffer della periferica. Per giochi o chiamate escludi il programma, oppure scegli un altro tipo di upmix.
+- **Ritardo.** L'upmix con campo sonoro aggiunge circa 43 ms, più qualche centesimo di secondo per prelevare e riprodurre. Per giochi o chiamate escludi il programma, oppure scegli un altro tipo di upmix.
 - **I flussi Dolby Atmos e DTS:X** non vengono decodificati. I lettori devono mandare canali normali (PCM), quindi spegni il passthrough.
 - **I servizi protetti** come Netflix potrebbero restare muti su Windows e macOS. Non ancora provato: se succede, escludi il programma.
 - **La modalità esclusiva** di Windows salta l'app. Spegnila nel lettore.
-- **La scelta dei programmi su Windows** usa la stessa funzione non documentata del mixer volume di sistema. Un aggiornamento di Windows potrebbe romperla, e in quel caso l'app te lo dice.
+- **Su Windows il primo istante di un programma** non viene elaborato: l'app interviene quando sente qualcosa, e poi resta.
+- **Un programma che ne avvia altri** (per esempio un launcher di giochi) su Windows viene elaborato insieme a loro. Se escludi uno di quelli, resta escluso anche il launcher.
+- **Registrazioni su Windows.** I programmi che registrano soltanto l'audio del computer non vengono toccati. Chi registra *un altro programma* lo sente 80 dB più piano mentre Sweet Spot è attivo.
+- **Preleva da su Windows** usa funzioni che Microsoft non documenta, come altri programmi audio. Un aggiornamento di Windows potrebbe romperle.
 
 ## Cosa è stato provato
 
@@ -100,10 +102,11 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 |---|---|
 | Motore audio | Confrontato con quello dell'estensione su 160 impostazioni a caso: stessi campioni |
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
-| Windows, con due cavi virtuali: lati, livelli, volume, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un PC vero |
+| Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento | Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica. Non ancora su un PC vero |
+| Windows con *Preleva da* | Come sopra |
 | macOS 26, con una periferica virtuale: livelli, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un Mac vero |
 | Pacchetti per Windows, macOS e Linux (AppImage) | Installati e aperti |
-| Sorgenti con più di due canali su Windows e macOS | Non ancora provate |
+| Sorgenti con più di due canali su macOS | Non ancora provate |
 | Cuffie, casse e soundbar vere | Non ancora provate |
 
 ## Compilarla

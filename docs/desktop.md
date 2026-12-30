@@ -23,7 +23,7 @@ The same sound engine as the browser extension, for everything the computer play
 | Choose | Programs | Sites and tabs |
 | Channels | Up to 12 (7.1.4) on Linux and macOS, as many as the device offers on Windows | Up to 12 in Chromium, 8 in Firefox |
 | Real 5.1 from streaming sites | Only if the browser sends it | Yes, where the site allows it |
-| Needs | Installation, and a virtual cable on Windows | Only the browser |
+| Needs | Installation | Only the browser |
 
 You can keep both. **In the app's Programs tab, set the browser to Always off if the extension works there**, or its sound is processed twice.
 
@@ -45,16 +45,15 @@ Press **Turn on**. A device called *Sweet Spot* appears and becomes the system's
 
 ### Windows
 
-You need Windows 10 version 2004 or later, and a virtual cable. Windows lets a program listen to an output but not silence it, so programs must play to an output you do not hear.
+You need Windows 10 version 2004 or later. No driver and no virtual cable.
 
-1. Install [VB-CABLE](https://vb-audio.com/Cable/) and restart. VB-CABLE is made by VB-Audio (www.vb-cable.com). VB-CABLE is a donationware, all participations are welcome.
-2. Run the Sweet Spot installer. **It is not signed**, so Windows shows *Windows protected your PC*: choose **More info**, then **Run anyway**.
-3. For surround sources, open `mmsys.cpl`, select **CABLE Input**, press **Configure** and choose 7.1 or 5.1. Do the same for your speakers.
-4. Press **Turn on**. The app makes the cable the default output and plays on the device you were using.
+1. Run the installer. **It is not signed**, so Windows shows *Windows protected your PC*: choose **More info**, then **Run anyway**.
+2. For surround, open `mmsys.cpl`, select your speakers, press **Configure** and choose 5.1 or 7.1. Programs send only the channels you set there.
+3. Press **Turn on**.
 
-No cable? A real output you do not use, such as an unused optical or HDMI one, can take its place: choose it in **Pick up from**.
+While the app is on, each program plays 80 dB lower, too low to hear, and the app plays its sound at full level. When you turn the app off, close it, or it stops unexpectedly, the programs get their volume back. If the computer is switched off with the app on, Windows runs the app once at the next login to do the same. If a program ever stays silent, open Sweet Spot.
 
-If the app stops unexpectedly, the cable stays the default output and you hear nothing. Open the app again: it puts your output back.
+**5.1 films on stereo headphones.** Programs see a stereo device and send stereo. To get all the channels they need to play to a surround output: a real one you do not use, such as a free HDMI output, or a virtual cable such as [VB-CABLE](https://vb-audio.com/Cable/). Set it to 5.1 or 7.1 in `mmsys.cpl` and choose it in **Pick up from**. This is optional.
 
 ### macOS
 
@@ -75,24 +74,27 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 | Control | What it does |
 |---|---|
 | **Play on** | The device that plays the result. *As the system* follows the one you had |
-| **Pick up from** (Windows, macOS) | The output programs play to. *Automatic* finds the cable |
+| **Pick up from** (Windows, macOS) | The output programs play to. *Automatic* suits almost everyone: on Windows it picks up each program by itself |
 | **Start with the computer** | Opens the app hidden, with the sound as you left it |
 | **Programs > Other programs** | What happens to programs without a choice of their own |
 | **Programs > the list** | *Always on* or *Always off* for one program. It takes effect while it plays |
 
 - **To process one program only,** set *Other programs* to *Always off* and that program to *Always on*.
-- **On Windows some programs change output only when they start again.** If your choice has no effect, restart the program.
+- **If you chose an output in Pick up from on Windows,** some programs follow your choice only when they start again.
 - **Each device remembers its profile.** Plug in the headphones and their profile comes back.
 - **Closing the window** leaves the sound on. Use **Quit** in the icon near the clock to stop. If your Linux desktop has no such icons, open the app again to get the window back.
 - **`Alt+Shift+B`** compares with the original from any program on Windows and macOS.
 
 ## Known limits
 
-- **Delay.** The sound field upmix adds about 43 ms, plus the device's own buffers. For games or calls exclude the program, or choose another upmix mode.
+- **Delay.** The sound field upmix adds about 43 ms, plus some hundredths of a second for picking up and playing. For games or calls exclude the program, or choose another upmix mode.
 - **Dolby Atmos and DTS:X streams** are not decoded. Players must send plain channels (PCM), so turn off passthrough.
 - **Protected services** such as Netflix may stay silent on Windows and macOS. Not tested yet: exclude the program if it happens.
 - **Exclusive mode** on Windows skips the app. Turn it off in the player.
-- **Choosing programs on Windows** uses the same undocumented function as the system's own volume mixer. A Windows update could break it, and the app then tells you.
+- **On Windows the first moment of a program** is not processed: the app steps in when it hears something, then stays.
+- **A program that starts others** (a game launcher, for example) is processed together with them on Windows. If you leave one of those out, the launcher is left out too.
+- **Recording on Windows.** Programs that only record the computer's sound are left alone. A program that records *another program* hears it 80 dB lower while Sweet Spot is on.
+- **Pick up from on Windows** uses functions Microsoft does not document, as other audio programs do. A Windows update could break them.
 
 ## What has been tested
 
@@ -100,10 +102,11 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 |---|---|
 | Sound engine | Compared with the extension's on 160 random settings: same samples |
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
-| Windows, with two virtual cables: sides, levels, volume, choosing programs | Tested on GitHub's machines. Not on a real PC yet |
+| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown | Tested on GitHub's machines with simulated devices, on every change. Not on a real PC yet |
+| Windows with *Pick up from* | Same |
 | macOS 26, with a virtual device: levels, choosing programs | Tested on GitHub's machines. Not on a real Mac yet |
 | Packages for Windows, macOS and Linux (AppImage) | Installed and opened |
-| Sources with more than two channels on Windows and macOS | Not tested yet |
+| Sources with more than two channels on macOS | Not tested yet |
 | Real headphones, speakers and soundbars | Not tested yet |
 
 ## Build it
