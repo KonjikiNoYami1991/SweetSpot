@@ -40,17 +40,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let (one, many) = (s.cast::<ISimpleAudioVolume>()?, s.cast::<IChannelAudioVolume>()?);
                     match a[3].as_str() {
                         "simple" => one.SetMasterVolume(v, std::ptr::null())?,
-                        "hold" => {
-                            // Turns it down, waits for the program to end, and only then turns it up again.
-                            let c = s.cast::<IAudioSessionControl2>()?;
-                            many.SetAllVolumes(&[1e-4; 2], std::ptr::null())?;
-                            while c.GetState()? != AudioSessionStateExpired {
-                                std::thread::sleep(std::time::Duration::from_millis(50));
-                            }
-                            println!("ended; {:?}", many.SetAllVolumes(&[1.0; 2], std::ptr::null()));
-                            std::thread::sleep(std::time::Duration::from_millis(500));
-                            return Ok(());
-                        }
                         "mute" => one.SetMute(v != 0.0, std::ptr::null())?,
                         _ => {
                             let x = vec![v; many.GetChannelCount()? as usize];
@@ -86,7 +75,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     let mut b = Vec::new();
                     let mut w = |v: usize, len: usize| b.extend_from_slice(&v.to_le_bytes()[..len]);
                     let align = n * bits / 8;
-                    [(0xfffe, 2), (n, 2), (48000, 4), (48000 * align, 4), (align, 2), (bits, 2), (22, 2), (bits, 2), (if n == 2 { 3 } else { 0x3f }, 4)].map(|(v, l)| w(v, l));
+                    [(0xfffe, 2), (n, 2), (48000, 4), (48000 * align, 4), (align, 2), (bits, 2), (22, 2), (bits, 2), (if n == 2 { 3 } else { 0x3f }, 4)].into_iter().for_each(|(v, l)| w(v, l));
                     b.extend_from_slice(&[tag, 0, 0, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0xaa, 0, 0x38, 0x9b, 0x71]);
                     b
                 };
@@ -186,14 +175,21 @@ fn listen(c: wasapi::AudioClient, a: &[String], n: usize, rate: usize) -> Result
         let l: Vec<String> = freqs
             .iter()
             .map(|f| {
-                let (mut p, mut s) = (0.0, 0.0);
+                // By tenths of a second: the pitch may be off by a hair while two clocks find each other.
+                let (mut p, mut s, mut power, mut blocks) = (0.0, 0.0, 0.0, 0);
                 for (i, v) in x.iter().skip(ch).step_by(n).enumerate() {
                     let w = tau * f * i as f64 / rate as f64;
                     p += *v as f64 * w.sin();
                     s += *v as f64 * w.cos();
+                    if (i + 1) % (rate / 10) == 0 {
+                        power += p * p + s * s;
+                        blocks += 1;
+                        (p, s) = (0.0, 0.0);
+                    }
                 }
                 // 0 dB: as loud as `probe play` makes it.
-                format!("{:.1}", 20.0 * (2.0 * p.hypot(s) / (x.len() / n).max(1) as f64 / 0.2 + 1e-9).log10())
+                let level = 2.0 * (power / blocks.max(1) as f64).sqrt() / (rate / 10) as f64;
+                format!("{:.1}", 20.0 * (level / 0.2 + 1e-9).log10())
             })
             .collect();
         println!("{ch}: {}", l.join(" "));

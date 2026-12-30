@@ -6,7 +6,8 @@
 //! The volume we touch is the one of the channels, not the slider in the volume mixer.
 //!
 //! Two dangers, and what stands against them. Sound that was not turned down must never be turned up:
-//! see `Gate`. And if we are killed the programs must not stay silent: see `guard`.
+//! see `Gate`. And no program may stay silent, whether we are killed, or it ends while it is down and
+//! Windows remembers that volume for the next time: see `restore`, `guard` and `Taps::ended`.
 use super::*;
 use std::collections::HashMap;
 use std::sync::atomic::AtomicU64;
@@ -19,6 +20,7 @@ use windows::Win32::Media::Audio::{
 };
 use windows::Win32::System::Diagnostics::ToolHelp::{CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS};
 use windows::Win32::System::Threading::{GetProcessTimes, WaitForSingleObject, INFINITE, PROCESS_SYNCHRONIZE};
+use windows::Win32::System::Registry::*;
 use windows_core::{implement, Interface, Ref};
 
 const QUIET: f32 = 1e-4;
@@ -32,6 +34,10 @@ fn now() -> u64 {
     START.get_or_init(Instant::now).elapsed().as_millis() as u64
 }
 
+fn up(v: f32) -> f32 {
+    let x = v / QUIET;
+    if x > 0.999 { 1.0 } else { x }
+}
 /// Turns a session down, or back up. The volumes themselves say which of the two it is, so a session
 /// can be put right by someone who knows nothing about it. True if there was something to do.
 fn turn(v: &IChannelAudioVolume, down: bool) -> windows_core::Result<bool> {
@@ -45,10 +51,7 @@ fn turn(v: &IChannelAudioVolume, down: bool) -> windows_core::Result<bool> {
             return Ok(false);
         }
         for c in &mut x {
-            *c = if down { *c * QUIET } else { (*c / QUIET).min(1.0) };
-            if *c > 0.999 {
-                *c = 1.0;
-            }
+            *c = if down { *c * QUIET } else { up(*c) };
         }
         v.SetAllVolumes(&x, std::ptr::null())?;
     }
@@ -57,15 +60,28 @@ fn turn(v: &IChannelAudioVolume, down: bool) -> windows_core::Result<bool> {
 
 struct Session {
     pid: u32,
+    control: IAudioSessionControl,
     device: String,
     volume: IChannelAudioVolume,
+}
+impl Session {
+    /// Different for each session there has ever been.
+    fn name(&self) -> String {
+        // SAFETY: as above; the string is freed after it is copied.
+        unsafe {
+            let Ok(p) = self.control.cast::<IAudioSessionControl2>().and_then(|c| c.GetSessionInstanceIdentifier()) else { return String::new() };
+            let s = p.to_string().unwrap_or_default();
+            windows::Win32::System::Com::CoTaskMemFree(Some(p.0 as _));
+            s
+        }
+    }
 }
 fn session(c: &IAudioSessionControl, device: &str) -> Option<Session> {
     // SAFETY: as above.
     unsafe {
         let state = c.GetState().ok()?;
         let pid = c.cast::<IAudioSessionControl2>().ok()?.GetProcessId().ok()?;
-        (state != AudioSessionStateExpired && pid != 0).then_some(Session { pid, device: device.into(), volume: c.cast().ok()? })
+        (state != AudioSessionStateExpired && pid != 0).then_some(Session { pid, control: c.clone(), device: device.into(), volume: c.cast().ok()? })
     }
 }
 fn managers() -> Vec<(String, IAudioSessionManager2)> {
@@ -97,16 +113,83 @@ fn sessions(from: &[(String, IAudioSessionManager2)]) -> Vec<Session> {
     }
     out
 }
-/// Gives every program its volume back, whoever took it.
+/// Gives every program its volume back, whoever took it: those that are running, and those that
+/// Windows would start with the volume they had.
 pub fn restore() {
     for s in sessions(&managers()) {
         let _ = turn(&s.volume, false);
     }
+    forget();
+    at_next_login(false);
+}
+/// Windows writes the volumes of a program that ended in the registry. The place is not documented,
+/// so nothing is changed that does not look exactly like our own work.
+fn forget() {
+    let store = HSTRING::from(r"Software\Microsoft\Internet Explorer\LowRegistry\Audio\PolicyConfig\PropertyStore");
+    // SAFETY: the buffers are as long as we say, the keys are closed once.
+    unsafe {
+        let mut root = HKEY::default();
+        if RegOpenKeyExW(HKEY_CURRENT_USER, &store, None, KEY_READ, &mut root).is_err() {
+            return;
+        }
+        for i in 0.. {
+            let mut name = [0u16; 256];
+            let mut n = name.len() as u32;
+            if RegEnumKeyExW(root, i, Some(PWSTR(name.as_mut_ptr())), &mut n, None, None, None, None).is_err() {
+                break;
+            }
+            let path = HSTRING::from(format!(r"{}\{{219ED5A0-9CBF-4F3A-B927-37C9E5C5F14F}}", String::from_utf16_lossy(&name[..n as usize])));
+            let mut key = HKEY::default();
+            if RegOpenKeyExW(root, &path, None, KEY_READ | KEY_SET_VALUE, &mut key).is_err() {
+                continue;
+            }
+            let value = HSTRING::from("4");
+            let (mut b, mut kind) = ([0u8; 256], REG_VALUE_TYPE::default());
+            let mut len = b.len() as u32;
+            if RegQueryValueExW(key, &value, None, Some(&mut kind), Some(b.as_mut_ptr()), Some(&mut len)).is_ok() && remembered(&mut b[..len as usize]) {
+                let _ = RegSetValueExW(key, &value, None, kind, Some(&b[..len as usize]));
+            }
+            let _ = RegCloseKey(key);
+        }
+        let _ = RegCloseKey(root);
+    }
+}
+/// A list of numbers, one for each channel, after 24 bytes that say so. True if it was ours, and now is not.
+fn remembered(b: &mut [u8]) -> bool {
+    if b.len() < 28 || b.len() % 4 != 0 || b[..2] != [4, 0x20] {
+        return false;
+    }
+    let mut x: Vec<f32> = b[24..].chunks_exact(4).map(|v| f32::from_le_bytes([v[0], v[1], v[2], v[3]])).collect();
+    let top = x.iter().fold(0.0f32, |a, v| a.max(*v));
+    if x.iter().any(|v| !v.is_finite() || *v < 0.0) || top == 0.0 || top > QUIET * 1.01 {
+        return false;
+    }
+    x.iter_mut().for_each(|v| *v = up(*v));
+    b[24..].chunks_exact_mut(4).zip(x).for_each(|(b, v)| b.copy_from_slice(&v.to_le_bytes()));
+    true
+}
+/// The computer may be switched off with programs turned down. Then Windows runs us once at the next
+/// login, to put them right.
+fn at_next_login(yes: bool) {
+    let key = HSTRING::from(r"Software\Microsoft\Windows\CurrentVersion\RunOnce");
+    let name = HSTRING::from("Sweet Spot volumes");
+    let Ok(exe) = std::env::current_exe() else { return };
+    let line: Vec<u16> = format!("\"{}\" --restore\0", exe.display()).encode_utf16().collect();
+    // SAFETY: the text ends with a zero, and its length is in bytes.
+    unsafe {
+        let _ = if yes { RegSetKeyValueW(HKEY_CURRENT_USER, &key, &name, REG_SZ.0, Some(line.as_ptr().cast()), line.len() as u32 * 2) } else { RegDeleteKeyValueW(HKEY_CURRENT_USER, &key, &name) };
+    }
 }
 
-/// `--guard PID` on the command line: wait for that process to end, however it ends, and put the
-/// programs right. True if this was such a run, and there is nothing else to do.
+/// On the command line, `--restore`: put the programs right. `--guard PID`: do it when that process
+/// ends, however it ends. True if this was such a run, and there is nothing else to do.
 pub fn guard() -> bool {
+    if std::env::args().any(|a| a == "--restore") {
+        // SAFETY: a plain call.
+        let _ = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
+        restore();
+        return true;
+    }
     let mut a = std::env::args().skip_while(|a| a != "--guard").skip(1);
     let Some(pid) = a.next().and_then(|p| p.parse().ok()) else { return false };
     // SAFETY: the handle is closed once.
@@ -204,6 +287,9 @@ struct Gate {
     open: AtomicBool,
     after: AtomicU64,
     ready: AtomicBool,
+    /// The program has played something. Until then we leave it alone: a program that records the
+    /// computer's sound looks like one that plays, and turning it down would spoil the recording.
+    heard: AtomicBool,
 }
 impl Gate {
     fn changed(&self) {
@@ -253,7 +339,7 @@ impl Drop for Tap {
         }
     }
 }
-fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
+fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, wake: &std::thread::Thread, stop: &AtomicBool) -> Res {
     let n = d.channels;
     // `true` is this process and those it started. The other mode is everything but them.
     let mut client = AudioClient::new_application_loopback_client(pid, true).join()?;
@@ -274,6 +360,10 @@ fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, stop: &A
             let (frames, info) = capture.read_from_device(&mut buf)?;
             x.clear();
             x.extend(buf[..frames as usize * align].chunks_exact(4).map(|v| if info.flags.silent { 0.0 } else { f32::from_le_bytes([v[0], v[1], v[2], v[3]]) }));
+            if !gate.heard.load(Ordering::Relaxed) && x.iter().any(|v| v.abs() > 1e-7) {
+                gate.heard.store(true, Ordering::SeqCst);
+                wake.unpark();
+            }
             let t = now();
             let trusted = gate.open.load(Ordering::SeqCst) && t >= gate.after.load(Ordering::SeqCst);
             let room = tx.slots() >= valve.old.len();
@@ -324,6 +414,8 @@ pub struct Taps {
     gates: Gates,
     /// Ancestors of each program, which never change.
     above: HashMap<u32, Vec<u32>>,
+    /// Sessions we turned down.
+    down: HashMap<String, (IAudioSessionControl, IChannelAudioVolume)>,
     managers: Vec<(String, IAudioSessionManager2)>,
     watch: IAudioSessionNotification,
 }
@@ -331,9 +423,10 @@ impl Taps {
     /// `device` is where the programs play, `into` where their sound goes.
     pub fn new(device: &Out, into: Sources) -> Self {
         post_guard();
+        at_next_login(true);
         let gates = Gates::default();
         let watch = Watch { gates: gates.clone(), wake: std::thread::current() }.into();
-        Taps { device: device.clone(), into, taps: BTreeMap::new(), refused: HashMap::new(), gates, above: HashMap::new(), managers: Vec::new(), watch }
+        Taps { device: device.clone(), into, taps: BTreeMap::new(), refused: HashMap::new(), gates, above: HashMap::new(), down: HashMap::new(), managers: Vec::new(), watch }
     }
     fn look(&mut self) -> Vec<Session> {
         let new = managers();
@@ -352,8 +445,21 @@ impl Taps {
             let _ = unsafe { m.UnregisterSessionNotification(&self.watch) };
         }
     }
+    /// A program that ended while it was down would find itself down the next time. Its session can
+    /// still be changed as long as we hold it, and Windows remembers the last volume.
+    fn ended(&mut self) {
+        // SAFETY: as above.
+        self.down.retain(|_, (c, v)| {
+            let gone = !matches!(unsafe { c.GetState() }, Ok(s) if s != AudioSessionStateExpired);
+            if gone {
+                let _ = turn(v, false);
+            }
+            !gone
+        });
+    }
     /// Called often: follows the programs that come and go, and the person's choices.
     pub fn follow(&mut self, rules: &Rules) -> Option<Problem> {
+        self.ended();
         let all = self.look();
         let me = std::process::id();
         let playing: Vec<u32> = all.iter().map(|s| s.pid).collect::<BTreeSet<_>>().into_iter().collect();
@@ -394,11 +500,12 @@ impl Taps {
             let t = self.taps.entry(*p).or_insert_with(|| start(*p, &self.device, &self.into));
             let gone: Vec<u32> = t.with.iter().copied().filter(|q| !with.contains(q)).collect();
             t.with = with.clone();
-            if t.gate.ready.load(Ordering::SeqCst) {
+            if t.gate.heard.load(Ordering::SeqCst) {
                 for s in all.iter().filter(|s| with.contains(&s.pid)) {
                     if !matches!(turn(&s.volume, true), Ok(false)) {
                         t.gate.changed();
                     }
+                    self.down.entry(s.name()).or_insert_with(|| (s.control.clone(), s.volume.clone()));
                 }
                 t.gate.open.store(true, Ordering::SeqCst);
             }
@@ -426,10 +533,10 @@ fn start(pid: u32, d: &Out, into: &Sources) -> Tap {
     let (tx, rx) = rtrb::RingBuffer::new(d.channels * d.rate as usize);
     let follower = Follower::new(rx, d.channels, d.rate as f64, lock(into).rate, d.rate as usize / 50); // 20 ms in reserve
     lock(into).from.push((pid, follower));
-    let gate = Arc::new(Gate { open: AtomicBool::new(false), after: AtomicU64::new(0), ready: AtomicBool::new(false) });
+    let gate = Arc::new(Gate { open: AtomicBool::new(false), after: AtomicU64::new(0), ready: AtomicBool::new(false), heard: AtomicBool::new(false) });
     let (stop, failed) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)));
-    let (g, d) = (gate.clone(), d.clone());
-    let thread = thread("sweet-spot-tap", &stop, &failed, move |s| pick_up(pid, &d, &g, tx, s));
+    let (g, d, w) = (gate.clone(), d.clone(), std::thread::current());
+    let thread = thread("sweet-spot-tap", &stop, &failed, move |s| pick_up(pid, &d, &g, tx, &w, s));
     Tap { gate, stop, failed, thread, with: vec![pid] }
 }
 impl Drop for Taps {
@@ -437,6 +544,7 @@ impl Drop for Taps {
         lock(&self.gates).clear();
         self.unwatch();
         self.taps.clear();
+        self.ended();
         restore();
     }
 }
@@ -460,6 +568,16 @@ mod tests {
         // The launcher is left out: the game comes alone.
         let p = plan(&[3, 4], &set(&[4]), &above, &mine);
         assert_eq!(p, [(4, vec![4])].into());
+    }
+    #[test]
+    fn only_our_own_volumes_are_forgotten() {
+        let blob = |x: [f32; 2]| [&[4, 0x20, 0, 0, 0, 0, 0, 0, 0x18][..], &[0; 15], &x[0].to_le_bytes(), &x[1].to_le_bytes()].concat();
+        let mut b = blob([1e-4, 5e-5]);
+        assert!(remembered(&mut b));
+        assert_eq!(b, blob([1.0, 0.5]));
+        for x in [[1.0, 1.0], [0.0, 0.0], [0.01, 0.0], [f32::NAN, 1e-4]] {
+            assert!(!remembered(&mut blob(x)));
+        }
     }
     #[test]
     fn full_volume_never_gets_turned_up() {

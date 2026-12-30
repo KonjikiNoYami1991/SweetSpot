@@ -24,19 +24,6 @@ if (-not ((& $probe list) -match "CABLE")) {
   Start-Sleep 4; Restart-Service Audiosrv -Force; Start-Sleep 3
 }
 Write-Host "-- devices"; & $probe list
-Write-Host "-- how to make Windows forget"
-Copy-Item $probe target\release\examples\tapped.exe -Force
-function Tapped($secs) { $t = Start-Process target\release\examples\tapped.exe -ArgumentList "play", "Hi-Fi", "440,550", $secs -PassThru -NoNewWindow; Start-Sleep 2; $t }
-$key = "HKCU:\Software\Microsoft\Internet Explorer\LowRegistry\Audio\PolicyConfig\PropertyStore"
-function Dump($what) { Write-Host "  registry, $what"; Get-ChildItem $key -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $k = $_; Write-Host "   $($k.PSChildName)"; $k.GetValueNames() | ForEach-Object { $v = $k.GetValue($_); if ($v -is [byte[]]) { $v = [BitConverter]::ToString($v) }; Write-Host "     [$_] $v" } } }
-Write-Host "a. killed, then the volume set on the ended session"; $t = Tapped 90
-$h = Start-Process $probe -ArgumentList "session", $t.Id, "hold", 0 -PassThru -NoNewWindow; Start-Sleep 1; Dump "turned down"; $t.Kill(); $h.WaitForExit(5000) | Out-Null; Dump "after"
-$t = Tapped 90; & $probe hear "Hi-Fi" "440,550" 1; $t.Kill(); Start-Sleep 1
-Write-Host "b. the same, ended by itself"; $t = Tapped 6
-$h = Start-Process $probe -ArgumentList "session", $t.Id, "hold", 0 -PassThru -NoNewWindow; $h.WaitForExit(15000) | Out-Null
-$t = Tapped 90; & $probe hear "Hi-Fi" "440,550" 1
-Write-Host "c. registry entry removed"; & $probe session $t.Id channels 0.0001; $t.Kill(); Start-Sleep 1; Dump "before"; Remove-Item $key -Recurse -Force -ErrorAction Continue
-$t = Tapped 90; & $probe hear "Hi-Fi" "440,550" 1; & $probe session $t.Id channels 1; $t.Kill()
 $script:bad = 0
 function Check($name, $ok, $detail) { if ($ok) { Write-Host "ok   $name $detail" } else { Write-Host "FAIL $name $detail"; $script:bad++ } }
 # Levels as a table: [channel][frequency], 0 dB = as loud as it was played.
@@ -53,17 +40,17 @@ function Near($x, $y, $by = 0.7) { [Math]::Abs($x - $y) -lt $by }
 Write-Host "-- without a cable: the programs play on the speakers, and so do we"
 & $probe default "Hi-Fi"; $down = @{ profile = "stereo"; upMode = "off"; volume = -12 }
 $p = Play good "440,550" 300; Start-Sleep 1; Open
-Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 15
+Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 4
 $s, $st = Show
 Check "runs, no cable, no complaint" ($s.running -and -not $s.capture -and -not $s.problem) ($s.problem | ConvertTo-Json -Compress)
 $h = Hear "Hi-Fi" "440,550"; Check "sound 12 dB down, sides apart" ((Near $h[0][0] -12) -and (Near $h[1][1] -12) -and $h[0][1] -lt -45) ""
-$q = Play other "1000,1100" 300; Start-Sleep 15
+$q = Play other "1000,1100" 300; Start-Sleep 4
 $h = Hear "Hi-Fi" "440,1000"; Check "a program that starts later, too" ((Near $h[0][0] -12) -and (Near $h[0][1] -12)) ""
 Say @{ setup = @{ on = $true; rules = @{ others = $true; apps = @{ other = $false } } } }; Start-Sleep 2
 $h = Hear "Hi-Fi" "440,1000"; Check "left out while it plays" ((Near $h[0][0] -12) -and (Near $h[0][1] 0 0.1)) ""
-Say @{ setup = @{ on = $true; rules = @{ others = $false; apps = @{ other = $true } } } }; Start-Sleep 15
+Say @{ setup = @{ on = $true; rules = @{ others = $false; apps = @{ other = $true } } } }; Start-Sleep 4
 $h = Hear "Hi-Fi" "440,1000"; Check "only that one" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] -12)) ""
-& $probe session $p.Id simple 0.5; Say @{ setup = @{ on = $true } }; Start-Sleep 15
+& $probe session $p.Id simple 0.5; Say @{ setup = @{ on = $true } }; Start-Sleep 4
 $h = Hear "Hi-Fi" "440,1000"; Check "the volume mixer still works" ((Near $h[0][0] -18) -and (Near $h[0][1] -12)) ""; & $probe session $p.Id simple 1
 Write-Host "-- programs that fade in, the second one started by the first: nothing may be turned up by mistake"
 $t = Play third "300,300" 40 @("2", "700,700"); $w = & $probe watch "Hi-Fi" "440,300,700" 12; Write-Host ("     " + ($w -join " | "))
@@ -73,15 +60,20 @@ Write-Host "-- killed: the programs must not stay silent"
 $app.Kill(); Start-Sleep 2; $h = Hear "Hi-Fi" "440,1000"; Check "volume given back" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
 Open; Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 3; $q.Kill(); Start-Sleep 1; Say @{ setup = @{ on = $false } }; Start-Sleep 2
 $q = Play other "1000,1100" 300; Start-Sleep 2; $h = Hear "Hi-Fi" "440,1000"; Check "off, also for a program closed in the meantime" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
-Say @{ setup = @{ on = $true } }; Start-Sleep 3; Close; Start-Sleep 1; $h = Hear "Hi-Fi" "440,1000"; Check "closed" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
+Write-Host "-- the computer is switched off: everything ends at once, and at the next login Windows runs us"
+Say @{ setup = @{ on = $true } }; Start-Sleep 4
+$once = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce -ErrorAction SilentlyContinue)."Sweet Spot volumes"; Check "asked for the next login" ($once -match "--restore") $once
+Get-Process headless | Where-Object { $_.Id -ne $app.Id } | Stop-Process -Force; $app.Kill(); $q.Kill(); Start-Sleep 1
+& $exe --restore; $q = Play other "1000,1100" 300; Start-Sleep 2; $h = Hear "Hi-Fi" "440,1000"; Check "volumes right again" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
+Open; Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 3; Close; Start-Sleep 1; $h = Hear "Hi-Fi" "440,1000"; Check "closed" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
 $p, $q | ForEach-Object { try { $_.Kill() } catch {} }
 Write-Host "-- 5.1, on the same device and on another"
 $six = "440,550,660,770,880,990"; & $probe layout "CABLE Input" 6; Start-Sleep 1; & $probe default "CABLE Input"; & $probe list
-$p = Play good $six 300; Start-Sleep 1; Open; Say @{ params = @{ profile = "s51"; upMode = "off"; volume = -12 } }; Say @{ setup = @{ on = $true } }; Start-Sleep 15
+$p = Play good $six 300; Start-Sleep 1; Open; Say @{ params = @{ profile = "s51"; upMode = "off"; volume = -12 } }; Say @{ setup = @{ on = $true } }; Start-Sleep 4
 $s, $st = Show; $h = Hear "CABLE Input" $six
 Check "six channels, each in its place" (@(0..5 | Where-Object { -not (Near $h[$_][$_] -12) }).Count -eq 0 -and $h[0][2] -lt -45 -and $h[2][0] -lt -45) ""
 $hf = $s.devices | Where-Object { $_.name -match "Hi-?Fi" } | Select-Object -First 1
-Say @{ params = @{ profile = "stereo"; upMode = "off" } }; Say @{ setup = @{ on = $true; output = $hf.id } }; Start-Sleep 15
+Say @{ params = @{ profile = "stereo"; upMode = "off" } }; Say @{ setup = @{ on = $true; output = $hf.id } }; Start-Sleep 4
 $s, $st = Show; $h = Hear "Hi-Fi" "440,660,880"; Check "5.1 to stereo on another output" ($st -match "src_n: 6" -and $h[0][0] -gt -15 -and $h[0][1] -gt -20 -and $h[1][0] -lt -45) ""
 Close; $p.Kill(); & $probe layout "CABLE Input" 2; & $probe default "Hi-Fi"; Start-Sleep 1
 
@@ -99,9 +91,6 @@ $p = Play good "440,550" 120; Start-Sleep 2
 $s, $st = Show
 Check "runs, on the chosen devices" ($s.running -and $s.output -eq $speak.id -and $s.capture -eq $cable.id) ($s.problem | ConvertTo-Json -Compress)
 Check "sees the program" ($s.apps | Where-Object { $_.id -eq "good" -and $_.playing }) ($s.apps | ConvertTo-Json -Compress)
-# In its first seconds the app settles on the pace of the two devices, and the pitch is off by one or two
-# hundredths of a semitone. Nobody hears it, but this measure does: it waits.
-Start-Sleep 15
 $h = Hear $speak.name "440,550"
 Check "sound arrives, sides apart" ([Math]::Abs($h[0][0]) -lt 1.5 -and $h[0][1] -lt -45 -and [Math]::Abs($h[1][1]) -lt 1.5) ""
 Write-Host "-- one program left out"
