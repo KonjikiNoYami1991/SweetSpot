@@ -48,8 +48,11 @@ Premi **Attiva**. Compare una periferica chiamata *Sweet Spot*, che diventa l'us
 Serve Windows 10 versione 2004 o successiva. Non servono driver né cavi virtuali.
 
 1. Apri il programma di installazione. **Non è firmato**, quindi Windows mostra *PC protetto da Windows*: scegli **Ulteriori informazioni**, poi **Esegui comunque**.
-2. Per il surround apri `mmsys.cpl`, seleziona le tue casse, premi **Configura** e scegli 5.1 o 7.1. I programmi mandano solo i canali impostati lì.
-3. Premi **Attiva**.
+2. Scegli se installarla **per chiunque usi questo computer** o **solo per te**. Con un account amministratore Windows chiede prima il permesso; senza, l'app si installa solo per te. In ogni caso ciascun utente ha le sue impostazioni. Se era già installata nell'altro modo, il programma di installazione la sposta: resta una copia sola, con le tue impostazioni.
+3. Per il surround apri `mmsys.cpl`, seleziona le tue casse, premi **Configura** e scegli 5.1 o 7.1. I programmi mandano solo i canali impostati lì.
+4. Premi **Attiva**.
+
+Per gli script: `/S` installa in silenzio, con `/AllUsers` o `/CurrentUser` per scegliere. Prima di rimuovere un'app installata per tutti, chiudila anche nelle sessioni degli altri utenti.
 
 Con l'app attiva ogni programma suona 80 dB più piano, troppo piano per sentirlo, e l'app ne riproduce l'audio a livello pieno. Quando la spegni, la chiudi o si interrompe all'improvviso, i programmi riprendono il loro volume. Se spegni il computer con l'app attiva, all'accesso successivo Windows la avvia una volta per fare lo stesso. Se un programma dovesse restare muto, apri Sweet Spot.
 
@@ -102,12 +105,14 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 |---|---|
 | Motore audio | Confrontato con quello dell'estensione su 160 impostazioni a caso: stessi campioni |
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
-| Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento | Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica. Non ancora su un PC vero |
+| Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento | Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica |
+| PC Windows con una soundbar vera, 5.1: prova canali, stereo da YouTube a 5.1 | Funziona |
+| Programma di installazione Windows: per un utente, per tutti, dall'uno all'altro, aggiornamento, rimozione | Provato sulle macchine di GitHub, a ogni modifica |
 | Windows con *Preleva da* | Come sopra |
 | macOS 26, con una periferica virtuale: livelli, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un Mac vero |
 | Pacchetti per Windows, macOS e Linux (AppImage) | Installati e aperti |
 | Sorgenti con più di due canali su macOS | Non ancora provate |
-| Cuffie, casse e soundbar vere | Non ancora provate |
+| Cuffie vere, e periferiche vere su Linux e macOS | Non ancora provate |
 
 ## Compilarla
 

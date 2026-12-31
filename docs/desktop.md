@@ -48,8 +48,11 @@ Press **Turn on**. A device called *Sweet Spot* appears and becomes the system's
 You need Windows 10 version 2004 or later. No driver and no virtual cable.
 
 1. Run the installer. **It is not signed**, so Windows shows *Windows protected your PC*: choose **More info**, then **Run anyway**.
-2. For surround, open `mmsys.cpl`, select your speakers, press **Configure** and choose 5.1 or 7.1. Programs send only the channels you set there.
-3. Press **Turn on**.
+2. Choose **for anyone using this computer** or **just for me**. With an administrator account Windows asks for permission first; without one, the app is installed just for you. Each user keeps their own settings either way. If the app was already installed the other way, the installer moves it: one copy stays, with your settings.
+3. For surround, open `mmsys.cpl`, select your speakers, press **Configure** and choose 5.1 or 7.1. Programs send only the channels you set there.
+4. Press **Turn on**.
+
+For scripts: `/S` installs silently, with `/AllUsers` or `/CurrentUser` to choose. Before removing an app installed for everyone, close it in the other users' sessions too.
 
 While the app is on, each program plays 80 dB lower, too low to hear, and the app plays its sound at full level. When you turn the app off, close it, or it stops unexpectedly, the programs get their volume back. If the computer is switched off with the app on, Windows runs the app once at the next login to do the same. If a program ever stays silent, open Sweet Spot.
 
@@ -102,12 +105,14 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 |---|---|
 | Sound engine | Compared with the extension's on 160 random settings: same samples |
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
-| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown | Tested on GitHub's machines with simulated devices, on every change. Not on a real PC yet |
+| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown | Tested on GitHub's machines with simulated devices, on every change |
+| Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1 | Works |
+| Windows installer: for one user, for all, from one to the other, update, removal | Tested on GitHub's machines, on every change |
 | Windows with *Pick up from* | Same |
 | macOS 26, with a virtual device: levels, choosing programs | Tested on GitHub's machines. Not on a real Mac yet |
 | Packages for Windows, macOS and Linux (AppImage) | Installed and opened |
 | Sources with more than two channels on macOS | Not tested yet |
-| Real headphones, speakers and soundbars | Not tested yet |
+| Real headphones, and real devices on Linux and macOS | Not tested yet |
 
 ## Build it
 
