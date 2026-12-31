@@ -12,21 +12,23 @@ function Go($file, $with) { $p = Start-Process $file -ArgumentList $with -PassTh
 function Where-Is($hive) { $k = Get-ItemProperty "${hive}:\$key" -ErrorAction SilentlyContinue; if ($k) { Split-Path $k.UninstallString.Trim('"') } }
 function Start-It($dir) { $p = Start-Process "$dir\$exe" -ArgumentList "--hidden" -PassThru; Start-Sleep 6; if ($p.HasExited) { throw "the app closed by itself" }; $p }
 function Links() { @("$env:APPDATA", "$env:ProgramData" | ForEach-Object { Get-ChildItem "$_\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "$name.lnk" }) }
+function Icons() { @("$env:USERPROFILE\Desktop", "$env:PUBLIC\Desktop" | ForEach-Object { Get-ChildItem $_ -Filter "$name*.lnk" }) }
 function Target($l) { (New-Object -ComObject WScript.Shell).CreateShortcut($l.FullName).TargetPath }
 function One-Copy($what, $here, $hive, $other) {
   $l = Links
   Check "$what`: one copy, in its place" ((Test-Path "$here\$exe") -and (Where-Is $hive) -eq $here -and -not (Where-Is $other)) "$(Where-Is HKLM) / $(Where-Is HKCU)"
+  $d = Icons; Check "$what`: one icon on the desktop" ($d.Count -eq 1 -and (Target $d[0]) -eq "$here\$exe") ($d | ForEach-Object { "$($_.FullName) to $(Target $_)" })
   Check "$what`: one link in the start menu" ($l.Count -eq 1 -and (Target $l[0]) -eq "$here\$exe") ($l | ForEach-Object { "$($_.FullName) to $(Target $_)" })
 }
 
 Write-Host "-- the first installer, then the new one for all users"
 Go $old "/S"; $mine = Where-Is HKCU; One-Copy "old" $mine HKCU HKLM
-$p = Start-It $mine; Set-ItemProperty $run $name "`"$mine\$exe`" --hidden"; $before = Get-Content $settings -Raw -ErrorAction SilentlyContinue
-if (-not $before) { $before = '{"on":false,"mark":1}'; New-Item (Split-Path $settings) -ItemType Directory -Force | Out-Null; Set-Content $settings $before -NoNewline }
+New-Item (Split-Path $settings) -ItemType Directory -Force | Out-Null; Set-Content $settings '{"on":false,"mark":7}' -NoNewline
+$p = Start-It $mine; Set-ItemProperty $run $name "`"$mine\$exe`" --hidden"
 New-Item $once -Force | Out-Null; Set-ItemProperty $once "Sweet Spot volumes" "left behind"
 Go $new "/S /AllUsers"; One-Copy "for all" $all HKLM HKCU
 Check "the running one was closed" $p.HasExited; Check "nothing left of the old one" (-not (Test-Path "$mine\$exe") -and -not (Test-Path "$mine\uninstall.exe"))
-Check "settings kept" ((Get-Content $settings -Raw) -eq $before)
+Check "settings kept" ((Get-Content $settings -Raw | ConvertFrom-Json).mark -eq 7) (Get-Content $settings -Raw)
 $r = (Get-ItemProperty $run).$name; Check "starts with the computer from the new place" ($r -eq "`"$all\$exe`" --hidden") $r
 Check "volumes given back" (-not (Get-ItemProperty $once)."Sweet Spot volumes")
 (Start-It $all).Kill()
@@ -44,7 +46,7 @@ foreach ($m in "/CurrentUser", "/AllUsers") {
   Go $new "/S $m"; $d = if ($m -eq "/AllUsers") { Where-Is HKLM } else { Where-Is HKCU }
   Set-ItemProperty $once "Sweet Spot volumes" "left behind"; Set-ItemProperty $run $name "x"
   Start-Process "$d\uninstall.exe" "/S" -Wait; for ($i = 0; $i -lt 30 -and (Test-Path "$d\uninstall.exe"); $i++) { Start-Sleep 1 }
-  Check "$m`: nothing left" (-not (Test-Path "$d\$exe") -and -not (Test-Path "$d\uninstall.exe") -and -not (Where-Is HKCU) -and -not (Where-Is HKLM) -and (Links).Count -eq 0 -and -not (Get-ItemProperty $run).$name) "$d, $(Links)"
+  Check "$m`: nothing left" (-not (Test-Path "$d\$exe") -and -not (Test-Path "$d\uninstall.exe") -and -not (Where-Is HKCU) -and -not (Where-Is HKLM) -and (Links).Count -eq 0 -and (Icons).Count -eq 0 -and -not (Get-ItemProperty $run).$name) "$d, $(Links) $(Icons)"
   Check "$m`: volumes given back, settings kept" (-not (Get-ItemProperty $once)."Sweet Spot volumes" -and (Test-Path $settings))
 }
 

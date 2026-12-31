@@ -10,7 +10,7 @@
     return Object.fromEntries(keys.filter((k) => k in all).map((k) => [k, all[k]]));
   };
   const get = async (keys) => pick(await invoke('stored'), keys);
-  const set = async (some) => { await params(await invoke('store', { some })); };
+  const set = async (some) => { await invoke('store', { some }); await params(await invoke('stored')); };
   listen('store', ({ payload }) => { const c = Object.fromEntries(payload.map((k) => [k, {}])); for (const f of listeners) f(c, 'local'); });
   const shape = (s) => s.status && { meter: s.status.meter, route: s.status.route, bypass: s.bypass, mode: 'app' };
   const commands = {
