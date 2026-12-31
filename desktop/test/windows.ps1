@@ -77,7 +77,7 @@ $x.WaitForExit(20000) | Out-Null; $p = Play good "1000,1100" 300; Start-Sleep 5
 $s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "starts by itself once it is free" ($s.running -and -not $s.problem -and (Near $h[0][0] -12)) ($s.problem | ConvertTo-Json -Compress)
 # While others play, Windows may say no: then nothing happened, and we ask again.
 foreach ($i in 1..5) { $x = Take 12; Start-Sleep 4; if (-not $x.HasExited) { break } }
-$s, $st = Show; Check "taken while we play" ($x.HasExited -or $s.problem.what -eq "busy" -and -not $s.running) "$($x.HasExited) $($s.problem | ConvertTo-Json -Compress)";
+$s, $st = Show; Check "taken while we play" ($x.HasExited -or ($s.problem.what -eq "busy" -and -not $s.running)) "$($x.HasExited) $($s.problem | ConvertTo-Json -Compress)";
 $x.WaitForExit(20000) | Out-Null; try { $p.Kill() } catch {}; $p = Play good "1000,1100" 300; Start-Sleep 5
 $s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "and back again" ($s.running -and -not $s.problem -and (Near $h[0][0] -12)) ($s.problem | ConvertTo-Json -Compress)
 Write-Host "-- the output we were told to use is taken: programs on another one go on, untouched"
@@ -118,6 +118,8 @@ function Delay($name, $params, $setup) {
 & target\release\examples\third.exe taplag default 4 good.exe | ForEach-Object { Write-Host "     $_" }
 $null = Delay "no app"; Open; $all = @{ on = $true; rules = @{ others = $true; apps = $own } }
 $z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = $own + @{ good = $false } } }; Check "a program left out is not delayed" ($z[0] -lt 0.1) "$($z[0])"
+$worst = 0; foreach ($i in 1..12) { $o = & $probe delay default 10 good.exe | Out-String; $v = [double]([regex]::Match($o, "added ([\d.]+)").Groups[1].Value); $worst = [Math]::Max($worst, $v); if ($v -gt 0.1) { Write-Host "     again left out $i $($o.Trim())" } }
+Check "never, 12 times" ($worst -lt 0.1) "$worst"
 foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 75 -and (Near $z[0] $z[2] 14)) "$($z[0]) / $($z[2])" }
 $mute = 0; foreach ($i in 1..30) { Say @{ params = @{ profile = "s51"; upMode = @("off", "copy", "surround", "freesurround")[$i % 4] } }; $o = & $probe delay default 9 good.exe | Out-String; if ($o -notmatch "level 0\.[1-9]") { $mute++; Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); Write-Host "     again $i $($o.Trim()) $($app.StandardOutput.ReadLine())" } }
 Check "never silent, 30 times" ($mute -eq 0) "$mute"

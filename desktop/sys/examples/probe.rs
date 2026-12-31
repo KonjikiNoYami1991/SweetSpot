@@ -351,6 +351,12 @@ fn delay(d: wasapi::Device, who: &str, clicks: usize) -> Result<(), Box<dyn std:
             first.push(a - s);
             ours.push(b - a);
             level.push(top as f64);
+            if b - a > 0.1 && first.len() == 1 {
+                // Every half millisecond, the loudest: shows what came before.
+                let from = x.iter().position(|h| h.0 >= a).unwrap_or(0).saturating_sub(rate / 1000);
+                let shape: Vec<String> = x[from..].chunks(rate / 2000).take(40).map(|c| format!("{:.0e}", c.iter().fold(0.0f32, |a, h| a.max(h.1)))).collect();
+                println!("shape {}", shape.join(" "));
+            }
         }
     }
     let mid = |v: &mut Vec<f64>| {
