@@ -119,7 +119,7 @@ function Delay($name, $params, $setup) {
 $null = Delay "no app"; Open; $all = @{ on = $true; rules = @{ others = $true; apps = $own } }
 $z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = $own + @{ good = $false } } }; Check "a program left out is not delayed" ($z[0] -lt 0.1) "$($z[0])"
 foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 75 -and (Near $z[0] $z[2] 14)) "$($z[0]) / $($z[2])" }
-$mute = 0; foreach ($i in 1..30) { Say @{ params = @{ profile = "s51"; upMode = @("off", "copy", "surround", "freesurround")[$i % 4] } }; $o = & $probe delay default 6 good.exe | Out-String; if ($o -notmatch "level 0\.[1-9]") { $mute++; Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); Write-Host "     again $i $($o.Trim()) $($app.StandardOutput.ReadLine())" } }
+$mute = 0; foreach ($i in 1..30) { Say @{ params = @{ profile = "s51"; upMode = @("off", "copy", "surround", "freesurround")[$i % 4] } }; $o = & $probe delay default 9 good.exe | Out-String; if ($o -notmatch "level 0\.[1-9]") { $mute++; Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); Write-Host "     again $i $($o.Trim()) $($app.StandardOutput.ReadLine())" } }
 Check "never silent, 30 times" ($mute -eq 0) "$mute"
 $null = Delay "headphones, sound field" @{ profile = "headphones"; upMode = "freesurround" } $all
 Close; & $probe layout "CABLE Input" 2; & $probe default "Hi-Fi"
