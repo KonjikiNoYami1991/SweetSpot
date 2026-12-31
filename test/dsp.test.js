@@ -220,3 +220,12 @@ test('changing source: no click, no gap', () => {
     assert.ok(step < 0.02 * 0.3 * 2, `${a} to ${b} on ${out}: step ${step}`); assert.ok(low > 0.35, `${a} to ${b} on ${out}: level ${low}`);
   }
 });
+test('a stream that is not there yet, or stops, is silence', () => {
+  for (const out of [2, 6, 12]) for (const n of [1, 2, 6]) {
+    const e = new MixEngine(SR, defaults(), out, 2), step = (i) => { const o = Array.from({ length: out }, () => new Float32Array(128)), p = [new Float32Array(128), new Float32Array(128)]; e.process(i, o, 128, p); return Math.max(...o.flatMap((x) => [...x]).map(Math.abs)); };
+    const on = Array.from({ length: n }, () => new Float32Array(128).fill(0.1));
+    for (let k = 0; k < 20; k++) assert.equal(step([]), 0);
+    let top = 0; for (let k = 0; k < 40; k++) top = Math.max(top, step(on)); assert.ok(top > 0.02, `${n} to ${out}: ${top}`);
+    for (let k = 0; k < 40; k++) top = step([]); assert.ok(top < 0.01, `${n} to ${out} after: ${top}`);
+  }
+});
