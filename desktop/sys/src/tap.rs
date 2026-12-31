@@ -17,6 +17,7 @@ use windows::Win32::Media::Audio::{
     eRender, AudioSessionStateActive, AudioSessionStateExpired, IAudioSessionControl, IAudioSessionControl2, IAudioSessionManager2, IAudioSessionNotification, IAudioSessionNotification_Impl, IChannelAudioVolume,
     DEVICE_STATE_ACTIVE,
 };
+use windows::Win32::Media::Audio::Endpoints::IAudioMeterInformation;
 use windows::Win32::System::Diagnostics::ToolHelp::{CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS};
 use windows::Win32::System::Threading::{GetProcessTimes, WaitForSingleObject, INFINITE, PROCESS_SYNCHRONIZE};
 use windows::Win32::System::Registry::*;
@@ -25,6 +26,8 @@ use windows_core::{implement, Interface, Ref};
 const QUIET: f32 = 1e-4;
 /// A program that is turned down cannot be louder than this. 4 is 12 dB above full scale.
 const LOUD: f32 = QUIET * 4.0;
+/// Anything above this is sound, even from a program that is turned down.
+const FAINT: f32 = 1e-7;
 /// How long to wait after a change of volume before trusting what comes in, in ms.
 const SETTLE: u64 = 40;
 
@@ -57,6 +60,14 @@ fn turn(v: &IChannelAudioVolume, down: bool) -> windows_core::Result<bool> {
     Ok(true)
 }
 
+fn is_down(v: &IChannelAudioVolume) -> bool {
+    // SAFETY: plain calls on an interface we hold.
+    unsafe {
+        let mut x = vec![0.0f32; v.GetChannelCount().unwrap_or(0) as usize];
+        v.GetAllVolumes(&mut x).is_ok() && x.iter().any(|v| *v > 0.0) && x.iter().all(|v| *v <= QUIET * 1.01)
+    }
+}
+
 struct Session {
     pid: u32,
     control: IAudioSessionControl,
@@ -64,6 +75,11 @@ struct Session {
     volume: IChannelAudioVolume,
 }
 impl Session {
+    fn peak(&self) -> f32 {
+        // SAFETY: plain call on an interface we hold.
+        // Windows measures a session before or after its volume: either way it is above zero.
+        self.control.cast::<IAudioMeterInformation>().and_then(|m| unsafe { m.GetPeakValue() }).unwrap_or(0.0)
+    }
     /// Different for each session there has ever been.
     fn name(&self) -> String {
         // SAFETY: as above; the string is freed after it is copied.
@@ -305,6 +321,9 @@ struct Gate {
     /// The program has played something. Until then we leave it alone: a program that records the
     /// computer's sound looks like one that plays, and turning it down would spoil the recording.
     heard: AtomicBool,
+    /// When sound last came in, and when it last went on to the output.
+    came: AtomicU64,
+    went: AtomicU64,
 }
 impl Gate {
     fn changed(&self) {
@@ -348,6 +367,9 @@ struct Tap {
     failed: Failed,
     thread: Option<std::thread::JoinHandle<()>>,
     with: Vec<u32>,
+    /// When Windows said that the program was making sound, if that sound has not come in yet.
+    owed: Option<u64>,
+    deaf: bool,
 }
 impl Drop for Tap {
     fn drop(&mut self) {
@@ -378,11 +400,14 @@ fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, when: &A
             let (frames, info) = capture.read_from_device(&mut buf)?;
             x.clear();
             x.extend(buf[..frames as usize * align].chunks_exact(4).map(|v| if info.flags.silent { 0.0 } else { f32::from_le_bytes([v[0], v[1], v[2], v[3]]) }));
-            if !gate.heard.load(Ordering::Relaxed) && x.iter().any(|v| v.abs() > 1e-7) {
-                gate.heard.store(true, Ordering::SeqCst);
-                wake.unpark();
-            }
             let t = now();
+            let sound = x.iter().any(|v| v.abs() > FAINT);
+            if sound {
+                gate.came.store(t, Ordering::Relaxed);
+                if !gate.heard.swap(true, Ordering::SeqCst) {
+                    wake.unpark();
+                }
+            }
             let trusted = gate.open.load(Ordering::SeqCst) && t >= gate.after.load(Ordering::SeqCst);
             let room = tx.slots() >= valve.old.len() + x.len();
             valve.pass(&x, n, trusted, t, |v| {
@@ -390,6 +415,9 @@ fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, when: &A
                     let _ = tx.push(v);
                 }
             });
+            if sound && room && valve.passing {
+                gate.went.store(t, Ordering::Relaxed);
+            }
             // The end was held back.
             when.store(stamp(&info, frames as usize, d.rate) - (valve.old.len() / n) as u64 * 1_000_000 / d.rate as u64, Ordering::Relaxed);
         }
@@ -503,8 +531,26 @@ impl Taps {
         mine.push(me);
         let plan = plan(&playing, &wanted, above, &mine);
 
+        // Windows says a program is making sound and none of it comes in, or none goes on: we would keep
+        // it quiet for nothing. We give it its volume back and start again: if still nothing comes in (some
+        // protected sound never does) it stays as it was, and is heard.
+        let t = now();
+        for (p, tap) in &mut self.taps {
+            let g = &tap.gate;
+            let on = g.came.load(Ordering::Relaxed).min(g.went.load(Ordering::Relaxed));
+            if tap.owed.is_some_and(|o| on + 400 >= o) {
+                tap.owed = None;
+            }
+            if tap.owed.is_some_and(|o| t > o + 600) {
+                eprintln!("nothing from {p} at {t}: came {} went {} after {} open {} heard {}", g.came.load(Ordering::Relaxed), g.went.load(Ordering::Relaxed), g.after.load(Ordering::SeqCst), g.open.load(Ordering::SeqCst), g.heard.load(Ordering::SeqCst));
+                tap.stop.store(true, Ordering::Relaxed);
+                tap.deaf = true;
+            } else if tap.owed.is_none() && all.iter().any(|s| s.device == self.device.id && tap.with.contains(&s.pid) && s.peak() > FAINT * 10.0 && is_down(&s.volume)) {
+                tap.owed = Some(t);
+            }
+        }
         // Those that end, or whose company has changed for the worse.
-        let ends: Vec<u32> = self.taps.iter().filter(|(p, t)| !plan.contains_key(p) || t.thread.as_ref().is_none_or(|t| t.is_finished())).map(|(p, _)| *p).collect();
+        let ends: Vec<u32> = self.taps.iter().filter(|(p, t)| !plan.contains_key(p) || t.deaf || t.thread.as_ref().is_none_or(|t| t.is_finished())).map(|(p, _)| *p).collect();
         for p in ends {
             let t = self.taps.remove(&p);
             if let Some(why) = t.as_ref().and_then(|t| lock(&t.failed).take()) {
@@ -553,11 +599,11 @@ fn start(pid: u32, d: &Out, into: &Sources) -> Tap {
     let follower = Follower::new(rx, d.channels, d.rate as f64, lock(into).rate, d.rate as usize / 50); // at most 20 ms in reserve
     let when = Arc::new(AtomicU64::new(0));
     lock(into).from.push((pid, Source { follower, rate: d.rate as f64, stamp: when.clone() }));
-    let gate = Arc::new(Gate { open: AtomicBool::new(false), after: AtomicU64::new(0), ready: AtomicBool::new(false), heard: AtomicBool::new(false) });
+    let gate = Arc::new(Gate { open: AtomicBool::new(false), after: AtomicU64::new(0), ready: AtomicBool::new(false), heard: AtomicBool::new(false), came: AtomicU64::new(0), went: AtomicU64::new(0) });
     let (stop, failed) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)));
     let (g, d, w) = (gate.clone(), d.clone(), std::thread::current());
     let thread = thread("sweet-spot-tap", &stop, &failed, move |s| pick_up(pid, &d, &g, tx, &when, &w, s));
-    Tap { gate, stop, failed, thread, with: vec![pid] }
+    Tap { gate, stop, failed, thread, with: vec![pid], owed: None, deaf: false }
 }
 impl Drop for Taps {
     fn drop(&mut self) {
