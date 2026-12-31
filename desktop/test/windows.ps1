@@ -32,7 +32,7 @@ $psi = [Diagnostics.ProcessStartInfo]::new((Resolve-Path $exe)); $psi.RedirectSt
 function Open() { $script:app = [Diagnostics.Process]::Start($psi) }
 function Close() { Say @{ quit = 1 }; $script:app.WaitForExit(5000) | Out-Null }
 function Say($o) { $app.StandardInput.WriteLine(($o | ConvertTo-Json -Compress -Depth 6)); $app.StandardInput.Flush() }
-function Show() { Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | ConvertFrom-Json; $st = $app.StandardOutput.ReadLine(); Write-Host "     $st"; @($s, $st) }
+function Show() { Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | ConvertFrom-Json; $st = $app.StandardOutput.ReadLine(); Write-Host "     $([regex]::Match($st, 'src_n: \d+, kind: \w+')) $([regex]::Match($st, 'delay_ms.*'))"; @($s, $st) }
 foreach ($n in "good", "other", "third") { Copy-Item $probe target\release\examples\$n.exe -Force }
 function Play($who, $freqs, $secs, $more = @()) { Start-Process "target\release\examples\$who.exe" -ArgumentList (@("play", "default", $freqs, $secs) + $more) -PassThru -NoNewWindow }
 function Near($x, $y, $by = 0.7) { [Math]::Abs($x - $y) -lt $by }
@@ -49,7 +49,7 @@ $h = Hear "Hi-Fi" "440,1000"; Check "a program that starts later, too" ((Near $h
 Say @{ setup = @{ on = $true; rules = @{ others = $true; apps = @{ other = $false } } } }; Start-Sleep 2
 $h = Hear "Hi-Fi" "440,1000"; Check "left out while it plays" ((Near $h[0][0] -12) -and (Near $h[0][1] 0 0.1)) ""
 Say @{ setup = @{ on = $true; rules = @{ others = $false; apps = @{ other = $true } } } }; Start-Sleep 4
-$h = Hear "Hi-Fi" "440,1000"; Check "only that one" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] -12)) ""
+$s, $st = Show; $h = Hear "Hi-Fi" "440,1000"; Check "only that one" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] -12)) ""
 & $probe session $p.Id simple 0.5; Say @{ setup = @{ on = $true } }; Start-Sleep 4
 $h = Hear "Hi-Fi" "440,1000"; Check "the volume mixer still works" ((Near $h[0][0] -18) -and (Near $h[0][1] -12)) ""; & $probe session $p.Id simple 1
 Write-Host "-- programs that fade in, the second one started by the first: nothing may be turned up by mistake"
@@ -83,10 +83,10 @@ $s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "and back again" ($s.runnin
 Write-Host "-- the output we were told to use is taken: programs on another one go on, untouched"
 $hf = $s.devices | Where-Object { $_.name -match "Hi-?Fi" } | Select-Object -First 1
 $p.Kill(); & $probe default "CABLE Input"; $p = Play good "1000,1100" 300; Say @{ setup = @{ on = $true; output = $hf.id } }; Start-Sleep 4
-$h = Hear "Hi-Fi" "1000,1100"; Check "plays on the other output" (Near $h[0][0] -12) ""
+$s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "plays on the other output" (Near $h[0][0] -12) ""
 $x = Take 14; Start-Sleep 4; $w = & $probe watch "CABLE Input" "1000,1100" 5; Write-Host ("     " + ($w -join " | "))
 Check "the program is not turned down meanwhile" (Near ([double]($w[1].Split(" ")[1])) 0 0.3) ""
-$x.WaitForExit(20000) | Out-Null; Start-Sleep 4; $h = Hear "Hi-Fi" "1000,1100"; Check "then on the other output again" (Near $h[0][0] -12) ""
+$x.WaitForExit(20000) | Out-Null; Start-Sleep 4; $s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "then on the other output again" (Near $h[0][0] -12) ""
 Close; $p.Kill(); & $probe default "Hi-Fi"
 Write-Host "-- the person wants no program to take the output: Windows refuses, and gets its setting back"
 $none = & $probe exclusive "Hi-Fi"; Check "allowed before" ($none -eq "allowed") $none
@@ -112,7 +112,7 @@ function Delay($name, $params, $setup) {
   $job = Start-Job { param($d, $p) Set-Location $d; & $p delay default 20 good.exe } -ArgumentList "$pwd", $probe
   if ($params) { Start-Sleep 9; Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | ConvertFrom-Json; $st = $app.StandardOutput.ReadLine() }
   $o = $job | Receive-Job -Wait; $says = [regex]::Match("$st", "delay_ms: Some\(([\d.]+)").Groups[1].Value
-  Write-Host ("     {0,-26} {1} | the app says {2} {3}" -f $name, "$o", $says, ($s.problem | ConvertTo-Json -Compress))
+  Write-Host ("     {0,-26} {1} | the app says {2} {3} {4}" -f $name, "$o", $says, ($s.problem | ConvertTo-Json -Compress), [regex]::Match("$st", "trouble.*"))
   @([double]([regex]::Match("$o", "added ([\d.]+)").Groups[1].Value), [double]([regex]::Match("$o", "windows ([\d.]+)").Groups[1].Value), [double]("0$says"))
 }
 & target\release\examples\third.exe taplag default 10 good.exe | ForEach-Object { Write-Host "     $_" }

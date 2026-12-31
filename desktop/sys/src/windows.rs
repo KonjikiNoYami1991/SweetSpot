@@ -338,11 +338,23 @@ fn code(e: &(dyn std::error::Error + 'static)) -> Option<HRESULT> {
         _ => None,
     }
 }
-fn player(d: &Out) -> Result<(wasapi::AudioClient, WaveFormat), Box<dyn std::error::Error>> {
+/// Opens an output to play on. Also gives how many frames Windows takes at a time.
+fn player(d: &Out) -> Result<(wasapi::AudioClient, usize), Box<dyn std::error::Error>> {
     let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
     let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
+    // Some devices work in steps shorter than the usual 10 ms. Then everything on them is quicker.
+    if let Ok(p) = client.get_shared_mode_engine_period(&f) {
+        let step = p.fundamental.max(1);
+        let short = (d.rate * 3 / 1000).div_ceil(step) * step;
+        let short = short.max(p.min);
+        if short < p.default && client.initialize_shared_audio_stream(&f, wasapi::TimingMode::Events, short).is_ok() {
+            return Ok((client, short as usize));
+        }
+        client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
+    }
     client.initialize_client(&f, Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
-    Ok((client, f))
+    let period = client.get_device_period()?.0 as f64 * d.rate as f64 / 1e7;
+    Ok((client, period.round() as usize))
 }
 /// Asked before touching any program: with the output taken there is nothing we could play.
 fn taken(d: &Out) -> bool {
@@ -407,7 +419,7 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, when: &AtomicU64, stop: &AtomicB
     Ok(client.stop_stream()?)
 }
 fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &AtomicBool) -> Res {
-    let (client, _) = player(d)?;
+    let (client, period) = player(d)?;
     let event = client.set_get_eventhandle()?;
     let render = client.get_audiorenderclient()?;
     let (n_in, n_out) = host.channels();
@@ -416,29 +428,44 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
     let mut g = f32::from_bits(gain.load(Ordering::Relaxed));
     // Windows takes one period at a time, and asks for the next one right after. One in the queue is
     // enough for who answers in time; who does not gets more.
-    let period = ((client.get_device_period()?.0 as f64 * d.rate as f64 / 1e7).round() as usize).clamp(1, room);
-    let (mut queue, mut last) = (period, Instant::now());
+    let period = period.clamp(1, room);
+    let most = (period * 3).max(d.rate as usize / 50).min(room);
+    let mut queue = if period * 200 > d.rate as usize { period } else { (period * 2).min(most) };
+    // The device's clock stops when it has nothing to play, the computer's does not: a step between the
+    // two is a hole in the sound.
+    let meter = client.get_audioclock()?;
+    let speed = meter.get_frequency()? as f64;
+    let mut behind = f64::INFINITY;
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
         let pad = client.get_current_padding()? as usize;
-        if last.elapsed().as_secs_f64() * d.rate as f64 > queue as f64 * 1.5 {
-            queue = (queue + period).min(period * 3).min(room);
+        let (at, when) = meter.get_position()?;
+        let now = when as f64 / 1e7 - at as f64 / speed;
+        if at > 0 {
+            if now > behind + period as f64 * 0.7 / d.rate as f64 {
+                queue = (queue + period).min(most);
+                host.trouble.1 += 1;
+                behind = now;
+            }
+            // Follows the drift of the clocks, and the smallest of the readings.
+            behind = behind.min(now) + 1e-6;
         }
-        last = Instant::now();
         let frames = queue.saturating_sub(pad);
         if frames > 0 {
             let want = host.wants(frames);
             let (x, one) = (&mut x[..want * n_in], &mut one[..want * n_in]);
             x.fill(0.0);
-            let (now, mut worst) = (clock(), 0.0f64);
+            let (now, mut worst, mut gaps) = (clock(), 0.0f64, 0);
             for (_, s) in &mut lock(from).from {
                 let age = now.saturating_sub(s.stamp.load(Ordering::Relaxed)) as f64 / 1000.0;
                 if age < 200.0 {
                     worst = worst.max(age + s.follower.waiting() / s.rate * 1000.0);
                 }
                 s.follower.read(one);
+                gaps += s.follower.gaps;
                 x.iter_mut().zip(&*one).for_each(|(x, v)| *x += v);
             }
+            (host.trouble.0, host.trouble.2) = (gaps, queue as u32);
             // What we write now is taken at the next period.
             host.outside((worst > 0.0).then_some(worst + (pad + period) as f64 / d.rate as f64 * 1000.0));
             host.push(x);

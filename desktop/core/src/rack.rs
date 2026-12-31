@@ -34,6 +34,8 @@ pub struct Status {
     /// Seconds since something other than silence came in.
     pub silent: f64,
     pub underruns: u32,
+    /// Times a program's sound came late, times the device waited for us, frames queued for the device.
+    pub trouble: (u32, u32, u32),
 }
 
 /// Which channels carry a programme. Players and systems often hand over a 5.1 or 7.1 stream whatever
@@ -269,6 +271,7 @@ impl Rack {
             delay_ms: None,
             silent: self.silent,
             underruns: 0,
+            trouble: (0, 0, 0),
         }
     }
 }
@@ -340,6 +343,7 @@ pub struct Host {
     ticks: u32,
     underruns: u32,
     late: Option<f64>,
+    pub trouble: (u32, u32, u32),
 }
 const ROOM: usize = 65536; // frames
 const FADE: u32 = 8; // blocks
@@ -365,6 +369,7 @@ pub fn host(rate: f64, params: Params, bypass: bool, in_pos: Positions, out_pos:
         ticks: 0,
         underruns: 0,
         late: None,
+        trouble: (0, 0, 0),
         rack,
     };
     (Remote { tx, trash, status, rate, params, bypass, route: h.rack.route, in_pos, out_pos }, h)
@@ -460,7 +465,7 @@ impl Host {
         if self.ticks >= 12 {
             self.ticks = 0;
             if let Ok(mut s) = self.status.try_lock() {
-                *s = Some(Status { underruns: self.underruns, delay_ms: self.late, ..self.rack.status() });
+                *s = Some(Status { underruns: self.underruns, delay_ms: self.late, trouble: self.trouble, ..self.rack.status() });
             }
         }
     }

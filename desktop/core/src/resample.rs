@@ -27,6 +27,8 @@ pub struct Follower {
     /// A piece where the sound jumps ahead, faded so that nobody hears it. Read before the rest.
     bridge: Vec<f32>,
     crossed: usize,
+    /// How many times we ran out.
+    pub gaps: u32,
 }
 impl Follower {
     /// `rx`: interleaved frames of `n` channels at `rate_in`. `most`: the largest reserve, in frames.
@@ -48,7 +50,7 @@ impl Follower {
             }
             row.iter_mut().for_each(|v| *v /= sum as f32);
         }
-        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out, bridge: Vec::with_capacity((rate_in * 0.005) as usize * n), crossed: 0 }
+        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out, bridge: Vec::with_capacity((rate_in * 0.005) as usize * n), crossed: 0, gaps: 0 }
     }
     /// Current correction, as a fraction (0.0001 = 100 ppm).
     pub fn trim(&self) -> f64 {
@@ -72,6 +74,7 @@ impl Follower {
             }
             // Out of sound for a moment only: it was late. For longer: it had stopped.
             if self.dry < 0.1 {
+                self.gaps += 1;
                 self.spare = (self.spare * 2.0).min(self.most);
             }
             // Start from the reserve we want, not from whatever piled up.
