@@ -347,16 +347,11 @@ fn delay(d: wasapi::Device, who: &str, clicks: usize) -> Result<(), Box<dyn std:
             x[i..].iter().find(|h| h.1 > top / 4.0).map(|h| h.0)
         };
         let top = x.iter().fold(0.0f32, |a, h| a.max(h.1));
-        if let (Some(a), Some(b)) = (start(2e-5), start(top / 4.0)) {
+        // A 16 bit device adds a hiss of 3e-5 to every packet with sound in it: that is not the click.
+        if let (Some(a), Some(b)) = (start(4.5e-5), start(top / 4.0)) {
             first.push(a - s);
             ours.push(b - a);
             level.push(top as f64);
-            if b - a > 0.1 && first.len() == 1 {
-                // Every half millisecond, the loudest: shows what came before.
-                let from = x.iter().position(|h| h.0 >= a).unwrap_or(0).saturating_sub(rate / 1000);
-                let shape: Vec<String> = x[from..].chunks(rate / 2000).take(40).map(|c| format!("{:.0e}", c.iter().fold(0.0f32, |a, h| a.max(h.1)))).collect();
-                println!("shape {}", shape.join(" "));
-            }
         }
     }
     let mid = |v: &mut Vec<f64>| {
