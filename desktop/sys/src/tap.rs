@@ -197,6 +197,7 @@ pub fn guard() -> bool {
         // SAFETY: a plain call.
         let _ = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
         restore();
+        let _ = Shut::load().only(&[]);
         return true;
     }
     let mut a = std::env::args().skip_while(|a| a != "--guard").skip(1);
@@ -210,7 +211,13 @@ pub fn guard() -> bool {
         }
     }
     restore();
+    let _ = Shut::load().only(&[]);
     true
+}
+/// Has everything put right even if we are killed or the computer is switched off.
+pub fn watch_over() {
+    post_guard();
+    at_next_login(true);
 }
 fn post_guard() {
     static ONCE: OnceLock<()> = OnceLock::new();
@@ -431,8 +438,7 @@ pub struct Taps {
 impl Taps {
     /// `device` is where the programs play, `into` where their sound goes.
     pub fn new(device: &Out, into: Sources) -> Self {
-        post_guard();
-        at_next_login(true);
+        watch_over();
         let gates = Gates::default();
         let watch = Watch { gates: gates.clone(), wake: std::thread::current() }.into();
         Taps { device: device.clone(), into, taps: BTreeMap::new(), refused: HashMap::new(), gates, above: HashMap::new(), down: HashMap::new(), managers: Vec::new(), watch }

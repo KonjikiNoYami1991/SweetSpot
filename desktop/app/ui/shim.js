@@ -43,7 +43,7 @@
      const key = JSON.stringify(l.key()); if (key !== l.last && !(document.activeElement && l.box.contains(document.activeElement))) { l.last = key; l.draw(); }
   } };
   const follow = (box, key, draw) => { live.push({ box, key, draw }); return box; };
-  let setup = { others: true, apps: {}, output: null, capture: null };
+  let setup = { others: true, apps: {}, output: null, capture: null, share: false };
   const save = (more) => { setup = { ...setup, ...more }; return invoke('store', { some: { app: setup } }); };
   const loadSetup = async () => { const { app } = await get('app'); setup = { ...setup, ...app }; };
   const snap = () => (state && state.system) || { devices: [], apps: [] };
@@ -72,6 +72,11 @@
       };
       const out = [row('d_out', 'outDevice', chooser('output', 'outSystem', (d) => !d.cable))];
       if (state && state.os !== 'linux') out.push(row('d_cap', 'capDevice', chooser('capture', 'capAuto', () => true)));
+      if (state && state.os === 'windows') {
+        const share = el('select', { onchange: () => save({ share: share.value === 'yes' }) }, el('option', { value: 'no', textContent: t('shareNo') }), el('option', { value: 'yes', textContent: t('shareYes') }));
+        loadSetup().then(() => { share.value = setup.share ? 'yes' : 'no'; });
+        out.push(row('d_share', 'shareTitle', share), el('p', { className: 'note', textContent: t('shareNote') }));
+      }
       const auto = el('input', { type: 'checkbox', onchange: () => invoke('autostart', { on: auto.checked }).then((v) => { auto.checked = v; }) });
       invoke('autostart', {}).then((v) => { auto.checked = v; }).catch(() => {});
       out.push(el('label', { className: 'check' }, auto, t('autostart')));
@@ -80,7 +85,7 @@
     say(t, st) {
       const p = snap().problem, NAMES = globalThis.SweetSpot.NAMES;
       if (!st) return [t('stAppOff'), false];
-      if (p && p.what === 'busy') return [t('stBusy', p.detail ? ` (${p.detail})` : ''), true];
+      if (p && p.what === 'busy') return [t(setup.share ? 'stBusyTry' : 'stBusy', p.detail ? ` (${p.detail})` : ''), !!setup.share];
       if (p) return [t({ service: 'stService', permission: 'stPermission', output: 'stNoOutput', apps: 'stApps' }[p.what], p.detail || ''), true];
       const { route: r, meter: m } = st;
       if (st.bypass) return [t('stBypass'), true];

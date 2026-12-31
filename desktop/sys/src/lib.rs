@@ -55,6 +55,9 @@ pub struct Setup {
     /// Windows and macOS: the output whose sound is picked up.
     pub capture: Option<String>,
     pub rules: Rules,
+    /// Windows: no program may keep our devices for itself. Players then have to decode the sound
+    /// they would have sent untouched, and we can process it.
+    pub share: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]

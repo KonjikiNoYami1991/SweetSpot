@@ -56,7 +56,7 @@ impl App {
             others: app.get("others").and_then(Value::as_bool).unwrap_or(true),
             apps: app.get("apps").and_then(Value::as_object).map(|a| a.iter().filter_map(|(k, v)| Some((k.clone(), v.as_bool()?))).collect()).unwrap_or_default(),
         };
-        self.sys.apply(Setup { on: s.get("on").and_then(Value::as_bool).unwrap_or(false), output: text("output"), capture: text("capture"), rules });
+        self.sys.apply(Setup { on: s.get("on").and_then(Value::as_bool).unwrap_or(false), output: text("output"), capture: text("capture"), rules, share: s.get("share").and_then(Value::as_bool).unwrap_or(false) });
     }
     fn sound(&self) {
         if let Some(p) = lock(&self.store).get("params").and_then(|p| serde_json::from_value::<Params>(p.clone()).ok()) {

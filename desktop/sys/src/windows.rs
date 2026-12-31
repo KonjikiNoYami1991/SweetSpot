@@ -20,6 +20,8 @@ use windows::Win32::Foundation::CloseHandle;
 use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
 use windows::Win32::Media::Audio::{IMMDeviceEnumerator, MMDeviceEnumerator};
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_ALL, COINIT_MULTITHREADED};
+use windows::Win32::Foundation::PROPERTYKEY;
+use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
 use windows::Win32::System::Threading::{AvSetMmThreadCharacteristicsW, OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows::Win32::System::WinRT::RoGetActivationFactory;
 use windows_core::{interface, IUnknown, GUID, HRESULT, HSTRING, PCWSTR, PWSTR};
@@ -47,9 +49,75 @@ unsafe trait IPolicyConfig: IUnknown {
     fn u6(&self) -> HRESULT;
     fn u7(&self) -> HRESULT;
     fn u8(&self) -> HRESULT;
-    fn u9(&self) -> HRESULT;
-    fn u10(&self) -> HRESULT;
+    fn GetPropertyValue(&self, id: PCWSTR, effects: i32, key: *const PROPERTYKEY, value: *mut PROPVARIANT) -> HRESULT;
+    fn SetPropertyValue(&self, id: PCWSTR, effects: i32, key: *const PROPERTYKEY, value: *const PROPVARIANT) -> HRESULT;
     fn SetDefaultEndpoint(&self, id: PCWSTR, role: i32) -> HRESULT;
+}
+/// "Allow applications to take exclusive control of this device", in the device's properties.
+const EXCLUSIVE: PROPERTYKEY = PROPERTYKEY { fmtid: GUID::from_u128(0xb3f8fa53_0004_438e_9003_51a46e139bfc), pid: 3 };
+/// Ticks or clears that box. True if that changed anything.
+fn exclusive(id: &str, allow: bool) -> windows_core::Result<bool> {
+    let w = HSTRING::from(id);
+    // SAFETY: as for `set_default`; the values outlive the calls.
+    unsafe {
+        let p: IPolicyConfig = CoCreateInstance(&POLICY_CLIENT, None, CLSCTX_ALL)?;
+        let mut v = PROPVARIANT::default();
+        p.GetPropertyValue(PCWSTR(w.as_ptr()), 0, &EXCLUSIVE, &mut v).ok()?;
+        // Never touched, it is empty, and that means yes.
+        if (u32::try_from(&v).unwrap_or(1) != 0) == allow {
+            return Ok(false);
+        }
+        p.SetPropertyValue(PCWSTR(w.as_ptr()), 0, &EXCLUSIVE, &PROPVARIANT::from(allow as u32)).ok()?;
+    }
+    Ok(true)
+}
+/// The devices whose box we cleared, on disk too: the person's choice must come back whatever happens.
+struct Shut {
+    ids: Vec<String>,
+    /// Those already seen to, whoever had cleared the box.
+    done: Vec<String>,
+}
+impl Shut {
+    fn file() -> Option<PathBuf> {
+        data("exclusive.txt")
+    }
+    fn load() -> Self {
+        let ids = Self::file().and_then(|f| std::fs::read_to_string(f).ok()).map(|s| s.lines().map(String::from).collect()).unwrap_or_default();
+        Shut { ids, done: Vec::new() }
+    }
+    fn save(&self) {
+        let Some(f) = Self::file() else { return };
+        if self.ids.is_empty() {
+            let _ = std::fs::remove_file(f);
+        } else {
+            let _ = f.parent().map(std::fs::create_dir_all);
+            let _ = std::fs::write(f, self.ids.iter().map(|i| format!("{i}\n")).collect::<String>());
+        }
+    }
+    /// Only these devices are closed to exclusive use; the others get their box back.
+    fn only(&mut self, want: &[&str]) -> windows_core::Result<()> {
+        if self.done == want && self.ids.iter().all(|i| want.contains(&i.as_str())) {
+            return Ok(());
+        }
+        let back: Vec<String> = self.ids.iter().filter(|i| !want.contains(&i.as_str())).cloned().collect();
+        for id in back {
+            // A device that is not there now keeps its place in the list, for the next time.
+            if exclusive(&id, true).is_ok() {
+                self.ids.retain(|i| *i != id);
+            }
+        }
+        self.done = want.iter().map(|i| i.to_string()).collect();
+        let mut out = Ok(());
+        for id in want {
+            match exclusive(id, false) {
+                Ok(true) if !self.ids.iter().any(|i| i == id) => self.ids.push(id.to_string()),
+                Ok(_) => {}
+                Err(e) => out = Err(e),
+            }
+        }
+        self.save();
+        out
+    }
 }
 macro_rules! app_policy {
     ($name:ident, $iid:literal) => {
@@ -444,6 +512,8 @@ pub fn run(shared: Arc<Shared>) {
         }
     }
     tap::restore(); // the same, for programs left turned down
+    let mut shut = Shut::load();
+    let mut refusal = None;
     loop {
         let quit = shared.quitting();
         let mut setup = shared.setup();
@@ -467,6 +537,10 @@ pub fn run(shared: Arc<Shared>) {
             }
         }
         let direct = cable.is_none();
+        if !(setup.on && setup.share) && !(shut.ids.is_empty() && shut.done.is_empty()) {
+            let _ = shut.only(&[]);
+            refusal = None;
+        }
         let cap = cable.or_else(|| by(&default));
         let system = if !direct && cap.is_some_and(|c| c.id == default) { before.id.clone() } else { Some(default.clone()) };
         if setup.on {
@@ -488,6 +562,14 @@ pub fn run(shared: Arc<Shared>) {
             let ok = |d: &&Out| direct || d.id != cap.id;
             let out = setup.output.as_deref().and_then(by).filter(ok).or(direct.then_some(cap)).or_else(|| before.id.as_deref().and_then(by).filter(ok)).or_else(|| outs.iter().find(|d| d.id != cap.id && !d.cable)).or_else(|| outs.iter().find(ok));
             if let Some(out) = out {
+                if setup.share {
+                    let mut want = vec![out.id.as_str(), cap.id.as_str()];
+                    want.dedup();
+                    if shut.done != want {
+                        tap::watch_over(); // should we be killed
+                        refusal = shut.only(&want).err().map(|e| Problem::Service(format!("exclusive mode: {e}")));
+                    }
+                }
                 if let Some(f) = chain.as_ref().and_then(|c| lock(&c.failed).take()) {
                     chain = None;
                     // When the device is gone, opening it again tells what happened.
@@ -522,6 +604,7 @@ pub fn run(shared: Arc<Shared>) {
                 if !direct {
                     problem = programs.sort(&list, &setup.rules, &out.id).or(problem);
                 }
+                problem = problem.or_else(|| refusal.clone());
             } else {
                 chain = None;
                 shared.unplug();

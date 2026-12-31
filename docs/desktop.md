@@ -106,7 +106,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 | Sound engine | Compared with the extension's on 160 random settings: same samples |
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
 | Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown, waiting while a program holds the device in exclusive mode | Tested on GitHub's machines with simulated devices, on every change |
-| Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1, real 5.1 files in foobar2000, recognised at once | Works, reported by a user |
+| Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1, real 5.1 files in foobar2000 and a film with 5.1 AC3 sound in Jellyfin's desktop app (passthrough off), recognised at once | Works, reported by a user |
 | Windows installer: for one user, for all, from one to the other, update, removal | Tested on GitHub's machines, on every change |
 | Windows with *Pick up from* | Same |
 | macOS 26, with a virtual device: levels, choosing programs | Tested on GitHub's machines. Not on a real Mac yet |

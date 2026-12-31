@@ -5,6 +5,9 @@
 //! `tap` measures what a single program plays, `session` changes its volume as the mixer would.
 //! probe take NAME 440,550 SECONDS: plays like `play`, but keeps the device for itself (exclusive mode).
 //! probe record NAME 440,550 SECONDS: like `hear`, from an input: the far end of a cable.
+//! probe delay NAME CLICKS: plays clicks and listens to the same output. Sweet Spot turns the original down,
+//! not off, so both can be found in one recording: the original, and what we made of it.
+//! probe exclusive NAME: may programs take this device for themselves?
 //! probe layout NAME CHANNELS | probe default NAME: as in the sound settings.
 //! `play` takes two more: seconds to fade in, and a tone that a copy of itself, started 5 s later, plays the same way.
 //! NAME is part of a device name, or "default". One frequency per channel when playing, 0 is silence.
@@ -100,6 +103,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         return Ok(());
     }
+    if a[1] == "exclusive" {
+        let id = windows_core::HSTRING::from(d.get_id()?);
+        let key = windows::Win32::Foundation::PROPERTYKEY { fmtid: windows_core::GUID::from_u128(0xb3f8fa53_0004_438e_9003_51a46e139bfc), pid: 3 };
+        let mut v = windows::Win32::System::Com::StructuredStorage::PROPVARIANT::default();
+        // SAFETY: as for `layout`.
+        unsafe {
+            let p: IPolicyConfig = windows::Win32::System::Com::CoCreateInstance(&windows_core::GUID::from_u128(0x870af99c_171d_4f9e_af0d_e63df40c2bc9), None, windows::Win32::System::Com::CLSCTX_ALL)?;
+            if let Some(yes) = a.get(3) {
+                let v = windows::Win32::System::Com::StructuredStorage::PROPVARIANT::from(yes.parse::<u32>()?);
+                println!("set: {:?}", p.SetPropertyValue(windows_core::PCWSTR(id.as_ptr()), 0, &key, &v));
+            }
+            p.GetPropertyValue(windows_core::PCWSTR(id.as_ptr()), 0, &key, &mut v).ok()?;
+        }
+        println!("{}", if u32::try_from(&v).unwrap_or(1) != 0 { "allowed" } else { "refused" });
+        return Ok(());
+    }
+    if a[1] == "delay" {
+        return delay(d, a[3].parse()?);
+    }
     let freqs: Vec<f64> = a[3].split(',').map(|f| f.parse().unwrap_or(0.0)).collect();
     let secs: f64 = a[4].parse()?;
     let mut c = d.get_iaudioclient()?;
@@ -174,9 +196,83 @@ unsafe trait IPolicyConfig: windows_core::IUnknown {
     fn u6(&self) -> windows_core::HRESULT;
     fn u7(&self) -> windows_core::HRESULT;
     fn u8(&self) -> windows_core::HRESULT;
-    fn u9(&self) -> windows_core::HRESULT;
-    fn u10(&self) -> windows_core::HRESULT;
+    fn GetPropertyValue(&self, id: windows_core::PCWSTR, effects: i32, key: *const windows::Win32::Foundation::PROPERTYKEY, value: *mut windows::Win32::System::Com::StructuredStorage::PROPVARIANT) -> windows_core::HRESULT;
+    fn SetPropertyValue(&self, id: windows_core::PCWSTR, effects: i32, key: *const windows::Win32::Foundation::PROPERTYKEY, value: *const windows::Win32::System::Com::StructuredStorage::PROPVARIANT) -> windows_core::HRESULT;
     fn SetDefaultEndpoint(&self, id: windows_core::PCWSTR, role: i32) -> windows_core::HRESULT;
+}
+/// Milliseconds, in the middle of all the clicks: from handing a click to Windows to the original in the
+/// mix, and from the original to ours.
+#[cfg(windows)]
+fn delay(d: wasapi::Device, clicks: usize) -> Result<(), Box<dyn std::error::Error>> {
+    use wasapi::*;
+    let now = || {
+        let (mut t, mut f) = (0i64, 0i64);
+        // SAFETY: two numbers of ours.
+        unsafe {
+            let _ = windows::Win32::System::Performance::QueryPerformanceCounter(&mut t);
+            let _ = windows::Win32::System::Performance::QueryPerformanceFrequency(&mut f);
+        }
+        t as f64 / f as f64 * 1000.0
+    };
+    let mut play = d.get_iaudioclient()?;
+    let own = play.get_mixformat()?;
+    let (rate, n) = (own.get_samplespersec() as usize, own.get_nchannels() as usize);
+    let stereo = WaveFormat::new(32, 32, SampleType::Float, rate, 2, None);
+    play.initialize_client(&stereo, Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
+    let event = play.set_get_eventhandle()?;
+    let r = play.get_audiorenderclient()?;
+    let mut hear = d.get_iaudioclient()?;
+    let f = WaveFormat::new(32, 32, SampleType::Float, rate, n, Some(own.get_dwchannelmask()));
+    hear.initialize_client(&f, Direction::Capture, StreamMode::PollingShared { autoconvert: true, buffer_duration_hns: 5_000_000 }, None)?;
+    let c = hear.get_audiocaptureclient()?;
+    hear.start_stream()?;
+    play.start_stream()?;
+    let every = rate / 2;
+    let (mut t, mut sent) = (0usize, Vec::new());
+    let mut heard: Vec<(f64, f32)> = Vec::new(); // when, how loud: front pair
+    let mut buf = vec![0u8; rate * n * 4];
+    while sent.len() < clicks + 1 {
+        event.wait_for_event(1000)?;
+        let k = play.get_available_space_in_frames()? as usize;
+        let mut b = Vec::with_capacity(k * 8);
+        for i in t..t + k {
+            let p = i % every;
+            if p == 0 {
+                sent.push(now());
+            }
+            let v = if p < rate / 1000 { 0.5 * (std::f32::consts::TAU * p as f32 * 1000.0 / rate as f32).sin() } else { 0.0 };
+            [v, v].iter().for_each(|v| b.extend_from_slice(&v.to_le_bytes()));
+        }
+        t += k;
+        r.write_to_device(&b, None)?;
+        while c.get_next_packet_size()?.unwrap_or(0) > 0 {
+            let (frames, info) = c.read_from_device(&mut buf)?;
+            for (i, x) in buf[..frames as usize * n * 4].chunks_exact(n * 4).enumerate() {
+                let top = x.chunks_exact(4).map(|v| f32::from_le_bytes([v[0], v[1], v[2], v[3]]).abs()).fold(0.0, f32::max);
+                heard.push((info.timestamp as f64 / 10000.0 + i as f64 * 1000.0 / rate as f64, if info.flags.silent { 0.0 } else { top }));
+            }
+        }
+    }
+    let (mut first, mut ours, mut level) = (Vec::new(), Vec::new(), Vec::new());
+    // The first clicks go by while the app notices us.
+    for s in &sent[6..clicks] {
+        let x: Vec<_> = heard.iter().filter(|h| h.0 >= *s && h.0 < s + 480.0).collect();
+        let top = x.iter().fold(0.0f32, |a, h| a.max(h.1));
+        let at = |least: f32| x.iter().find(|h| h.1 > least).map(|h| h.0);
+        // The start of the click is steep: a tenth of its top is a few hundredths of a millisecond in.
+        if let (Some(a), Some(b)) = (at(5e-6), at(top * 0.25)) {
+            first.push(a - s);
+            ours.push(b - a);
+            level.push(top as f64);
+        }
+    }
+    let mid = |v: &mut Vec<f64>| {
+        v.sort_by(f64::total_cmp);
+        (v.get(v.len() / 2).copied().unwrap_or(f64::NAN), v.first().copied().unwrap_or(f64::NAN), v.last().copied().unwrap_or(f64::NAN))
+    };
+    let (a, b, l) = (mid(&mut first), mid(&mut ours), mid(&mut level));
+    println!("windows {:.1} | added {:.1} | from {:.1} to {:.1} | level {:.3} | clicks {}", a.0, b.0, b.1, b.2, l.0, ours.len());
+    Ok(())
 }
 #[cfg(windows)]
 fn listen(c: wasapi::AudioClient, a: &[String], n: usize, rate: usize) -> Result<(), Box<dyn std::error::Error>> {

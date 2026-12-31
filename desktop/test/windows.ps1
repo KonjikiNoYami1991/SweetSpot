@@ -88,6 +88,31 @@ $x = Take 14; Start-Sleep 4; $w = & $probe watch "CABLE Input" "1000,1100" 5; Wr
 Check "the program is not turned down meanwhile" (Near ([double]($w[1].Split(" ")[1])) 0 0.3) ""
 $x.WaitForExit(20000) | Out-Null; Start-Sleep 4; $h = Hear "Hi-Fi" "1000,1100"; Check "then on the other output again" (Near $h[0][0] -12) ""
 Close; $p.Kill(); & $probe default "Hi-Fi"
+Write-Host "-- the person wants no program to take the output: Windows refuses, and gets its setting back"
+$none = & $probe exclusive "Hi-Fi"; Check "allowed before" ($none -eq "allowed") $none
+Open; Say @{ params = $down }; Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 4; $s, $st = Show
+$now = & $probe exclusive "Hi-Fi"; Check "refused while on" ($now -eq "refused" -and $s.running -and -not $s.problem) "$now $($s.problem | ConvertTo-Json -Compress)"
+$o = (& $probe take "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "a program that tries is told no" ($o -match "8889000E") $o.Trim()
+$p = Play good "1000,1100" 300; Start-Sleep 4; $h = Hear "Hi-Fi" "1000,1100"; Check "the others play on" (Near $h[0][0] -12) ""
+Say @{ setup = @{ on = $true } }; Start-Sleep 1; $now = & $probe exclusive "Hi-Fi"; Check "allowed again when the choice changes" ($now -eq "allowed") $now
+Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 1; $app.Kill(); Start-Sleep 2; $now = & $probe exclusive "Hi-Fi"; Check "and after a crash" ($now -eq "allowed") $now
+$x = Take 12; Start-Sleep 2; Open; Say @{ params = $down }; Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 5; $s, $st = Show
+Write-Host "     chosen while a program has it: $($s.problem | ConvertTo-Json -Compress), program gone: $($x.HasExited)"
+$x.WaitForExit(20000) | Out-Null; Close; $p.Kill(); $now = & $probe exclusive "Hi-Fi"; Check "and when we are closed" ($now -eq "allowed") $now
+Write-Host "-- the same without an administrator's rights"
+$pw = "Sw33t-" + [Guid]::NewGuid(); $who = "plain"; New-LocalUser $who -Password (ConvertTo-SecureString $pw -AsPlainText -Force) | Out-Null; Add-LocalGroupMember Users $who -ErrorAction SilentlyContinue
+$dir = "C:\Users\Public\probe"; New-Item $dir -ItemType Directory -Force | Out-Null; Copy-Item $probe $dir
+$cred = [PSCredential]::new($who, (ConvertTo-SecureString $pw -AsPlainText -Force))
+foreach ($v in 0, 1) { try { Start-Process "$dir\probe.exe" -ArgumentList @("exclusive", "Hi-Fi", $v) -Credential $cred -WorkingDirectory $dir -Wait -RedirectStandardOutput "$dir\out.txt" -RedirectStandardError "$dir\err.txt"; Write-Host "     plain user, $v : $(Get-Content $dir\out.txt, $dir\err.txt)" } catch { Write-Host "     $_" } }
+Write-Host "-- delay, in ms: what we add to a program, mode by mode"
+& $probe layout "CABLE Input" 6; Start-Sleep 1; & $probe default "CABLE Input"; Start-Sleep 1
+function Delay($name, $params, $setup) { if ($params) { Say @{ params = $params }; Say @{ setup = $setup }; Start-Sleep 2 }; $o = & target\release\examples\good.exe delay default 24; Write-Host ("     {0,-28} {1}" -f $name, $o); [double]([regex]::Match($o, "added ([\d.]+)").Groups[1].Value) }
+$null = Delay "no app"; Open; $all = @{ on = $true }
+$z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = @{ good = $false } } }; Check "a program left out is not delayed" ($z -lt 0.2) "$z"
+foreach ($m in "off", "copy", "surround", "freesurround") { $null = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all }
+$null = Delay "headphones, upmix off" @{ profile = "headphones"; upMode = "off" } $all
+$null = Delay "headphones, sound field" @{ profile = "headphones"; upMode = "freesurround" } $all
+Close; & $probe layout "CABLE Input" 2; & $probe default "Hi-Fi"
 Write-Host "-- 5.1, on the same device and on another"
 $six = "440,550,660,770,880,990"; & $probe layout "CABLE Input" 6; Start-Sleep 1; & $probe default "CABLE Input"; & $probe list
 $p = Play good $six 300; Start-Sleep 1; Open; Say @{ params = @{ profile = "s51"; upMode = "off"; volume = -12 } }; Say @{ setup = @{ on = $true } }; Start-Sleep 4
