@@ -4,7 +4,7 @@
 
 # Sweet Spot
 
-**Da surround a stereo e da stereo a surround, nel browser e in ogni programma.**
+**Ogni sorgente su ogni impianto, dal mono al 7.1.4, nel browser e in ogni programma.**
 
 Downmix regolabile, upmix vero, 7.1.4 virtuale in cuffia e un VU meter per ogni canale.
 
@@ -46,8 +46,8 @@ Downmix regolabile, upmix vero, 7.1.4 virtuale in cuffia e un VU meter per ogni 
 
 ## Funzioni
 
-- **Downmix sotto il tuo controllo.** Regoli anteriori, centrale, posteriori e subwoofer quando il 5.1 o il 7.1 diventa stereo. Se i dialoghi sono bassi, alza il centrale.
-- **Upmix che ascolta.** Il campo sonoro colloca ogni frequenza in base a livello e fase: le voci restano davanti, l'ambiente va ai lati e dietro.
+- **Downmix sotto il tuo controllo.** I canali vengono allineati prima di sommarli, così nulla si cancella. Regoli anteriori, centrale, posteriori e subwoofer quando il 5.1 o il 7.1 diventa stereo. Se i dialoghi sono bassi, alza il centrale.
+- **Upmix che ascolta.** Riempie ciò che le tue casse hanno e la sorgente no: da stereo a 5.1, da 5.1 a 7.1 o 7.1.4, 3.0, 4.0. Ogni frequenza è collocata in base a livello e fase: le voci restano davanti, l'ambiente va ai lati, dietro e in alto.
 - **7.1.4 virtuale con qualsiasi cuffia.** Dodici casse attorno e sopra di te, calcolate con misure d'orecchio del MIT Media Lab. Nessun software del produttore.
 - **Profili per ogni periferica.** Cuffie, soundbar, stereo, 2.1, 3.0, 3.1, 4.0, 4.1, 5.0, 5.1, 7.1, 5.1.4 e 7.1.4.
 - **I tuoi preset.** Salvali con un nome e dai a ogni sito il suo suono.
@@ -175,7 +175,7 @@ Tutto il codice è originale. FreeSurround è software GPL: sono stati usati com
 - **Accesso diretto** conserva i canali originali. Non funziona se il sito serve l'audio da un altro dominio senza permesso (CORS).
 - **Firefox si ferma a 8 canali.** Accetta periferiche da 10 ma non ci suona nulla, quindi 5.1.4 e 7.1.4 diventano 7.1. Il 7.1.4 virtuale in cuffia funziona.
 - **Cattura scheda** è la riserva solo di Chrome. Chrome fornisce al massimo lo stereo, quindi va bene per l'upmix, non per un vero downmix. Può disturbare lo schermo intero.
-- **Ritardo.** L'upmix con campo sonoro aggiunge circa 43 ms.
+- **Ritardo.** L'upmix con campo sonoro e il downmix adattivo aggiungono circa 43 ms, mai entrambi. Gli altri modi non ne aggiungono.
 - **Dopo aver disattivato** l'accesso diretto, ricarica la pagina per riavere il downmix del browser.
 
 ## Cosa è stato provato

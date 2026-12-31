@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "将环绕声下混为立体声,将立体声上混为环绕声,适用于耳机、音箱和回音壁。"
+  "message": "让任何音源(从单声道到 7.1.4)适配你的耳机、音箱或回音壁:高质量上混与下混。"
  },
  "turnOn": {
   "message": "开启"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "在所有网站上运行,包括嵌入式播放器"
  },
- "noteStereo": {
-  "message": "音源为立体声时使用。"
+ "noteFewer": {
+  "message": "音源声道少于输出时使用。"
  },
  "noteMulti": {
   "message": "音源声道多于输出时使用。"
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "耳机"
  },
+ "downMode_adaptive": {
+  "message": "自适应"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "音量"
+ },
+ "downMode": {
+  "message": "模式"
+ },
+ "downMode_standard": {
+  "message": "标准"
  }
 }

@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix âm thanh vòm xuống stereo và upmix stereo lên âm thanh vòm cho tai nghe, loa và soundbar."
+  "message": "Khớp mọi nguồn, từ mono đến 7.1.4, với tai nghe, loa hoặc soundbar của bạn: upmix và downmix chất lượng cao."
  },
  "turnOn": {
   "message": "Bật"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Hoạt động trên mọi trang, kể cả trình phát nhúng"
  },
- "noteStereo": {
-  "message": "Dùng khi nguồn là stereo."
+ "noteFewer": {
+  "message": "Dùng khi nguồn có ít kênh hơn đầu ra."
  },
  "noteMulti": {
   "message": "Dùng khi nguồn có nhiều kênh hơn đầu ra."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Tai nghe"
  },
+ "downMode_adaptive": {
+  "message": "Thích ứng"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Âm lượng"
+ },
+ "downMode": {
+  "message": "Chế độ"
+ },
+ "downMode_standard": {
+  "message": "Tiêu chuẩn"
  }
 }

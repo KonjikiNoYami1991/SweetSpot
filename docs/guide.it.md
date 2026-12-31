@@ -42,8 +42,8 @@ Questa guida descrive la versione 0.6.0. Nomi, intervalli e valori iniziali sono
 
 | Sorgente e uscita | Cosa succede | Schede che contano |
 |---|---|---|
-| Da stereo a più canali, o alle cuffie con 7.1.4 virtuale | Upmix | Upmix, Campo sonoro, Subwoofer |
-| Da 5.1 o 7.1 a meno canali | Downmix | Downmix, e Subwoofer se l'uscita ne ha uno |
+| Meno canali dell'uscita: mono, stereo, 3.0, 4.0, anche 5.1 su un'uscita 7.1 o 7.1.4, o nelle cuffie con 7.1.4 virtuale | Upmix | Upmix, Campo sonoro, Subwoofer |
+| Più canali dell'uscita | Downmix | Downmix, e Subwoofer se l'uscita ne ha uno |
 | Stessi canali da entrambe le parti | I canali non vengono rimescolati | Principale, Subwoofer |
 | Qualsiasi, con **Matrix Mixer** scelto | La tua griglia | Matrix |
 
@@ -185,7 +185,7 @@ Quasi sempre ciò che suona più forte sembra migliore. **A/B** riproduce il suo
 
 ## Upmix
 
-Trasforma una sorgente stereo in surround. Serve un'uscita con più di due canali, oppure le cuffie con 7.1.4 virtuale.
+Riempie le casse per cui la sorgente non ha un canale. Ciò che la sorgente ha già resta com'è. Funziona con ogni sorgente che ha meno canali dell'uscita, vedi [cosa nasce da cosa](#cosa-nasce-da-cosa).
 
 <img src="guide/it/upmix.png" width="440" alt="Scheda Upmix">
 
@@ -204,7 +204,7 @@ Trasforma una sorgente stereo in surround. Serve un'uscita con più di due canal
 
 | Modalità | Come suona |
 |---|---|
-| **Spento** | Lo stereo resta nei due canali anteriori |
+| **Spento** | Ogni canale suona solo nella sua cassa |
 | **Copia** | Lo stesso stereo davanti e dietro, più un centrale. Riempie la stanza in modo uniforme |
 | **Surround** | Dietro va ciò che cambia tra sinistro e destro: ambiente e riverbero |
 | **Campo sonoro** | Ogni frequenza trova il suo posto, in base a livello e fase. È la modalità più precisa. Aggiunge circa 43 ms |
@@ -221,15 +221,28 @@ Trasforma una sorgente stereo in surround. Serve un'uscita con più di due canal
 | Volume altezza | ✓ | ✓ | ✓ |
 | Ritardo posteriori | ✓ | ✓ | ✓ |
 
-Tre dettagli:
+Due dettagli:
 
 - **Volume altezza** richiede le cuffie con 7.1.4 virtuale, oppure il profilo **5.1.4** o **7.1.4 con canali in altezza** su una vera uscita a 10 o 12 canali. In Firefox agisce solo in cuffia.
-- **Ritardo posteriori** agisce anche sulle sorgenti 5.1 e 7.1.
-- Con una sorgente 5.1 su un'uscita 7.1, ogni modalità tranne **Spento** divide il surround tra casse laterali e posteriori. Con **Spento** suonano solo le laterali.
+- **Volume posteriori** agisce sul surround creato da Sweet Spot, non su quello di una sorgente 5.1. **Ritardo posteriori** agisce su entrambi.
+
+### Cosa nasce da cosa
+
+| Alla sorgente manca | Si ricava da |
+|---|---|
+| Il centrale (stereo, 4.0) | Ciò che anteriore sinistro e destro hanno in comune |
+| Il surround (mono, stereo, 3.0) | L'ambiente tra anteriore sinistro e destro. Una sorgente 3.0 tiene il suo centrale |
+| La seconda coppia surround (4.0, 5.0, 5.1 su 7.1) | La coppia che c'è: ciò che i due canali condividono va dietro di te, ciò che sta in uno solo resta da quel lato, l'ambiente va a entrambe le coppie |
+| I canali in altezza | L'ambiente anteriore per il soffitto davanti, quello surround per il soffitto dietro. I suoni diretti, come le voci, restano giù |
+| Il subwoofer | I bassi dei canali principali, al livello **Volume da upmix** della scheda Subwoofer |
+
+Il mono resta al centro: non ha un ambiente da distribuire. Le coppie aggiunte hanno tempi leggermente diversi a ogni frequenza, così l'orecchio sente uno spazio e non lo stesso suono due volte.
+
+**Come viene riconosciuta la sorgente.** Molti programmi mandano un flusso 5.1 o 7.1 qualunque cosa riproducano. Sweet Spot ascolta quali canali portano suono. I canali nuovi contano subito. Dopo una pausa lo stereo è riconosciuto in circa 0,3 secondi, senza pausa in circa uno. Da 7.1 o canali in altezza a 5.1 servono da uno a tre secondi. Il 3.0 e il 4.0 dentro un flusso più grande ne richiedono da 4 a 10, perché un film in 5.1 lascia spesso muto il surround per un po'. Il passaggio è una breve dissolvenza.
 
 ## Campo sonoro
 
-Regolazione fine della modalità **Campo sonoro**. Questi comandi non fanno nulla nelle altre modalità o se la sorgente non è stereo.
+Regolazione fine della modalità **Campo sonoro**. Questi comandi non fanno nulla nelle altre modalità. Agiscono su ciò che si ricava dagli anteriori sinistro e destro, quindi non su una sorgente 5.1.
 
 Immagina una stanza quadrata vista dall'alto, con te al centro. Ogni suono ha un posto, e questi comandi lo spostano.
 
@@ -245,24 +258,34 @@ Immagina una stanza quadrata vista dall'alto, con te al centro. Ogni suono ha un
 | **Separazione anteriore** | da 0 a 2 | 1 | Apertura tra sinistra e destra davanti. A 0 va tutto al centro | Il palco anteriore è troppo stretto o troppo largo |
 | **Separazione posteriore** | da 0 a 2 | 1 | Apertura tra sinistra e destra nel surround | I posteriori sembrano una cassa sola, o troppo lontani tra loro |
 
-Nei sistemi 7.1 le due casse **posteriori** possono restare quasi mute con i valori iniziali, mentre suonano le laterali. È normale: alza **Profondità** per farle entrare.
+Nei sistemi 7.1 le due casse **posteriori** si dividono l'ambiente con le laterali. Alza **Profondità** per portare di più dietro di te.
 
 Nel 4.0 non c'è una cassa centrale, quindi **Immagine centrale** non ha effetto.
 
 ## Downmix
 
-Riduce il 5.1 o il 7.1 a meno canali. Vengono ridistribuiti solo i canali che non hanno una cassa propria.
+Riduce una sorgente a meno canali. Vengono ridistribuiti solo i canali che non hanno una cassa propria, dalla sorgente vera direttamente all'uscita vera, mai passando dallo stereo.
 
 <img src="guide/it/downmix.png" width="440" alt="Scheda Downmix">
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
+| **Modalità** | Adattivo, Standard | Adattivo | Come si sommano i canali (vedi sotto) | Non vuoi ritardo in più, o vuoi la somma semplice |
 | **Anteriori** | da 0 a 2 | 1 | Livello degli anteriori originali | Musica ed effetti coprono le voci: abbassalo un po' |
 | **Centrale (dialoghi)** | da 0 a 2 | 0,71 | Livello del centrale, dove di solito stanno i dialoghi dei film | Le voci sono basse. Prova da 1 a 1,3 |
 | **Posteriori** | da 0 a 2 | 0,71 | Livello dei canali surround | L'ambiente copre le voci, o ne vuoi di più |
 | **Subwoofer (LFE)** | da 0 a 2 | 0 | Livello del canale degli effetti bassi | Le tue casse reggono i bassi profondi. Prova 0,5, meno su quelle piccole |
 | **Inverti fase posteriori** | attivo, spento | spento | Ribalta il surround prima di sommarlo al fronte | Il mix suona vuoto, o qualcosa sparisce |
 | **Normalizzazione automatica** | attivo, spento | attivo | Abbassa tutto il mix perché la somma non superi il livello massimo | Il risultato è troppo basso e accetti un po' di limiter |
+
+**Le modalità**
+
+| Modalità | Cosa fa |
+|---|---|
+| **Adattivo** | Lavora su ogni frequenza. I suoni che due canali condividono vengono allineati prima di sommarli, così nulla si cancella, e il loro livello resta giusto, così nulla si accumula. I suoni senza legame si sommano come in Standard. Aggiunge circa 43 ms |
+| **Standard** | La somma fissa, come nelle trasmissioni. Nessun ritardo. I suoni condivisi possono crescere fino a 6 dB, o sparire se un canale è invertito |
+
+I livelli iniziali sono quelli di [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centrale e surround a -3 dB. Il modo adattivo segue l'idea del decoder MPEG-H, descritta in [questo brevetto sul downmix senza filtro a pettine](https://patents.google.com/patent/US10937435); il codice è nostro.
 
 Con i valori iniziali e la normalizzazione attiva, da 5.1 a stereo il suono scende di circa 7,7 dB. È il prezzo per non andare mai in sovraccarico. Se la spegni, tieni attivo il **Limiter**.
 
@@ -412,7 +435,7 @@ Punti di partenza, poi regola a orecchio.
 | Voci che restano davanti | Campo sonoro: Immagine centrale 1, Spostamento avanti / indietro 0,1 |
 | La stessa musica in tutta la stanza | Upmix: Modalità **Copia** |
 | Bassi più solidi con casse piccole | Subwoofer: Reindirizzamento bassi attivo, Frequenza di taglio 120 |
-| Meno ritardo tra immagine e suono | Upmix: Modalità **Surround**, che evita i 43 ms |
+| Meno ritardo tra immagine e suono | Upmix: Modalità **Surround**. Downmix: Modalità **Standard**. Entrambe evitano i 43 ms |
 | Tarda serata | Preset **Notte**, con **Volume costante** attivo |
 | Film in un modo, musica in un altro | Dai a ogni sito il suo preset nella scheda Automatico |
 | Una soundbar 3.1 | Periferica **Casse 3.1**, sistema impostato su 5.1 |

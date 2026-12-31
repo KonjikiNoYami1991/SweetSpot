@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix da surround a stereo e upmix da stereo a surround, per cuffie, casse e soundbar."
+  "message": "Adatta ogni sorgente, dal mono al 7.1.4, alle tue cuffie, casse o soundbar: upmix e downmix di qualità."
  },
  "turnOn": {
   "message": "Attiva"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Funziona su tutti i siti, player incorporati compresi"
  },
- "noteStereo": {
-  "message": "Si usa quando la sorgente è stereo."
+ "noteFewer": {
+  "message": "Si usa quando la sorgente ha meno canali dell'uscita."
  },
  "noteMulti": {
   "message": "Si usa quando la sorgente ha più canali dell'uscita."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Cuffie"
  },
+ "downMode_adaptive": {
+  "message": "Adattivo"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volume"
+ },
+ "downMode": {
+  "message": "Modalità"
+ },
+ "downMode_standard": {
+  "message": "Standard"
  }
 }

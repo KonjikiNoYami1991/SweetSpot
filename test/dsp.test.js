@@ -153,3 +153,70 @@ test('calibration: level and delay per speaker', () => {
   assert.ok(Math.abs(dB(rms(y[0].slice(9600)) / rms(y[1].slice(9600))) + 6) < 0.05);
   const first = (a) => a.findIndex((v) => Math.abs(v) > 1e-3); assert.equal(first(y[1]) - first(y[0]) >= 478 && first(y[1]) - first(y[0]) <= 481, true, `${first(y[1]) - first(y[0])}`);
 });
+
+// --- Every source on every output -----------------------------------------------------------
+const { Detector, plan } = require('../lib/worklet.js');
+const noise = (() => { let sd = 99; return Array.from({ length: 12 }, () => Float32Array.from({ length: 80000 }, () => { sd = (sd * 16807) % 2147483647; return (sd / 1073741823.5 - 1) * 0.3; })); })();
+const own = (c, t) => noise[c][t], NRMS = rms(noise[0]);
+const corr = (a, b) => { let x = 0, y = 0, z = 0; for (let i = 24000; i < a.length; i++) { x += a[i] * b[i]; y += a[i] * a[i]; z += b[i] * b[i]; } return x / Math.sqrt(y * z); };
+const play = (out, inN, gen, over = {}, secs = 1.2) => { const y = run({ normalize: false, ...over }, inN, out, gen, secs); return Object.fromEntries(globalThis.SweetSpot.CHANNELS[out].map((c, i) => [c, y.raw[i]])); };
+const lvl = (x) => dB(rms(x, 24000) / NRMS);
+
+test('every source fills every speaker it can, and keeps its power', () => {
+  for (const out of [4, 6, 8, 10, 12]) for (const inN of [2, 3, 4, 5, 6, 8, 10, 12]) for (const upMode of ['freesurround', 'surround', 'copy']) {
+    const y = play(out, inN, own, { upMode }), power = Object.values(y).reduce((a, x) => a + rms(x, 24000) ** 2, 0);
+    for (const [c, x] of Object.entries(y)) assert.ok(c === 'LFE' || lvl(x) > -20, `${inN} to ${out}, ${upMode}: ${c} ${lvl(x)}`);
+    if (upMode === 'freesurround') assert.ok(Math.abs(10 * Math.log10(power / inN / NRMS ** 2)) < 3.2, `${inN} to ${out}: ${10 * Math.log10(power / inN / NRMS ** 2)} dB`);
+  }
+});
+test('what the source already has is not touched by the upmix', () => {
+  for (const [inN, out, keep] of [[6, 12, ['FL', 'FR', 'FC', 'LFE']], [8, 12, ['FL', 'FC', 'BL', 'SR']], [4, 6, ['SL', 'SR']], [3, 6, ['FC']]]) {
+    const y = play(out, inN, own), names = globalThis.SweetSpot.CHANNELS[inN];
+    for (const c of keep) { const i = names.indexOf(c) < 0 ? names.indexOf(c.replace('S', 'B')) : names.indexOf(c); for (let t = 10000; t < 20000; t += 7) assert.ok(Math.abs(y[c][t] - noise[i][t - 2048]) < 1e-6, `${inN} to ${out}: ${c}`); }
+  }
+});
+test('5.1 to 7.1: common sound goes behind, one-sided sound stays there, ambience goes to both without copies', () => {
+  let y = play(8, 6, (c, t) => (c > 3 ? noise[0][t] : 0)); assert.ok(lvl(y.BL) > -1 && lvl(y.SL) < -20);
+  y = play(8, 6, (c, t) => (c === 4 ? noise[0][t] : 0)); assert.ok(lvl(y.SL) > -0.5 && lvl(y.BL) < -20 && !(lvl(y.SR) > -40));
+  y = play(8, 6, own); assert.ok(Math.abs(lvl(y.SL) - lvl(y.BL)) < 1.5); assert.ok(Math.abs(corr(y.SL, y.BL)) < 0.3);
+  y = play(12, 6, own, { upHeight: 1 }); for (const [a, b] of [['TFL', 'FL'], ['TBL', 'SL'], ['TFL', 'TBL'], ['TBL', 'BL']]) assert.ok(Math.abs(corr(y[a], y[b])) < 0.3, `${a} ${b}`);
+  y = play(10, 6, (c, t) => noise[c > 3 ? 1 : 0][t], { upHeight: 1 }); assert.ok(!(lvl(y.TFL) > -25) && !(lvl(y.TBL) > -25), 'direct sound stays off the ceiling');
+});
+test('stereo to 7.1 keeps the front as strong as on 5.1', () => { const a = play(6, 2, own), b = play(8, 2, own); assert.ok(Math.abs(lvl(a.FL) - lvl(b.FL)) < 0.1); });
+test('adaptive downmix: no cancellation, no build-up, same as standard for unrelated sounds', () => {
+  const o = { downCenter: 1, downRear: 1 }, two = (f) => (c, t) => (c === 0 ? noise[0][t] : c === 2 ? f(t) : 0), at = (f, m) => lvl(play(2, 6, two(f), { ...o, downMode: m }).FL);
+  for (const f of [(t) => noise[0][t], (t) => -noise[0][t], (t) => noise[0][Math.max(0, t - 96)]]) assert.ok(Math.abs(at(f, 'adaptive') - 3) < 0.6, `${at(f, 'adaptive')}`);
+  assert.ok(at((t) => -noise[0][t], 'standard') < -60);
+  const a = play(2, 6, own, { downMode: 'adaptive' }).FL, b = play(2, 6, own, { downMode: 'standard' }).FL; let e = 0, w = 0;
+  for (let t = 20000; t < b.length - 2048; t++) { e += (a[t + 2048] - b[t]) ** 2; w += b[t] ** 2; } assert.ok(10 * Math.log10(e / w) < -20, `${10 * Math.log10(e / w)}`);
+});
+
+const SETS = { 2: [0, 1], 6: [0, 1, 2, 3, 6, 7], 8: [0, 1, 2, 3, 4, 5, 6, 7], 10: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11], 12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 3: [0, 1, 2], 4: [0, 1, 6, 7] };
+const hear = (d, set, secs, most = 12) => { const dt = 128 / SR; for (let t = 0; t < secs; t += dt) d.step(Array.from({ length: 12 }, (_, c) => set.includes(c)), most, dt); return d.n; };
+// Seconds until the detector says `n`.
+const wait = (d, n) => { let t = 0; while (d.n !== n && t < 60) { hear(d, SETS[n], 0.01); t += 0.01; } return t; };
+test('the source is recognised quickly, from any layout to any other', () => {
+  for (const a of Object.keys(SETS).map(Number)) for (const b of Object.keys(SETS).map(Number)) for (const gap of [0, 0.4]) {
+    if (a === b) continue;
+    const d = new Detector(); hear(d, SETS[a], 12); assert.equal(d.n, a); if (gap) hear(d, [], gap);
+    const t = wait(d, b), most = b === 3 || b === 4 ? (gap ? 4.1 : 10.1) : b === 2 ? (gap ? 0.35 : 1.05) : b > a && !(a === 8 && b === 10) ? 0.02 : gap ? 1.05 : 3.05;
+    assert.ok(t <= most, `${a} to ${b}, pause ${gap}: ${t} s`);
+  }
+});
+test('a film that rests its surrounds stays 5.1, silence changes nothing', () => {
+  const d = new Detector(); hear(d, SETS[6], 5); for (let i = 0; i < 20; i++) { hear(d, [0, 1, 2], 8); assert.equal(d.n, 6); hear(d, SETS[6], 1); }
+  hear(d, [], 60); assert.equal(d.n, 6);
+  // Empty centre and surrounds now and then, without a pause: each mistake makes us more patient.
+  let flips = 0, was = d.n; for (let i = 0; i < 30; i++) { hear(d, SETS[2], 1.5); if (d.n !== was) flips++; was = d.n; hear(d, SETS[6], 2); if (d.n !== was) flips++; was = d.n; } assert.ok(flips <= 4, `${flips}`);
+});
+test('changing source: no click, no gap', () => {
+  for (const out of [2, 6, 8, 12]) for (const a of [1, 2, 3, 4, 5, 6, 8]) for (const b of [1, 2, 3, 4, 5, 6, 8]) {
+    if (a === b) continue;
+    const e = new MixEngine(SR, { ...defaults(), normalize: false, subUpVolume: 0 }, out), T = 260, y = Array.from({ length: out }, () => new Float32Array(T * 128));
+    // A low tone on the front only, so that any step shows and the level should hold.
+    for (let q = 0; q < T; q++) { const n = q < 130 ? a : b, x = Float32Array.from({ length: 128 }, (_, k) => 0.3 * Math.sin(2 * Math.PI * 100 * (q * 128 + k) / SR)); e.process(Array.from({ length: n }, (_, c) => (c < 2 ? x : new Float32Array(128))), y.map((v) => v.subarray(q * 128, q * 128 + 128)), 128); }
+    let step = 0, low = 1; for (const v of y) for (let i = 100 * 128; i < 200 * 128; i++) step = Math.max(step, Math.abs(v[i] - v[i - 1]));
+    for (let q = 100; q < 200; q += 4) { let s = 0; for (const v of y) s += rms(v.subarray(q * 128, q * 128 + 512)) ** 2; low = Math.min(low, Math.sqrt(s) / 0.3); }
+    assert.ok(step < 0.02 * 0.3 * 2, `${a} to ${b} on ${out}: step ${step}`); assert.ok(low > 0.35, `${a} to ${b} on ${out}: level ${low}`);
+  }
+});

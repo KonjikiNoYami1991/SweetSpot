@@ -1,4 +1,4 @@
-Downmix âm thanh vòm xuống stereo và upmix stereo lên âm thanh vòm cho tai nghe, loa và soundbar.
+Khớp mọi nguồn, từ mono đến 7.1.4, với tai nghe, loa hoặc soundbar của bạn: upmix và downmix chất lượng cao.
 Bật
 Tắt
 Nguồn
@@ -32,7 +32,7 @@ Tự động
 Trực tiếp
 Thu âm thanh thẻ
 Hoạt động trên mọi trang, kể cả trình phát nhúng
-Dùng khi nguồn là stereo.
+Dùng khi nguồn có ít kênh hơn đầu ra.
 Dùng khi nguồn có nhiều kênh hơn đầu ra.
 Chế độ
 Tắt
@@ -119,3 +119,4 @@ Phát lần lượt tất cả
 Đặt lại cân chỉnh
 Loa và soundbar
 Tai nghe
+Thích ứng

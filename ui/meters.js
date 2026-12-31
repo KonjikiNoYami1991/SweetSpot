@@ -20,6 +20,7 @@ class Meters {
       return { root, fill, hold, db, top: 0, at: 0 };
     });
     const scale = mk('scale', ...[0, -6, -12, -18, -30, -45, -60].map((d) => { const s = document.createElement('span'); s.textContent = d; s.style.bottom = `${Meters.pos(d) * 100}%`; return s; }));
+    this.box.parentNode.style.setProperty('--n', n || 2);
     this.box.replaceChildren(...(n ? [scale] : []), ...this.rows.map((r) => r.root));
   }
   // `speakers` names the channels when the layout is not one of the standard ones.

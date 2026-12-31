@@ -90,7 +90,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 
 ## Known limits
 
-- **Delay.** The sound field upmix adds about 43 ms, plus some hundredths of a second for picking up and playing. For games or calls exclude the program, or choose another upmix mode.
+- **Delay.** The sound field upmix and the adaptive downmix add about 43 ms, plus some hundredths of a second for picking up and playing. For games or calls exclude the program, or choose another mode in the Upmix and Downmix tabs.
 - **Dolby Atmos and DTS:X streams** are not decoded. Players must send plain channels (PCM), so turn off passthrough.
 - **Protected services** such as Netflix may stay silent on Windows and macOS. Not tested yet: exclude the program if it happens.
 - **Exclusive mode** on Windows skips the app. Turn it off in the player.

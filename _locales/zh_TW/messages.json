@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "將環繞聲降混為立體聲,將立體聲升混為環繞聲,適用於耳機、喇叭和聲霸。"
+  "message": "讓任何音源(從單聲道到 7.1.4)配合你的耳機、喇叭或聲霸:高品質升混與降混。"
  },
  "turnOn": {
   "message": "開啟"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "在所有網站上運作,包括嵌入式播放器"
  },
- "noteStereo": {
-  "message": "音源為立體聲時使用。"
+ "noteFewer": {
+  "message": "音源聲道少於輸出時使用。"
  },
  "noteMulti": {
   "message": "音源聲道多於輸出時使用。"
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "耳機"
  },
+ "downMode_adaptive": {
+  "message": "自適應"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "音量"
+ },
+ "downMode": {
+  "message": "模式"
+ },
+ "downMode_standard": {
+  "message": "標準"
  }
 }

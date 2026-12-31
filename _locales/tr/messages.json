@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Kulaklık, hoparlör ve soundbar için surround sesi stereoya indirme ve stereoyu surround sese genişletme."
+  "message": "Mono'dan 7.1.4'e her kaynağı kulaklığınıza, hoparlörlerinize veya soundbar'ınıza uyarlar: kaliteli upmix ve downmix."
  },
  "turnOn": {
   "message": "Aç"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Gömülü oynatıcılar dahil tüm sitelerde çalış"
  },
- "noteStereo": {
-  "message": "Kaynak stereo olduğunda kullanılır."
+ "noteFewer": {
+  "message": "Kaynağın kanalı çıkıştan az olduğunda kullanılır."
  },
  "noteMulti": {
   "message": "Kaynağın kanalı çıkıştan fazla olduğunda kullanılır."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Kulaklıklar"
  },
+ "downMode_adaptive": {
+  "message": "Uyarlanabilir"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Ses düzeyi"
+ },
+ "downMode": {
+  "message": "Mod"
+ },
+ "downMode_standard": {
+  "message": "Standart"
  }
 }

@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix de surround para estéreo e upmix de estéreo para surround, para fones, caixas de som e soundbars."
+  "message": "Adapta qualquer fonte, de mono a 7.1.4, aos seus fones, caixas de som ou soundbar: upmix e downmix de qualidade."
  },
  "turnOn": {
   "message": "Ativar"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Funcionar em todos os sites, incluindo players incorporados"
  },
- "noteStereo": {
-  "message": "Usado quando a fonte é estéreo."
+ "noteFewer": {
+  "message": "Usado quando a fonte tem menos canais que a saída."
  },
  "noteMulti": {
   "message": "Usado quando a fonte tem mais canais que a saída."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Fones de ouvido"
  },
+ "downMode_adaptive": {
+  "message": "Adaptativo"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volume"
+ },
+ "downMode": {
+  "message": "Modo"
+ },
+ "downMode_standard": {
+  "message": "Padrão"
  }
 }

@@ -35,34 +35,100 @@ pub struct Status {
     pub underruns: u32,
 }
 
-/// Which channels of the input carry a programme. Players hand us an 8-channel stream whatever they
-/// play, so the real layout has to be read from the sound.
-struct Detector {
+/// Which channels carry a programme. Players and systems often hand over a 5.1 or 7.1 stream whatever
+/// they play, so the real layout has to be read from the sound. New channels count at once. Channels that
+/// fall silent need patience, since a film can rest its surrounds: little when a pause announced a new
+/// programme or when only the front pair is left, more when the answer is less clear.
+/// The same as `Detector` in `lib/worklet.js`; `tests/parity.rs` compares the two.
+pub struct Detector {
     age: [f64; NB],
-    src_n: usize,
-    sides: bool,
+    pub n: usize,
+    pub sides: bool,
+    quiet: f64,
+    heard: f64,
+    patience: f64,
+    since: f64,
+}
+impl Default for Detector {
+    fn default() -> Self {
+        Detector { age: [f64::INFINITY; NB], n: 2, sides: true, quiet: 0.0, heard: 0.0, patience: 1.0, since: f64::INFINITY }
+    }
 }
 impl Detector {
-    /// How long the other channels must stay empty, with music playing, before we call it stereo.
-    const HOLD: f64 = 10.0;
-    fn new() -> Self {
-        Detector { age: [f64::INFINITY; NB], src_n: 2, sides: true }
+    /// Layout of the channels heard in the last `h` seconds. `exact`: also 3.0 and 4.0.
+    fn layout(&self, h: f64, exact: bool) -> usize {
+        let on = |c: usize| self.age[c] < h;
+        let (sides, backs, mid, low) = (on(SL) || on(SR), on(BL) || on(BR), on(FC), on(LFE));
+        if (TFL..=TBR).any(on) {
+            return if sides && backs { 12 } else { 10 };
+        }
+        if sides && backs {
+            return 8;
+        }
+        if !sides && !backs && !mid && !low {
+            return 2;
+        }
+        match exact && !low && mid != (sides || backs) {
+            true if mid => 3,
+            true => 4,
+            false => 6,
+        }
     }
-    fn step(&mut self, bus: &[[f32; BLOCK]; NB], dt: f64) -> bool {
-        let live = bus.each_ref().map(|c| c.iter().any(|v| v.abs() > 1e-6));
+    fn covers(&self, c: usize) -> bool {
+        let n = self.n;
+        match c {
+            FL | FR => true,
+            FC => n != 2 && n != 4,
+            LFE => n >= 6,
+            TFL..=TBR => n >= 10,
+            _ => n == 8 || n == 12 || (n > 3 && (c >= SL) == self.sides),
+        }
+    }
+    /// `live[c]`: channel c is not silent. `most`: channels of the stream. Returns whether anything plays.
+    pub fn step(&mut self, live: &[bool; NB], most: usize, dt: f64) -> bool {
         if !live.contains(&true) {
+            self.quiet += dt;
+            if self.quiet >= 0.25 {
+                self.age.fill(f64::INFINITY);
+                (self.heard, self.patience, self.since) = (0.0, 1.0, f64::INFINITY);
+            }
             return false;
         }
-        for (a, l) in self.age.iter_mut().zip(live) {
-            *a = if l { 0.0 } else { *a + dt };
+        self.quiet = 0.0;
+        self.heard += dt;
+        self.since += dt;
+        let mut more = false;
+        for (c, &l) in live.iter().enumerate() {
+            self.age[c] = if l { 0.0 } else { self.age[c] + dt };
+            more |= l && !self.covers(c);
         }
-        let on = |c: usize| self.age[c] < Self::HOLD;
-        let (sides, backs) = (on(SL) || on(SR), on(BL) || on(BR));
-        self.src_n = if sides && backs { 8 } else if sides || backs || on(FC) || on(LFE) { 6 } else { 2 };
-        if sides || backs {
-            self.sides = sides;
+        if most <= 2 {
+            self.n = most;
+            return true;
+        }
+        if more {
+            if self.n <= 2 && self.since < 5.0 {
+                self.patience = (self.patience * 2.0).min(8.0); // we were too quick
+            }
+            self.n = self.layout(3.0, false);
+        } else if self.n != 2 && self.heard >= 0.3 && self.layout(self.patience, false) == 2 {
+            self.n = 2;
+            self.since = if self.heard < 1.0 { f64::INFINITY } else { 0.0 };
+        } else if self.n >= 8 && self.heard >= 1.0 {
+            self.n = self.layout(3.0, false);
+        } else if self.n == 6 && self.heard >= 4.0 {
+            self.n = self.layout(10.0, true).min(6);
+        }
+        if live[SL] || live[SR] {
+            self.sides = true;
+        } else if (live[BL] || live[BR]) && self.age[SL] >= 3.0 && self.age[SR] >= 3.0 {
+            self.sides = false;
         }
         true
+    }
+    /// Position in the stream of channel `c` of the detected layout.
+    fn from(&self, c: usize) -> usize {
+        if self.n == 8 || self.n == 12 || !(BL..=SR).contains(&c) { c } else { (c & 1) + if self.sides { SL } else { BL } }
     }
 }
 
@@ -112,7 +178,7 @@ impl Rack {
             mix: MixEngine::new(rate, p, route.bus, route.device, route.speakers),
             stage: OutStage::new(rate, route.device, p, bypass),
             ears: route.virtual_.then(|| Binaural::new(rate, route.bus)),
-            detector: Detector::new(),
+            detector: Detector::default(),
             bus: Box::new([[0.0; BLOCK]; NB]),
             src: Box::new([[0.0; BLOCK]; NB]),
             mixed: vec![[0.0; BLOCK]; route.bus],
@@ -136,7 +202,7 @@ impl Rack {
         let mut n = match (self.tone, n_in) {
             (Some(Tone::Source(c)), _) => {
                 self.noise.fill(&mut self.bus[c], c == LFE);
-                self.detector.sides = true;
+                self.detector = Detector { n: 6, ..Default::default() };
                 6
             }
             _ => {
@@ -147,17 +213,17 @@ impl Rack {
                         *o = if f[i].is_finite() { f[i] } else { 0.0 };
                     }
                 }
-                let live = self.detector.step(&self.bus, BLOCK as f64 / self.rate);
-                self.silent = if live { 0.0 } else { self.silent + BLOCK as f64 / self.rate };
-                self.detector.src_n
+                let live = self.bus.each_ref().map(|c| c.iter().any(|v| v.abs() > 1e-6));
+                let dt = BLOCK as f64 / self.rate;
+                self.silent = if self.detector.step(&live, n_in.max(2), dt) { 0.0 } else { self.silent + dt };
+                self.detector.n
             }
         };
         if n_in == 1 && self.tone.is_none() {
             n = 1;
         }
         for (i, &c) in layout_for(n).iter().enumerate() {
-            let from = if n == 6 && !self.detector.sides && c >= SL { c - 2 } else { c };
-            self.src[i] = self.bus[from];
+            self.src[i] = self.bus[self.detector.from(c)];
         }
         self.mix.process(&self.src[..n], &mut self.mixed, &mut self.plain);
         match &mut self.ears {
@@ -194,7 +260,7 @@ impl Rack {
     pub fn status(&self) -> Status {
         Status {
             src_n: self.mix.src_n,
-            kind: self.mix.kind,
+            kind: self.mix.kind(),
             route: self.route,
             level: self.mix.level_db(),
             input: (self.mi.vu(), self.mi.peak()),

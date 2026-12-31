@@ -4,7 +4,7 @@
 
 # Sweet Spot
 
-**Surround to stereo, stereo to surround, in the browser and in every program.**
+**Any source on any speakers, from mono to 7.1.4, in the browser and in every program.**
 
 Adjustable downmix, real upmix, virtual 7.1.4 for headphones and a VU meter on every channel.
 
@@ -46,8 +46,8 @@ Adjustable downmix, real upmix, virtual 7.1.4 for headphones and a VU meter on e
 
 ## Features
 
-- **Downmix you control.** Set the level of front, centre, rear and subwoofer when 5.1 or 7.1 becomes stereo. Raise the centre when dialogue is too quiet.
-- **Upmix that listens.** The sound field mode places each frequency by level and phase: voices stay in front, ambience goes to the sides and rear.
+- **Downmix you control.** Channels are lined up before they are added, so nothing cancels. Set the level of front, centre, rear and subwoofer when 5.1 or 7.1 becomes stereo. Raise the centre when dialogue is too quiet.
+- **Upmix that listens.** It fills whatever your speakers have and the source lacks: stereo to 5.1, 5.1 to 7.1 or 7.1.4, 3.0, 4.0. Each frequency is placed by level and phase: voices stay in front, ambience goes to the sides, rear and ceiling.
 - **Virtual 7.1.4 for any headphones.** Twelve speakers around and above you, rendered with ear measurements from the MIT Media Lab. No vendor software needed.
 - **Profiles for every device.** Headphones, soundbars, stereo, 2.1, 3.0, 3.1, 4.0, 4.1, 5.0, 5.1, 7.1, 5.1.4 and 7.1.4.
 - **Your own presets.** Save them by name and give each site its own sound.
@@ -175,7 +175,7 @@ All the code here is original. FreeSurround is GPL software: only its documented
 - **Direct access** keeps the original channels. It does not work when a site serves media from another domain without permission (CORS).
 - **Firefox stops at 8 channels.** It accepts devices with 10 but plays nothing on them, so 5.1.4 and 7.1.4 become 7.1. Virtual 7.1.4 in headphones works.
 - **Tab capture** is the fallback in Chrome only. Chrome delivers stereo at most, so it suits upmix, not a true downmix. It may interfere with full screen.
-- **Delay.** The sound field upmix adds about 43 ms.
+- **Delay.** The sound field upmix and the adaptive downmix add about 43 ms, never both. The other modes add none.
 - **After turning off** direct access, reload the page to get the browser's own downmix back.
 
 ## What has been tested

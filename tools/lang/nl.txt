@@ -1,4 +1,4 @@
-Downmix van surround naar stereo en upmix van stereo naar surround, voor koptelefoons, speakers en soundbars.
+Past elke bron, van mono tot 7.1.4, aan je koptelefoon, speakers of soundbar aan: upmix en downmix van hoge kwaliteit.
 Inschakelen
 Uitschakelen
 Bron
@@ -32,7 +32,7 @@ Automatisch
 Direct
 Tabbladopname
 Op alle sites gebruiken, ook bij ingesloten spelers
-Wordt gebruikt als de bron stereo is.
+Wordt gebruikt als de bron minder kanalen heeft dan de uitvoer.
 Wordt gebruikt als de bron meer kanalen heeft dan de uitvoer.
 Modus
 Uit
@@ -119,3 +119,4 @@ Alles om de beurt afspelen
 Kalibratie herstellen
 Luidsprekers en soundbars
 Hoofdtelefoons
+Adaptief

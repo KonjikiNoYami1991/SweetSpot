@@ -1,4 +1,4 @@
-Downmix z surround do stereo i upmix ze stereo do surround dla słuchawek, głośników i soundbarów.
+Dopasowuje każde źródło, od mono do 7.1.4, do słuchawek, głośników lub soundbara: wysokiej jakości upmix i downmix.
 Włącz
 Wyłącz
 Źródło
@@ -32,7 +32,7 @@ Automatyczny
 Bezpośredni
 Przechwytywanie karty
 Działaj na wszystkich stronach, także w osadzonych odtwarzaczach
-Używane, gdy źródło jest stereo.
+Używane, gdy źródło ma mniej kanałów niż wyjście.
 Używane, gdy źródło ma więcej kanałów niż wyjście.
 Tryb
 Wyłączony
@@ -119,3 +119,4 @@ Odtwórz wszystkie po kolei
 Resetuj kalibrację
 Głośniki i soundbary
 Słuchawki
+Adaptacyjny

@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix de envolvente a estéreo y upmix de estéreo a envolvente, para auriculares, altavoces y barras de sonido."
+  "message": "Adapta cualquier fuente, de mono a 7.1.4, a tus auriculares, altavoces o barra de sonido: upmix y downmix de calidad."
  },
  "turnOn": {
   "message": "Activar"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Funcionar en todos los sitios, incluidos los reproductores incrustados"
  },
- "noteStereo": {
-  "message": "Se usa cuando la fuente es estéreo."
+ "noteFewer": {
+  "message": "Se usa cuando la fuente tiene menos canales que la salida."
  },
  "noteMulti": {
   "message": "Se usa cuando la fuente tiene más canales que la salida."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Auriculares"
  },
+ "downMode_adaptive": {
+  "message": "Adaptativo"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volumen"
+ },
+ "downMode": {
+  "message": "Modo"
+ },
+ "downMode_standard": {
+  "message": "Estándar"
  }
 }

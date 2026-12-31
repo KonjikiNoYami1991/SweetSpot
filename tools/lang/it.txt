@@ -1,4 +1,4 @@
-Downmix da surround a stereo e upmix da stereo a surround, per cuffie, casse e soundbar.
+Adatta ogni sorgente, dal mono al 7.1.4, alle tue cuffie, casse o soundbar: upmix e downmix di qualità.
 Attiva
 Disattiva
 Sorgente
@@ -32,7 +32,7 @@ Automatico
 Diretto
 Cattura scheda
 Funziona su tutti i siti, player incorporati compresi
-Si usa quando la sorgente è stereo.
+Si usa quando la sorgente ha meno canali dell'uscita.
 Si usa quando la sorgente ha più canali dell'uscita.
 Modalità
 Spento
@@ -119,3 +119,4 @@ Suona tutte a turno
 Azzera calibrazione
 Casse e soundbar
 Cuffie
+Adattivo

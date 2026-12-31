@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix du surround vers la stéréo et upmix de la stéréo vers le surround, pour casques, enceintes et barres de son."
+  "message": "Adapte toute source, du mono au 7.1.4, à votre casque, vos enceintes ou votre barre de son : upmix et downmix de qualité."
  },
  "turnOn": {
   "message": "Activer"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Fonctionner sur tous les sites, lecteurs intégrés compris"
  },
- "noteStereo": {
-  "message": "Utilisé quand la source est en stéréo."
+ "noteFewer": {
+  "message": "Utilisé quand la source a moins de canaux que la sortie."
  },
  "noteMulti": {
   "message": "Utilisé quand la source a plus de canaux que la sortie."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Casques"
  },
+ "downMode_adaptive": {
+  "message": "Adaptatif"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volume"
+ },
+ "downMode": {
+  "message": "Mode"
+ },
+ "downMode_standard": {
+  "message": "Standard"
  }
 }

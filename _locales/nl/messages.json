@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix van surround naar stereo en upmix van stereo naar surround, voor koptelefoons, speakers en soundbars."
+  "message": "Past elke bron, van mono tot 7.1.4, aan je koptelefoon, speakers of soundbar aan: upmix en downmix van hoge kwaliteit."
  },
  "turnOn": {
   "message": "Inschakelen"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Op alle sites gebruiken, ook bij ingesloten spelers"
  },
- "noteStereo": {
-  "message": "Wordt gebruikt als de bron stereo is."
+ "noteFewer": {
+  "message": "Wordt gebruikt als de bron minder kanalen heeft dan de uitvoer."
  },
  "noteMulti": {
   "message": "Wordt gebruikt als de bron meer kanalen heeft dan de uitvoer."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Hoofdtelefoons"
  },
+ "downMode_adaptive": {
+  "message": "Adaptief"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volume"
+ },
+ "downMode": {
+  "message": "Modus"
+ },
+ "downMode_standard": {
+  "message": "Standaard"
  }
 }

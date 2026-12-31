@@ -1,4 +1,4 @@
-Downmix surround to stereo and upmix stereo to surround, for headphones, speakers and soundbars.
+Fits any source, from mono to 7.1.4, to your headphones, speakers or soundbar: high-quality upmix and downmix.
 Turn on
 Turn off
 Source
@@ -32,7 +32,7 @@ Automatic
 Direct
 Tab capture
 Work on all sites, embedded players included
-Used when the source is stereo.
+Used when the source has fewer channels than the output.
 Used when the source has more channels than the output.
 Mode
 Off
@@ -119,3 +119,4 @@ Play all in turn
 Reset calibration
 Speakers and soundbars
 Headphones
+Adaptive

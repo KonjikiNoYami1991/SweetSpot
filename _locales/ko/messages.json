@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "서라운드를 스테레오로 다운믹스하고 스테레오를 서라운드로 업믹스합니다. 헤드폰, 스피커, 사운드바 지원."
+  "message": "모노부터 7.1.4까지 모든 소스를 헤드폰, 스피커, 사운드바에 맞춥니다. 고품질 업믹스와 다운믹스."
  },
  "turnOn": {
   "message": "켜기"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "삽입된 플레이어를 포함한 모든 사이트에서 작동"
  },
- "noteStereo": {
-  "message": "소스가 스테레오일 때 사용됩니다."
+ "noteFewer": {
+  "message": "소스의 채널이 출력보다 적을 때 사용됩니다."
  },
  "noteMulti": {
   "message": "소스의 채널이 출력보다 많을 때 사용됩니다."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "헤드폰"
  },
+ "downMode_adaptive": {
+  "message": "적응형"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "볼륨"
+ },
+ "downMode": {
+  "message": "모드"
+ },
+ "downMode_standard": {
+  "message": "표준"
  }
 }

@@ -42,8 +42,8 @@ This guide describes version 0.6.0. Names, ranges and starting values are the on
 
 | Source and output | What happens | Tabs that matter |
 |---|---|---|
-| Stereo to more channels, or to virtual 7.1.4 headphones | Upmix | Upmix, Sound field, Subwoofer |
-| 5.1 or 7.1 to fewer channels | Downmix | Downmix, and Subwoofer if the output has one |
+| Fewer channels than the output: mono, stereo, 3.0, 4.0, even 5.1 on a 7.1 or 7.1.4 output, or on virtual 7.1.4 headphones | Upmix | Upmix, Sound field, Subwoofer |
+| More channels than the output | Downmix | Downmix, and Subwoofer if the output has one |
 | Same channels on both sides | The channels are not remixed | Main, Subwoofer |
 | Any, with **Matrix Mixer** selected | Your own grid | Matrix |
 
@@ -185,7 +185,7 @@ Louder almost always seems better. **A/B** plays the original sound at the same 
 
 ## Upmix
 
-Turns a stereo source into surround. It needs an output with more than two channels, or the virtual 7.1.4 headphones.
+Fills the speakers that the source has no channel for. What the source does have is left as it is. It works on any source with fewer channels than the output, see [what is made from what](#what-is-made-from-what).
 
 <img src="guide/en/upmix.png" width="440" alt="Upmix tab">
 
@@ -204,7 +204,7 @@ Turns a stereo source into surround. It needs an output with more than two chann
 
 | Mode | How it sounds |
 |---|---|
-| **Off** | Stereo stays in the two front channels |
+| **Off** | Each channel plays only on its own speaker |
 | **Copy** | The same stereo from front and rear, plus a centre. Fills a room evenly |
 | **Surround** | The rears get what differs between left and right: ambience and reverb |
 | **Sound field** | Each frequency is placed on its own, by level and phase. The most precise mode. It adds about 43 ms |
@@ -221,15 +221,28 @@ Turns a stereo source into surround. It needs an output with more than two chann
 | Height volume | ✓ | ✓ | ✓ |
 | Rear delay | ✓ | ✓ | ✓ |
 
-Three details:
+Two details:
 
 - **Height volume** needs headphones with virtual 7.1.4, or the **5.1.4** or **7.1.4 with height channels** profile on a real output with 10 or 12 channels. Firefox has it with headphones only.
-- **Rear delay** also acts on 5.1 and 7.1 sources.
-- With a 5.1 source on a 7.1 output, any mode except **Off** shares the surround between the side and back speakers. With **Off**, only the sides play.
+- **Rear volume** acts on surround that Sweet Spot makes, not on the surround of a 5.1 source. **Rear delay** acts on both.
+
+### What is made from what
+
+| The source lacks | It comes from |
+|---|---|
+| Centre (stereo, 4.0) | What front left and right have in common |
+| Surround (mono, stereo, 3.0) | The ambience between front left and right. A 3.0 source keeps its own centre |
+| The second pair of surrounds (4.0, 5.0, 5.1 on 7.1) | The pair that is there: what its two channels share goes behind you, what sits in one of them stays at that side, ambience goes to both pairs |
+| Ceiling channels | Front ambience for the front of the ceiling, surround ambience for the back. Direct sounds such as voices stay down |
+| Subwoofer | Bass of the main channels, at **Upmixed volume** in the Subwoofer tab |
+
+Mono stays in the centre: it has no ambience to spread. Added pairs get slightly different timing at each frequency, so that the ear hears a space and not the same sound twice.
+
+**How the source is recognised.** Many programs send a 5.1 or 7.1 stream whatever they play. Sweet Spot listens for which channels carry sound. New channels count at once. After a pause, stereo is recognised in about 0.3 seconds, without a pause in about one. Dropping from 7.1 or height channels to 5.1 takes one to three seconds. 3.0 and 4.0 inside a larger stream take 4 to 10 seconds, because a 5.1 film often leaves its surrounds silent for a while. The change is a short crossfade.
 
 ## Sound field
 
-Fine control of the **Sound field** mode. These controls do nothing in the other modes or when the source is not stereo.
+Fine control of the **Sound field** mode. These controls do nothing in the other modes. They act on what is made from the front left and right channels, so not on a 5.1 source.
 
 Think of a square room seen from above, with you in the middle. Each sound gets a place in it, and these controls move that place.
 
@@ -245,24 +258,34 @@ Think of a square room seen from above, with you in the middle. Each sound gets 
 | **Front separation** | 0 to 2 | 1 | Left to right spread of the front. At 0 it all goes to the middle | The front stage is too narrow or too wide |
 | **Rear separation** | 0 to 2 | 1 | Left to right spread of the surround | The rears sound like one speaker, or too far apart |
 
-On 7.1 systems the two **back** speakers can stay almost silent at the starting values, while the sides play. That is normal: raise **Depth** to bring them in.
+On 7.1 systems the two **back** speakers share the ambience with the sides. Raise **Depth** to bring more behind you.
 
 On 4.0 there is no centre speaker, so **Centre image** has no effect.
 
 ## Downmix
 
-Folds 5.1 or 7.1 into fewer channels. Only channels without a speaker of their own are folded.
+Folds a source into fewer channels. Only channels without a speaker of their own are folded, from the real source straight to the real output, never through stereo.
 
 <img src="guide/en/downmix.png" width="440" alt="Downmix tab">
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
+| **Mode** | Adaptive, Standard | Adaptive | How channels are added together (see below) | You want no added delay, or the plain sum |
 | **Front** | 0 to 2 | 1 | Level of the original front left and right | Music and effects cover the voices: lower it a little |
 | **Centre (dialogue)** | 0 to 2 | 0.71 | Level of the centre, where film dialogue usually is | Voices are too quiet. Try 1 to 1.3 |
 | **Rear** | 0 to 2 | 0.71 | Level of the surround channels | Ambience covers the voices, or you want more of it |
 | **Subwoofer (LFE)** | 0 to 2 | 0 | Level of the bass effects channel | Your speakers handle deep bass. Try 0.5, less on small ones |
 | **Invert rear phase** | on, off | off | Flips the surround before adding it to the front | The mix sounds hollow, or something disappears |
 | **Automatic normalisation** | on, off | on | Lowers the whole mix so that the sum cannot exceed full level | The result is too quiet and you accept some limiting |
+
+**Modes**
+
+| Mode | What it does |
+|---|---|
+| **Adaptive** | Works on each frequency. Sounds that two channels share are lined up before they are added, so nothing cancels, and their level is kept, so nothing piles up. Unrelated sounds are added as in Standard. It adds about 43 ms |
+| **Standard** | The fixed sum, as in broadcasting. No delay. Shared sounds can grow by up to 6 dB, or vanish if one channel is inverted |
+
+The starting levels are those of [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centre and surround at -3 dB. The adaptive mode follows the idea of the MPEG-H decoder, described in [this patent on comb-filter-free downmix](https://patents.google.com/patent/US10937435); the code is our own.
 
 With the starting values and normalisation on, 5.1 to stereo comes out about 7.7 dB lower. That is the price of never overloading. If you turn it off, keep the **Limiter** on.
 
@@ -412,7 +435,7 @@ Starting points to adjust by ear.
 | Voices that stay in front | Sound field: Centre image 1, Front / back shift 0.1 |
 | The same music all over the room | Upmix: Mode **Copy** |
 | Tighter bass on small speakers | Subwoofer: Bass redirection on, Crossover frequency 120 |
-| Less delay between picture and sound | Upmix: Mode **Surround**, which avoids the 43 ms |
+| Less delay between picture and sound | Upmix: Mode **Surround**. Downmix: Mode **Standard**. Both avoid the 43 ms |
 | Late evening | Preset **Night**, with **Constant volume** on |
 | Films one way, music another | Give each site its own preset in the Automatic tab |
 | A 3.1 soundbar | Device **3.1 speakers**, system set to 5.1 |

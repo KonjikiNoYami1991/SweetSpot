@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "サラウンドをステレオにダウンミックス、ステレオをサラウンドにアップミックス。ヘッドホン、スピーカー、サウンドバーに対応。"
+  "message": "モノラルから7.1.4まで、あらゆるソースをヘッドホン、スピーカー、サウンドバーに合わせます。高品質なアップミックスとダウンミックス。"
  },
  "turnOn": {
   "message": "オンにする"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "埋め込みプレーヤーを含むすべてのサイトで動作"
  },
- "noteStereo": {
-  "message": "ソースがステレオのときに使われます。"
+ "noteFewer": {
+  "message": "ソースのチャンネル数が出力より少ないときに使われます。"
  },
  "noteMulti": {
   "message": "ソースのチャンネル数が出力より多いときに使われます。"
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "ヘッドホン"
  },
+ "downMode_adaptive": {
+  "message": "アダプティブ"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "音量"
+ },
+ "downMode": {
+  "message": "モード"
+ },
+ "downMode_standard": {
+  "message": "標準"
  }
 }

@@ -43,12 +43,45 @@ fn an_eight_channel_stream_is_recognised_for_what_it_carries() {
     assert_eq!(r.status().src_n, 6, "5.1 that calls its surrounds back");
     play(&mut r, 8, &[], 6, 30.0);
     assert_eq!(r.status().src_n, 6, "silence says nothing");
-    play(&mut r, 8, &[FL, FR], 6, 9.0);
-    assert_eq!(r.status().src_n, 6);
-    play(&mut r, 8, &[FL, FR], 6, 2.0);
+    play(&mut r, 8, &[FL, FR], 6, 0.4);
+    assert_eq!(r.status().src_n, 2, "after a pause the answer is quick");
+    play(&mut r, 8, &[FL, FR, FC, LFE, SL, SR], 6, 5.0);
+    play(&mut r, 8, &[FL, FR], 6, 0.8);
+    assert_eq!(r.status().src_n, 6, "a film may rest its other channels for a moment");
+    play(&mut r, 8, &[FL, FR], 6, 0.4);
     assert_eq!(r.status().src_n, 2);
     play(&mut r, 8, &[SL, SR, BL, BR], 6, 0.1);
     assert_eq!(r.status().src_n, 8);
+}
+
+/// From one source to the next, whatever they are, on every output: how long until the new one is heard
+/// for what it is, and whether the sound ever drops on the way.
+#[test]
+fn any_change_of_source_is_quick_and_smooth() {
+    let sources: [&[usize]; 6] = [&[FL, FR], &[FL, FR, FC, LFE, SL, SR], &[FL, FR, FC, LFE, BL, BR, SL, SR], &[FL, FR, FC, LFE, SL, SR, TFL, TFR, TBL, TBR], &[FL, FR, FC, LFE, BL, BR, SL, SR, TFL, TFR, TBL, TBR], &[FL, FR, FC, LFE, BL, BR]];
+    let kinds = [2, 6, 8, 10, 12, 6];
+    let t = BLOCK as f64 / RATE;
+    for (profile, n_out) in [(Profile::Stereo, 2), (Profile::S51, 6), (Profile::S71, 8), (Profile::S714, 12), (Profile::Headphones, 2)] {
+        for (i, a) in sources.iter().enumerate() {
+            for (j, b) in sources.iter().enumerate().filter(|(j, _)| *j != i) {
+                for pause in [0.0, 0.3] {
+                    let mut r = Rack::new(RATE, &params(profile), false, &standard(12), &standard(n_out));
+                    play(&mut r, 12, a, n_out, 1.5);
+                    assert_eq!(r.status().src_n, kinds[i]);
+                    play(&mut r, 12, &[], n_out, pause);
+                    let mut wait = 0.0;
+                    while r.status().src_n != kinds[j] {
+                        let y = play(&mut r, 12, b, n_out, t);
+                        wait += t;
+                        assert!(pause > 0.0 || y.iter().any(|v| v.abs() > 1e-3), "{profile:?} {i} to {j}: silence");
+                        assert!(wait < 4.0, "{profile:?} {i} to {j}, pause {pause}: too long");
+                    }
+                    let limit = if kinds[j] == 2 { [1.05, 0.35][(pause > 0.0) as usize] } else if pause > 0.0 { 1.05 } else { 3.05 };
+                    assert!(wait <= limit, "{profile:?} {i} to {j}, pause {pause}: {wait} s");
+                }
+            }
+        }
+    }
 }
 
 #[test]

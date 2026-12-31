@@ -180,7 +180,7 @@ fn open(handle: &AppHandle, page: &str, visible: bool) {
         "test" => (560.0, 760.0, "Sweet Spot"),
         _ => (560.0, 740.0, "Sweet Spot"),
     };
-    if let Err(e) = WebviewWindowBuilder::new(handle, page, WebviewUrl::App(format!("ui/{page}.html").into())).title(title).inner_size(w, h).min_inner_size(420.0, 300.0).visible(visible).build() {
+    if let Err(e) = WebviewWindowBuilder::new(handle, page, WebviewUrl::App(format!("ui/{page}.html").into())).title(title).inner_size(w, h).min_inner_size(if page == "vu" { 280.0 } else { 420.0 }, if page == "vu" { 180.0 } else { 300.0 }).visible(visible).build() {
         eprintln!("window: {e}");
     }
 }

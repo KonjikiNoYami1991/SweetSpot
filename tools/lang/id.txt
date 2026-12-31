@@ -1,4 +1,4 @@
-Downmix surround ke stereo dan upmix stereo ke surround untuk headphone, speaker, dan soundbar.
+Menyesuaikan sumber apa pun, dari mono hingga 7.1.4, dengan headphone, speaker, atau soundbar: upmix dan downmix bermutu.
 Aktifkan
 Matikan
 Sumber
@@ -32,7 +32,7 @@ Otomatis
 Langsung
 Tangkapan tab
 Aktif di semua situs, termasuk pemutar tersemat
-Dipakai saat sumbernya stereo.
+Dipakai saat kanal sumber lebih sedikit daripada keluaran.
 Dipakai saat kanal sumber lebih banyak daripada keluaran.
 Mode
 Mati
@@ -119,3 +119,4 @@ Putar semua bergiliran
 Atur ulang kalibrasi
 Speaker dan soundbar
 Headphone
+Adaptif

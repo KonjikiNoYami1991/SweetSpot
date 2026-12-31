@@ -1,4 +1,4 @@
-Downmix du surround vers la stéréo et upmix de la stéréo vers le surround, pour casques, enceintes et barres de son.
+Adapte toute source, du mono au 7.1.4, à votre casque, vos enceintes ou votre barre de son : upmix et downmix de qualité.
 Activer
 Désactiver
 Source
@@ -32,7 +32,7 @@ Automatique
 Direct
 Capture d'onglet
 Fonctionner sur tous les sites, lecteurs intégrés compris
-Utilisé quand la source est en stéréo.
+Utilisé quand la source a moins de canaux que la sortie.
 Utilisé quand la source a plus de canaux que la sortie.
 Mode
 Désactivé
@@ -119,3 +119,4 @@ Tester toutes à tour de rôle
 Réinitialiser le calibrage
 Enceintes et barres de son
 Casques
+Adaptatif

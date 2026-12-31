@@ -1,6 +1,6 @@
 //! Port of `lib/worklet.js`. `tests/parity.rs` compares the two sample by sample: change both together.
 use crate::layout::*;
-use crate::params::{Engine, Params, UpMode};
+use crate::params::{DownMode, Engine, Params, UpMode};
 use std::f64::consts::{FRAC_1_SQRT_2 as H, PI};
 
 pub const BLOCK: usize = 128;
@@ -54,103 +54,206 @@ impl Fft {
     }
 }
 
-/// Frequency-domain stereo decoder. Each bin gets a position in a square field
-/// (x: left..right, y: rear..front) from level balance and inter-channel coherence.
-struct SoundField {
+/// A short list of channels that lives on the stack.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+struct List {
+    at: [usize; NB],
+    len: usize,
+}
+impl List {
+    fn push(&mut self, c: usize) {
+        self.at[self.len] = c;
+        self.len += 1;
+    }
+    fn of(it: impl Iterator<Item = usize>) -> Self {
+        let mut l = List::default();
+        it.for_each(|c| l.push(c));
+        l
+    }
+}
+impl std::ops::Deref for List {
+    type Target = [usize];
+    fn deref(&self) -> &[usize] {
+        &self.at[..self.len]
+    }
+}
+
+type Spectra = Vec<Vec<f64>>;
+fn spectra(n: usize, len: usize) -> Spectra {
+    vec![vec![0.0; len]; n]
+}
+
+/// Everything that happens in the frequency domain, in one pass: decoding a pair of channels into more
+/// (primary/ambient analysis from level balance and inter-channel coherence), then folding channels
+/// that have no speaker into those that have one without letting them cancel or pile up.
+struct Field {
     n: usize,
     hop: usize,
     fft: Fft,
     win: Vec<f64>,
     re: Vec<f64>,
     im: Vec<f64>,
-    in_l: Vec<f64>,
-    in_r: Vec<f64>,
-    ola: Vec<Vec<f64>>,
-    sr: Vec<Vec<f64>>,
-    si: Vec<Vec<f64>>,
-    pl: Vec<f64>,
-    pr: Vec<f64>,
-    pc: Vec<f64>,
+    input: Spectra,
+    ola: Spectra,
+    /// The source.
+    xr: Spectra,
+    xi: Spectra,
+    /// Decoded channels.
+    yr: Spectra,
+    yi: Spectra,
+    /// One folded speaker.
+    zr: Vec<f64>,
+    zi: Vec<f64>,
+    /// Statistics of the front pair and of the surround pair.
+    pl: Spectra,
+    pr: Spectra,
+    pc: Spectra,
+    es: Spectra,
+    ev: Spectra,
+    cr: Spectra,
+    ci: Spectra,
+    /// Decorrelation of each added pair of speakers.
+    dr: Spectra,
+    di: Spectra,
     smooth: f64,
+    slow: f64,
     fill: usize,
 }
-impl SoundField {
+impl Field {
     fn new(rate: f64) -> Self {
         let n = if rate > 50000.0 { 4096 } else { 2048 };
         let (hop, half) = (n / 4, n / 2 + 1);
-        SoundField {
+        let (mut dr, mut di) = (spectra(3, half), spectra(3, half));
+        // The same ambience from two pairs of speakers would collapse into a point between them. Each added
+        // pair gets its own smooth all-pass: 0 to 5 ms of group delay, wandering with frequency.
+        for (q, (speed, at)) in [(0.5, 0.0), (0.71, 2.1), (0.93, 4.2)].into_iter().enumerate() {
+            let mut ph = 0.0f64;
+            for k in 0..half {
+                let erb = 21.4 * (1.0 + 0.00437 * k as f64 * rate / n as f64).log10();
+                dr[q][k] = ph.cos();
+                di[q][k] = -ph.sin();
+                ph += 2.0 * PI * rate / n as f64 * 0.0025 * (1.0 + (2.0 * PI * speed * erb + at).sin());
+            }
+        }
+        Field {
             n,
             hop,
             fft: Fft::new(n),
             win: (0..n).map(|i| (0.5 - 0.5 * (2.0 * PI * i as f64 / n as f64).cos()).sqrt()).collect(),
             re: vec![0.0; n],
             im: vec![0.0; n],
-            in_l: vec![0.0; n],
-            in_r: vec![0.0; n],
-            ola: vec![vec![0.0; n]; NB],
-            sr: vec![vec![0.0; half]; NB],
-            si: vec![vec![0.0; half]; NB],
-            pl: vec![0.0; half],
-            pr: vec![0.0; half],
-            pc: vec![0.0; half],
+            input: spectra(NB, n),
+            ola: spectra(NB, n),
+            xr: spectra(NB, half),
+            xi: spectra(NB, half),
+            yr: spectra(NB, half),
+            yi: spectra(NB, half),
+            zr: vec![0.0; half],
+            zi: vec![0.0; half],
+            pl: spectra(2, half),
+            pr: spectra(2, half),
+            pc: spectra(2, half),
+            es: spectra(4 * NB, half),
+            ev: spectra(4 * NB, half),
+            cr: spectra(4 * NB, half),
+            ci: spectra(4 * NB, half),
+            dr,
+            di,
             smooth: (-(hop as f64) / (rate * 0.03)).exp(),
+            slow: (-(hop as f64) / (rate * 0.1)).exp(),
             fill: 0,
         }
     }
     fn reset(&mut self) {
-        for v in [&mut self.in_l, &mut self.in_r, &mut self.pl, &mut self.pr, &mut self.pc] {
-            v.fill(0.0);
-        }
-        for o in &mut self.ola {
-            o.fill(0.0);
+        for list in [&mut self.input, &mut self.ola, &mut self.pl, &mut self.pr, &mut self.pc, &mut self.es, &mut self.ev, &mut self.cr, &mut self.ci] {
+            for b in list {
+                b.fill(0.0);
+            }
         }
         self.fill = 0;
     }
-    fn process(&mut self, l: &[f64; BLOCK], r: &[f64; BLOCK], bus: &mut Bus, channels: &[usize], p: &Params) {
+    /// Reads the source channels from `src`, writes the channels in `t.outs` to `out`.
+    fn process(&mut self, src: &Bus, out: &mut Bus, t: &Plan, m: &Matrix, p: &Params) {
         let at = self.n - self.hop + self.fill;
-        self.in_l[at..at + BLOCK].copy_from_slice(l);
-        self.in_r[at..at + BLOCK].copy_from_slice(r);
-        for &ch in channels {
-            bus[ch].copy_from_slice(&self.ola[ch][self.fill..self.fill + BLOCK]);
+        for &c in t.ins.iter() {
+            self.input[c][at..at + BLOCK].copy_from_slice(&src[c]);
+        }
+        for &c in t.outs.iter() {
+            out[c].copy_from_slice(&self.ola[c][self.fill..self.fill + BLOCK]);
         }
         self.fill += BLOCK;
         if self.fill >= self.hop {
             self.fill = 0;
-            self.block(channels, p);
+            self.block(t, m, p);
         }
     }
-    fn block(&mut self, channels: &[usize], p: &Params) {
+    fn block(&mut self, t: &Plan, m: &Matrix, p: &Params) {
+        for q in t.ins.chunks(2) {
+            self.forward(q[0], q.get(1).copied());
+        }
+        if t.front {
+            self.decode(t, p);
+        }
+        if let Some(c) = t.rear {
+            self.divide(c, t, p);
+        }
+        for q in t.outs.chunks(2) {
+            for (i, &o) in q.iter().enumerate() {
+                let folded = t.folds.iter().position(|&f| f == o);
+                if let Some(slot) = folded {
+                    self.fold(o, slot, t, &m[o]);
+                }
+                self.pack(o, folded.is_some(), i == 0);
+            }
+            self.inverse(q[0], q.get(1).copied());
+        }
+    }
+    fn forward(&mut self, a: usize, b: Option<usize>) {
         let (n, hop) = (self.n, self.hop);
         for i in 0..n {
-            self.re[i] = self.in_l[i] * self.win[i];
-            self.im[i] = self.in_r[i] * self.win[i];
+            self.re[i] = self.input[a][i] * self.win[i];
+            self.im[i] = b.map_or(0.0, |b| self.input[b][i] * self.win[i]);
         }
-        self.in_l.copy_within(hop.., 0);
-        self.in_r.copy_within(hop.., 0);
+        for c in [Some(a), b].into_iter().flatten() {
+            self.input[c].copy_within(hop.., 0);
+        }
         self.fft.run(&mut self.re, &mut self.im, -1.0);
-        let mut has = [false; NB];
-        for &c in channels {
-            has[c] = true;
-        }
-        let (wrap, a) = (p.fs_wrap / 2.0, self.smooth);
         let (re, im) = (&self.re, &self.im);
         for k in 0..=n / 2 {
             let j = if k > 0 { n - k } else { 0 };
-            let (lr, li) = (0.5 * (re[k] + re[j]), 0.5 * (im[k] - im[j]));
-            let (rr, ri) = (0.5 * (im[k] + im[j]), 0.5 * (re[j] - re[k]));
-            let (el, er) = (lr * lr + li * li, rr * rr + ri * ri);
-            self.pl[k] = a * self.pl[k] + (1.0 - a) * el;
-            self.pr[k] = a * self.pr[k] + (1.0 - a) * er;
-            self.pc[k] = a * self.pc[k] + (1.0 - a) * (lr * rr + li * ri);
-            let (al, ar) = (self.pl[k].sqrt(), self.pr[k].sqrt());
-            let sum = al + ar;
-            let (mut x, mut y, mut coh) = (0.0f64, 1.0f64, 1.0f64);
-            if sum > 1e-12 {
-                x = (ar - al) / sum;
-                coh = (self.pc[k] / (al * ar + 1e-20)).clamp(-1.0, 1.0);
-                // A hard-panned source has no usable phase: keep it in front.
-                y = 1.0 - (1.0 - coh) * (1.0 - (x * x * x).abs());
+            self.xr[a][k] = 0.5 * (re[k] + re[j]);
+            self.xi[a][k] = 0.5 * (im[k] - im[j]);
+            if let Some(b) = b {
+                self.xr[b][k] = 0.5 * (im[k] + im[j]);
+                self.xi[b][k] = 0.5 * (re[j] - re[k]);
             }
+        }
+    }
+    /// Balance and coherence of a pair, smoothed over 30 ms.
+    #[inline]
+    fn pair(&mut self, q: usize, k: usize, (lr, li): (f64, f64), (rr, ri): (f64, f64)) -> (f64, f64) {
+        let a = self.smooth;
+        let ease = |v: &mut f64, to: f64| {
+            *v = a * *v + (1.0 - a) * to;
+            *v
+        };
+        let pl = ease(&mut self.pl[q][k], lr * lr + li * li);
+        let pr = ease(&mut self.pr[q][k], rr * rr + ri * ri);
+        let pc = ease(&mut self.pc[q][k], lr * rr + li * ri);
+        let (al, ar) = (pl.sqrt(), pr.sqrt());
+        let sum = al + ar;
+        if sum > 1e-12 { ((ar - al) / sum, (pc / (al * ar + 1e-20)).clamp(-1.0, 1.0)) } else { (0.0, 1.0) }
+    }
+    /// The front pair becomes front, centre, surrounds and ceiling. Each bin gets a position in a square
+    /// field (x: left..right, y: rear..front).
+    fn decode(&mut self, t: &Plan, p: &Params) {
+        let wrap = p.fs_wrap / 2.0;
+        for k in 0..=self.n / 2 {
+            let (lr, li, rr, ri) = (self.xr[FL][k], self.xi[FL][k], self.xr[FR][k], self.xi[FR][k]);
+            let (el, er) = (lr * lr + li * li, rr * rr + ri * ri);
+            let (mut x, coh) = self.pair(0, k, (lr, li), (rr, ri));
+            // A hard-panned source has no usable phase: keep it in front.
+            let mut y = 1.0 - (1.0 - coh) * (1.0 - (x * x * x).abs());
             if p.fs_focus != 0.0 {
                 let r = x.abs().max(y.abs());
                 if r > 1e-9 {
@@ -162,107 +265,208 @@ impl SoundField {
             if p.fs_wrap != 90.0 {
                 let r = x.abs().max(y.abs());
                 let deg = x.atan2(y) * 180.0 / PI;
-                let m = deg.abs();
-                let t = (if m <= 45.0 { m / 45.0 * wrap } else { wrap + (m - 45.0) / 135.0 * (180.0 - wrap) }) * PI / 180.0;
-                let sx = t.sin() * if deg < 0.0 { -1.0 } else { 1.0 };
-                let sy = t.cos();
+                let a = deg.abs();
+                let w = (if a <= 45.0 { a / 45.0 * wrap } else { wrap + (a - 45.0) / 135.0 * (180.0 - wrap) }) * PI / 180.0;
+                let sx = w.sin() * if deg < 0.0 { -1.0 } else { 1.0 };
+                let sy = w.cos();
                 let e = r / sx.abs().max(sy.abs());
                 x = sx * e;
                 y = sy * e;
             }
             y = (1.0 - (1.0 - y - p.fs_shift) * p.fs_depth).clamp(-1.0, 1.0);
 
-            let mut g = [0.0f64; NB];
-            let (gf, mut gs, mut gb) = if !has[SL] && !has[BL] {
-                (1.0, 0.0, 0.0) // 3.0 and 3.1: only the centre to find
-            } else if has[SL] && has[BL] {
-                let q = y.abs() * PI / 2.0;
-                if y >= 0.0 { (q.sin(), q.cos(), 0.0) } else { (0.0, q.cos(), q.sin()) }
-            } else {
-                let t = (y + 1.0) * PI / 4.0;
-                (t.sin(), t.cos(), 0.0)
-            };
-            if has[BL] && !has[SL] {
-                gb = gs;
-                gs = 0.0;
+            let (mut gf, mut gs, mut gb) = (1.0, 0.0, 0.0);
+            if t.side || t.back {
+                let w = (y + 1.0) * PI / 4.0;
+                gf = w.sin();
+                gs = w.cos();
+                if !t.side {
+                    gb = gs;
+                    gs = 0.0;
+                } else if t.back {
+                    // what is behind goes to the backs; ambience has no direction, all four share it
+                    let v = (-y).max((1.0 - coh.abs()) * 0.5).max(0.0) * PI / 2.0;
+                    gb = gs * v.sin();
+                    gs *= v.cos();
+                }
             }
             let xf = (x * p.fs_front_sep).clamp(-1.0, 1.0);
             let xr = (x * p.fs_rear_sep).clamp(-1.0, 1.0);
             let (l, r);
             let mut c = 0.0;
-            if has[FC] {
-                let t = xf.abs() * PI / 2.0;
+            if t.centre {
+                let w = xf.abs() * PI / 2.0;
                 let ci = p.fs_center;
-                let (cg, sg) = (t.cos(), t.sin());
+                let (cg, sg) = (w.cos(), w.sin());
                 c = cg * ci;
                 let spill = cg * (1.0 - ci * ci).sqrt() * H;
                 l = spill + if xf < 0.0 { sg } else { 0.0 };
                 r = spill + if xf > 0.0 { sg } else { 0.0 };
             } else {
-                let t = (xf + 1.0) * PI / 4.0;
-                l = t.cos();
-                r = t.sin();
+                let w = (xf + 1.0) * PI / 4.0;
+                l = w.cos();
+                r = w.sin();
             }
             let tr = (xr + 1.0) * PI / 4.0;
             let (rl, rrg) = (tr.cos(), tr.sin());
-            g[FL] = gf * l;
-            g[FR] = gf * r;
-            g[FC] = gf * c;
-            g[SL] = gs * rl * p.up_rear;
-            g[SR] = gs * rrg * p.up_rear;
-            g[BL] = gb * rl * p.up_rear;
-            g[BR] = gb * rrg * p.up_rear;
-            if has[TFL] {
-                let d = p.up_height * (1.0 - coh.abs()).max(0.0).sqrt() * 0.5;
-                g[TFL] = d * rl;
-                g[TBL] = d * rl;
-                g[TFR] = d * rrg;
-                g[TBR] = d * rrg;
-            }
+            let d = if t.top { p.up_height * (1.0 - coh.abs()).max(0.0).sqrt() * 0.5 } else { 0.0 };
 
             // Unit phasors; total magnitude keeps the bin's energy.
             let (ml, mr, mag) = (el.sqrt() + 1e-20, er.sqrt() + 1e-20, (el + er).sqrt());
             let (ulr, uli, urr, uri) = (lr / ml * mag, li / ml * mag, rr / mr * mag, ri / mr * mag);
-            let (mut cr, mut ci) = (lr + rr, li + ri);
-            let mc = (cr * cr + ci * ci).sqrt() + 1e-20;
-            cr *= mag / mc;
-            ci *= mag / mc;
-            for &ch in channels {
-                if ch == LFE {
+            let (yr, yi) = (&mut self.yr, &mut self.yi);
+            let mut put = |c: usize, a: f64, b: f64| {
+                yr[c][k] = a * ulr;
+                yi[c][k] = a * uli;
+                yr[c + 1][k] = b * urr;
+                yi[c + 1][k] = b * uri;
+            };
+            if t.stage {
+                put(FL, gf * l, gf * r);
+            }
+            if t.side {
+                put(SL, gs * rl * p.up_rear, gs * rrg * p.up_rear);
+            }
+            if t.back {
+                put(BL, gb * rl * p.up_rear, gb * rrg * p.up_rear);
+            }
+            if t.top {
+                put(TFL, d * rl, d * rrg);
+                if !matches!(t.pair, Pair::One(_)) {
+                    put(TBL, d * rl, d * rrg);
+                }
+            }
+            if t.centre {
+                let (cr, ci) = (lr + rr, li + ri);
+                let w = gf * c * mag / ((cr * cr + ci * ci).sqrt() + 1e-20);
+                self.yr[FC][k] = w * cr;
+                self.yi[FC][k] = w * ci;
+            }
+            if t.back && t.side {
+                self.spread(0, k, BL);
+            }
+            if t.top {
+                self.spread(1, k, TFL);
+                if !matches!(t.pair, Pair::One(_)) {
+                    self.spread(2, k, TBL);
+                }
+            }
+        }
+    }
+    #[inline]
+    fn spread(&mut self, q: usize, k: usize, c: usize) {
+        let (a, b) = (self.dr[q][k], self.di[q][k]);
+        for c in [c, c + 1] {
+            let (r, i) = (self.yr[c][k], self.yi[c][k]);
+            self.yr[c][k] = r * a - i * b;
+            self.yi[c][k] = r * b + i * a;
+        }
+    }
+    /// The only pair of surrounds becomes sides and backs, and the rear of the ceiling. What the two have in
+    /// common belongs behind the listener, what sits in one of them stays at that side, ambience goes to both.
+    fn divide(&mut self, c: usize, t: &Plan, p: &Params) {
+        for k in 0..=self.n / 2 {
+            let (l, r) = ((self.xr[c][k], self.xi[c][k]), (self.xr[c + 1][k], self.xi[c + 1][k]));
+            let (x, coh) = self.pair(1, k, l, r);
+            let (yr, yi) = (&mut self.yr, &mut self.yi);
+            let mut put = |c: usize, g: f64| {
+                yr[c][k] = g * l.0;
+                yi[c][k] = g * l.1;
+                yr[c + 1][k] = g * r.0;
+                yi[c + 1][k] = g * r.1;
+            };
+            if t.split {
+                let w = (0.5 + 0.5 * coh) * (1.0 - (x * x * x).abs()) * PI / 2.0;
+                put(SL, w.cos());
+                put(BL, w.sin());
+            }
+            if t.top {
+                put(TBL, p.up_height * (1.0 - coh.abs()).max(0.0).sqrt() * 0.5);
+            }
+            if t.split {
+                self.spread(0, k, BL);
+            }
+            if t.top {
+                self.spread(2, k, TBL);
+            }
+        }
+    }
+    /// Adds the channels of one matrix row one after the other. What a channel has in common with the sum so
+    /// far is turned into phase with it, so nothing cancels, and the level is set so that powers add up.
+    /// Unrelated channels come out exactly as from the plain matrix.
+    fn fold(&mut self, o: usize, slot: usize, t: &Plan, row: &[f64; NB]) {
+        let half = self.n / 2 + 1;
+        let a = self.slow;
+        let mut step = 0;
+        for c in std::iter::once(o).chain((0..NB).filter(|&c| c != o)) {
+            let g = row[c];
+            if g == 0.0 {
+                continue;
+            }
+            let (xr, xi) = if t.made[c] { (&self.yr[c][..half], &self.yi[c][..half]) } else { (&self.xr[c][..half], &self.xi[c][..half]) };
+            let (zr, zi) = (&mut self.zr[..half], &mut self.zi[..half]);
+            if step == 0 {
+                for k in 0..half {
+                    zr[k] = g * xr[k];
+                    zi[k] = g * xi[k];
+                }
+                step = 1;
+                continue;
+            }
+            let at = (slot * 8 + step) % (4 * NB);
+            step += 1;
+            let (es, ev) = (&mut self.es[at][..half], &mut self.ev[at][..half]);
+            let (cr, ci) = (&mut self.cr[at][..half], &mut self.ci[at][..half]);
+            for k in 0..half {
+                let (sr, si, vr, vi) = (zr[k], zi[k], g * xr[k], g * xi[k]);
+                es[k] = a * es[k] + (1.0 - a) * (sr * sr + si * si);
+                ev[k] = a * ev[k] + (1.0 - a) * (vr * vr + vi * vi);
+                cr[k] = a * cr[k] + (1.0 - a) * (vr * sr + vi * si);
+                ci[k] = a * ci[k] + (1.0 - a) * (vi * sr - vr * si);
+                let (e, v, pr, pi) = (es[k], ev[k], cr[k], ci[k]);
+                let c2 = (pr * pr + pi * pi) / (e * v + 1e-30);
+                if c2 <= 0.3 || e < 1e-20 {
+                    zr[k] = sr + vr; // chance likeness of unrelated sounds
+                    zi[k] = si + vi;
                     continue;
                 }
-                let (a, b) = if ch == FC { (cr, ci) } else if ch & 1 == 1 { (urr, uri) } else { (ulr, uli) };
-                self.sr[ch][k] = g[ch] * a;
-                self.si[ch][k] = g[ch] * b;
+                let s = ((c2 - 0.3) / 0.7).min(1.0).sqrt();
+                let w = s / c2.sqrt() / e;
+                let (hr, hi) = (pr * w, pi * w);
+                let h = (hr * hr + hi * hi).sqrt() - hr;
+                let gain = ((e + v) / (e + v + 2.0 * s * (e * v).sqrt())).sqrt();
+                zr[k] = gain * (sr + vr + h * sr + hi * si);
+                zi[k] = gain * (si + vi + h * si - hi * sr);
             }
         }
-        let mut list = [0usize; NB];
-        let mut len = 0;
-        for &c in channels {
-            if c != LFE {
-                list[len] = c;
-                len += 1;
+    }
+    /// Two real signals share one transform.
+    fn pack(&mut self, o: usize, folded: bool, first: bool) {
+        let n = self.n;
+        let (r, i) = if folded { (&self.zr, &self.zi) } else { (&self.yr[o], &self.yi[o]) };
+        let (re, im) = (&mut self.re, &mut self.im);
+        for k in 0..=n / 2 {
+            let edge = k == 0 || k == n / 2;
+            let (a, b) = (r[k], if edge { 0.0 } else { i[k] });
+            if first {
+                re[k] = a;
+                im[k] = b;
+                if !edge {
+                    re[n - k] = a;
+                    im[n - k] = -b;
+                }
+            } else {
+                re[k] -= b;
+                im[k] += a;
+                if !edge {
+                    re[n - k] += b;
+                    im[n - k] += a;
+                }
             }
-        }
-        for q in (0..len).step_by(2) {
-            self.inverse(list[q], if q + 1 < len { Some(list[q + 1]) } else { None });
         }
     }
     fn inverse(&mut self, a: usize, b: Option<usize>) {
         let (n, hop) = (self.n, self.hop);
-        for k in 0..=n / 2 {
-            let edge = k == 0 || k == n / 2;
-            let xr = self.sr[a][k];
-            let xi = if edge { 0.0 } else { self.si[a][k] };
-            let yr = b.map_or(0.0, |b| self.sr[b][k]);
-            let yi = if edge { 0.0 } else { b.map_or(0.0, |b| self.si[b][k]) };
-            self.re[k] = xr - yi;
-            self.im[k] = xi + yr;
-            if !edge {
-                self.re[n - k] = xr + yi;
-                self.im[n - k] = yr - xi;
-            }
-        }
         self.fft.run(&mut self.re, &mut self.im, 1.0);
         let s = 0.5 / n as f64; // sqrt-Hann twice at 75 % overlap sums to 2
         for (ch, buf) in [(Some(a), &self.re), (b, &self.im)] {
@@ -345,23 +549,21 @@ struct Fold {
     rear: f64,
     lfe: f64,
     invert: bool,
-    height: f64,
 }
 impl From<&Params> for Fold {
     fn from(p: &Params) -> Self {
-        Fold { front: p.down_front, center: p.down_center, rear: p.down_rear, lfe: p.down_lfe, invert: p.down_invert, height: p.up_height }
+        Fold { front: p.down_front, center: p.down_center, rear: p.down_rear, lfe: p.down_lfe, invert: p.down_invert }
     }
 }
 /// The untouched programme, for comparison: a plain standard downmix, or the source as it is.
-const PLAIN: Fold = Fold { front: 1.0, center: H, rear: H, lfe: 0.0, invert: false, height: 0.0 };
+const PLAIN: Fold = Fold { front: 1.0, center: H, rear: H, lfe: 0.0, invert: false };
 
-/// bus (12) -> target speakers coefficients
-fn fit_matrix(src_n: usize, dst: &[usize], p: &Fold, spread: bool) -> Matrix {
-    let src = layout_for(src_n);
+/// channels (12) -> target speakers coefficients
+fn fit_matrix(src: &[usize], dst: &[usize], p: &Fold) -> Matrix {
     let mut m = [[0.0; NB]; NB];
     let in_dst = |c: usize| dst.contains(&c);
     let in_src = |c: usize| src.contains(&c);
-    if src_n == 1 {
+    if src.len() == 1 {
         // mono arrives on FC; feed both fronts unless a centre exists
         if in_dst(FC) {
             m[FC][FC] += 1.0;
@@ -408,23 +610,6 @@ fn fit_matrix(src_n: usize, dst: &[usize], p: &Fold, spread: bool) -> Matrix {
     if dst.len() == 1 {
         for i in 0..NB {
             m[FC][i] = if i == FC { p.center } else { 0.5 * (m[FL][i] + m[FR][i]) };
-        }
-    }
-    // Multichannel source on a bigger layout: spread the surrounds to the speakers it does not feed.
-    if spread && src_n >= 4 {
-        if in_src(SL) && !in_src(BL) && in_dst(BL) {
-            m[SL][SL] = H;
-            m[BL][SL] = H;
-            m[SR][SR] = H;
-            m[BR][SR] = H;
-        }
-        if in_dst(TFL) && !in_src(TFL) {
-            let s = if in_src(SL) { SL } else { BL };
-            let g = p.height * 0.5;
-            m[TFL][FL] += g;
-            m[TFR][FR] += g;
-            m[TBL][s] += g;
-            m[TBR][s + 1] += g;
         }
     }
     m
@@ -525,6 +710,123 @@ impl Leveler {
     }
 }
 
+/// The surrounds a source brings along.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Pair {
+    None,
+    One(usize),
+    Both,
+}
+/// What has to happen between a source layout and the speakers. Depends on both, never on one alone.
+#[derive(Clone, Copy, Debug)]
+struct Plan {
+    n: usize,
+    twin: bool,
+    src: &'static [usize],
+    pair: Pair,
+    engine: Engine,
+    mode: UpMode,
+    centre: bool,
+    side: bool,
+    back: bool,
+    split: bool,
+    top: bool,
+    low: bool,
+    /// The front pair itself changes.
+    stage: bool,
+    made: [bool; NB],
+    folds: List,
+    front: bool,
+    rear: Option<usize>,
+    quick: bool,
+    outs: List,
+    ins: List,
+    kind: Kind,
+}
+impl Plan {
+    /// Whether going from one to the other changes only levels.
+    fn like(&self, o: &Plan) -> bool {
+        (self.n, self.engine, self.mode, self.folds, self.outs) == (o.n, o.engine, o.mode, o.folds, o.outs)
+    }
+}
+fn plan(n: usize, p: &Params, dst: &[usize]) -> (Plan, Matrix) {
+    let mixer = p.engine == Engine::Mixer;
+    let up = mixer && p.up_mode != UpMode::Off;
+    let has = |c: usize| dst.contains(&c);
+    let real = layout_for(n);
+    let twin = n == 1 && (!mixer || (up && dst.len() > 2)); // mono as two equal fronts
+    let src = if twin { layout_for(2) } else { real };
+    let from = |c: usize| src.contains(&c);
+    let pair = match (from(SL), from(BL)) {
+        (true, true) => Pair::Both,
+        (true, false) => Pair::One(SL),
+        (false, true) => Pair::One(BL),
+        _ => Pair::None,
+    };
+    let can = up && from(FL);
+    let one = matches!(pair, Pair::One(_));
+    let centre = can && has(FC) && !from(FC);
+    let side = can && pair == Pair::None && has(SL);
+    let back = can && pair == Pair::None && has(BL);
+    let split = can && one && has(SL) && has(BL);
+    let top = can && has(TFL) && !from(TFL);
+    let low = can && has(LFE) && !from(LFE);
+    let stage = centre || side || back;
+    let mut add = [false; NB];
+    for (on, list) in [(centre, &[FC][..]), (side, &[SL, SR]), (back, &[BL, BR]), (split, &[SL, SR, BL, BR]), (top, &[TFL, TFR, TBL, TBR])] {
+        if on {
+            list.iter().for_each(|&c| add[c] = true);
+        }
+    }
+    let adds = add.contains(&true);
+    let mut made = add;
+    made[FL] |= stage;
+    made[FR] |= stage;
+    let all = List::of((0..NB).filter(|&c| from(c) || add[c]));
+    let mut m = [[0.0; NB]; NB];
+    if !mixer {
+        for &o in dst {
+            m[o][..8].copy_from_slice(&p.matrix[o]);
+        }
+        if p.matrix_normalize {
+            normalize_rows(&mut m, src);
+        }
+    } else {
+        m = fit_matrix(if n == 1 && !twin { real } else { &all }, dst, &p.into());
+        if p.normalize {
+            normalize_rows(&mut m, &all);
+        }
+    }
+    let fine = p.up_mode == UpMode::FreeSurround;
+    let used = |o: usize| m[o].iter().filter(|v| **v != 0.0).count();
+    let folds = List::of(dst.iter().copied().filter(|&o| mixer && p.down_mode == DownMode::Adaptive && o != LFE && used(o) > 1));
+    let front = fine && (stage || top);
+    let rear = match pair {
+        Pair::One(c) if fine && (split || top) => Some(c),
+        _ => None,
+    };
+    let quick = !fine && adds;
+    let outs = List::of(dst.iter().copied().filter(|&o| folds.contains(&o) || (fine && made[o])));
+    let need = |c: usize| (front && c <= FR) || rear.is_some_and(|r| c == r || c == r + 1) || folds.iter().any(|&o| m[o][c] != 0.0);
+    let ins = List::of(all.iter().copied().filter(|&c| need(c) && (from(c) || quick)));
+    if !fine {
+        made = [false; NB]; // made before the transform, so read like any other channel
+    }
+    let kind = if !mixer {
+        Kind::Matrix
+    } else if adds && dst.len() > src.len() {
+        Kind::Upmix
+    } else if n > 1 && src.iter().any(|&c| lost(c, src, dst)) {
+        Kind::Downmix
+    } else if adds || low {
+        Kind::Upmix
+    } else {
+        Kind::Pass
+    };
+    let t = Plan { n, twin, src, pair, engine: p.engine, mode: p.up_mode, centre, side, back, split, top, low, stage, made, folds, front, rear, quick, outs, ins, kind };
+    (t, m)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Default)]
 pub enum Kind {
     #[default]
@@ -547,68 +849,292 @@ impl Kind {
 const HELD: usize = 8192;
 const LINE: usize = 16384;
 
+fn bus() -> Bus {
+    vec![[0.0; BLOCK]; NB]
+}
+/// From the channels of one source layout to the speakers. The engine owns two and crossfades between
+/// them when the source changes.
+struct Path {
+    field: Field,
+    dst: Vec<usize>,
+    plain_n: usize,
+    plain_to: Vec<usize>,
+    t: Plan,
+    goal: Matrix,
+    cur: Option<Matrix>,
+    plain: Matrix,
+    p: Params,
+    lag: usize,
+    src: Bus,
+    bus: Bus,
+    whole: Bus,
+    out: Bus,
+    fit: Bus,
+    low: [f64; BLOCK],
+    ring: Vec<Vec<f64>>,
+    dry: Vec<[f32; BLOCK]>,
+    held: Vec<Vec<f32>>,
+    at: usize,
+}
+impl Path {
+    fn new(rate: f64, p: &Params, dst: &[usize], plain_n: usize, plain_to: &[usize]) -> Self {
+        let (t, goal) = plan(2, p, dst);
+        Path {
+            field: Field::new(rate),
+            dst: dst.to_vec(),
+            plain_n,
+            plain_to: plain_to.to_vec(),
+            t,
+            goal,
+            cur: None,
+            plain: [[0.0; NB]; NB],
+            p: *p,
+            lag: 0,
+            src: bus(),
+            bus: bus(),
+            whole: bus(),
+            out: bus(),
+            fit: bus(),
+            low: [0.0; BLOCK],
+            ring: vec![vec![0.0; HELD]; NB + 1],
+            dry: vec![[0.0; BLOCK]; plain_n],
+            held: vec![vec![0.0; HELD]; plain_n],
+            at: 0,
+        }
+    }
+    fn reset(&mut self) {
+        self.field.reset();
+        self.cur = None;
+        self.at = 0;
+        self.ring.iter_mut().for_each(|b| b.fill(0.0));
+        self.held.iter_mut().for_each(|b| b.fill(0.0));
+    }
+    fn set(&mut self, (t, m): (Plan, Matrix), p: &Params) {
+        self.t = t;
+        self.goal = m;
+        self.p = *p;
+        self.lag = if t.outs.is_empty() { 0 } else { self.field.n };
+        self.cur.get_or_insert(m);
+        if self.plain_n > 0 {
+            self.plain = fit_matrix(layout_for(t.n), &self.plain_to, &PLAIN);
+            if t.n == 1 {
+                self.plain = [[0.0; NB]; NB];
+                self.plain[FL][FC] = 1.0;
+                self.plain[FR][FC] = 1.0;
+            }
+        }
+    }
+    /// `g0` to `g1`: fade of the input. The sound field answers late, so fading its output would not do.
+    fn process(&mut self, input: &[[f32; BLOCK]], g0: f64, g1: f64) {
+        let (t, map) = (self.t, layout_for(input.len()));
+        let own = layout_for(t.n);
+        let n = BLOCK as f64;
+        for &c in own {
+            let b = &mut self.src[c];
+            let at = |c: usize| map.iter().position(|&x| x == c).filter(|&i| i < input.len());
+            let mut i = at(c).or_else(|| other(c).filter(|o| !own.contains(o)).and_then(at));
+            // The path that fades out must not notice that the source has changed to or from mono.
+            if input.len() == 1 && t.n > 1 {
+                i = (c <= FR).then_some(0);
+            }
+            if t.n == 1 && input.len() > 1 {
+                for k in 0..BLOCK {
+                    b[k] = 0.5 * (input[0][k] as f64 + input[1][k] as f64) + i.map_or(0.0, |i| input[i][k] as f64);
+                }
+            } else if let Some(i) = i {
+                b.iter_mut().zip(&input[i]).for_each(|(b, x)| *b = *x as f64);
+            } else {
+                b.fill(0.0);
+            }
+            if g0 != 1.0 {
+                for (k, b) in b.iter_mut().enumerate() {
+                    *b *= g0 + (g1 - g0) * k as f64 / n;
+                }
+            }
+        }
+        if self.plain_n > 0 {
+            self.compare();
+        }
+        if t.twin {
+            self.bus[FL] = self.src[FC];
+            self.bus[FR] = self.src[FC];
+        } else {
+            for &c in t.src {
+                self.bus[c] = self.src[c];
+            }
+        }
+        self.low.fill(0.0);
+        if t.low {
+            for k in 0..BLOCK {
+                self.low[k] = (self.bus[FL][k] + self.bus[FR][k]) * H + if t.src.contains(&FC) { self.bus[FC][k] } else { 0.0 };
+            }
+        }
+        if t.quick {
+            self.expand();
+        }
+        if self.lag > 0 {
+            // Everything waits for the sound field, the bass included.
+            let (at, lag) = (self.at, self.lag);
+            let late = |ring: &mut [f64], b: &mut [f64; BLOCK]| {
+                for (k, b) in b.iter_mut().enumerate() {
+                    let w = (at + k) & (HELD - 1);
+                    ring[w] = *b;
+                    *b = ring[(w + HELD - lag) & (HELD - 1)];
+                }
+            };
+            for &c in t.ins.iter() {
+                self.whole[c] = self.bus[c];
+            }
+            for c in 0..NB {
+                if t.src.contains(&c) || t.quick {
+                    late(&mut self.ring[c], &mut self.bus[c]);
+                }
+            }
+            late(&mut self.ring[NB], &mut self.low);
+            self.field.process(&self.whole, &mut self.out, &t, &self.goal, &self.p);
+        }
+        self.at = (self.at + BLOCK) & (HELD - 1);
+        let cur = self.cur.get_or_insert(self.goal);
+        for &o in &self.dst {
+            let b = &mut self.fit[o];
+            let done = t.folds.contains(&o);
+            let made = !done && t.outs.contains(&o);
+            if done {
+                *b = self.out[o];
+            } else {
+                b.fill(0.0);
+            }
+            for i in 0..NB {
+                let (a, goal) = (cur[o][i], self.goal[o][i]);
+                let z = a + (goal - a) * 0.2;
+                cur[o][i] = if (goal - z).abs() < 1e-6 { goal } else { z };
+                if done || (a == 0.0 && z == 0.0) {
+                    continue;
+                }
+                let s = if made && i == o { &self.out[o] } else { &self.bus[i] };
+                let d = (z - a) / n;
+                for (k, (b, s)) in b.iter_mut().zip(s).enumerate() {
+                    *b += s * (a + d * k as f64);
+                }
+            }
+        }
+    }
+    /// Same delay as the processed sound, so switching between the two does not skip.
+    fn compare(&mut self) {
+        let map = layout_for(self.plain_n);
+        for ((o, q), &c) in self.dry.iter_mut().zip(&mut self.held).zip(map) {
+            let row = &self.plain[c];
+            for k in 0..BLOCK {
+                let mut x = 0.0;
+                for i in 0..NB {
+                    if row[i] != 0.0 {
+                        x += row[i] * self.src[i][k];
+                    }
+                }
+                q[(self.at + k) & (HELD - 1)] = x as f32;
+                o[k] = q[(self.at + k + HELD - self.lag) & (HELD - 1)];
+            }
+        }
+    }
+    /// The simple modes, without delay: copies, or the difference between the two channels.
+    fn expand(&mut self) {
+        let (t, p, bus) = (&self.t, &self.p, &mut self.bus);
+        let copy = p.up_mode == UpMode::Copy;
+        let inv = if p.up_invert { -1.0 } else { 1.0 };
+        let split = if t.side && t.back { H } else { 1.0 };
+        let h = p.up_height * 0.5;
+        for k in 0..BLOCK {
+            let (l, r) = (bus[FL][k], bus[FR][k]);
+            let s = (l - r) * 0.5;
+            let rl = if copy { l } else { s + p.front_in_rear * l } * p.up_rear;
+            let rr = if copy { r } else { -s + p.front_in_rear * r } * p.up_rear * inv;
+            if t.stage {
+                bus[FL][k] = l + p.rear_in_front * rl;
+                bus[FR][k] = r + p.rear_in_front * rr;
+            }
+            if t.centre {
+                bus[FC][k] = (l + r) * 0.5 * p.up_center;
+            }
+            if t.side {
+                bus[SL][k] = rl * split;
+                bus[SR][k] = rr * split;
+            }
+            if t.back {
+                bus[BL][k] = rl * split;
+                bus[BR][k] = rr * split;
+            }
+            if t.top {
+                (bus[TFL][k], bus[TBL][k]) = (rl * h, rl * h);
+                (bus[TFR][k], bus[TBR][k]) = (rr * h, rr * h);
+            }
+            if let (Pair::One(c), true) = (t.pair, t.split || t.top) {
+                let (a, b) = (bus[c][k], bus[c + 1][k]);
+                let d = (a - b) * 0.5;
+                if t.split {
+                    (bus[SL][k], bus[BL][k]) = (a * H, a * H);
+                    (bus[SR][k], bus[BR][k]) = (b * H, b * H);
+                }
+                if t.top {
+                    bus[TBL][k] = if copy { a } else { d + p.front_in_rear * a } * h;
+                    bus[TBR][k] = if copy { b } else { -d + p.front_in_rear * b } * h;
+                }
+            }
+        }
+    }
+}
+
+const FADE: f64 = 8.0; // blocks
+
 pub struct MixEngine {
     rate: f64,
     pub src_n: usize,
-    plain_n: usize,
     map: &'static [usize],
     pub dst: Vec<usize>,
-    front: bool,
     loud: Loudness,
     level: Leveler,
     lev: f64,
-    held: Vec<Vec<f32>>,
-    held_at: usize,
-    src: Bus,
-    bus: Bus,
+    path: Box<Path>,
+    old: Box<Path>,
+    /// Blocks since the source changed, while the old path is still heard.
+    age: Option<f64>,
+    want: Option<(Plan, Matrix)>,
+    playing: bool,
     fit: Bus,
-    field: SoundField,
+    low: [f64; BLOCK],
     lp: [Lr4; NB],
     hp: [Lr4; NB],
     dly: Vec<Vec<f32>>,
     dp: usize,
-    cur: Option<Matrix>,
-    goal: Matrix,
-    plain: Matrix,
     vol: Option<f64>,
     p: Params,
-    upmix: bool,
-    lag: usize,
-    pub kind: Kind,
 }
 impl MixEngine {
     pub fn new(rate: f64, p: &Params, out_n: usize, plain_n: usize, speakers: &[usize]) -> Self {
         let map = layout_for(out_n);
         let dst: Vec<usize> = map.iter().copied().filter(|c| speakers.contains(c)).collect();
-        let mk = || vec![[0.0; BLOCK]; NB];
+        let to = if plain_n == map.len() { &dst[..] } else { layout_for(plain_n) };
+        let path = || Box::new(Path::new(rate, p, &dst, plain_n, to));
         let mut e = MixEngine {
             rate,
             src_n: 0,
-            plain_n,
             map,
-            front: !dst.iter().any(|&c| c == FC || other(c).is_some()), // nothing to spread to but a subwoofer
             loud: Loudness::new(rate, &dst),
-            dst,
             level: Leveler::new(rate),
             lev: 1.0,
-            held: vec![vec![0.0; HELD]; plain_n],
-            held_at: 0,
-            src: mk(),
-            bus: mk(),
-            fit: mk(),
-            field: SoundField::new(rate),
+            path: path(),
+            old: path(),
+            age: None,
+            want: None,
+            playing: false,
+            fit: bus(),
+            low: [0.0; BLOCK],
             lp: Default::default(),
             hp: Default::default(),
             dly: vec![vec![0.0; LINE]; NB],
             dp: 0,
-            cur: None,
-            goal: [[0.0; NB]; NB],
-            plain: [[0.0; NB]; NB],
             vol: None,
             p: *p,
-            upmix: false,
-            lag: 0,
-            kind: Kind::Pass,
+            dst,
         };
         e.set(p);
         e
@@ -621,7 +1147,7 @@ impl MixEngine {
         for f in &mut self.hp {
             f.set(false, p.bass_freq, self.rate);
         }
-        self.plan();
+        self.want = Some(plan(if self.src_n > 0 { self.src_n } else { 2 }, p, &self.dst));
     }
     /// Another programme starts.
     pub fn fresh(&mut self) {
@@ -633,108 +1159,62 @@ impl MixEngine {
     }
     /// Delay of the processing, in samples.
     pub fn lag(&self) -> usize {
-        self.lag
+        self.path.lag
     }
-    fn plan(&mut self) {
-        let p = &self.p;
-        let n = if self.src_n > 0 { self.src_n } else { 2 };
-        let dst = &self.dst[..];
-        self.upmix = p.engine == Engine::Mixer && n <= 2 && dst.len() > 2 && p.up_mode != UpMode::Off;
-        let mut m = [[0.0; NB]; NB];
-        if p.engine == Engine::Matrix {
-            for &o in dst {
-                m[o][..8].copy_from_slice(&p.matrix[o]);
+    pub fn kind(&self) -> Kind {
+        self.path.t.kind
+    }
+    /// Takes the wanted plan into use: at once if only levels change, else through the other path.
+    fn follow(&mut self) {
+        let Some(w) = self.want else { return };
+        if !self.playing {
+            self.path.reset();
+        } else if !w.0.like(&self.path.t) {
+            if self.age.is_some() {
+                return; // one change at a time
             }
-            if p.matrix_normalize {
-                normalize_rows(&mut m, layout_for(if n == 1 { 2 } else { n }));
-            }
-        } else if self.upmix {
-            for (o, row) in m.iter_mut().enumerate() {
-                row[o] = 1.0;
-            }
-        } else {
-            m = fit_matrix(n, dst, &p.into(), p.up_mode != UpMode::Off);
-            if p.normalize {
-                normalize_rows(&mut m, layout_for(n));
-            }
+            std::mem::swap(&mut self.path, &mut self.old);
+            self.path.reset();
+            self.age = Some(0.0);
         }
-        self.goal = m;
-        if self.plain_n > 0 {
-            let mut q = fit_matrix(n, if self.plain_n == self.map.len() { dst } else { layout_for(self.plain_n) }, &PLAIN, false);
-            if n == 1 {
-                q = [[0.0; NB]; NB];
-                q[FL][FC] = 1.0;
-                q[FR][FC] = 1.0;
-            }
-            self.plain = q;
-        }
-        self.lag = if self.upmix && p.up_mode == UpMode::FreeSurround && !self.front { self.field.n } else { 0 };
-        if self.cur.is_none() {
-            self.cur = Some(m);
-        }
-        let grows = p.engine == Engine::Mixer && p.up_mode != UpMode::Off && n >= 4 && dst.len() > n && dst.len() >= 8;
-        self.kind = if self.upmix || grows {
-            Kind::Upmix
-        } else if p.engine == Engine::Matrix {
-            Kind::Matrix
-        } else if n > 1 && layout_for(n).iter().any(|&c| lost(c, layout_for(n), dst)) {
-            Kind::Downmix
-        } else {
-            Kind::Pass
-        };
+        self.path.set(w, &self.p);
+        self.want = None;
     }
     /// `input`: channels in the layout of their count. `output`: `out_n` channels, `plain`: `plain_n` channels.
     pub fn process(&mut self, input: &[[f32; BLOCK]], output: &mut [[f32; BLOCK]], plain: &mut [[f32; BLOCK]]) {
         let cnt = input.len();
         if cnt > 0 && cnt != self.src_n {
             self.src_n = cnt;
-            self.field.reset();
-            self.cur = None;
-            self.plan();
+            self.want = Some(plan(cnt, &self.p, &self.dst));
         }
+        self.follow();
+        self.playing |= cnt > 0;
         let p = self.p;
-        for b in &mut self.src {
-            b.fill(0.0);
-        }
-        let wide = |d: &mut [f64; BLOCK], s: &[f32; BLOCK]| d.iter_mut().zip(s).for_each(|(d, s)| *d = *s as f64);
-        if cnt > 0 {
-            for (x, &c) in input.iter().zip(layout_for(cnt)) {
-                wide(&mut self.src[c], x);
-            }
-            if cnt == 1 && (p.engine == Engine::Matrix || self.upmix) {
-                wide(&mut self.src[FL], &input[0]);
-                wide(&mut self.src[FR], &input[0]);
-                self.src[FC].fill(0.0);
-            }
-        }
-        if !plain.is_empty() {
-            self.dry(plain);
-        }
-        if self.upmix {
-            for b in &mut self.bus {
-                b.fill(0.0);
-            }
-            self.expand();
-        }
         let n = BLOCK as f64;
-        let mix_in = if self.upmix { &self.bus } else { &self.src };
-        let cur = self.cur.as_mut().unwrap();
-        for &o in &self.dst {
-            let b = &mut self.fit[o];
-            b.fill(0.0);
-            for i in 0..NB {
-                let (a, goal) = (cur[o][i], self.goal[o][i]);
-                let z = a + (goal - a) * 0.2;
-                cur[o][i] = if (goal - z).abs() < 1e-6 { goal } else { z };
-                if a == 0.0 && z == 0.0 {
-                    continue;
-                }
-                let d = (z - a) / n;
-                for (k, (b, s)) in b.iter_mut().zip(&mix_in[i]).enumerate() {
-                    *b += s * (a + d * k as f64);
-                }
-            }
+        let ramp = |t: f64| (t / FADE).clamp(0.0, 1.0);
+        let a = self.age.unwrap_or(FADE);
+        self.path.process(input, ramp(a), ramp(a + 1.0));
+        for &c in &self.dst {
+            self.fit[c] = self.path.fit[c];
         }
+        self.low = self.path.low;
+        if self.age.is_some() {
+            // The old path plays on until the new one answers.
+            let from = self.path.lag as f64 / n;
+            let (z0, z1) = (1.0 - ramp(a - from), 1.0 - ramp(a + 1.0 - from));
+            self.old.process(input, 1.0, 1.0);
+            let g = |k: usize| z0 + (z1 - z0) * k as f64 / n;
+            let mix = |b: &mut [f64; BLOCK], x: &[f64; BLOCK]| b.iter_mut().zip(x).enumerate().for_each(|(k, (b, x))| *b += x * g(k));
+            for &c in &self.dst {
+                mix(&mut self.fit[c], &self.old.fit[c]);
+            }
+            mix(&mut self.low, &self.old.low);
+            for (b, x) in self.path.dry.iter_mut().zip(&self.old.dry) {
+                b.iter_mut().zip(x).enumerate().for_each(|(k, (b, x))| *b = (*b as f64 + *x as f64 * g(k)) as f32);
+            }
+            self.age = (a + 1.0 < from + FADE).then_some(a + 1.0);
+        }
+        plain.copy_from_slice(&self.path.dry[..plain.len()]);
         if p.engine == Engine::Mixer {
             self.width();
             if self.dst.contains(&LFE) {
@@ -764,24 +1244,6 @@ impl MixEngine {
             }
         }
     }
-    /// Same delay as the processed sound, so switching between the two does not skip.
-    fn dry(&mut self, plain: &mut [[f32; BLOCK]]) {
-        let map = layout_for(plain.len());
-        for ((o, q), &c) in plain.iter_mut().zip(&mut self.held).zip(map) {
-            let row = &self.plain[c];
-            for k in 0..BLOCK {
-                let mut x = 0.0;
-                for i in 0..NB {
-                    if row[i] != 0.0 {
-                        x += row[i] * self.src[i][k];
-                    }
-                }
-                q[(self.held_at + k) & (HELD - 1)] = x as f32;
-                o[k] = q[(self.held_at + k + HELD - self.lag) & (HELD - 1)];
-            }
-        }
-        self.held_at = (self.held_at + BLOCK) & (HELD - 1);
-    }
     fn even(&mut self) {
         let fit = &self.fit;
         let peak = self.dst.iter().flat_map(|&c| fit[c].iter()).fold(0.0f64, |m, v| m.max(v.abs()));
@@ -797,56 +1259,6 @@ impl MixEngine {
         for &c in &self.dst {
             for (k, b) in self.fit[c].iter_mut().enumerate() {
                 *b *= a + d * k as f64;
-            }
-        }
-    }
-    fn expand(&mut self) {
-        let p = &self.p;
-        let (l, r) = (&self.src[FL], &self.src[FR]);
-        let bus = &mut self.bus;
-        if self.front {
-            bus[FL] = *l;
-            bus[FR] = *r;
-            return;
-        }
-        if p.up_mode == UpMode::FreeSurround {
-            self.field.process(l, r, bus, &self.dst, p);
-            return;
-        }
-        let has = |c: usize| self.dst.contains(&c);
-        let inv = if p.up_invert { -1.0 } else { 1.0 };
-        let split = if has(SL) && has(BL) { H } else { 1.0 };
-        let (fc, sl, bl, tfl) = (has(FC), has(SL), has(BL), has(TFL));
-        for k in 0..BLOCK {
-            let (l, r) = (l[k], r[k]);
-            let mid = (l + r) * 0.5;
-            let (mut rl, mut rr) = if p.up_mode == UpMode::Copy {
-                (l, r)
-            } else {
-                let s = (l - r) * 0.5;
-                (s + p.front_in_rear * l, -s + p.front_in_rear * r)
-            };
-            rl *= p.up_rear;
-            rr *= p.up_rear * inv;
-            bus[FL][k] = l + p.rear_in_front * rl;
-            bus[FR][k] = r + p.rear_in_front * rr;
-            if fc {
-                bus[FC][k] = mid * p.up_center;
-            }
-            if sl {
-                bus[SL][k] = rl * split;
-                bus[SR][k] = rr * split;
-            }
-            if bl {
-                bus[BL][k] = rl * split;
-                bus[BR][k] = rr * split;
-            }
-            if tfl {
-                let h = p.up_height * 0.5;
-                bus[TFL][k] = rl * h;
-                bus[TBL][k] = rl * h;
-                bus[TFR][k] = rr * h;
-                bus[TBR][k] = rr * h;
             }
         }
     }
@@ -890,9 +1302,10 @@ impl MixEngine {
                     }
                 }
             }
-        } else if self.upmix && p.sub_up_volume > 0.0 {
-            for (k, l) in lfe.iter_mut().enumerate() {
-                *l += self.lp[LFE].run((self.src[FL][k] + self.src[FR][k]) * H) * p.sub_up_volume;
+        } else if p.sub_up_volume > 0.0 {
+            // bass for a source without a subwoofer channel
+            for (l, low) in lfe.iter_mut().zip(&self.low) {
+                *l += self.lp[LFE].run(*low) * p.sub_up_volume;
             }
         }
         self.fit[LFE] = lfe;

@@ -9,6 +9,7 @@ struct Case {
     rate: f64,
     max: usize,
     in_n: usize,
+    then_n: usize,
     params: Params,
     device: usize,
     name: String,
@@ -40,20 +41,43 @@ fn same_samples_as_the_extension() {
         let (input, want) = (floats(&c.input), floats(&c.output));
         let mk = || vec![[0.0f32; BLOCK]; r.device];
         let (mut wet, mut dry, mut out) = (mk(), mk(), mk());
-        for (b, (x, y)) in input.chunks_exact(c.in_n).zip(want.chunks_exact(r.device)).enumerate() {
+        let first = c.in_n * 60;
+        let blocks = input[..first].chunks_exact(c.in_n).chain(input[first..].chunks_exact(c.then_n));
+        for (b, (x, y)) in blocks.zip(want.chunks_exact(r.device)).enumerate() {
             if b == 40 {
                 o.compare(true);
             }
             e.process(x, &mut wet, &mut dry);
             o.process(&wet, &dry, &mut out);
-            for (a, w) in out.iter().flatten().zip(y.iter().flatten()) {
+            for (at, (a, w)) in out.iter().flatten().zip(y.iter().flatten()).enumerate() {
                 worst = worst.max((a - w).abs());
-                assert!((a - w).abs() < 1e-5, "case {i} block {b}: {a} instead of {w} ({:?})", c.params);
+                assert!((a - w).abs() < 1e-5, "case {i} block {b} sample {at}, {} then {} channels to {}: {a} instead of {w} ({:?})", c.in_n, c.then_n, c.name, c.params);
             }
         }
-        assert_eq!(e.kind.as_str(), c.kind, "case {i}");
+        assert_eq!(e.kind().as_str(), c.kind, "case {i}");
     }
     println!("largest difference: {worst:e}");
+}
+
+/// The same guess about the source, block by block.
+#[test]
+fn same_detector_as_the_extension() {
+    let js = "require(process.argv[1]); const { Detector } = require(process.argv[2]), d = new Detector(), out = [];
+        let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+        for (let q = 0; q < 400; q++) { const sets = [0, 0, 3, 15, 207, 255, 4047, 4095, 7, 195, 63, 192], bits = sets[Math.floor(rnd() * sets.length)], most = rnd() < 0.05 ? 2 : 12, len = Math.floor(rnd() ** 3 * 600) + 1;
+          for (let i = 0; i < len; i++) d.step(Array.from({ length: 12 }, (_, c) => !!(bits >> c & 1)), most, 0.02); out.push([bits, most, len, d.n, +d.sides]); }
+        console.log(JSON.stringify(out));";
+    let lib = |f: &str| format!("{}/../../lib/{f}", env!("CARGO_MANIFEST_DIR"));
+    let out = std::process::Command::new("node").args(["-e", js, &lib("defaults.js"), &lib("worklet.js")]).output().expect("this test needs Node.js");
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let steps: Vec<[usize; 5]> = serde_json::from_slice(&out.stdout).unwrap();
+    let mut d = sweetspot_core::rack::Detector::default();
+    for (i, [bits, most, len, n, sides]) in steps.into_iter().enumerate() {
+        for _ in 0..len {
+            d.step(&std::array::from_fn(|c| bits >> c & 1 == 1), most, 0.02);
+        }
+        assert_eq!((d.n, d.sides as usize), (n, sides), "step {i}");
+    }
 }
 
 /// The virtual speakers of the headphones: one click each, at both ears.

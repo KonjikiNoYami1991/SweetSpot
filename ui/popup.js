@@ -7,9 +7,9 @@ const LAYOUT = globalThis.SweetSpot.NAMES;
 const inVu = new Meters($('inBars')), outVu = new Meters($('outBars'));
 const TABS = {
   main: [['volume', 'dB'], ['width'], ['limiter'], ['levelOn'], ['levelTarget', 'LUFS'], ['levelMax', 'dB'], ['engine'], ['source']],
-  upmix: ['#noteStereo', ['upMode'], ['upCenter'], ['upRear'], ['frontInRear'], ['rearInFront'], ['upInvert'], ['upHeight'], ['rearDelay', 'ms']],
-  field: ['#noteStereo', ['fsCenter'], ['fsShift'], ['fsDepth'], ['fsWrap', '°'], ['fsFocus'], ['fsFrontSep'], ['fsRearSep']],
-  downmix: ['#noteMulti', ['downFront'], ['downCenter'], ['downRear'], ['downLfe'], ['downInvert'], ['normalize']],
+  upmix: ['#noteFewer', ['upMode'], ['upCenter'], ['upRear'], ['frontInRear'], ['rearInFront'], ['upInvert'], ['upHeight'], ['rearDelay', 'ms']],
+  field: ['#noteFewer', ['fsCenter'], ['fsShift'], ['fsDepth'], ['fsWrap', '°'], ['fsFocus'], ['fsFrontSep'], ['fsRearSep']],
+  downmix: ['#noteMulti', ['downMode'], ['downFront'], ['downCenter'], ['downRear'], ['downLfe'], ['downInvert'], ['normalize']],
   sub: [['useSub'], ['subVolume'], ['subUpVolume'], ['bassRedir'], ['bassFreq', 'Hz'], ['satIntact']],
   matrix: [],
   rules: [],

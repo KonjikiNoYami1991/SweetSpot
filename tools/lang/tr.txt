@@ -1,4 +1,4 @@
-Kulaklık, hoparlör ve soundbar için surround sesi stereoya indirme ve stereoyu surround sese genişletme.
+Mono'dan 7.1.4'e her kaynağı kulaklığınıza, hoparlörlerinize veya soundbar'ınıza uyarlar: kaliteli upmix ve downmix.
 Aç
 Kapat
 Kaynak
@@ -32,7 +32,7 @@ Otomatik
 Doğrudan
 Sekme yakalama
 Gömülü oynatıcılar dahil tüm sitelerde çalış
-Kaynak stereo olduğunda kullanılır.
+Kaynağın kanalı çıkıştan az olduğunda kullanılır.
 Kaynağın kanalı çıkıştan fazla olduğunda kullanılır.
 Mod
 Kapalı
@@ -119,3 +119,4 @@ Hepsini sırayla çal
 Kalibrasyonu sıfırla
 Hoparlörler ve soundbar'lar
 Kulaklıklar
+Uyarlanabilir

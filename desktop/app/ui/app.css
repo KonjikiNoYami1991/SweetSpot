@@ -1,4 +1,23 @@
-body:not(.vu) { width: auto; max-width: 640px; min-height: 100vh; margin: 0 auto; }
+body:not(.vu) { width: auto; max-width: 960px; min-height: 100vh; margin: 0 auto; }
+/* The panel fills the window: a taller one gives its height to the meters, a wide one puts them beside the controls. */
+body.panel { max-width: none; }
+.panel .meter { height: clamp(76px, 100vh - 670px, 50vh); }
+@media (min-width: 860px) {
+  body.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr); grid-template-rows: repeat(7, auto) 1fr auto; column-gap: 20px; height: 100vh; min-height: 420px; }
+  .panel > * { grid-column: 2; }
+  .panel > header { grid-area: 1 / 1 / 2 / 3; }
+  .panel > #flow { grid-area: 2 / 1 / 9 / 2; min-height: 0; align-items: stretch; align-content: stretch; }
+  .panel > #status { grid-row: 2; } .panel > #profile-row { grid-row: 3; } .panel > #preset-row { grid-row: 4; } .panel > #naming { grid-row: 5; } .panel > #where { grid-row: 6; } .panel > nav { grid-row: 7; }
+  .panel > main { grid-row: 8; min-height: 0; overflow-y: auto; }
+  .panel > footer { grid-area: 9 / 1 / 10 / 3; }
+  .panel #flow .end { display: flex; flex-direction: column; flex-basis: max(110px, var(--n, 2) * 26px); }
+  .panel #flow .meter { flex: 1; height: auto; min-height: 44px; justify-content: center; }
+  .panel #flow .ch { max-width: 80px; }
+  .panel #flow .db { display: block; }
+  .panel #flow .name { font-size: clamp(6px, 46cqw, 13px); line-height: 16px; }
+  .panel #flow .mid { align-self: center; }
+  #sites.apps { max-height: none; }
+}
 body { user-select: none; -webkit-user-select: none; cursor: default; }
 input[type=text], input[type=number] { user-select: text; -webkit-user-select: text; }
 #sites.apps { max-height: 240px; margin-bottom: 8px; }

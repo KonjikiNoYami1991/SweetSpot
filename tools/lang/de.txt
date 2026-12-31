@@ -1,4 +1,4 @@
-Downmix von Surround auf Stereo und Upmix von Stereo auf Surround, für Kopfhörer, Lautsprecher und Soundbars.
+Passt jede Quelle, von Mono bis 7.1.4, an Kopfhörer, Lautsprecher oder Soundbar an: hochwertiger Upmix und Downmix.
 Einschalten
 Ausschalten
 Quelle
@@ -32,7 +32,7 @@ Automatisch
 Direkt
 Tab-Aufnahme
 Auf allen Websites nutzen, auch bei eingebetteten Playern
-Wird bei Stereoquellen verwendet.
+Wird verwendet, wenn die Quelle weniger Kanäle als die Ausgabe hat.
 Wird verwendet, wenn die Quelle mehr Kanäle als die Ausgabe hat.
 Modus
 Aus
@@ -119,3 +119,4 @@ Alle nacheinander abspielen
 Einmessung zurücksetzen
 Lautsprecher und Soundbars
 Kopfhörer
+Adaptiv

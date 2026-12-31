@@ -85,9 +85,9 @@ try:
     print("-- stereo song on 5.1")
     say(setup={"on": True, "output": "five"}, params={"profile": "s51", "upMode": "surround", "frontInRear": 0.5, "upRear": 1}); time.sleep(0.6)
     p = play("good", song); time.sleep(0.8)
-    # the film may have left its layout behind: ten seconds of stereo settle it
-    for _ in range(14):
-        time.sleep(1); st = show()[1]
+    # the film may have left its layout behind: a second of stereo settles it
+    for _ in range(4):
+        time.sleep(0.5); st = show()[1]
         if "src_n: 2" in st: break
     x = record("five", 6)
     check("recognises stereo in a 7.1 stream", "src_n: 2" in st and "Upmix" in st, st[:60])

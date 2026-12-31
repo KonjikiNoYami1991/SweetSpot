@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix surround to stereo and upmix stereo to surround, for headphones, speakers and soundbars."
+  "message": "Fits any source, from mono to 7.1.4, to your headphones, speakers or soundbar: high-quality upmix and downmix."
  },
  "turnOn": {
   "message": "Turn on"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Work on all sites, embedded players included"
  },
- "noteStereo": {
-  "message": "Used when the source is stereo."
+ "noteFewer": {
+  "message": "Used when the source has fewer channels than the output."
  },
  "noteMulti": {
   "message": "Used when the source has more channels than the output."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Headphones"
  },
+ "downMode_adaptive": {
+  "message": "Adaptive"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volume"
+ },
+ "downMode": {
+  "message": "Mode"
+ },
+ "downMode_standard": {
+  "message": "Standard"
  }
 }

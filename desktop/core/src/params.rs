@@ -19,6 +19,13 @@ pub enum UpMode {
     FreeSurround,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DownMode {
+    Adaptive,
+    Standard,
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 struct Raw {
@@ -30,6 +37,7 @@ struct Raw {
     level_on: bool,
     level_target: f64,
     level_max: f64,
+    down_mode: DownMode,
     down_front: f64,
     down_center: f64,
     down_rear: f64,
@@ -73,6 +81,7 @@ impl Default for Raw {
             level_on: false,
             level_target: -20.0,
             level_max: 6.0,
+            down_mode: DownMode::Adaptive,
             down_front: 1.0,
             down_center: 0.71,
             down_rear: 0.71,
@@ -119,6 +128,7 @@ pub struct Params {
     pub level_on: bool,
     pub level_target: f64,
     pub level_max: f64,
+    pub down_mode: DownMode,
     pub down_front: f64,
     pub down_center: f64,
     pub down_rear: f64,
@@ -183,6 +193,7 @@ impl From<Raw> for Params {
             level_on: r.level_on,
             level_target: c(r.level_target, -30.0, -14.0),
             level_max: c(r.level_max, 0.0, 12.0),
+            down_mode: r.down_mode,
             down_front: c(r.down_front, 0.0, 2.0),
             down_center: c(r.down_center, 0.0, 2.0),
             down_rear: c(r.down_rear, 0.0, 2.0),

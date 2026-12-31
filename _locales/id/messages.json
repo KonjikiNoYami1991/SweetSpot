@@ -1,6 +1,6 @@
 {
  "appDesc": {
-  "message": "Downmix surround ke stereo dan upmix stereo ke surround untuk headphone, speaker, dan soundbar."
+  "message": "Menyesuaikan sumber apa pun, dari mono hingga 7.1.4, dengan headphone, speaker, atau soundbar: upmix dan downmix bermutu."
  },
  "turnOn": {
   "message": "Aktifkan"
@@ -98,8 +98,8 @@
  "allSites": {
   "message": "Aktif di semua situs, termasuk pemutar tersemat"
  },
- "noteStereo": {
-  "message": "Dipakai saat sumbernya stereo."
+ "noteFewer": {
+  "message": "Dipakai saat kanal sumber lebih sedikit daripada keluaran."
  },
  "noteMulti": {
   "message": "Dipakai saat kanal sumber lebih banyak daripada keluaran."
@@ -359,6 +359,9 @@
  "grp_headphones": {
   "message": "Headphone"
  },
+ "downMode_adaptive": {
+  "message": "Adaptif"
+ },
  "appName": {
   "message": "Sweet Spot"
  },
@@ -406,5 +409,11 @@
  },
  "subVolume": {
   "message": "Volume"
+ },
+ "downMode": {
+  "message": "Mode"
+ },
+ "downMode_standard": {
+  "message": "Standar"
  }
 }

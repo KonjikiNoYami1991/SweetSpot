@@ -90,7 +90,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 
 ## Limiti noti
 
-- **Ritardo.** L'upmix con campo sonoro aggiunge circa 43 ms, più qualche centesimo di secondo per prelevare e riprodurre. Per giochi o chiamate escludi il programma, oppure scegli un altro tipo di upmix.
+- **Ritardo.** L'upmix con campo sonoro e il downmix adattivo aggiungono circa 43 ms, più qualche centesimo di secondo per prelevare e riprodurre. Per giochi o chiamate escludi il programma, oppure scegli un'altra modalità nelle schede Upmix e Downmix.
 - **I flussi Dolby Atmos e DTS:X** non vengono decodificati. I lettori devono mandare canali normali (PCM), quindi spegni il passthrough.
 - **I servizi protetti** come Netflix potrebbero restare muti su Windows e macOS. Non ancora provato: se succede, escludi il programma.
 - **La modalità esclusiva** di Windows salta l'app. Spegnila nel lettore.
