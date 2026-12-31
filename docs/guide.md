@@ -285,7 +285,7 @@ Folds a source into fewer channels. Only channels without a speaker of their own
 | **Adaptive** | Works on each frequency. Sounds that two channels share are lined up before they are added, so nothing cancels, and their level is kept, so nothing piles up. Unrelated sounds are added as in Standard. It adds about 43 ms |
 | **Standard** | The fixed sum, as in broadcasting. No delay. Shared sounds can grow by up to 6 dB, or vanish if one channel is inverted |
 
-The starting levels are those of [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centre and surround at -3 dB. The adaptive mode follows the idea of the MPEG-H decoder, described in [this patent on comb-filter-free downmix](https://patents.google.com/patent/US10937435); the code is our own.
+The starting levels are those of [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centre and surround at -3 dB. The adaptive mode is our own code.
 
 With the starting values and normalisation on, 5.1 to stereo comes out about 7.7 dB lower. That is the price of never overloading. If you turn it off, keep the **Limiter** on.
 

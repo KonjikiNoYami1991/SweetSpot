@@ -285,7 +285,7 @@ Riduce una sorgente a meno canali. Vengono ridistribuiti solo i canali che non h
 | **Adattivo** | Lavora su ogni frequenza. I suoni che due canali condividono vengono allineati prima di sommarli, così nulla si cancella, e il loro livello resta giusto, così nulla si accumula. I suoni senza legame si sommano come in Standard. Aggiunge circa 43 ms |
 | **Standard** | La somma fissa, come nelle trasmissioni. Nessun ritardo. I suoni condivisi possono crescere fino a 6 dB, o sparire se un canale è invertito |
 
-I livelli iniziali sono quelli di [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centrale e surround a -3 dB. Il modo adattivo segue l'idea del decoder MPEG-H, descritta in [questo brevetto sul downmix senza filtro a pettine](https://patents.google.com/patent/US10937435); il codice è nostro.
+I livelli iniziali sono quelli di [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centrale e surround a -3 dB. Il modo adattivo è codice nostro.
 
 Con i valori iniziali e la normalizzazione attiva, da 5.1 a stereo il suono scende di circa 7,7 dB. È il prezzo per non andare mai in sovraccarico. Se la spegni, tieni attivo il **Limiter**.
 
