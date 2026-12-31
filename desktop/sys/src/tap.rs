@@ -10,7 +10,6 @@
 //! Windows remembers that volume for the next time: see `restore`, `guard` and `Taps::ended`.
 use super::*;
 use std::collections::HashMap;
-use std::sync::atomic::AtomicU64;
 use std::sync::OnceLock;
 use wasapi::AudioClient;
 use windows::Win32::Foundation::FILETIME;
@@ -298,7 +297,7 @@ fn plan(playing: &[u32], wanted: &BTreeSet<u32>, above: &HashMap<u32, Vec<u32>>,
 /// Decides when what comes in may be turned up. A program can open a new session at any time, and that
 /// one starts at full volume: turned up by 80 dB it would be a blast. So nothing passes until every
 /// session is known to be down, for a moment after each change, and whenever the sound is louder than
-/// a session that is down could be. What passes is 10 ms old, so that the last check sees ahead.
+/// a session that is down could be. What passes is 2 ms old, so that the last check sees ahead.
 struct Gate {
     open: AtomicBool,
     after: AtomicU64,
@@ -315,18 +314,22 @@ impl Gate {
 /// The part of the gate that looks at the sound.
 struct Valve {
     old: Vec<f32>,
+    /// Samples to hold back.
+    keep: usize,
     hot: Option<u64>,
     passing: bool,
 }
 impl Valve {
-    /// Takes a packet, gives the one before.
+    /// Takes a packet, gives what was held back and all of the packet but its end.
     fn pass(&mut self, new: &[f32], n: usize, trusted: bool, t: u64, mut out: impl FnMut(f32)) {
         if new.iter().any(|v| v.abs() > LOUD) {
             self.hot = Some(t);
         }
         let pass = trusted && self.hot.is_none_or(|h| t > h + SETTLE);
-        let frames = (self.old.len() / n).max(1) as f32;
-        for (i, f) in self.old.chunks_exact(n).enumerate() {
+        self.old.extend_from_slice(new);
+        let ready = self.old.len().saturating_sub(self.keep) / n * n;
+        let frames = (ready / n).max(1) as f32;
+        for (i, f) in self.old[..ready].chunks_exact(n).enumerate() {
             let g = match (pass, self.passing) {
                 (false, _) => 0.0,
                 (true, true) => 1.0 / QUIET,
@@ -335,8 +338,7 @@ impl Valve {
             f.iter().for_each(|v| out(v * g));
         }
         self.passing = pass;
-        self.old.clear();
-        self.old.extend_from_slice(new);
+        self.old.drain(..ready);
     }
 }
 
@@ -355,7 +357,7 @@ impl Drop for Tap {
         }
     }
 }
-fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, wake: &std::thread::Thread, stop: &AtomicBool) -> Res {
+fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, when: &AtomicU64, wake: &std::thread::Thread, stop: &AtomicBool) -> Res {
     let n = d.channels;
     // `true` is this process and those it started. The other mode is everything but them.
     let mut client = AudioClient::new_application_loopback_client(pid, true).join()?;
@@ -367,7 +369,7 @@ fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, wake: &s
     // This kind of client does not know the size of its own buffer.
     let mut buf = vec![0u8; d.rate as usize * align];
     let mut x = Vec::with_capacity(d.rate as usize / 10 * n);
-    let mut valve = Valve { old: Vec::with_capacity(d.rate as usize / 10 * n), hot: None, passing: false };
+    let mut valve = Valve { old: Vec::with_capacity(d.rate as usize / 10 * n), keep: d.rate as usize / 500 * n, hot: None, passing: false };
     client.start_stream()?;
     gate.ready.store(true, Ordering::SeqCst);
     while !stop.load(Ordering::Relaxed) {
@@ -382,12 +384,14 @@ fn pick_up(pid: u32, d: &Out, gate: &Gate, mut tx: rtrb::Producer<f32>, wake: &s
             }
             let t = now();
             let trusted = gate.open.load(Ordering::SeqCst) && t >= gate.after.load(Ordering::SeqCst);
-            let room = tx.slots() >= valve.old.len();
+            let room = tx.slots() >= valve.old.len() + x.len();
             valve.pass(&x, n, trusted, t, |v| {
                 if room {
                     let _ = tx.push(v);
                 }
             });
+            // The end was held back.
+            when.store(stamp(&info, frames as usize, d.rate) - (valve.old.len() / n) as u64 * 1_000_000 / d.rate as u64, Ordering::Relaxed);
         }
     }
     Ok(client.stop_stream()?)
@@ -546,12 +550,13 @@ impl Taps {
 }
 fn start(pid: u32, d: &Out, into: &Sources) -> Tap {
     let (tx, rx) = rtrb::RingBuffer::new(d.channels * d.rate as usize);
-    let follower = Follower::new(rx, d.channels, d.rate as f64, lock(into).rate, d.rate as usize / 50); // 20 ms in reserve
-    lock(into).from.push((pid, follower));
+    let follower = Follower::new(rx, d.channels, d.rate as f64, lock(into).rate, d.rate as usize / 50); // at most 20 ms in reserve
+    let when = Arc::new(AtomicU64::new(0));
+    lock(into).from.push((pid, Source { follower, rate: d.rate as f64, stamp: when.clone() }));
     let gate = Arc::new(Gate { open: AtomicBool::new(false), after: AtomicU64::new(0), ready: AtomicBool::new(false), heard: AtomicBool::new(false) });
     let (stop, failed) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)));
     let (g, d, w) = (gate.clone(), d.clone(), std::thread::current());
-    let thread = thread("sweet-spot-tap", &stop, &failed, move |s| pick_up(pid, &d, &g, tx, &w, s));
+    let thread = thread("sweet-spot-tap", &stop, &failed, move |s| pick_up(pid, &d, &g, tx, &when, &w, s));
     Tap { gate, stop, failed, thread, with: vec![pid] }
 }
 impl Drop for Taps {
@@ -596,7 +601,7 @@ mod tests {
     }
     #[test]
     fn full_volume_never_gets_turned_up() {
-        let mut v = Valve { old: vec![], hot: None, passing: false };
+        let mut v = Valve { old: vec![], keep: 192, hot: None, passing: false };
         let mut t = 0;
         let mut run = |level: f32, trusted: bool| {
             t += 10;

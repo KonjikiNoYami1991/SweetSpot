@@ -29,7 +29,8 @@ pub struct Status {
     pub level: Option<f64>,
     pub input: ([f32; NB], [f32; NB]),
     pub output: ([f32; NB], [f32; NB]),
-    pub delay_ms: f64,
+    /// From a program's sound to what we make of it, measured while it plays.
+    pub delay_ms: Option<f64>,
     /// Seconds since something other than silence came in.
     pub silent: f64,
     pub underruns: u32,
@@ -265,7 +266,7 @@ impl Rack {
             level: self.mix.level_db(),
             input: (self.mi.vu(), self.mi.peak()),
             output: (self.mo.vu(), self.mo.peak()),
-            delay_ms: (self.mix.lag() + BLOCK) as f64 / self.rate * 1000.0, // the limiter looks one block ahead
+            delay_ms: None,
             silent: self.silent,
             underruns: 0,
         }
@@ -338,6 +339,7 @@ pub struct Host {
     age: u32,
     ticks: u32,
     underruns: u32,
+    late: Option<f64>,
 }
 const ROOM: usize = 65536; // frames
 const FADE: u32 = 8; // blocks
@@ -362,6 +364,7 @@ pub fn host(rate: f64, params: Params, bypass: bool, in_pos: Positions, out_pos:
         age: 0,
         ticks: 0,
         underruns: 0,
+        late: None,
         rack,
     };
     (Remote { tx, trash, status, rate, params, bypass, route: h.rack.route, in_pos, out_pos }, h)
@@ -370,6 +373,16 @@ pub fn host(rate: f64, params: Params, bypass: bool, in_pos: Positions, out_pos:
 impl Host {
     pub fn channels(&self) -> (usize, usize) {
         (self.n_in, self.n_out)
+    }
+    /// Call it before each `push`, with the milliseconds the sound spends on its way to us and from us
+    /// to the device. `None` while nothing plays.
+    pub fn outside(&mut self, ms: Option<f64>) {
+        let lag = self.fill + self.len + self.rack.mix.lag() + BLOCK; // the limiter looks one block ahead
+        self.late = ms.map(|ms| {
+            let now = ms + lag as f64 / self.rack.rate * 1000.0;
+            // Deliveries jitter: a number that dances helps nobody. A real change shows at once.
+            self.late.filter(|l| (now - l).abs() < 15.0).map_or(now, |l| l + (now - l) * 0.02)
+        });
     }
     /// Frames ready to be taken with `pull`.
     pub fn ready(&self) -> usize {
@@ -447,7 +460,7 @@ impl Host {
         if self.ticks >= 12 {
             self.ticks = 0;
             if let Ok(mut s) = self.status.try_lock() {
-                *s = Some(Status { underruns: self.underruns, ..self.rack.status() });
+                *s = Some(Status { underruns: self.underruns, delay_ms: self.late, ..self.rack.status() });
             }
         }
     }

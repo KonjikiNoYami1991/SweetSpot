@@ -148,6 +148,7 @@ enum Hears {
 }
 struct Io {
     host: Host,
+    rate: f64,
     input: Vec<f32>,
     output: Vec<f32>,
 }
@@ -181,7 +182,7 @@ impl Drop for Chain {
     }
 }
 
-unsafe extern "C-unwind" fn cycle(_: Id, _: NonNull<AudioTimeStamp>, input: NonNull<AudioBufferList>, _: NonNull<AudioTimeStamp>, output: NonNull<AudioBufferList>, _: NonNull<AudioTimeStamp>, data: *mut c_void) -> i32 {
+unsafe extern "C-unwind" fn cycle(_: Id, _: NonNull<AudioTimeStamp>, input: NonNull<AudioBufferList>, heard: NonNull<AudioTimeStamp>, output: NonNull<AudioBufferList>, played: NonNull<AudioTimeStamp>, data: *mut c_void) -> i32 {
     // SAFETY: `data` is the `Io` this procedure was made with, used by nobody else while it runs; the
     // lists are valid for the call and hold 32-bit floats, the only format of a device's I/O procedure.
     unsafe {
@@ -200,6 +201,9 @@ unsafe extern "C-unwind" fn cycle(_: Id, _: NonNull<AudioTimeStamp>, input: NonN
             let from = std::slice::from_raw_parts(b.mData.cast::<f32>(), (b.mDataByteSize as usize / 4).min(x.len()));
             x[..from.len()].copy_from_slice(from);
         }
+        // Both on the device's own clock, in frames.
+        let way = played.as_ref().mSampleTime - heard.as_ref().mSampleTime;
+        io.host.outside((0.0..48000.0).contains(&way).then_some(way / io.rate * 1000.0));
         io.host.push(x);
         let y = &mut io.output[..frames * n_out];
         io.host.pull(y);
@@ -290,7 +294,7 @@ fn open(shared: &Shared, out: &Out, cap: &Out, hears: Hears, rate: f64) -> Resul
     let n_out = out.channels.min(32);
     c.shape = (positions(cap.id, n_in), positions(out.id, n_out));
     let host = shared.host(rate, c.shape.0.clone(), c.shape.1.clone());
-    c.io = Box::into_raw(Box::new(Io { host, input: vec![0.0; 16384 * n_in], output: vec![0.0; 16384 * n_out] }));
+    c.io = Box::into_raw(Box::new(Io { host, rate, input: vec![0.0; 16384 * n_in], output: vec![0.0; 16384 * n_out] }));
     let r = unsafe { AudioDeviceCreateIOProcID(c.device, Some(cycle), c.io.cast(), NonNull::from(&mut c.proc_)) };
     if r != 0 {
         return Err(fail("I/O procedure", r));

@@ -88,9 +88,12 @@ fn spectra(n: usize, len: usize) -> Spectra {
 /// that have no speaker into those that have one without letting them cancel or pile up.
 struct Field {
     n: usize,
+    /// Length of what is written, and the delay.
+    s: usize,
     hop: usize,
     fft: Fft,
     win: Vec<f64>,
+    wout: Vec<f64>,
     re: Vec<f64>,
     im: Vec<f64>,
     input: Spectra,
@@ -122,7 +125,14 @@ struct Field {
 impl Field {
     fn new(rate: f64) -> Self {
         let n = if rate > 50000.0 { 4096 } else { 2048 };
-        let (hop, half) = (n / 4, n / 2 + 1);
+        // Looking far back costs no delay, only looking ahead does. So the window that reads the sound is long
+        // and leans to the present, and the one that writes covers just the last hundredth of a second.
+        let s = n / 4;
+        let (hop, half) = (s / 2, n / 2 + 1);
+        let bell = |i: usize, n: usize| (0.5 - 0.5 * (2.0 * PI * i as f64 / n as f64).cos()).sqrt();
+        let win: Vec<f64> = (0..n).map(|i| if i < n - s / 2 { bell(i, 2 * (n - s / 2)) } else { bell(i + s - n, s) }).collect();
+        // Read and written, a sound passes under a plain Hann window, and those add up to a constant.
+        let wout = (0..s).map(|i| bell(i, s).powi(2) / win[n - s + i]).collect();
         let (mut dr, mut di) = (spectra(3, half), spectra(3, half));
         // The same ambience from two pairs of speakers would collapse into a point between them. Each added
         // pair gets its own smooth all-pass: 0 to 5 ms of group delay, wandering with frequency.
@@ -139,11 +149,13 @@ impl Field {
             n,
             hop,
             fft: Fft::new(n),
-            win: (0..n).map(|i| (0.5 - 0.5 * (2.0 * PI * i as f64 / n as f64).cos()).sqrt()).collect(),
+            s,
+            win,
+            wout,
             re: vec![0.0; n],
             im: vec![0.0; n],
             input: spectra(NB, n),
-            ola: spectra(NB, n),
+            ola: spectra(NB, s),
             xr: spectra(NB, half),
             xi: spectra(NB, half),
             yr: spectra(NB, half),
@@ -466,16 +478,16 @@ impl Field {
         }
     }
     fn inverse(&mut self, a: usize, b: Option<usize>) {
-        let (n, hop) = (self.n, self.hop);
+        let (n, s, hop) = (self.n, self.s, self.hop);
         self.fft.run(&mut self.re, &mut self.im, 1.0);
-        let s = 0.5 / n as f64; // sqrt-Hann twice at 75 % overlap sums to 2
+        let g = 2.0 * hop as f64 / s as f64 / n as f64;
         for (ch, buf) in [(Some(a), &self.re), (b, &self.im)] {
             let Some(ch) = ch else { continue };
             let o = &mut self.ola[ch];
             o.copy_within(hop.., 0);
-            o[n - hop..].fill(0.0);
-            for i in 0..n {
-                o[i] += buf[i] * self.win[i] * s;
+            o[s - hop..].fill(0.0);
+            for i in 0..s {
+                o[i] += buf[n - s + i] * self.wout[i] * g;
             }
         }
     }
@@ -913,7 +925,7 @@ impl Path {
         self.t = t;
         self.goal = m;
         self.p = *p;
-        self.lag = if t.outs.is_empty() { 0 } else { self.field.n };
+        self.lag = if t.outs.is_empty() { 0 } else { self.field.s };
         self.cur.get_or_insert(m);
         if self.plain_n > 0 {
             self.plain = fit_matrix(layout_for(t.n), &self.plain_to, &PLAIN);

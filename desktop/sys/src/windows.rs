@@ -10,7 +10,7 @@
 use crate::*;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
-use std::sync::atomic::AtomicU32;
+use std::sync::atomic::{AtomicU32, AtomicU64};
 use std::time::{Duration, Instant};
 use sweetspot_core::layout::*;
 use sweetspot_core::rack::standard;
@@ -22,6 +22,8 @@ use windows::Win32::Media::Audio::{IMMDeviceEnumerator, MMDeviceEnumerator};
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_ALL, COINIT_MULTITHREADED};
 use windows::Win32::Foundation::PROPERTYKEY;
 use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
+use windows::Win32::System::Variant::VT_EMPTY;
+use windows::Win32::System::Performance::{QueryPerformanceCounter, QueryPerformanceFrequency};
 use windows::Win32::System::Threading::{AvSetMmThreadCharacteristicsW, OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows::Win32::System::WinRT::RoGetActivationFactory;
 use windows_core::{interface, IUnknown, GUID, HRESULT, HSTRING, PCWSTR, PWSTR};
@@ -64,7 +66,7 @@ fn exclusive(id: &str, allow: bool) -> windows_core::Result<bool> {
         let mut v = PROPVARIANT::default();
         p.GetPropertyValue(PCWSTR(w.as_ptr()), 0, &EXCLUSIVE, &mut v).ok()?;
         // Never touched, it is empty, and that means yes.
-        if (u32::try_from(&v).unwrap_or(1) != 0) == allow {
+        if (v.Anonymous.Anonymous.vt == VT_EMPTY || u32::try_from(&v).unwrap_or(1) != 0) == allow {
             return Ok(false);
         }
         p.SetPropertyValue(PCWSTR(w.as_ptr()), 0, &EXCLUSIVE, &PROPVARIANT::from(allow as u32)).ok()?;
@@ -278,7 +280,30 @@ impl Before {
 /// What the output plays: the cable, or one source for each program.
 pub struct Mix {
     rate: f64,
-    from: Vec<(u32, Follower)>,
+    from: Vec<(u32, Source)>,
+}
+pub struct Source {
+    follower: Follower,
+    rate: f64,
+    /// When the last frame that was handed over was played, on the computer's clock, in microseconds.
+    stamp: Arc<AtomicU64>,
+}
+/// The clock Windows stamps sound with, in microseconds.
+fn clock() -> u64 {
+    let (mut t, mut f) = (0i64, 1i64);
+    // SAFETY: two numbers of ours.
+    unsafe {
+        let _ = QueryPerformanceCounter(&mut t);
+        let _ = QueryPerformanceFrequency(&mut f);
+    }
+    (t as i128 * 1_000_000 / f as i128) as u64
+}
+/// The time of the last of `frames` frames whose first one was played at `info.timestamp`.
+fn stamp(info: &wasapi::BufferInfo, frames: usize, rate: u32) -> u64 {
+    let now = clock();
+    let t = info.timestamp / 10 + frames as u64 * 1_000_000 / rate as u64;
+    // Not every source has a clock.
+    if info.flags.timestamp_error || t > now + 1_000_000 || t + 1_000_000 < now { now } else { t }
 }
 type Sources = Arc<Mutex<Mix>>;
 
@@ -347,16 +372,17 @@ fn open(shared: &Shared, out: &Out, cap: &Out, direct: bool) -> Chain {
     let mut threads = Vec::new();
     if !direct {
         let (tx, rx) = rtrb::RingBuffer::new(n_in * 48000);
-        let follower = Follower::new(rx, n_in, cap.rate as f64, out.rate as f64, cap.rate as usize / 40); // 25 ms in reserve
-        lock(&from).from.push((0, follower));
+        let follower = Follower::new(rx, n_in, cap.rate as f64, out.rate as f64, cap.rate as usize / 40); // at most 25 ms in reserve
+        let stamp = Arc::new(AtomicU64::new(0));
+        lock(&from).from.push((0, Source { follower, rate: cap.rate as f64, stamp: stamp.clone() }));
         let c = cap.clone();
-        threads.extend(thread("sweet-spot-in", &stop, &failed, move |s| listen(&c, tx, s)));
+        threads.extend(thread("sweet-spot-in", &stop, &failed, move |s| listen(&c, tx, &stamp, s)));
     }
     let (o, g, f) = (out.clone(), gain.clone(), from.clone());
     threads.extend(thread("sweet-spot-out", &stop, &failed, move |s| speak(&o, host, &f, &g, s)));
     Chain { out: out.clone(), cap: cap.clone(), taps: direct.then(|| tap::Taps::new(cap, from)), stop, gain, failed, threads }
 }
-fn listen(d: &Out, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
+fn listen(d: &Out, mut tx: rtrb::Producer<f32>, when: &AtomicU64, stop: &AtomicBool) -> Res {
     let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
     let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
     client.initialize_client(&f, Direction::Capture, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 1_000_000 }, None)?;
@@ -368,12 +394,13 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
         // Nothing arrives while nothing plays, so waiting in vain is normal.
         let _ = event.wait_for_event(100);
         while capture.get_next_packet_size()?.unwrap_or(0) > 0 {
-            let (frames, _) = capture.read_from_device(&mut buf)?;
+            let (frames, info) = capture.read_from_device(&mut buf)?;
             let x = &buf[..frames as usize * f.get_blockalign() as usize];
             if tx.slots() * 4 >= x.len() {
                 for v in x.chunks_exact(4) {
                     let _ = tx.push(f32::from_le_bytes([v[0], v[1], v[2], v[3]]));
                 }
+                when.store(stamp(&info, frames as usize, d.rate), Ordering::Relaxed);
             }
         }
     }
@@ -387,17 +414,32 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
     let room = client.get_buffer_size()? as usize;
     let (mut x, mut one, mut y, mut raw) = (vec![0.0f32; (room + 256) * n_in], vec![0.0f32; (room + 256) * n_in], vec![0.0f32; room * n_out], Vec::with_capacity(room * n_out * 4));
     let mut g = f32::from_bits(gain.load(Ordering::Relaxed));
+    // Windows takes one period at a time, and asks for the next one right after. One in the queue is
+    // enough for who answers in time; who does not gets more.
+    let period = ((client.get_device_period()?.0 as f64 * d.rate as f64 / 1e7).round() as usize).clamp(1, room);
+    let (mut queue, mut last) = (period, Instant::now());
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
-        let frames = client.get_available_space_in_frames()? as usize;
+        let pad = client.get_current_padding()? as usize;
+        if last.elapsed().as_secs_f64() * d.rate as f64 > queue as f64 * 1.5 {
+            queue = (queue + period).min(period * 3).min(room);
+        }
+        last = Instant::now();
+        let frames = queue.saturating_sub(pad);
         if frames > 0 {
             let want = host.wants(frames);
             let (x, one) = (&mut x[..want * n_in], &mut one[..want * n_in]);
             x.fill(0.0);
-            for (_, f) in &mut lock(from).from {
-                f.read(one);
+            let (now, mut worst) = (clock(), 0.0f64);
+            for (_, s) in &mut lock(from).from {
+                let age = now.saturating_sub(s.stamp.load(Ordering::Relaxed)) as f64 / 1000.0;
+                if age < 200.0 {
+                    worst = worst.max(age + s.follower.waiting() / s.rate * 1000.0);
+                }
+                s.follower.read(one);
                 x.iter_mut().zip(&*one).for_each(|(x, v)| *x += v);
             }
+            host.outside((worst > 0.0).then_some(worst + pad as f64 / d.rate as f64 * 1000.0));
             host.push(x);
             let y = &mut y[..frames * n_out];
             host.pull(y);

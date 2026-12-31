@@ -190,6 +190,7 @@ fn leave(core: &pw::core::CoreRc, shared: &Shared, entry: &mut Entry, target: &s
                 for v in &mut x[gap..] {
                     *v = rx.pop().unwrap_or(0.0);
                 }
+                host.outside(Some(have as f64 / RATE as f64 * 1000.0));
                 host.push(x);
                 let y = &mut tmp[..want * n_out];
                 host.pull(y);

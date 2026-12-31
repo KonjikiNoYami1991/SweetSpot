@@ -172,7 +172,7 @@ test('every source fills every speaker it can, and keeps its power', () => {
 test('what the source already has is not touched by the upmix', () => {
   for (const [inN, out, keep] of [[6, 12, ['FL', 'FR', 'FC', 'LFE']], [8, 12, ['FL', 'FC', 'BL', 'SR']], [4, 6, ['SL', 'SR']], [3, 6, ['FC']]]) {
     const y = play(out, inN, own), names = globalThis.SweetSpot.CHANNELS[inN];
-    for (const c of keep) { const i = names.indexOf(c) < 0 ? names.indexOf(c.replace('S', 'B')) : names.indexOf(c); for (let t = 10000; t < 20000; t += 7) assert.ok(Math.abs(y[c][t] - noise[i][t - 2048]) < 1e-6, `${inN} to ${out}: ${c}`); }
+    for (const c of keep) { const i = names.indexOf(c) < 0 ? names.indexOf(c.replace('S', 'B')) : names.indexOf(c); for (let t = 10000; t < 20000; t += 7) assert.ok(Math.abs(y[c][t] - noise[i][t - 512]) < 1e-6, `${inN} to ${out}: ${c}`); }
   }
 });
 test('5.1 to 7.1: common sound goes behind, one-sided sound stays there, ambience goes to both without copies', () => {
@@ -188,7 +188,7 @@ test('adaptive downmix: no cancellation, no build-up, same as standard for unrel
   for (const f of [(t) => noise[0][t], (t) => -noise[0][t], (t) => noise[0][Math.max(0, t - 96)]]) assert.ok(Math.abs(at(f, 'adaptive') - 3) < 0.6, `${at(f, 'adaptive')}`);
   assert.ok(at((t) => -noise[0][t], 'standard') < -60);
   const a = play(2, 6, own, { downMode: 'adaptive' }).FL, b = play(2, 6, own, { downMode: 'standard' }).FL; let e = 0, w = 0;
-  for (let t = 20000; t < b.length - 2048; t++) { e += (a[t + 2048] - b[t]) ** 2; w += b[t] ** 2; } assert.ok(10 * Math.log10(e / w) < -20, `${10 * Math.log10(e / w)}`);
+  for (let t = 20000; t < b.length - 512; t++) { e += (a[t + 512] - b[t]) ** 2; w += b[t] ** 2; } assert.ok(10 * Math.log10(e / w) < -20, `${10 * Math.log10(e / w)}`);
 });
 
 const SETS = { 2: [0, 1], 6: [0, 1, 2, 3, 6, 7], 8: [0, 1, 2, 3, 4, 5, 6, 7], 10: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11], 12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 3: [0, 1, 2], 4: [0, 1, 6, 7] };

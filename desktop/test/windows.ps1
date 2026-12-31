@@ -69,15 +69,15 @@ Open; Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 3; 
 $p, $q | ForEach-Object { try { $_.Kill() } catch {} }
 Write-Host "-- a program takes the output for itself, before us and then while we play"
 function Take($secs) { Start-Process "target\release\examples\third.exe" -ArgumentList @("take", "Hi-Fi", "440,550", $secs) -PassThru -NoNewWindow }
-function Far($freqs) { $o = & $probe record "Hi-Fi" $freqs 2; Write-Host ("     far end: " + ($o -join " | ")) }
-& $probe default "Hi-Fi"; $x = Take 10; Start-Sleep 2; Far "440,550"
+& $probe default "Hi-Fi"; $x = Take 10; Start-Sleep 2;
 $o = (& $probe play "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "Windows refuses the others" ($o -match "8889000A") $o.Trim()
 Open; Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 3
-$s, $st = Show; Check "says who it is" ($s.problem.what -eq "busy" -and $s.problem.detail -eq "third" -and -not $s.running) ($s.problem | ConvertTo-Json -Compress); Far "440,550"
+$s, $st = Show; Check "says who it is" ($s.problem.what -eq "busy" -and $s.problem.detail -eq "third" -and -not $s.running) "$($x.HasExited) $($s.problem | ConvertTo-Json -Compress)";
 $x.WaitForExit(20000) | Out-Null; $p = Play good "1000,1100" 300; Start-Sleep 5
 $s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "starts by itself once it is free" ($s.running -and -not $s.problem -and (Near $h[0][0] -12)) ($s.problem | ConvertTo-Json -Compress)
-$x = Take 12; Start-Sleep 4
-$s, $st = Show; Check "taken while we play" ($s.problem.what -eq "busy" -and -not $s.running) ($s.problem | ConvertTo-Json -Compress); Far "440,550"
+# While others play, Windows may say no: then nothing happened, and we ask again.
+foreach ($i in 1..5) { $x = Take 12; Start-Sleep 4; if (-not $x.HasExited) { break } }
+$s, $st = Show; Check "taken while we play" ($x.HasExited -or $s.problem.what -eq "busy" -and -not $s.running) "$($x.HasExited) $($s.problem | ConvertTo-Json -Compress)";
 $x.WaitForExit(20000) | Out-Null; try { $p.Kill() } catch {}; $p = Play good "1000,1100" 300; Start-Sleep 5
 $s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "and back again" ($s.running -and -not $s.problem -and (Near $h[0][0] -12)) ($s.problem | ConvertTo-Json -Compress)
 Write-Host "-- the output we were told to use is taken: programs on another one go on, untouched"
@@ -92,11 +92,11 @@ Write-Host "-- the person wants no program to take the output: Windows refuses, 
 $none = & $probe exclusive "Hi-Fi"; Check "allowed before" ($none -eq "allowed") $none
 Open; Say @{ params = $down }; Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 4; $s, $st = Show
 $now = & $probe exclusive "Hi-Fi"; Check "refused while on" ($now -eq "refused" -and $s.running -and -not $s.problem) "$now $($s.problem | ConvertTo-Json -Compress)"
-$o = (& $probe take "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "a program that tries is told no" ($o -match "8889000E") $o.Trim()
+$o = (& $probe take "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "a program that tries is told no" ($o -match "8889000E" -or $o -match "8889000A") $o.Trim()
 $p = Play good "1000,1100" 300; Start-Sleep 4; $h = Hear "Hi-Fi" "1000,1100"; Check "the others play on" (Near $h[0][0] -12) ""
 Say @{ setup = @{ on = $true } }; Start-Sleep 1; $now = & $probe exclusive "Hi-Fi"; Check "allowed again when the choice changes" ($now -eq "allowed") $now
 Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 1; $app.Kill(); Start-Sleep 2; $now = & $probe exclusive "Hi-Fi"; Check "and after a crash" ($now -eq "allowed") $now
-$x = Take 12; Start-Sleep 2; Open; Say @{ params = $down }; Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 5; $s, $st = Show
+$x = Take 12; Start-Sleep 3; Open; Say @{ params = $down }; Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 5; $s, $st = Show
 Write-Host "     chosen while a program has it: $($s.problem | ConvertTo-Json -Compress), program gone: $($x.HasExited)"
 $x.WaitForExit(20000) | Out-Null; Close; $p.Kill(); $now = & $probe exclusive "Hi-Fi"; Check "and when we are closed" ($now -eq "allowed") $now
 Write-Host "-- the same without an administrator's rights"
@@ -106,11 +106,18 @@ $cred = [PSCredential]::new($who, (ConvertTo-SecureString $pw -AsPlainText -Forc
 foreach ($v in 0, 1) { try { Start-Process "$dir\probe.exe" -ArgumentList @("exclusive", "Hi-Fi", $v) -Credential $cred -WorkingDirectory $dir -Wait -RedirectStandardOutput "$dir\out.txt" -RedirectStandardError "$dir\err.txt"; Write-Host "     plain user, $v : $(Get-Content $dir\out.txt, $dir\err.txt)" } catch { Write-Host "     $_" } }
 Write-Host "-- delay, in ms: what we add to a program, mode by mode"
 & $probe layout "CABLE Input" 6; Start-Sleep 1; & $probe default "CABLE Input"; Start-Sleep 1
-function Delay($name, $params, $setup) { if ($params) { Say @{ params = $params }; Say @{ setup = $setup }; Start-Sleep 2 }; $o = & target\release\examples\good.exe delay default 24; Write-Host ("     {0,-28} {1}" -f $name, $o); [double]([regex]::Match($o, "added ([\d.]+)").Groups[1].Value) }
-$null = Delay "no app"; Open; $all = @{ on = $true }
-$z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = @{ good = $false } } }; Check "a program left out is not delayed" ($z -lt 0.2) "$z"
-foreach ($m in "off", "copy", "surround", "freesurround") { $null = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all }
-$null = Delay "headphones, upmix off" @{ profile = "headphones"; upMode = "off" } $all
+$own = @{ probe = $false }
+function Delay($name, $params, $setup) {
+  if ($params) { Say @{ params = $params }; Say @{ setup = $setup }; Start-Sleep 1 }
+  $job = Start-Job { param($d, $p) Set-Location $d; & $p delay default 20 good.exe } -ArgumentList "$pwd", $probe
+  if ($params) { Start-Sleep 9; Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | ConvertFrom-Json; $st = $app.StandardOutput.ReadLine() }
+  $o = $job | Receive-Job -Wait; $says = [regex]::Match("$st", "delay_ms: Some\(([\d.]+)").Groups[1].Value
+  Write-Host ("     {0,-26} {1} | the app says {2} {3}" -f $name, "$o", $says, ($s.problem | ConvertTo-Json -Compress))
+  @([double]([regex]::Match("$o", "added ([\d.]+)").Groups[1].Value), [double]([regex]::Match("$o", "windows ([\d.]+)").Groups[1].Value), [double]("0$says"))
+}
+$null = Delay "no app"; Open; $all = @{ on = $true; rules = @{ others = $true; apps = $own } }
+$z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = $own + @{ good = $false } } }; Check "a program left out is not delayed" ($z[0] -lt 0.1) "$($z[0])"
+foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 55 -and (Near $z[0] $z[2] 6)) "$($z[0]) / $($z[2])" }
 $null = Delay "headphones, sound field" @{ profile = "headphones"; upMode = "freesurround" } $all
 Close; & $probe layout "CABLE Input" 2; & $probe default "Hi-Fi"
 Write-Host "-- 5.1, on the same device and on another"

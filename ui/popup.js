@@ -215,7 +215,7 @@ const poll = async () => {
   $('outN').textContent = r ? (r.virtual ? `${LAYOUT[r.bus]} → 2.0` : r.name) : '–';
   const word = m ? { upmix: 'Upmix', downmix: 'Downmix', matrix: 'Matrix Mixer', pass: '=' }[m.kind] : '';
   const gain = m && m.level !== null && m.level !== undefined ? `${m.level > 0 ? '+' : ''}${m.level.toFixed(1)} dB` : '';
-  $('kind').replaceChildren(word, ...(gain ? [el('small', { textContent: gain })] : []));
+  $('kind').replaceChildren(word, ...[gain, m && m.delay ? `${t('calDelay')} ${Math.round(m.delay)} ms` : ''].filter(Boolean).map((x) => el('small', { textContent: x })));
   inVu.draw(m && m.input); outVu.draw(m && m.output, r && r.speakers);
   $('ab').setAttribute('aria-pressed', !!(st && st.bypass));
   if (APP && !error) return say(...APP.say(t, st));

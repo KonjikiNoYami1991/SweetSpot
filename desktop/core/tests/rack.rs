@@ -248,3 +248,28 @@ fn follower_absorbs_clock_drift_and_rate_changes() {
         assert!(best > 60.0, "{ri} to {ro}: {best} dB");
     }
 }
+
+#[test]
+fn the_reserve_stays_as_short_as_deliveries_allow() {
+    // Ten minutes at 300 ppm, which would pile up 180 ms if nobody followed; packets of 10 ms that come up to `late` ms after they should.
+    for (late, most) in [(0.5, 4.0), (6.0, 14.0)] {
+        let (mut tx, rx) = rtrb::RingBuffer::new(48000);
+        let mut f = Follower::new(rx, 1, RATE, RATE, 960);
+        let (mut sent, mut seed, mut buf, mut worst, mut gaps) = (0u64, 7u64, vec![0.0; 480], 0.0f64, 0);
+        for i in 0..60_000u64 {
+            seed = seed * 16807 % 2147483647;
+            let slip = seed as f64 / 2147483647.0 * late * 48.0;
+            let due = ((i as f64 * 480.0 * 1.0003 - slip) / 480.0).floor().max(0.0) as u64 + 1;
+            while sent < due {
+                sent += 1;
+                (0..480).for_each(|_| tx.push(0.5).expect("reserve overflowed"));
+            }
+            f.read(&mut buf);
+            if i > 6000 {
+                gaps += (buf[479] < 0.4) as u32;
+                worst = worst.max((f.waiting() - 24.0) / 48.0);
+            }
+        }
+        assert!(worst < most + 10.0 && gaps < 4, "{late}: {worst} ms, {gaps} gaps");
+    }
+}

@@ -12,14 +12,22 @@ pub struct Follower {
     pos: f64,
     base: f64,
     trim: f64,
-    target: f64,
-    level: f64,
+    rate: f64,
+    /// What must be left after each reading, so that a late delivery is not heard. It starts small and
+    /// grows only when it proves too small: every computer gets the shortest delay it can keep up with.
+    spare: f64,
+    most: f64,
+    /// The least that was left lately, and for how long we have been looking, in seconds.
+    low: f64,
+    looked: f64,
+    /// Seconds since we ran out.
+    dry: f64,
     running: bool,
     dt: f64,
 }
 impl Follower {
-    /// `rx`: interleaved frames of `n` channels at `rate_in`. `target`: frames to keep in reserve.
-    pub fn new(rx: rtrb::Consumer<f32>, n: usize, rate_in: f64, rate_out: f64, target: usize) -> Self {
+    /// `rx`: interleaved frames of `n` channels at `rate_in`. `most`: the largest reserve, in frames.
+    pub fn new(rx: rtrb::Consumer<f32>, n: usize, rate_in: f64, rate_out: f64, most: usize) -> Self {
         let cut = (rate_out / rate_in).min(1.0) * 0.97;
         let half = TAPS as f64 / 2.0;
         let mut table = vec![0.0f32; (PHASES + 1) * TAPS];
@@ -37,33 +45,46 @@ impl Follower {
             }
             row.iter_mut().for_each(|v| *v /= sum as f32);
         }
-        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, target: target as f64, level: target as f64, running: false, dt: 1.0 / rate_out }
+        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out }
     }
     /// Current correction, as a fraction (0.0001 = 100 ppm).
     pub fn trim(&self) -> f64 {
         self.trim
     }
+    /// Frames waiting to be read, and those inside the filter.
+    pub fn waiting(&self) -> f64 {
+        (self.rx.slots() / self.n) as f64 + TAPS as f64 / 2.0
+    }
     pub fn read(&mut self, out: &mut [f32]) {
         let n = self.n;
         let frames = out.len() / n;
         let have = self.rx.slots() / n;
+        let t = frames as f64 * self.dt;
+        let enough = (frames as f64 * self.base + self.spare) as usize + 1;
         if !self.running {
-            if (have as f64) < self.target {
+            if have < enough {
+                self.dry += t;
                 out.fill(0.0);
                 return;
             }
+            // Out of sound for a moment only: it was late. For longer: it had stopped.
+            if self.dry < 0.1 {
+                self.spare = (self.spare * 2.0).min(self.most);
+            }
             // Start from the reserve we want, not from whatever piled up.
-            self.skip(have - self.target as usize);
-            self.running = true;
-            self.level = self.target;
-        } else if have as f64 > self.target * 4.0 + frames as f64 * self.base {
-            self.skip(have - self.target as usize);
-            self.level = self.target;
+            self.skip(have - enough);
+            (self.running, self.dry, self.low, self.looked) = (true, 0.0, f64::INFINITY, 0.0);
+        } else if have > enough + (self.rate * 0.08) as usize {
+            self.skip(have - enough);
+            (self.low, self.looked) = (f64::INFINITY, 0.0);
         }
-        // Slow control: clocks differ by some parts per million, callbacks jitter by milliseconds.
-        let t = frames as f64 * self.dt;
-        self.level += (self.rx.slots() as f64 / n as f64 - self.level) * (t / 2.0).min(1.0);
-        self.trim = ((self.level - self.target) / self.target * 0.004).clamp(-0.005, 0.005);
+        // Slow control: clocks differ by some parts per million, deliveries jitter by milliseconds.
+        self.low = self.low.min(self.rx.slots() as f64 / n as f64 - frames as f64 * self.base);
+        self.looked += t;
+        if self.looked >= 1.0 {
+            self.trim = ((self.low - self.spare) / (self.rate * 4.0)).clamp(-0.003, 0.003);
+            (self.low, self.looked) = (f64::INFINITY, 0.0);
+        }
         let step = self.base * (1.0 + self.trim);
         for f in out.chunks_exact_mut(n) {
             while self.pos >= 1.0 {
