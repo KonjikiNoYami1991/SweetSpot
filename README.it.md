@@ -26,7 +26,7 @@ Downmix regolabile, upmix vero, 7.1.4 virtuale in cuffia e un VU meter per ogni 
 </table>
 
 > [!NOTE]
-> La versione 0.6.0 è un prototipo. Prima di farci affidamento guarda [cosa è stato provato](#cosa-è-stato-provato).
+> La versione 0.6.1 è un prototipo. Prima di farci affidamento guarda [cosa è stato provato](#cosa-è-stato-provato).
 
 > [!TIP]
 > **Novità: Sweet Spot è anche un'app per Linux, Windows e macOS.** Agisce su tutto l'audio del computer e scegli tu quali programmi includere o escludere. [Scopri l'app](docs/desktop.it.md). Questa pagina parla dell'estensione per browser.
@@ -175,7 +175,7 @@ Tutto il codice è originale. FreeSurround è software GPL: sono stati usati com
 - **Accesso diretto** conserva i canali originali. Non funziona se il sito serve l'audio da un altro dominio senza permesso (CORS).
 - **Firefox si ferma a 8 canali.** Accetta periferiche da 10 ma non ci suona nulla, quindi 5.1.4 e 7.1.4 diventano 7.1. Il 7.1.4 virtuale in cuffia funziona.
 - **Cattura scheda** è la riserva solo di Chrome. Chrome fornisce al massimo lo stereo, quindi va bene per l'upmix, non per un vero downmix. Può disturbare lo schermo intero.
-- **Ritardo.** L'upmix con campo sonoro e il downmix adattivo aggiungono circa 43 ms, mai entrambi. Gli altri modi non ne aggiungono.
+- **Ritardo.** L'upmix con campo sonoro e il downmix adattivo aggiungono circa 11 ms, mai entrambi. Gli altri modi non ne aggiungono.
 - **Dopo aver disattivato** l'accesso diretto, ricarica la pagina per riavere il downmix del browser.
 
 ## Cosa è stato provato

@@ -10,7 +10,7 @@ Ogni sezione dell'estensione e ogni comando che contiene.
 
 </div>
 
-Questa guida descrive la versione 0.6.0. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola.
+Questa guida descrive la versione 0.6.1. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola.
 
 ## Indice
 
@@ -207,7 +207,7 @@ Riempie le casse per cui la sorgente non ha un canale. Ciò che la sorgente ha g
 | **Spento** | Ogni canale suona solo nella sua cassa |
 | **Copia** | Lo stesso stereo davanti e dietro, più un centrale. Riempie la stanza in modo uniforme |
 | **Surround** | Dietro va ciò che cambia tra sinistro e destro: ambiente e riverbero |
-| **Campo sonoro** | Ogni frequenza trova il suo posto, in base a livello e fase. È la modalità più precisa. Aggiunge circa 43 ms |
+| **Campo sonoro** | Ogni frequenza trova il suo posto, in base a livello e fase. È la modalità più precisa. Aggiunge circa 11 ms |
 
 **Quali comandi usa ogni modalità**
 
@@ -282,7 +282,7 @@ Riduce una sorgente a meno canali. Vengono ridistribuiti solo i canali che non h
 
 | Modalità | Cosa fa |
 |---|---|
-| **Adattivo** | Lavora su ogni frequenza. I suoni che due canali condividono vengono allineati prima di sommarli, così nulla si cancella, e il loro livello resta giusto, così nulla si accumula. I suoni senza legame si sommano come in Standard. Aggiunge circa 43 ms |
+| **Adattivo** | Lavora su ogni frequenza. I suoni che due canali condividono vengono allineati prima di sommarli, così nulla si cancella, e il loro livello resta giusto, così nulla si accumula. I suoni senza legame si sommano come in Standard. Aggiunge circa 11 ms |
 | **Standard** | La somma fissa, come nelle trasmissioni. Nessun ritardo. I suoni condivisi possono crescere fino a 6 dB, o sparire se un canale è invertito |
 
 I livelli iniziali sono quelli di [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centrale e surround a -3 dB. Il modo adattivo è codice nostro.
@@ -435,7 +435,7 @@ Punti di partenza, poi regola a orecchio.
 | Voci che restano davanti | Campo sonoro: Immagine centrale 1, Spostamento avanti / indietro 0,1 |
 | La stessa musica in tutta la stanza | Upmix: Modalità **Copia** |
 | Bassi più solidi con casse piccole | Subwoofer: Reindirizzamento bassi attivo, Frequenza di taglio 120 |
-| Meno ritardo tra immagine e suono | Upmix: Modalità **Surround**. Downmix: Modalità **Standard**. Entrambe evitano i 43 ms |
+| Meno ritardo tra immagine e suono | Upmix: Modalità **Surround**. Downmix: Modalità **Standard**. Entrambe evitano gli 11 ms |
 | Tarda serata | Preset **Notte**, con **Volume costante** attivo |
 | Film in un modo, musica in un altro | Dai a ogni sito il suo preset nella scheda Automatico |
 | Una soundbar 3.1 | Periferica **Casse 3.1**, sistema impostato su 5.1 |

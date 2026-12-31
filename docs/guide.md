@@ -10,7 +10,7 @@ Every section of the extension and every control in it.
 
 </div>
 
-This guide describes version 0.6.0. Names, ranges and starting values are the ones you see in the panel.
+This guide describes version 0.6.1. Names, ranges and starting values are the ones you see in the panel.
 
 ## Contents
 
@@ -207,7 +207,7 @@ Fills the speakers that the source has no channel for. What the source does have
 | **Off** | Each channel plays only on its own speaker |
 | **Copy** | The same stereo from front and rear, plus a centre. Fills a room evenly |
 | **Surround** | The rears get what differs between left and right: ambience and reverb |
-| **Sound field** | Each frequency is placed on its own, by level and phase. The most precise mode. It adds about 43 ms |
+| **Sound field** | Each frequency is placed on its own, by level and phase. The most precise mode. It adds about 11 ms |
 
 **Which controls each mode uses**
 
@@ -282,7 +282,7 @@ Folds a source into fewer channels. Only channels without a speaker of their own
 
 | Mode | What it does |
 |---|---|
-| **Adaptive** | Works on each frequency. Sounds that two channels share are lined up before they are added, so nothing cancels, and their level is kept, so nothing piles up. Unrelated sounds are added as in Standard. It adds about 43 ms |
+| **Adaptive** | Works on each frequency. Sounds that two channels share are lined up before they are added, so nothing cancels, and their level is kept, so nothing piles up. Unrelated sounds are added as in Standard. It adds about 11 ms |
 | **Standard** | The fixed sum, as in broadcasting. No delay. Shared sounds can grow by up to 6 dB, or vanish if one channel is inverted |
 
 The starting levels are those of [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en): centre and surround at -3 dB. The adaptive mode is our own code.
@@ -435,7 +435,7 @@ Starting points to adjust by ear.
 | Voices that stay in front | Sound field: Centre image 1, Front / back shift 0.1 |
 | The same music all over the room | Upmix: Mode **Copy** |
 | Tighter bass on small speakers | Subwoofer: Bass redirection on, Crossover frequency 120 |
-| Less delay between picture and sound | Upmix: Mode **Surround**. Downmix: Mode **Standard**. Both avoid the 43 ms |
+| Less delay between picture and sound | Upmix: Mode **Surround**. Downmix: Mode **Standard**. Both avoid the 11 ms |
 | Late evening | Preset **Night**, with **Constant volume** on |
 | Films one way, music another | Give each site its own preset in the Automatic tab |
 | A 3.1 soundbar | Device **3.1 speakers**, system set to 5.1 |

@@ -7,6 +7,7 @@
 //! probe record NAME 440,550 SECONDS: like `hear`, from an input: the far end of a cable.
 //! probe delay NAME CLICKS WHO: has WHO, a copy of itself, play clicks, and listens to the same output. Sweet Spot turns the original down,
 //! not off, so both can be found in one recording: the original, and what we made of it.
+//! probe taplag NAME CLICKS WHO: how late Windows hands over the sound of a single program, for some sizes of buffer.
 //! probe exclusive NAME: may programs take this device for themselves?
 //! probe layout NAME CHANNELS | probe default NAME: as in the sound settings.
 //! `play` takes two more: seconds to fade in, and a tone that a copy of itself, started 5 s later, plays the same way.
@@ -125,6 +126,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if a[1] == "delay" {
         return delay(d, &a[4], a[3].parse()?);
     }
+    if a[1] == "taplag" {
+        return taplag(d, &a[4], a[3].parse()?);
+    }
     if a[1] == "click" {
         return click(d, a[3].parse()?);
     }
@@ -206,19 +210,81 @@ unsafe trait IPolicyConfig: windows_core::IUnknown {
     fn SetPropertyValue(&self, id: windows_core::PCWSTR, effects: i32, key: *const windows::Win32::Foundation::PROPERTYKEY, value: *const windows::Win32::System::Com::StructuredStorage::PROPVARIANT) -> windows_core::HRESULT;
     fn SetDefaultEndpoint(&self, id: windows_core::PCWSTR, role: i32) -> windows_core::HRESULT;
 }
+/// The computer's clock, which also stamps sound, in milliseconds.
+#[cfg(windows)]
+fn now() -> f64 {
+    let (mut t, mut f) = (0i64, 0i64);
+    // SAFETY: two numbers of ours.
+    unsafe {
+        let _ = windows::Win32::System::Performance::QueryPerformanceCounter(&mut t);
+        let _ = windows::Win32::System::Performance::QueryPerformanceFrequency(&mut f);
+    }
+    t as f64 / f as f64 * 1000.0
+}
+#[cfg(windows)]
+fn taplag(d: wasapi::Device, who: &str, clicks: usize) -> Result<(), Box<dyn std::error::Error>> {
+    use wasapi::*;
+    let own = d.get_iaudioclient()?.get_mixformat()?;
+    let (rate, n) = (own.get_samplespersec() as usize, own.get_nchannels() as usize);
+    let f = WaveFormat::new(32, 32, SampleType::Float, rate, n, Some(own.get_dwchannelmask()));
+    let (def, min) = d.get_iaudioclient()?.get_device_period()?;
+    println!("period {} ms, shortest {} ms", def as f64 / 1e4, min as f64 / 1e4);
+    println!("shared periods, in frames: {:?}", d.get_iaudioclient()?.get_shared_mode_engine_period(&own));
+    for hns in [0i64, 30_000, 100_000, 200_000, 500_000] {
+        let mut other = std::process::Command::new(std::env::current_exe()?.with_file_name(who)).args(["click", "default", &clicks.to_string()]).stdout(std::process::Stdio::piped()).spawn()?;
+        let mut hear = d.get_iaudioclient()?;
+        hear.initialize_client(&f, Direction::Capture, StreamMode::PollingShared { autoconvert: true, buffer_duration_hns: 5_000_000 }, None)?;
+        let mut tap = AudioClient::new_application_loopback_client(other.id(), true).join()?;
+        if let Err(e) = tap.initialize_client(&f, Direction::Capture, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: hns }, None) {
+            println!("buffer {} ms: {e}", hns as f64 / 1e4);
+            other.wait()?;
+            continue;
+        }
+        let event = tap.set_get_eventhandle()?;
+        let (c, t) = (hear.get_audiocaptureclient()?, tap.get_audiocaptureclient()?);
+        hear.start_stream()?;
+        tap.start_stream()?;
+        let mut buf = vec![0u8; rate * n * 4];
+        // Start of each click: in the mix; by the stamp on the packet; when the packet came.
+        let (mut mix, mut stamped, mut came) = (Vec::<f64>::new(), Vec::<f64>::new(), Vec::<f64>::new());
+        let mut sizes = std::collections::BTreeMap::new();
+        while other.try_wait()?.is_none() {
+            let _ = event.wait_for_event(20);
+            for (k, c) in [(0, &t), (1, &c)] {
+                while c.get_next_packet_size()?.unwrap_or(0) > 0 {
+                    let (frames, info) = c.read_from_device(&mut buf)?;
+                    let at = now();
+                    if k == 0 {
+                        *sizes.entry(frames).or_insert(0) += 1;
+                    }
+                    let first = buf[..frames as usize * n * 4].chunks_exact(n * 4).position(|x| !info.flags.silent && f32::from_le_bytes([x[0], x[1], x[2], x[3]]).abs() > 0.1);
+                    if let Some(i) = first {
+                        let when = info.timestamp as f64 / 1e4 + i as f64 * 1000.0 / rate as f64;
+                        if k == 1 {
+                            if mix.last().is_none_or(|m| when > m + 100.0) {
+                                mix.push(when);
+                            }
+                        } else if came.last().is_none_or(|m| at > m + 100.0) {
+                            came.push(at);
+                            stamped.push(when);
+                        }
+                    }
+                }
+            }
+        }
+        let mid = |v: &[f64]| {
+            let mut x: Vec<f64> = v.iter().filter_map(|v| mix.iter().map(|m| v - m).min_by(|a, b| a.abs().total_cmp(&b.abs()))).collect();
+            x.sort_by(f64::total_cmp);
+            format!("{:.1} ({:.1} to {:.1})", x.get(x.len() / 2).unwrap_or(&f64::NAN), x.first().unwrap_or(&f64::NAN), x.last().unwrap_or(&f64::NAN))
+        };
+        println!("buffer {} ms: stamped {} | came {} | packets {:?}", hns as f64 / 1e4, mid(&stamped), mid(&came), sizes);
+    }
+    Ok(())
+}
 /// A click every half second. Says when each was handed to Windows, on the clock that also stamps sound.
 #[cfg(windows)]
 fn click(d: wasapi::Device, clicks: usize) -> Result<(), Box<dyn std::error::Error>> {
     use wasapi::*;
-    let now = || {
-        let (mut t, mut f) = (0i64, 0i64);
-        // SAFETY: two numbers of ours.
-        unsafe {
-            let _ = windows::Win32::System::Performance::QueryPerformanceCounter(&mut t);
-            let _ = windows::Win32::System::Performance::QueryPerformanceFrequency(&mut f);
-        }
-        t as f64 / f as f64 * 1000.0
-    };
     let mut c = d.get_iaudioclient()?;
     let rate = c.get_mixformat()?.get_samplespersec() as usize;
     c.initialize_client(&WaveFormat::new(32, 32, SampleType::Float, rate, 2, None), Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;

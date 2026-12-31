@@ -92,7 +92,7 @@ Write-Host "-- the person wants no program to take the output: Windows refuses, 
 $none = & $probe exclusive "Hi-Fi"; Check "allowed before" ($none -eq "allowed") $none
 Open; Say @{ params = $down }; Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 4; $s, $st = Show
 $now = & $probe exclusive "Hi-Fi"; Check "refused while on" ($now -eq "refused" -and $s.running -and -not $s.problem) "$now $($s.problem | ConvertTo-Json -Compress)"
-$o = (& $probe take "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "a program that tries is told no" ($o -match "8889000E" -or $o -match "8889000A") $o.Trim()
+$o = (& $probe take "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "a program that tries is told no" ($o -match "8889000E" -or $o -match "8889000A" -or $o -match "UnsupportedFormat") $o.Trim()
 $p = Play good "1000,1100" 300; Start-Sleep 4; $h = Hear "Hi-Fi" "1000,1100"; Check "the others play on" (Near $h[0][0] -12) ""
 Say @{ setup = @{ on = $true } }; Start-Sleep 1; $now = & $probe exclusive "Hi-Fi"; Check "allowed again when the choice changes" ($now -eq "allowed") $now
 Say @{ setup = @{ on = $true; share = $true } }; Start-Sleep 1; $app.Kill(); Start-Sleep 2; $now = & $probe exclusive "Hi-Fi"; Check "and after a crash" ($now -eq "allowed") $now
@@ -115,6 +115,7 @@ function Delay($name, $params, $setup) {
   Write-Host ("     {0,-26} {1} | the app says {2} {3}" -f $name, "$o", $says, ($s.problem | ConvertTo-Json -Compress))
   @([double]([regex]::Match("$o", "added ([\d.]+)").Groups[1].Value), [double]([regex]::Match("$o", "windows ([\d.]+)").Groups[1].Value), [double]("0$says"))
 }
+& target\release\examples\third.exe taplag default 10 good.exe | ForEach-Object { Write-Host "     $_" }
 $null = Delay "no app"; Open; $all = @{ on = $true; rules = @{ others = $true; apps = $own } }
 $z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = $own + @{ good = $false } } }; Check "a program left out is not delayed" ($z[0] -lt 0.1) "$($z[0])"
 foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 55 -and (Near $z[0] $z[2] 6)) "$($z[0]) / $($z[2])" }

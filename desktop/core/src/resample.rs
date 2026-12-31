@@ -24,6 +24,9 @@ pub struct Follower {
     dry: f64,
     running: bool,
     dt: f64,
+    /// A piece where the sound jumps ahead, faded so that nobody hears it. Read before the rest.
+    bridge: Vec<f32>,
+    crossed: usize,
 }
 impl Follower {
     /// `rx`: interleaved frames of `n` channels at `rate_in`. `most`: the largest reserve, in frames.
@@ -45,7 +48,7 @@ impl Follower {
             }
             row.iter_mut().for_each(|v| *v /= sum as f32);
         }
-        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out }
+        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out, bridge: Vec::with_capacity((rate_in * 0.005) as usize * n), crossed: 0 }
     }
     /// Current correction, as a fraction (0.0001 = 100 ppm).
     pub fn trim(&self) -> f64 {
@@ -53,12 +56,12 @@ impl Follower {
     }
     /// Frames waiting to be read, and those inside the filter.
     pub fn waiting(&self) -> f64 {
-        (self.rx.slots() / self.n) as f64 + TAPS as f64 / 2.0
+        ((self.rx.slots() + self.bridge.len() - self.crossed) / self.n) as f64 + TAPS as f64 / 2.0
     }
     pub fn read(&mut self, out: &mut [f32]) {
         let n = self.n;
         let frames = out.len() / n;
-        let have = self.rx.slots() / n;
+        let have = (self.rx.slots() + self.bridge.len() - self.crossed) / n;
         let t = frames as f64 * self.dt;
         let enough = (frames as f64 * self.base + self.spare) as usize + 1;
         if !self.running {
@@ -79,10 +82,17 @@ impl Follower {
             (self.low, self.looked) = (f64::INFINITY, 0.0);
         }
         // Slow control: clocks differ by some parts per million, deliveries jitter by milliseconds.
-        self.low = self.low.min(self.rx.slots() as f64 / n as f64 - frames as f64 * self.base);
+        self.low = self.low.min(have as f64 - frames as f64 * self.base);
         self.looked += t;
         if self.looked >= 1.0 {
-            self.trim = ((self.low - self.spare) / (self.rate * 4.0)).clamp(-0.003, 0.003);
+            let extra = self.low - self.spare;
+            // Much too much: jump. Running faster to catch up would take seconds and change the pitch.
+            if extra > self.rate * 0.002 {
+                self.jump(extra as usize);
+                self.trim = 0.0;
+            } else {
+                self.trim = (extra / (self.rate * 4.0)).clamp(-0.001, 0.001);
+            }
             (self.low, self.looked) = (f64::INFINITY, 0.0);
         }
         let step = self.base * (1.0 + self.trim);
@@ -90,7 +100,11 @@ impl Follower {
             while self.pos >= 1.0 {
                 self.pos -= 1.0;
                 let len = self.hist.len();
-                if self.rx.slots() >= n {
+                if self.crossed < self.bridge.len() {
+                    self.hist.copy_within(n.., 0);
+                    self.hist[len - n..].copy_from_slice(&self.bridge[self.crossed..self.crossed + n]);
+                    self.crossed += n;
+                } else if self.rx.slots() >= n {
                     self.hist.copy_within(n.., 0);
                     for v in &mut self.hist[len - n..] {
                         *v = self.rx.pop().unwrap_or(0.0);
@@ -113,6 +127,23 @@ impl Follower {
                 }
             }
             self.pos += step;
+        }
+    }
+    fn jump(&mut self, frames: usize) {
+        let (n, fade) = (self.n, self.bridge.capacity() / self.n);
+        if self.crossed < self.bridge.len() || self.rx.slots() < (frames + fade) * n {
+            return; // in a second, then
+        }
+        self.bridge.clear();
+        self.crossed = 0;
+        if let Ok(c) = self.rx.read_chunk((frames + fade) * n) {
+            let (a, b) = c.as_slices();
+            let at = |i: usize| if i < a.len() { a[i] } else { b[i - a.len()] };
+            for i in 0..fade * n {
+                let g = (i / n) as f32 / fade as f32;
+                self.bridge.push(at(i) * (1.0 - g) + at(i + frames * n) * g);
+            }
+            c.commit_all();
         }
     }
     fn skip(&mut self, frames: usize) {

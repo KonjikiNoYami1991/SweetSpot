@@ -439,7 +439,8 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
                 s.follower.read(one);
                 x.iter_mut().zip(&*one).for_each(|(x, v)| *x += v);
             }
-            host.outside((worst > 0.0).then_some(worst + pad as f64 / d.rate as f64 * 1000.0));
+            // What we write now is taken at the next period.
+            host.outside((worst > 0.0).then_some(worst + (pad + period) as f64 / d.rate as f64 * 1000.0));
             host.push(x);
             let y = &mut y[..frames * n_out];
             host.pull(y);

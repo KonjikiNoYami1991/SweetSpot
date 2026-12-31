@@ -26,7 +26,7 @@ Adjustable downmix, real upmix, virtual 7.1.4 for headphones and a VU meter on e
 </table>
 
 > [!NOTE]
-> Version 0.6.0 is a prototype. See [what has been tested](#what-has-been-tested) before relying on it.
+> Version 0.6.1 is a prototype. See [what has been tested](#what-has-been-tested) before relying on it.
 
 > [!TIP]
 > **New: Sweet Spot is also an app for Linux, Windows and macOS.** It works on all the sound of the computer, and you choose which programs to include or leave out. [Read about the desktop app](docs/desktop.md). This page is about the browser extension.
@@ -175,7 +175,7 @@ All the code here is original. FreeSurround is GPL software: only its documented
 - **Direct access** keeps the original channels. It does not work when a site serves media from another domain without permission (CORS).
 - **Firefox stops at 8 channels.** It accepts devices with 10 but plays nothing on them, so 5.1.4 and 7.1.4 become 7.1. Virtual 7.1.4 in headphones works.
 - **Tab capture** is the fallback in Chrome only. Chrome delivers stereo at most, so it suits upmix, not a true downmix. It may interfere with full screen.
-- **Delay.** The sound field upmix and the adaptive downmix add about 43 ms, never both. The other modes add none.
+- **Delay.** The sound field upmix and the adaptive downmix add about 11 ms, never both. The other modes add none.
 - **After turning off** direct access, reload the page to get the browser's own downmix back.
 
 ## What has been tested
