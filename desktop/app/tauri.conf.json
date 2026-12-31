@@ -26,6 +26,6 @@
       "deb": { "depends": ["libpipewire-0.3-0 (>= 0.3.65) | libpipewire-0.3-0t64", "pipewire", "wireplumber"], "section": "sound" },
       "rpm": { "depends": ["pipewire", "wireplumber"] }
     },
-    "windows": { "nsis": { "installMode": "currentUser", "displayLanguageSelector": false, "languages": ["English", "Italian", "French", "German", "Spanish", "Portuguese", "Dutch", "Polish", "Russian", "Ukrainian", "Turkish", "Arabic", "Farsi", "Japanese", "Korean", "SimpChinese", "TradChinese"] } }
+    "windows": { "nsis": { "installMode": "both", "installerHooks": "setup.nsh", "displayLanguageSelector": false, "languages": ["English", "Italian", "French", "German", "Spanish", "Portuguese", "Dutch", "Polish", "Russian", "Ukrainian", "Turkish", "Arabic", "Farsi", "Japanese", "Korean", "SimpChinese", "TradChinese"] } }
   }
 }

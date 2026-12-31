@@ -63,14 +63,25 @@ jobs:
         run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
       - run: mkdir -p web && npx --yes @tauri-apps/cli@2 build ${{ matrix.args }} -- --locked
         working-directory: desktop/app
+      # The same app in an installer like the first ones, to try going from that to this one.
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: desktop/app
+        run: |
+          $dir = "..\target\release\bundle\nsis"; $new = (Get-ChildItem $dir\*-setup.exe).FullName; New-Item ..\old -ItemType Directory | Out-Null
+          Move-Item $new ..\new-setup.exe
+          Set-Content old.json '{"bundle":{"windows":{"nsis":{"installMode":"currentUser","installerHooks":null}}}}'
+          npx --yes @tauri-apps/cli@2 bundle --bundles nsis --config old.json; if ($LASTEXITCODE) { exit 1 }
+          Move-Item $new ..\old\setup.exe; Move-Item ..\new-setup.exe $new
+          cd ..; ./test/setup.ps1 $new "$pwd\old\setup.exe"
       # Install the package as a person would, open the app and look at it.
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
           Start-Process (Get-ChildItem target\release\bundle\nsis\*-setup.exe).FullName -ArgumentList "/S" -Wait
-          $r = Start-Process "$env:LOCALAPPDATA\Sweet Spot\sweet-spot.exe" -ArgumentList "--restore" -PassThru
+          $r = Start-Process "$env:ProgramFiles\Sweet Spot\sweet-spot.exe" -ArgumentList "--restore" -PassThru
           if (-not $r.WaitForExit(15000)) { throw "--restore should do its work and leave" }
-          $app = Start-Process "$env:LOCALAPPDATA\Sweet Spot\sweet-spot.exe" -PassThru; Start-Sleep 12
+          $app = Start-Process "$env:ProgramFiles\Sweet Spot\sweet-spot.exe" -PassThru; Start-Sleep 12
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = [Drawing.Bitmap]::new($b.Width, $b.Height)
           [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$pwd\window.png")
@@ -85,7 +96,9 @@ jobs:
         if: runner.os != 'Linux' && !cancelled()
         with:
           name: window-${{ runner.os }}
-          path: desktop/window.png
+          path: |
+            desktop/window.png
+            desktop/setup.png
       - uses: actions/upload-artifact@v4
         with:
           name: packages-${{ runner.os }}
