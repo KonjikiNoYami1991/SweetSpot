@@ -15,7 +15,7 @@ use std::sync::OnceLock;
 use wasapi::AudioClient;
 use windows::Win32::Foundation::FILETIME;
 use windows::Win32::Media::Audio::{
-    eRender, AudioSessionStateExpired, IAudioSessionControl, IAudioSessionControl2, IAudioSessionManager2, IAudioSessionNotification, IAudioSessionNotification_Impl, IChannelAudioVolume,
+    eRender, AudioSessionStateActive, AudioSessionStateExpired, IAudioSessionControl, IAudioSessionControl2, IAudioSessionManager2, IAudioSessionNotification, IAudioSessionNotification_Impl, IChannelAudioVolume,
     DEVICE_STATE_ACTIVE,
 };
 use windows::Win32::System::Diagnostics::ToolHelp::{CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS};
@@ -112,6 +112,15 @@ fn sessions(from: &[(String, IAudioSessionManager2)]) -> Vec<Session> {
         }
     }
     out
+}
+/// The program that plays on a device in exclusive mode. Windows does not say which one it is, so
+/// there is an answer only if a single program is playing there.
+pub fn holder(device: &str) -> String {
+    let me = std::process::id();
+    // SAFETY: as above.
+    let playing = |s: &Session| s.device == device && s.pid != me && matches!(unsafe { s.control.GetState() }, Ok(x) if x == AudioSessionStateActive);
+    let names: BTreeSet<String> = sessions(&managers()).iter().filter(|s| playing(s)).filter_map(|s| program(s.pid)).collect();
+    if names.len() == 1 { names.into_iter().next().unwrap_or_default() } else { String::new() }
 }
 /// Gives every program its volume back, whoever took it: those that are running, and those that
 /// Windows would start with the volume they had.
@@ -327,7 +336,7 @@ impl Valve {
 struct Tap {
     gate: Arc<Gate>,
     stop: Arc<AtomicBool>,
-    failed: Arc<Mutex<Option<String>>>,
+    failed: Failed,
     thread: Option<std::thread::JoinHandle<()>>,
     with: Vec<u32>,
 }
@@ -489,7 +498,7 @@ impl Taps {
         for p in ends {
             let t = self.taps.remove(&p);
             if let Some(why) = t.as_ref().and_then(|t| lock(&t.failed).take()) {
-                self.refused.insert(p, (Instant::now(), why));
+                self.refused.insert(p, (Instant::now(), why.text));
             }
             self.give_back(&all, &t.map(|t| t.with.clone()).unwrap_or_default());
         }

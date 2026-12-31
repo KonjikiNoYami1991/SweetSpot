@@ -28,6 +28,10 @@ use windows_core::{interface, IUnknown, GUID, HRESULT, HSTRING, PCWSTR, PWSTR};
 mod tap;
 pub use tap::guard;
 
+/// A program has taken the device in exclusive mode: nobody else can play on it.
+const IN_USE: HRESULT = HRESULT(0x8889000Au32 as i32);
+/// The device went away under us: unplugged, set to another format, or just taken in exclusive mode.
+const GONE: HRESULT = HRESULT(0x88890004u32 as i32);
 const RENDER: i32 = 0;
 /// Console and multimedia. Calls keep their own device: nobody wants a film mix on a phone call.
 const ROLES: [i32; 2] = [0, 1];
@@ -217,7 +221,7 @@ struct Chain {
     taps: Option<tap::Taps>,
     stop: Arc<AtomicBool>,
     gain: Arc<AtomicU32>,
-    failed: Arc<Mutex<Option<String>>>,
+    failed: Failed,
     threads: Vec<std::thread::JoinHandle<()>>,
 }
 impl Drop for Chain {
@@ -230,7 +234,28 @@ impl Drop for Chain {
     }
 }
 type Res = Result<(), Box<dyn std::error::Error>>;
-fn thread(name: &str, stop: &Arc<AtomicBool>, failed: &Arc<Mutex<Option<String>>>, f: impl FnOnce(&AtomicBool) -> Res + Send + 'static) -> Option<std::thread::JoinHandle<()>> {
+pub struct Fault {
+    code: Option<HRESULT>,
+    text: String,
+}
+type Failed = Arc<Mutex<Option<Fault>>>;
+fn code(e: &(dyn std::error::Error + 'static)) -> Option<HRESULT> {
+    match e.downcast_ref() {
+        Some(wasapi::WasapiError::Windows(w)) => Some(w.code()),
+        _ => None,
+    }
+}
+fn player(d: &Out) -> Result<(wasapi::AudioClient, WaveFormat), Box<dyn std::error::Error>> {
+    let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
+    let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
+    client.initialize_client(&f, Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
+    Ok((client, f))
+}
+/// Asked before touching any program: with the output taken there is nothing we could play.
+fn taken(d: &Out) -> bool {
+    player(d).is_err_and(|e| code(&*e) == Some(IN_USE))
+}
+fn thread(name: &str, stop: &Arc<AtomicBool>, failed: &Failed, f: impl FnOnce(&AtomicBool) -> Res + Send + 'static) -> Option<std::thread::JoinHandle<()>> {
     let (stop, failed) = (stop.clone(), failed.clone());
     std::thread::Builder::new()
         .name(name.into())
@@ -241,7 +266,7 @@ fn thread(name: &str, stop: &Arc<AtomicBool>, failed: &Arc<Mutex<Option<String>>
                 let _ = AvSetMmThreadCharacteristicsW(&HSTRING::from("Pro Audio"), &mut task);
             }
             if let Err(e) = f(&stop) {
-                *lock(&failed) = Some(e.to_string());
+                *lock(&failed) = Some(Fault { code: code(&*e), text: e.to_string() });
             }
         })
         .ok()
@@ -287,9 +312,7 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, stop: &AtomicBool) -> Res {
     Ok(client.stop_stream()?)
 }
 fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &AtomicBool) -> Res {
-    let mut client = DeviceEnumerator::new()?.get_device(&d.id)?.get_iaudioclient()?;
-    let f = WaveFormat::new(32, 32, SampleType::Float, d.rate as usize, d.channels, Some(d.mask));
-    client.initialize_client(&f, Direction::Render, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
+    let (client, _) = player(d)?;
     let event = client.set_get_eventhandle()?;
     let render = client.get_audiorenderclient()?;
     let (n_in, n_out) = host.channels();
@@ -467,12 +490,19 @@ pub fn run(shared: Arc<Shared>) {
             if let Some(out) = out {
                 if let Some(f) = chain.as_ref().and_then(|c| lock(&c.failed).take()) {
                     chain = None;
-                    failure = Some(Problem::Service(f));
+                    // When the device is gone, opening it again tells what happened.
+                    failure = (f.code != Some(GONE)).then_some(Problem::Service(f.text));
                     wait = Instant::now() + Duration::from_secs(1); // a device in trouble gets a moment
                 }
                 if chain.as_ref().is_none_or(|c| c.out != *out || c.cap != *cap || c.taps.is_some() != direct) && Instant::now() >= wait {
                     drop(chain.take()); // the old threads must let go of the devices first
-                    chain = Some(open(&shared, out, cap, direct));
+                    if let Some(d) = [Some(out), cable].into_iter().flatten().find(|d| taken(d)) {
+                        shared.unplug();
+                        failure = Some(Problem::Busy(tap::holder(&d.id)));
+                    } else {
+                        failure = failure.filter(|f| !matches!(f, Problem::Busy(_)));
+                        chain = Some(open(&shared, out, cap, direct));
+                    }
                     wait = Instant::now() + Duration::from_secs(1);
                 } else if chain.is_some() && Instant::now() >= wait {
                     failure = None;

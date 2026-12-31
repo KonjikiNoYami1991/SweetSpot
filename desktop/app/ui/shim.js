@@ -80,6 +80,7 @@
     say(t, st) {
       const p = snap().problem, NAMES = globalThis.SweetSpot.NAMES;
       if (!st) return [t('stAppOff'), false];
+      if (p && p.what === 'busy') return [t('stBusy', p.detail ? ` (${p.detail})` : ''), true];
       if (p) return [t({ service: 'stService', permission: 'stPermission', output: 'stNoOutput', apps: 'stApps' }[p.what], p.detail || ''), true];
       const { route: r, meter: m } = st;
       if (st.bypass) return [t('stBypass'), true];

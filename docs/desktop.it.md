@@ -93,7 +93,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 - **Ritardo.** L'upmix con campo sonoro e il downmix adattivo aggiungono circa 43 ms, più qualche centesimo di secondo per prelevare e riprodurre. Per giochi o chiamate escludi il programma, oppure scegli un'altra modalità nelle schede Upmix e Downmix.
 - **I flussi Dolby Atmos e DTS:X** non vengono decodificati. I lettori devono mandare canali normali (PCM), quindi spegni il passthrough.
 - **I servizi protetti** come Netflix potrebbero restare muti su Windows e macOS. Non ancora provato: se succede, escludi il programma.
-- **La modalità esclusiva** di Windows salta l'app. Spegnila nel lettore.
+- **La modalità esclusiva e il passthrough** su Windows saltano l'app, e quel suono non si può elaborare in nessun modo: il lettore ha la periferica tutta per sé. Il passthrough lo fa da solo, anche se nel lettore la modalità esclusiva è spenta. Sweet Spot lo dice, aspetta e riparte da solo quando la periferica si libera. Spegnili entrambi nel lettore e fagli mandare tutti i canali. Nell'[app desktop di Jellyfin](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json), per esempio: tutti i *Passthrough* ed *Exclusive* spenti, *Device Type* su *Basic*, *Channels* su *5.1* o *7.1*. Per vietarla a tutti i programmi apri `mmsys.cpl`, poi **Proprietà > Avanzate** delle tue casse, e togli la spunta a **Consenti alle applicazioni di assumere il controllo esclusivo del dispositivo**.
 - **Su Windows il primo istante di un programma** non viene elaborato: l'app interviene quando sente qualcosa, e poi resta.
 - **Un programma che ne avvia altri** (per esempio un launcher di giochi) su Windows viene elaborato insieme a loro. Se escludi uno di quelli, resta escluso anche il launcher.
 - **Registrazioni su Windows.** I programmi che registrano soltanto l'audio del computer non vengono toccati. Chi registra *un altro programma* lo sente 80 dB più piano mentre Sweet Spot è attivo.
@@ -105,7 +105,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 |---|---|
 | Motore audio | Confrontato con quello dell'estensione su 160 impostazioni a caso: stessi campioni |
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
-| Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento | Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica |
+| Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento, attesa mentre un programma tiene la periferica in modalità esclusiva | Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica |
 | PC Windows con una soundbar vera, 5.1: prova canali, stereo da YouTube a 5.1, file 5.1 veri in foobar2000, riconosciuti subito | Funziona secondo un utente |
 | Programma di installazione Windows: per un utente, per tutti, dall'uno all'altro, aggiornamento, rimozione | Provato sulle macchine di GitHub, a ogni modifica |
 | Windows con *Preleva da* | Come sopra |

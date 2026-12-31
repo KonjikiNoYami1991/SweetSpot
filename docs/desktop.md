@@ -93,7 +93,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 - **Delay.** The sound field upmix and the adaptive downmix add about 43 ms, plus some hundredths of a second for picking up and playing. For games or calls exclude the program, or choose another mode in the Upmix and Downmix tabs.
 - **Dolby Atmos and DTS:X streams** are not decoded. Players must send plain channels (PCM), so turn off passthrough.
 - **Protected services** such as Netflix may stay silent on Windows and macOS. Not tested yet: exclude the program if it happens.
-- **Exclusive mode** on Windows skips the app. Turn it off in the player.
+- **Exclusive mode and passthrough** on Windows skip the app, and there is no way to process that sound: the player has the device all for itself. Passthrough does this by itself, even in a player whose exclusive mode is off. Sweet Spot says so, waits, and starts again by itself when the device is free. Turn both off in the player and have it send all its channels. In [Jellyfin's desktop app](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json), for example: every *Passthrough* and *Exclusive* off, *Device Type* on *Basic*, *Channels* on *5.1* or *7.1*. To forbid it to every program, open `mmsys.cpl`, then your speakers' **Properties > Advanced**, and clear **Allow applications to take exclusive control of this device**.
 - **On Windows the first moment of a program** is not processed: the app steps in when it hears something, then stays.
 - **A program that starts others** (a game launcher, for example) is processed together with them on Windows. If you leave one of those out, the launcher is left out too.
 - **Recording on Windows.** Programs that only record the computer's sound are left alone. A program that records *another program* hears it 80 dB lower while Sweet Spot is on.
@@ -105,7 +105,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 |---|---|
 | Sound engine | Compared with the extension's on 160 random settings: same samples |
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
-| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown | Tested on GitHub's machines with simulated devices, on every change |
+| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown, waiting while a program holds the device in exclusive mode | Tested on GitHub's machines with simulated devices, on every change |
 | Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1, real 5.1 files in foobar2000, recognised at once | Works, reported by a user |
 | Windows installer: for one user, for all, from one to the other, update, removal | Tested on GitHub's machines, on every change |
 | Windows with *Pick up from* | Same |

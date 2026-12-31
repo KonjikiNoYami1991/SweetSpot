@@ -81,6 +81,8 @@ pub enum Problem {
     Permission,
     /// No device to play on.
     Output,
+    /// Windows: a program keeps the output for itself. Its name, or nothing if we cannot tell.
+    Busy(String),
     /// Per-program choices could not be applied.
     Apps(String),
 }

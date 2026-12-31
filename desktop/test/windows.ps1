@@ -67,6 +67,27 @@ Get-Process headless | Where-Object { $_.Id -ne $app.Id } | Stop-Process -Force;
 & $exe --restore; $q = Play other "1000,1100" 300; Start-Sleep 2; $h = Hear "Hi-Fi" "440,1000"; Check "volumes right again" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
 Open; Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 3; Close; Start-Sleep 1; $h = Hear "Hi-Fi" "440,1000"; Check "closed" ((Near $h[0][0] 0 0.1) -and (Near $h[0][1] 0 0.1)) ""
 $p, $q | ForEach-Object { try { $_.Kill() } catch {} }
+Write-Host "-- a program takes the output for itself, before us and then while we play"
+function Take($secs) { Start-Process "target\release\examples\third.exe" -ArgumentList @("take", "Hi-Fi", "440,550", $secs) -PassThru -NoNewWindow }
+function Far($freqs) { $o = & $probe record "Hi-Fi" $freqs 2; Write-Host ("     far end: " + ($o -join " | ")) }
+& $probe default "Hi-Fi"; $x = Take 10; Start-Sleep 2; Far "440,550"
+$o = (& $probe play "Hi-Fi" "440,550" 1 2>&1 | Out-String); Check "Windows refuses the others" ($o -match "8889000A") $o.Trim()
+Open; Say @{ params = $down }; Say @{ setup = @{ on = $true } }; Start-Sleep 3
+$s, $st = Show; Check "says who it is" ($s.problem.what -eq "busy" -and $s.problem.detail -eq "third" -and -not $s.running) ($s.problem | ConvertTo-Json -Compress); Far "440,550"
+$x.WaitForExit(20000) | Out-Null; $p = Play good "1000,1100" 300; Start-Sleep 5
+$s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "starts by itself once it is free" ($s.running -and -not $s.problem -and (Near $h[0][0] -12)) ($s.problem | ConvertTo-Json -Compress)
+$x = Take 12; Start-Sleep 4
+$s, $st = Show; Check "taken while we play" ($s.problem.what -eq "busy" -and -not $s.running) ($s.problem | ConvertTo-Json -Compress); Far "440,550"
+$x.WaitForExit(20000) | Out-Null; try { $p.Kill() } catch {}; $p = Play good "1000,1100" 300; Start-Sleep 5
+$s, $st = Show; $h = Hear "Hi-Fi" "1000,1100"; Check "and back again" ($s.running -and -not $s.problem -and (Near $h[0][0] -12)) ($s.problem | ConvertTo-Json -Compress)
+Write-Host "-- the output we were told to use is taken: programs on another one go on, untouched"
+$hf = $s.devices | Where-Object { $_.name -match "Hi-?Fi" } | Select-Object -First 1
+$p.Kill(); & $probe default "CABLE Input"; $p = Play good "1000,1100" 300; Say @{ setup = @{ on = $true; output = $hf.id } }; Start-Sleep 4
+$h = Hear "Hi-Fi" "1000,1100"; Check "plays on the other output" (Near $h[0][0] -12) ""
+$x = Take 14; Start-Sleep 4; $w = & $probe watch "CABLE Input" "1000,1100" 5; Write-Host ("     " + ($w -join " | "))
+Check "the program is not turned down meanwhile" (Near ([double]($w[1].Split(" ")[1])) 0 0.3) ""
+$x.WaitForExit(20000) | Out-Null; Start-Sleep 4; $h = Hear "Hi-Fi" "1000,1100"; Check "then on the other output again" (Near $h[0][0] -12) ""
+Close; $p.Kill(); & $probe default "Hi-Fi"
 Write-Host "-- 5.1, on the same device and on another"
 $six = "440,550,660,770,880,990"; & $probe layout "CABLE Input" 6; Start-Sleep 1; & $probe default "CABLE Input"; & $probe list
 $p = Play good $six 300; Start-Sleep 1; Open; Say @{ params = @{ profile = "s51"; upMode = "off"; volume = -12 } }; Say @{ setup = @{ on = $true } }; Start-Sleep 4

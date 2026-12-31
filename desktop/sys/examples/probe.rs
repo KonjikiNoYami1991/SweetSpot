@@ -3,6 +3,8 @@
 //! probe list | probe play NAME 440,550 SECONDS | probe hear NAME 440,1000 SECONDS | probe volume NAME DB
 //! probe tap PID 440,1000 SECONDS CHANNELS | probe session PID simple|channels|mute VALUE
 //! `tap` measures what a single program plays, `session` changes its volume as the mixer would.
+//! probe take NAME 440,550 SECONDS: plays like `play`, but keeps the device for itself (exclusive mode).
+//! probe record NAME 440,550 SECONDS: like `hear`, from an input: the far end of a cable.
 //! probe layout NAME CHANNELS | probe default NAME: as in the sound settings.
 //! `play` takes two more: seconds to fade in, and a tone that a copy of itself, started 5 s later, plays the same way.
 //! NAME is part of a device name, or "default". One frequency per channel when playing, 0 is silence.
@@ -59,6 +61,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         c.initialize_client(&f, Direction::Capture, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 200_000 }, None)?;
         return listen(c, &a, n, 48000);
     }
+    let all = if a[1] == "record" { e.get_device_collection(Direction::Capture)?.into_iter().flatten().collect() } else { all };
     let d = if a[2] == "default" { e.get_default_device(Direction::Render)? } else { all.into_iter().find(|d| d.get_friendlyname().is_ok_and(|n| n.contains(&a[2]))).ok_or("no such device")? };
     if a[1] == "layout" || a[1] == "default" {
         let id = windows_core::HSTRING::from(d.get_id()?);
@@ -104,7 +107,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let rate = own.get_samplespersec() as usize;
     let tau = 2.0 * std::f64::consts::PI;
     let end = std::time::Instant::now() + std::time::Duration::from_secs_f64(secs);
-    if a[1] == "play" {
+    if a[1] == "take" {
+        // Sixteen bits: what every device takes.
+        let n = freqs.len();
+        let f = c.is_supported_exclusive_with_quirks(&WaveFormat::new(16, 16, SampleType::Int, rate, n, None))?;
+        let (period, _) = c.get_device_period()?;
+        c.initialize_client(&f, Direction::Render, StreamMode::PollingExclusive { period_hns: period, buffer_duration_hns: period * 10 }, None)?;
+        let r = c.get_audiorenderclient()?;
+        c.start_stream()?;
+        println!("taken");
+        let mut t = 0u64;
+        while std::time::Instant::now() < end {
+            let k = c.get_available_space_in_frames()?;
+            let mut b = Vec::new();
+            for i in t..t + k as u64 {
+                for f in &freqs {
+                    b.extend_from_slice(&((0.2 * 32767.0 * (tau * f * i as f64 / rate as f64).sin()) as i16).to_le_bytes());
+                }
+            }
+            t += k as u64;
+            r.write_to_device(&b, None)?;
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+    } else if a[1] == "play" {
         let n = freqs.len();
         let f = WaveFormat::new(32, 32, SampleType::Float, rate, n, None);
         c.initialize_client(&f, Direction::Render, StreamMode::PollingShared { autoconvert: true, buffer_duration_hns: 2_000_000 }, None)?;
