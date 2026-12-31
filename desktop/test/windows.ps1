@@ -113,12 +113,16 @@ function Delay($name, $params, $setup) {
   if ($params) { Start-Sleep 9; Say @{ show = 1 }; $s = $app.StandardOutput.ReadLine() | ConvertFrom-Json; $st = $app.StandardOutput.ReadLine() }
   $o = $job | Receive-Job -Wait; $says = [regex]::Match("$st", "delay_ms: Some\(([\d.]+)").Groups[1].Value
   Write-Host ("     {0,-26} {1} | the app says {2} {3} {4}" -f $name, "$o", $says, ($s.problem | ConvertTo-Json -Compress), [regex]::Match("$st", "trouble.*"))
+  if ($params -and "$o" -notmatch "level 0\.[1-9]") { Write-Host "     full: $st"; $id = (Get-Process good -ErrorAction SilentlyContinue).Id; Write-Host "     $id" }
   @([double]([regex]::Match("$o", "added ([\d.]+)").Groups[1].Value), [double]([regex]::Match("$o", "windows ([\d.]+)").Groups[1].Value), [double]("0$says"))
 }
 & target\release\examples\third.exe taplag default 4 good.exe | ForEach-Object { Write-Host "     $_" }
+if (Test-Path old) { $new = $psi; $psi = [Diagnostics.ProcessStartInfo]::new((Resolve-Path old/desktop/target/release/examples/headless.exe)); $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.UseShellExecute = $false; Open
+  foreach ($m in "off", "freesurround") { $null = Delay "0.6.0, upmix $m" @{ profile = "s51"; upMode = $m } @{ on = $true; rules = @{ others = $true; apps = @{ probe = $false } } } }; Close; $psi = $new }
 $null = Delay "no app"; Open; $all = @{ on = $true; rules = @{ others = $true; apps = $own } }
 $z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = $own + @{ good = $false } } }; Check "a program left out is not delayed" ($z[0] -lt 0.1) "$($z[0])"
 foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 55 -and (Near $z[0] $z[2] 6)) "$($z[0]) / $($z[2])" }
+foreach ($i in 1..8) { $z = Delay "again, $i" @{ profile = "s51"; upMode = "freesurround" } $all; Check "heard" ($z[0] -gt 5) "" }
 $null = Delay "headphones, sound field" @{ profile = "headphones"; upMode = "freesurround" } $all
 Close; & $probe layout "CABLE Input" 2; & $probe default "Hi-Fi"
 Write-Host "-- 5.1, on the same device and on another"

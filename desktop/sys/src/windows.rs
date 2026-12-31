@@ -418,6 +418,9 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, when: &AtomicU64, stop: &AtomicB
     }
     Ok(client.stop_stream()?)
 }
+/// Windows keeps the sound of a single program for about this long before it stamps it, in milliseconds.
+/// Measured with `probe delay` against the original in the same mix.
+const HAND: f64 = 12.0;
 fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &AtomicBool) -> Res {
     let (client, period) = player(d)?;
     let event = client.set_get_eventhandle()?;
@@ -468,7 +471,7 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
             for (_, s) in &mut lock(from).from {
                 let age = now.saturating_sub(s.stamp.load(Ordering::Relaxed)) as f64 / 1000.0;
                 if age < 200.0 {
-                    worst = worst.max(age + s.follower.waiting() / s.rate * 1000.0);
+                    worst = worst.max(age + HAND + s.follower.waiting() / s.rate * 1000.0);
                 }
                 s.follower.read(one);
                 gaps += s.follower.gaps;
