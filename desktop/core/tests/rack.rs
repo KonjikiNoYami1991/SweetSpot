@@ -273,3 +273,21 @@ fn the_reserve_stays_as_short_as_deliveries_allow() {
         assert!(worst < most + 10.0 && gaps < 4, "{late}: {worst} ms, {gaps} gaps");
     }
 }
+#[test]
+fn packets_longer_than_readings_leave_no_holes() {
+    for start in 0..12 {
+        let (mut tx, rx) = rtrb::RingBuffer::new(48000);
+        let (mut f, mut buf, mut worst) = (Follower::new(rx, 1, RATE, RATE, 960), vec![0.0; 128], 0.0f64);
+        for i in start..20_000 {
+            // 480 frames every 480, read by 128
+            if (i * 128) / 480 != ((i + 1) * 128) / 480 {
+                (0..480).for_each(|_| tx.push(0.5).expect("reserve overflowed"));
+            }
+            f.read(&mut buf);
+            if i > 1000 {
+                worst = worst.max((f.waiting() - 24.0) / 48.0);
+            }
+        }
+        assert!(f.gaps == 0 && worst < 13.0, "{start}: {} gaps, {worst} ms", f.gaps);
+    }
+}

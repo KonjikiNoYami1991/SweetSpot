@@ -436,6 +436,7 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
     let meter = client.get_audioclock()?;
     let speed = meter.get_frequency()? as f64;
     let mut behind = f64::INFINITY;
+    let mut hush = 0;
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
         let pad = client.get_current_padding()? as usize;
@@ -443,13 +444,21 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
         let now = when as f64 / 1e7 - at as f64 / speed;
         if at > 0 {
             if now > behind + period as f64 * 0.7 / d.rate as f64 {
-                queue = (queue + period).min(most);
+                // The longer queue is filled with silence, not with sound we do not have yet.
+                hush = (queue + period).min(most) - queue;
+                queue += hush;
                 host.trouble.1 += 1;
                 behind = now;
             }
             // Follows the drift of the clocks, and the smallest of the readings.
             behind = behind.min(now) + 1e-6;
         }
+        if hush > 0 {
+            let n = hush.min(room - pad);
+            render.write_to_device(&vec![0; n * n_out * 4], None)?;
+            hush = 0;
+        }
+        let pad = client.get_current_padding()? as usize;
         let frames = queue.saturating_sub(pad);
         if frames > 0 {
             let want = host.wants(frames);

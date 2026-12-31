@@ -115,7 +115,7 @@ function Delay($name, $params, $setup) {
   Write-Host ("     {0,-26} {1} | the app says {2} {3} {4}" -f $name, "$o", $says, ($s.problem | ConvertTo-Json -Compress), [regex]::Match("$st", "trouble.*"))
   @([double]([regex]::Match("$o", "added ([\d.]+)").Groups[1].Value), [double]([regex]::Match("$o", "windows ([\d.]+)").Groups[1].Value), [double]("0$says"))
 }
-& target\release\examples\third.exe taplag default 10 good.exe | ForEach-Object { Write-Host "     $_" }
+& target\release\examples\third.exe taplag default 4 good.exe | ForEach-Object { Write-Host "     $_" }
 $null = Delay "no app"; Open; $all = @{ on = $true; rules = @{ others = $true; apps = $own } }
 $z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $true; apps = $own + @{ good = $false } } }; Check "a program left out is not delayed" ($z[0] -lt 0.1) "$($z[0])"
 foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 55 -and (Near $z[0] $z[2] 6)) "$($z[0]) / $($z[2])" }

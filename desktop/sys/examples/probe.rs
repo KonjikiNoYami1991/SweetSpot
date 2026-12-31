@@ -230,7 +230,7 @@ fn taplag(d: wasapi::Device, who: &str, clicks: usize) -> Result<(), Box<dyn std
     let (def, min) = d.get_iaudioclient()?.get_device_period()?;
     println!("period {} ms, shortest {} ms", def as f64 / 1e4, min as f64 / 1e4);
     println!("shared periods, in frames: {:?}", d.get_iaudioclient()?.get_shared_mode_engine_period(&own));
-    for hns in [0i64, 30_000, 100_000, 200_000, 500_000] {
+    for hns in [0i64, 200_000] {
         let mut other = std::process::Command::new(std::env::current_exe()?.with_file_name(who)).args(["click", "default", &clicks.to_string()]).stdout(std::process::Stdio::piped()).spawn()?;
         let mut hear = d.get_iaudioclient()?;
         hear.initialize_client(&f, Direction::Capture, StreamMode::PollingShared { autoconvert: true, buffer_duration_hns: 5_000_000 }, None)?;
@@ -347,7 +347,7 @@ fn delay(d: wasapi::Device, who: &str, clicks: usize) -> Result<(), Box<dyn std:
             x[i..].iter().find(|h| h.1 > top / 4.0).map(|h| h.0)
         };
         let top = x.iter().fold(0.0f32, |a, h| a.max(h.1));
-        if let (Some(a), Some(b)) = (start(5e-6), start(top / 4.0)) {
+        if let (Some(a), Some(b)) = (start(2e-5), start(top / 4.0)) {
             first.push(a - s);
             ours.push(b - a);
             level.push(top as f64);

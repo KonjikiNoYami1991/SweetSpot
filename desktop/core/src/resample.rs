@@ -17,6 +17,9 @@ pub struct Follower {
     /// grows only when it proves too small: every computer gets the shortest delay it can keep up with.
     spare: f64,
     most: f64,
+    /// Sound comes in packets: the largest one, and what the last reading left behind.
+    packet: usize,
+    left: usize,
     /// The least that was left lately, and for how long we have been looking, in seconds.
     low: f64,
     looked: f64,
@@ -50,7 +53,7 @@ impl Follower {
             }
             row.iter_mut().for_each(|v| *v /= sum as f32);
         }
-        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out, bridge: Vec::with_capacity((rate_in * 0.005) as usize * n), crossed: 0, gaps: 0 }
+        Follower { rx, n, table, hist: vec![0.0; TAPS * n], pos: 0.0, base: rate_in / rate_out, trim: 0.0, rate: rate_in, spare: (rate_in * 0.002).min(most as f64), most: most as f64, packet: 0, left: 0, low: f64::INFINITY, looked: 0.0, dry: f64::INFINITY, running: false, dt: 1.0 / rate_out, bridge: Vec::with_capacity((rate_in * 0.005) as usize * n), crossed: 0, gaps: 0 }
     }
     /// Current correction, as a fraction (0.0001 = 100 ppm).
     pub fn trim(&self) -> f64 {
@@ -65,7 +68,10 @@ impl Follower {
         let frames = out.len() / n;
         let have = (self.rx.slots() + self.bridge.len() - self.crossed) / n;
         let t = frames as f64 * self.dt;
-        let enough = (frames as f64 * self.base + self.spare) as usize + 1;
+        self.packet = self.packet.max(have.saturating_sub(self.left)).min((self.rate * 0.03) as usize);
+        self.left = have;
+        // Just after a packet this much must be there, for the reserve to be left when the next one comes.
+        let enough = ((frames as f64 * self.base).max(self.packet as f64) + self.spare) as usize + 1;
         if !self.running {
             if have < enough {
                 self.dry += t;
@@ -131,6 +137,7 @@ impl Follower {
             }
             self.pos += step;
         }
+        self.left = (self.rx.slots() + self.bridge.len() - self.crossed) / n;
     }
     fn jump(&mut self, frames: usize) {
         let (n, fade) = (self.n, self.bridge.capacity() / self.n);
