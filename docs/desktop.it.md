@@ -106,7 +106,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 | Motore audio | Confrontato con quello dell'estensione su 160 impostazioni a caso: stessi campioni |
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | Provato, a ogni modifica |
 | Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento | Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica |
-| PC Windows con una soundbar vera, 5.1: prova canali, stereo da YouTube a 5.1 | Funziona |
+| PC Windows con una soundbar vera, 5.1: prova canali, stereo da YouTube a 5.1, file 5.1 veri in foobar2000, riconosciuti subito | Funziona secondo un utente |
 | Programma di installazione Windows: per un utente, per tutti, dall'uno all'altro, aggiornamento, rimozione | Provato sulle macchine di GitHub, a ogni modifica |
 | Windows con *Preleva da* | Come sopra |
 | macOS 26, con una periferica virtuale: livelli, scelta dei programmi | Provato sulle macchine di GitHub. Non ancora su un Mac vero |

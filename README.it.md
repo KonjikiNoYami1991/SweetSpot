@@ -192,7 +192,7 @@ Tutto il codice è originale. FreeSurround è software GPL: sono stati usati com
 | Upmix da stereo a 5.1 e prova canali su una soundbar vera | Funzionanti secondo un utente (0.4.0) |
 | Edge, Brave, Opera, Vivaldi | Stesso pacchetto di Chrome, non provati uno per uno |
 | Altre cuffie, casse e soundbar vere | Non ancora provate |
-| Contenuti 5.1 veri su una periferica vera | Non ancora provati |
+| Contenuti 5.1 veri su una periferica vera | Funzionano nell'[app per computer](docs/desktop.it.md#cosa-è-stato-provato). Non ancora provati con l'estensione |
 | Traduzioni | Non riviste da madrelingua |
 
 ## Sviluppo

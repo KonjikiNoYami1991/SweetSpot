@@ -192,7 +192,7 @@ All the code here is original. FreeSurround is GPL software: only its documented
 | Stereo upmixed to 5.1 and the channel test on a real soundbar | Reported working by a user (0.4.0) |
 | Edge, Brave, Opera, Vivaldi | Same package as Chrome, not tested one by one |
 | Other real headphones, speakers and soundbars | Not tested yet |
-| Real 5.1 content on a real device | Not tested yet |
+| Real 5.1 content on a real device | Works in the [desktop app](docs/desktop.md#what-has-been-tested). Not tested yet with the extension |
 | Translations | Not reviewed by native speakers |
 
 ## Development
