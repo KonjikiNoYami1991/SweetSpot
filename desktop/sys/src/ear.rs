@@ -52,11 +52,13 @@ impl Ear {
     }
 }
 
+fn power(v: &[f32]) -> f64 {
+    v.iter().map(|a| *a as f64 * *a as f64).sum()
+}
 /// Where `x` is in `y`: only if it is there, and in one place.
 fn find(x: &[f32], y: &[f32]) -> Option<usize> {
-    let power = |v: &[f32]| v.iter().map(|a| *a as f64 * *a as f64).sum::<f64>();
     let px = power(x);
-    if px < 1e-5 * x.len() as f64 || y.len() < x.len() {
+    if y.len() < x.len() {
         return None;
     }
     let mut py = power(&y[..x.len()]);
@@ -85,24 +87,28 @@ pub fn listen(ear: &Ear, d: &Out, stop: &AtomicBool) -> Res {
     let align = f.get_blockalign() as usize;
     let mut buf = vec![0u8; d.rate as usize * align];
     let (mut x, mut start) = (Vec::with_capacity(PIECE * 2), 0u64);
-    let (mut offs, mut tries) = (Vec::<f64>::new(), 0);
+    let (mut offs, mut tries, mut broken) = (Vec::<f64>::new(), 0, 0u32);
+    let times = std::env::var_os("SWEETSPOT_TIMES").is_some();
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
         let _ = event.wait_for_event(100);
         let mut full = false;
-        while capture.get_next_packet_size()?.unwrap_or(0) > 0 {
+        while !full && capture.get_next_packet_size()?.unwrap_or(0) > 0 {
             let (frames, info) = capture.read_from_device(&mut buf)?;
             let end = stamp(&info, frames as usize, d.rate);
             let begin = end - frames as u64 * 1_000_000 / d.rate as u64;
             // A piece in one breath: the times of its packets must follow each other.
             let due = start + x.len() as u64 * 1_000_000 / d.rate as u64;
-            if info.flags.silent || due.abs_diff(begin) > 1000 {
+            if due.abs_diff(begin) > 2000 {
+                broken += !x.is_empty() as u32;
                 x.clear();
             }
             if x.is_empty() {
                 start = begin;
             }
-            if !info.flags.silent && x.len() < PIECE {
+            if info.flags.silent {
+                x.resize(x.len() + frames as usize, 0.0);
+            } else {
                 x.extend(buf[..frames as usize * align].chunks_exact(align).map(|f| f.chunks_exact(4).map(|v| f32::from_le_bytes([v[0], v[1], v[2], v[3]])).sum::<f32>()));
             }
             full = x.len() >= PIECE;
@@ -110,22 +116,31 @@ pub fn listen(ear: &Ear, d: &Out, stop: &AtomicBool) -> Res {
         if !full {
             continue;
         }
+        // Silence says nothing.
+        if power(&x) < 1e-5 * PIECE as f64 {
+            x.clear();
+            continue;
+        }
         let (said, from, zero) = {
             let p = lock(&ear.page);
-            let back = p.said.len().saturating_sub(d.rate as usize / 2);
+            let back = p.said.len().saturating_sub(d.rate as usize * 3 / 10);
             (p.said[back..].to_vec(), p.from + back as u64, p.zero)
         };
-        if let Some(at) = find(&x[..PIECE], &said) {
+        let found = find(&x[..PIECE], &said);
+        if times {
+            eprintln!("ear: try {tries}, {found:?} in {}, {broken} broken, power {:.3}", said.len(), power(&x));
+        }
+        if let Some(at) = found {
             offs.push(start as f64 - (zero + (from + at as u64) as f64 * 1e6 / d.rate as f64));
+            if times {
+                eprintln!("ear: {offs:.0?}");
+            }
             // The last ones agree: that is it.
             if offs.len() >= 5 {
                 let mut last = offs[offs.len() - 5..].to_vec();
                 last.sort_by(f64::total_cmp);
                 if last[4] - last[0] < 2000.0 {
                     ear.off.store(last[2] as i64, Ordering::Relaxed);
-                    if std::env::var_os("SWEETSPOT_TIMES").is_some() {
-                        eprintln!("ear: {last:?} after {}", offs.len());
-                    }
                     break;
                 }
             }
