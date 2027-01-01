@@ -148,7 +148,7 @@ L'app non può suonare qualcosa prima che arrivi, ma un lettore video ha tutto i
 | Plex HTPC, PotPlayer e altri con un'impostazione del ritardo audio | A mano, con un valore negativo | ❌ Non provati |
 | Browser, *Lettore multimediale* di Windows, app di streaming | Non conosciamo un modo per anticipare l'audio | |
 
-"Provato" significa il lettore vero sulle macchine Windows di GitHub, con una periferica audio simulata: il lettore fa davvero partire l'audio prima, del ritardo che Sweet Spot dichiara. Nessuno l'ha ancora giudicato a occhio e orecchio su casse vere.
+"Provato" significa il lettore vero sulle macchine Windows di GitHub, con una periferica audio simulata: il lettore fa davvero partire l'audio prima, del ritardo che Sweet Spot dichiara. Su un PC vero, un utente riferisce un ritardo quasi trascurabile con Jellyfin. Gli altri non sono ancora stati giudicati a occhio e orecchio.
 
 **A mano.** Usa il numero che leggi nel pannello, come valore negativo. Per i lettori basati su mpv, **Per il lettore video** nello stesso punto ti dà la riga già pronta da copiare, per esempio `audio-delay=-0.05` per 50 ms. Toglila quando smetti di usare Sweet Spot, e non usarla insieme a **Collega**.
 

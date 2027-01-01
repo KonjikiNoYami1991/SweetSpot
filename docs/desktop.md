@@ -148,7 +148,7 @@ The app cannot play a sound before it arrives, but a video player has the whole 
 | Plex HTPC, PotPlayer and others with a sound delay setting | By hand, with a negative value | ❌ Not tried |
 | Browsers, Windows *Media Player*, streaming apps | No way to send sound earlier is known to us | |
 
-"Tested" means the real player on GitHub's Windows machines, with a simulated sound device: the player does start its sound earlier by the delay Sweet Spot reports. Nobody has judged it by eye and ear on real speakers yet.
+"Tested" means the real player on GitHub's Windows machines, with a simulated sound device: the player does start its sound earlier by the delay Sweet Spot reports. On a real PC, a user reports an almost negligible delay with Jellyfin. The others have not been judged by eye and ear yet.
 
 **By hand.** Use the number you read in the panel, as a negative value. For players based on mpv, **For the video player** in the same place gives the line ready to copy, such as `audio-delay=-0.05` for 50 ms. Remove it when you stop using Sweet Spot, and do not use it together with **Connect**.
 
