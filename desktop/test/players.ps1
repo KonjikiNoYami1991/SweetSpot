@@ -14,7 +14,7 @@ Write-Host "     $mpv | $vlc | $mpc | $be"
 
 & $probe default "Hi-Fi"
 $psi = [Diagnostics.ProcessStartInfo]::new((Resolve-Path $exe)); $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.UseShellExecute = $false
-if ($who -eq "steady") { $psi.Environment["SWEETSPOT_TIMES"] = "1" }
+
 $app = [Diagnostics.Process]::Start($psi)
 function Say($o) { $app.StandardInput.WriteLine(($o | ConvertTo-Json -Compress -Depth 6)); $app.StandardInput.Flush() }
 function Ask($o) { Say $o; $app.StandardOutput.ReadLine() }

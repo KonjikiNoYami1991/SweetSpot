@@ -28,8 +28,6 @@ use windows::Win32::System::Threading::{AvSetMmThreadCharacteristicsW, OpenProce
 use windows::Win32::System::WinRT::RoGetActivationFactory;
 use windows_core::{interface, IUnknown, GUID, HRESULT, HSTRING, PCWSTR, PWSTR};
 
-#[path = "ear.rs"]
-mod ear;
 #[path = "tap.rs"]
 mod tap;
 pub use tap::guard;
@@ -400,13 +398,7 @@ fn open(shared: &Shared, out: &Out, cap: &Out, direct: bool) -> Chain {
         threads.extend(thread("sweet-spot-in", &stop, &failed, move |s| listen(&c, tx, &stamp, s)));
     }
     let (o, g, f) = (out.clone(), gain.clone(), from.clone());
-    let ear = direct.then(|| Arc::new(ear::Ear::new()));
-    if let Some(e) = ear.clone() {
-        // Without it the delay is an estimate: no reason to stop the sound.
-        let (d, lost) = (out.clone(), Arc::new(Mutex::new(None)));
-        threads.extend(thread("sweet-spot-ear", &stop, &lost, move |s| ear::listen(&e, &d, s)));
-    }
-    threads.extend(thread("sweet-spot-out", &stop, &failed, move |s| speak(&o, host, &f, &g, ear.as_deref(), s)));
+    threads.extend(thread("sweet-spot-out", &stop, &failed, move |s| speak(&o, host, &f, &g, s)));
     Chain { out: out.clone(), cap: cap.clone(), taps: direct.then(|| tap::Taps::new(cap, from)), stop, gain, failed, threads }
 }
 fn listen(d: &Out, mut tx: rtrb::Producer<f32>, when: &AtomicU64, stop: &AtomicBool) -> Res {
@@ -435,8 +427,10 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, when: &AtomicU64, stop: &AtomicB
 }
 /// Windows keeps the sound of a single program for about this long before it stamps it, in milliseconds.
 /// Measured with `probe delay` against the original in the same mix.
-const HAND: f64 = 12.0;
-fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, ear: Option<&ear::Ear>, stop: &AtomicBool) -> Res {
+const HAND: f64 = 9.0;
+/// The longest queue of a device we believe in, in milliseconds.
+const EXTRA: f64 = 25.0;
+fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &AtomicBool) -> Res {
     let (client, period) = player(d)?;
     let event = client.set_get_eventhandle()?;
     let render = client.get_audiorenderclient()?;
@@ -455,8 +449,7 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, ear: Opti
     let speed = meter.get_frequency()? as f64;
     let mut behind = f64::INFINITY;
     let mut hush = 0;
-    let times = std::env::var_os("SWEETSPOT_TIMES").is_some();
-    let (mut sent, mut told) = (0u64, std::time::Instant::now());
+    let mut sent = 0u64;
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
         let pad = client.get_current_padding()? as usize;
@@ -496,29 +489,17 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, ear: Opti
                 x.iter_mut().zip(&*one).for_each(|(x, v)| *x += v);
             }
             (host.trouble.0, host.trouble.2) = (gaps, queue as u32);
-            if times && worst > 0.0 && told.elapsed().as_millis() > 1500 {
-                told = std::time::Instant::now();
-                let (at, when) = meter.get_position()?;
-                let ahead = (sent as f64 / d.rate as f64 - at as f64 / speed) * 1000.0;
-                for (_, s) in &lock(from).from {
-                    let age = clock().saturating_sub(s.stamp.load(Ordering::Relaxed)) as f64 / 1000.0;
-                    eprintln!("times: rate {} period {period} queue {queue} pad {pad} write {frames} | ahead {ahead:.1}, read {:.1} ago | age {age:.1} waiting {:.1} worst {worst:.1} | stream latency {:?}", d.rate, clock() as f64 / 1000.0 - when as f64 / 1e4, s.follower.waiting() / s.rate * 1000.0, client.get_stream_latency().ok());
-                }
-            }
-            // When the device will play what we write now. Until we have heard ourselves, a guess: at the next period.
+            // Until the next period Windows has not even taken what we write now. Then it goes through the
+            // device's own queue: the device's clock shows how long that is, `EXTRA` at most, because some
+            // devices count in it what every program has to wait for, ours or not.
             let (at, when) = meter.get_position()?;
-            let zero = when as f64 / 10.0 - at as f64 / speed * 1e6;
-            let way = match ear.and_then(|e| e.off()) {
-                Some(off) if at > 0 => (zero - clock() as f64) / 1000.0 + sent as f64 / d.rate as f64 * 1000.0 + off,
-                _ => HAND + (pad + period) as f64 / d.rate as f64 * 1000.0,
-            };
+            let next = (pad + period) as f64 / d.rate as f64 * 1000.0;
+            let clocked = (sent as f64 / d.rate as f64 - at as f64 / speed) * 1000.0 + when as f64 / 10_000.0 - clock() as f64 / 1000.0;
+            let way = HAND + if at > 0 { clocked.clamp(next, next + EXTRA) } else { next };
             host.outside((worst > 0.0).then_some(worst + way));
             host.push(x);
             let y = &mut y[..frames * n_out];
             host.pull(y);
-            if let Some(e) = ear.filter(|_| at > 0) {
-                e.wrote(sent, zero, y, n_out, d.rate);
-            }
             let to = f32::from_bits(gain.load(Ordering::Relaxed));
             let step = (to - g) / frames as f32;
             raw.clear();
