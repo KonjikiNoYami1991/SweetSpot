@@ -116,7 +116,7 @@ Il suono che passa dall'app arriva un po' più tardi. Il pannello mostra di quan
 | Upmix con campo sonoro | 131 ms | da 48 a 62 ms |
 | Un programma escluso | | **0 ms** |
 
-La maggior parte è Windows che consegna e riprende il suono, e non si può togliere. Le uscite che lavorano solo a passi di 10 ms ne chiedono un po' di più. Linux e macOS non sono stati misurati così.
+La maggior parte è Windows che consegna e riprende il suono, e non si può togliere. Le uscite che lavorano solo a passi di 10 ms ne chiedono di più: da 72 a 84 ms sullo stesso computer. Linux e macOS non sono stati misurati così.
 
 **Giochi e chiamate.** Escludili nella scheda **Programmi**: non hanno nessun ritardo aggiunto.
 

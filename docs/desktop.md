@@ -116,7 +116,7 @@ Sound that goes through the app arrives a little later. The panel shows how much
 | Sound field upmix | 131 ms | 48 to 62 ms |
 | An excluded program | | **0 ms** |
 
-Most of it is Windows handing over and taking back the sound, and cannot be removed. Outputs that only work in steps of 10 ms need a little more. Linux and macOS have not been measured this way.
+Most of it is Windows handing over and taking back the sound, and cannot be removed. Outputs that only work in steps of 10 ms need more: 72 to 84 ms on the same machine. Linux and macOS have not been measured this way.
 
 **Games and calls.** Exclude them in the **Programs** tab: they get no added delay at all.
 
