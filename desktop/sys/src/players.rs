@@ -378,7 +378,7 @@ pub(crate) fn run(shared: Arc<Shared>) {
         let setup = shared.setup();
         let running = setup.on && !quit && lock(&shared.snap).running;
         let status = lock(&shared.sound).remote.as_ref().and_then(|r| r.status());
-        let ms = if running { told.hear(status.and_then(|s| s.delay_ms)) } else { 0 };
+        let ms = if running { setup.lag(told.hear(status.and_then(|s| s.delay_ms))) } else { 0 };
         if looked.is_none_or(|t| t.elapsed() > Duration::from_secs(3)) {
             looked = Some(Instant::now());
             scripts = places.refresh();

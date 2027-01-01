@@ -75,6 +75,8 @@ struct Entry {
     stream: StreamRc,
     /// The delay programs have been told of, in milliseconds.
     told: i64,
+    /// The same, with the person's own correction.
+    said: i64,
 }
 struct Exit {
     since: Instant,
@@ -178,7 +180,7 @@ fn enter(core: &pw::core::CoreRc) -> Result<Entry, pw::Error> {
         .register()?;
     let f = format(&IDS[..IN]);
     sink.connect(Direction::Input, None, StreamFlags::MAP_BUFFERS | StreamFlags::RT_PROCESS, &mut [Pod::from_bytes(&f).expect("our own pod")])?;
-    Ok(Entry { swap, _listener: listener, stream: sink, told: 0 })
+    Ok(Entry { swap, _listener: listener, stream: sink, told: 0, said: 0 })
 }
 fn leave(core: &pw::core::CoreRc, shared: &Shared, entry: &mut Entry, target: &str, pos: &[String]) -> Result<Exit, pw::Error> {
     let host = shared.host(RATE as f64, standard(IN), pos.iter().map(|n| position(n)).collect());
@@ -438,7 +440,11 @@ impl Driver {
         // A player answers each change with a small jump: only real ones are worth it.
         if (ms - entry.told as f64).abs() >= 6.0 {
             entry.told = (ms / 5.0).round() as i64 * 5;
-            tell(&entry.stream, entry.told * 1_000_000);
+        }
+        let say = lock(&shared.setup).lag(entry.told);
+        if say != entry.said {
+            entry.said = say;
+            tell(&entry.stream, say * 1_000_000);
         }
     }
     fn open(&mut self, core: &pw::core::CoreRc, shared: &Shared, target: &str, pos: &[String]) -> Result<(), pw::Error> {

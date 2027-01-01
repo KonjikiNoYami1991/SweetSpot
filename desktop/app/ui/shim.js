@@ -43,7 +43,7 @@
      const key = JSON.stringify(l.key()); if (key !== l.last && !(document.activeElement && l.box.contains(document.activeElement))) { l.last = key; l.draw(); }
   } };
   const follow = (box, key, draw) => { live.push({ box, key, draw }); return box; };
-  let setup = { others: true, apps: {}, output: null, capture: null, share: false };
+  let setup = { others: true, apps: {}, output: null, capture: null, share: false, ahead: 0 };
   const save = (more) => { setup = { ...setup, ...more }; return invoke('store', { some: { app: setup } }); };
   const loadSetup = async () => { const { app } = await get('app'); setup = { ...setup, ...app }; };
   const snap = () => (state && state.system) || { devices: [], apps: [] };
@@ -52,7 +52,14 @@
   let players = [], asked = 0, steady = null;
   const lips = (el, t, lab, tip) => {
     const head = el('h2', { textContent: t('syncTitle') });
-    if (state && state.os === 'linux') return [head, el('p', { className: 'note', textContent: t('syncAll') })];
+    // What the ear says, on top of what we measure.
+    const range = el('input', { type: 'range', id: 'd_fine', min: -100, max: 100, step: 5, value: 0 }), num = el('input', { type: 'number', min: -100, max: 100, step: 5, value: 0 });
+    const fine = (v) => { range.value = num.value = Math.max(-100, Math.min(100, Math.round(+v || 0))); save({ ahead: +num.value }); };
+    range.oninput = () => { num.value = range.value; }; range.onchange = () => fine(range.value); range.ondblclick = () => fine(0); num.onchange = () => fine(num.value);
+    num.setAttribute('aria-label', t('fineTitle'));
+    loadSetup().then(() => { range.value = num.value = setup.ahead; });
+    const tune = el('div', { className: 'row' }, lab(el('label', { htmlFor: 'd_fine', textContent: t('fineTitle') }), tip('fine', t('fineTitle'))), range, num, el('span', { className: 'unit', textContent: 'ms' }));
+    if (state && state.os === 'linux') return [head, el('p', { className: 'note', textContent: t('syncAll') }), tune];
     const list = el('ul', { id: 'players', className: 'apps' }), said = el('p', { className: 'note', hidden: true });
     said.setAttribute('role', 'status');
     follow(list, () => {
@@ -76,9 +83,9 @@
     follow(line, () => {
       const ms = state && state.on && state.status ? state.status.meter.delay : null;
       if (ms && (steady === null || Math.abs(ms - steady) >= 6)) steady = Math.round(ms / 5) * 5;
-      return steady;
-    }, () => { line.value = steady ? `audio-delay=${-steady / 1000}` : ''; copy.disabled = !steady; });
-    return [head, el('p', { className: 'note', textContent: t('syncHint') }), list, said,
+      return steady && Math.max(0, steady + setup.ahead);
+    }, () => { const by = steady && Math.max(0, steady + setup.ahead); line.value = by ? `audio-delay=${-by / 1000}` : ''; copy.disabled = !by; });
+    return [head, el('p', { className: 'note', textContent: t('syncHint') }), list, said, tune,
       el('div', { className: 'row' }, lab(el('label', { htmlFor: 'd_lag', textContent: t('lagTitle') }), tip('lag', t('lagTitle'))), line, copy)];
   };
 

@@ -83,6 +83,8 @@ try:
         r = subprocess.run(["timeout", "1.5", "pw-play", "-v", f], env=env, capture_output=True, text=True)
         return int((re.findall(r"delay:(-?\d+)", r.stdout + r.stderr) or ["0"])[-1]) / 48
     told = late(song); check("players are told how late the sound is", 5 <= told <= 60, f"{told:.0f} ms")
+    say(setup={"on": True, "ahead": 40}); time.sleep(0.6); more = late(song)
+    check("and of the correction made by ear", 33 <= more - told <= 47, f"{more - told:.0f} ms"); say(setup={"on": True})
     check("lists the program", any(a["id"] == "good" and a["playing"] for a in snap["apps"]), str(snap["apps"]))
     p.terminate()
 

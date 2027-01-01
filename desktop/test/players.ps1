@@ -14,6 +14,7 @@ Write-Host "     $mpv | $vlc | $mpc | $be"
 
 & $probe default "Hi-Fi"
 $psi = [Diagnostics.ProcessStartInfo]::new((Resolve-Path $exe)); $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.UseShellExecute = $false
+if ($who -eq "steady") { $psi.Environment["SWEETSPOT_TIMES"] = "1" }
 $app = [Diagnostics.Process]::Start($psi)
 function Say($o) { $app.StandardInput.WriteLine(($o | ConvertTo-Json -Compress -Depth 6)); $app.StandardInput.Flush() }
 function Ask($o) { Say $o; $app.StandardOutput.ReadLine() }
@@ -35,7 +36,7 @@ if ($who -eq "steady") {
   Copy-Item $probe ($probe -replace "probe.exe", "good.exe") -Force
   foreach ($dev in "Hi-Fi", "CABLE Input") { foreach ($up in "off", "freesurround") {
     & $probe default $dev; Say @{ params = @{ profile = if ($dev -eq "Hi-Fi") { "stereo" } else { "s51" }; upMode = $up } }; Say @{ setup = @{ on = $true; rules = @{ others = $true; apps = @{ probe = $false } } } }; Start-Sleep 1
-    $job = Start-Job { param($d, $p) Set-Location $d; & $p delay default 44 good.exe } -ArgumentList "$pwd", $probe; Start-Sleep 5; $seen = @()
+    $job = Start-Job { param($d, $p) Set-Location $d; & $p delay default 24 good.exe } -ArgumentList "$pwd", $probe; Start-Sleep 5; $seen = @()
     while ($job.State -eq "Running") { Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); $m = [regex]::Match($app.StandardOutput.ReadLine(), "delay_ms: Some\(([\d.]+)\).*trouble: \((.*?)\)"); if ($m.Success) { $seen += "$([Math]::Round([double]$m.Groups[1].Value, 1))" + "/" + $m.Groups[2].Value.Replace(" ", "") }; Start-Sleep -Milliseconds 300 }
     Write-Host "-- $dev, $up`: $($job | Receive-Job)"; Write-Host "     $seen"
   } }

@@ -447,6 +447,8 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
     let speed = meter.get_frequency()? as f64;
     let mut behind = f64::INFINITY;
     let mut hush = 0;
+    let times = std::env::var_os("SWEETSPOT_TIMES").is_some();
+    let (mut sent, mut told) = (0u64, std::time::Instant::now());
     client.start_stream()?;
     while !stop.load(Ordering::Relaxed) {
         let pad = client.get_current_padding()? as usize;
@@ -466,6 +468,7 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
         if hush > 0 {
             let n = hush.min(room - pad);
             render.write_to_device(&vec![0; n * n_out * 4], None)?;
+            sent += n as u64;
             hush = 0;
         }
         let pad = client.get_current_padding()? as usize;
@@ -485,6 +488,15 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
                 x.iter_mut().zip(&*one).for_each(|(x, v)| *x += v);
             }
             (host.trouble.0, host.trouble.2) = (gaps, queue as u32);
+            if times && worst > 0.0 && told.elapsed().as_millis() > 1500 {
+                told = std::time::Instant::now();
+                let (at, when) = meter.get_position()?;
+                let ahead = (sent as f64 / d.rate as f64 - at as f64 / speed) * 1000.0;
+                for (_, s) in &lock(from).from {
+                    let age = clock().saturating_sub(s.stamp.load(Ordering::Relaxed)) as f64 / 1000.0;
+                    eprintln!("times: rate {} period {period} queue {queue} pad {pad} write {frames} | ahead {ahead:.1}, read {:.1} ago | age {age:.1} waiting {:.1} worst {worst:.1} | stream latency {:?}", d.rate, clock() as f64 / 1000.0 - when as f64 / 1e4, s.follower.waiting() / s.rate * 1000.0, client.get_stream_latency().ok());
+                }
+            }
             // What we write now is taken at the next period.
             host.outside((worst > 0.0).then_some(worst + (pad + period) as f64 / d.rate as f64 * 1000.0));
             host.push(x);
@@ -501,6 +513,7 @@ fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &At
             }
             g = to;
             render.write_to_device(&raw, None)?;
+            sent += frames as u64;
         }
         event.wait_for_event(1000)?;
     }

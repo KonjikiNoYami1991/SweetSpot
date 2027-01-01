@@ -59,6 +59,14 @@ pub struct Setup {
     /// Windows: no program may keep our devices for itself. Players then have to decode the sound
     /// they would have sent untouched, and we can process it.
     pub share: bool,
+    /// Milliseconds players start the sound earlier on top of what we measure, by ear. Can be negative.
+    pub ahead: i64,
+}
+impl Setup {
+    /// What players are told when the delay is `ms`.
+    pub(crate) fn lag(&self, ms: i64) -> i64 {
+        if ms > 0 { (ms + self.ahead).max(0) } else { 0 }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
