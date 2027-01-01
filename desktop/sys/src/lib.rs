@@ -17,6 +17,7 @@ mod backend;
 #[cfg(windows)]
 #[path = "windows.rs"]
 mod backend;
+pub mod players;
 
 /// Call it first thing in `main`, and leave if it says so: on Windows the program starts a second copy
 /// of itself, whose only work is to give the other programs their volume back if the first one is killed.
@@ -112,6 +113,10 @@ pub(crate) struct Shared {
     setup: Mutex<Setup>,
     snap: Mutex<Snapshot>,
     sound: Mutex<Sound>,
+    /// Windows and macOS: processes whose sound goes through us now, and the program each belongs to.
+    treated: Mutex<Vec<(u32, String)>>,
+    /// How much earlier the players we can talk to start the sound, in milliseconds: Jellyfin, MPC.
+    early: Mutex<(Option<i64>, Option<i64>)>,
     quit: AtomicBool,
 }
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -140,7 +145,7 @@ impl Shared {
 
 pub struct System {
     shared: Arc<Shared>,
-    thread: Mutex<Option<std::thread::JoinHandle<()>>>,
+    threads: Mutex<Vec<std::thread::JoinHandle<()>>>,
 }
 impl Default for System {
     fn default() -> Self {
@@ -153,11 +158,19 @@ impl System {
             setup: Default::default(),
             snap: Default::default(),
             sound: Mutex::new(Sound { params: Params::default(), bypass: false, tone: None, remote: None }),
+            treated: Default::default(),
+            early: Default::default(),
             quit: AtomicBool::new(false),
         });
-        let s = shared.clone();
-        let thread = std::thread::Builder::new().name("sweet-spot".into()).spawn(move || backend::run(s)).ok();
-        System { shared, thread: Mutex::new(thread) }
+        let start = |name: &str, f: fn(Arc<Shared>)| {
+            let s = shared.clone();
+            std::thread::Builder::new().name(name.into()).spawn(move || f(s)).ok()
+        };
+        let mut threads = vec![start("sweet-spot", backend::run)];
+        if !cfg!(target_os = "linux") {
+            threads.push(start("players", players::run));
+        }
+        System { shared: shared.clone(), threads: Mutex::new(threads.into_iter().flatten().collect()) }
     }
     pub fn apply(&self, s: Setup) {
         *lock(&self.shared.setup) = s;
@@ -192,12 +205,29 @@ impl System {
     pub fn status(&self) -> Option<Status> {
         lock(&self.shared.sound).remote.as_ref().and_then(|r| r.status())
     }
+    /// Video players that can be told of our delay. Linux needs none: there the system tells them all.
+    pub fn players(&self) -> Vec<players::Player> {
+        let seen = self.snapshot().apps;
+        let mut all = players::Places::here().filter(|_| !cfg!(target_os = "linux")).map(|p| p.list(&seen)).unwrap_or_default();
+        let (jellyfin, mpc) = *lock(&self.shared.early);
+        for p in &mut all {
+            p.ms = match p.id {
+                "jellyfin" => jellyfin,
+                "mpc" => mpc,
+                _ => None,
+            };
+        }
+        all
+    }
+    pub fn connect(&self, id: &str, on: bool) -> Result<(), players::Refusal> {
+        players::Places::here().ok_or("no home folder")?.connect(id, on, &backend::running())
+    }
     /// Gives the sound back to the system and waits until it is done.
     pub fn shut(&self) {
         self.shared.quit.store(true, Ordering::Relaxed);
-        if let Some(t) = lock(&self.thread).take() {
-            // A system call can be stuck, for one waiting for the person to grant a permission.
-            let until = Instant::now() + Duration::from_secs(3);
+        // A system call can be stuck, for one waiting for the person to grant a permission.
+        let until = Instant::now() + Duration::from_secs(3);
+        for t in std::mem::take(&mut *lock(&self.threads)) {
             while !t.is_finished() && Instant::now() < until {
                 std::thread::sleep(Duration::from_millis(10));
             }

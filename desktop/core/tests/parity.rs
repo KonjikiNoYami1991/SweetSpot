@@ -11,6 +11,7 @@ struct Case {
     in_n: usize,
     then_n: usize,
     params: Params,
+    later: f64,
     device: usize,
     name: String,
     speakers: usize,
@@ -46,6 +47,9 @@ fn same_samples_as_the_extension() {
         for (b, (x, y)) in blocks.zip(want.chunks_exact(r.device)).enumerate() {
             if b == 40 {
                 o.compare(true);
+            }
+            if b == 50 {
+                o.set(&Params { sync_delay: c.later, ..c.params });
             }
             e.process(x, &mut wet, &mut dry);
             o.process(&wet, &dry, &mut out);

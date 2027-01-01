@@ -22,3 +22,8 @@ body { user-select: none; -webkit-user-select: none; cursor: default; }
 input[type=text], input[type=number] { user-select: text; -webkit-user-select: text; }
 #sites.apps { max-height: 240px; margin-bottom: 8px; }
 #sites.apps select { flex: none; width: 190px; }
+#players { list-style: none; margin: 0 0 8px; padding: 0; }
+#players li { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); }
+#players bdi { flex: 1; min-width: 0; }
+#players small { color: var(--soft); margin-inline-start: 8px; }
+.note.warn { color: var(--hot); }

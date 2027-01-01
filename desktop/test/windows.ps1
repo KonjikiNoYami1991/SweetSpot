@@ -24,6 +24,7 @@ if (-not ((& $probe list) -match "CABLE")) {
   Start-Sleep 4; Restart-Service Audiosrv -Force; Start-Sleep 3
 }
 Write-Host "-- devices"; & $probe list
+if ($args[0] -eq "devices") { exit 0 } # for the other tests
 $script:bad = 0
 function Check($name, $ok, $detail) { if ($ok) { Write-Host "ok   $name $detail" } else { Write-Host "FAIL $name $detail"; $script:bad++ } }
 # Levels as a table: [channel][frequency], 0 dB = as loud as it was played.

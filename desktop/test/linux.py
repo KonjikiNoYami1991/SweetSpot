@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """End-to-end check on Linux: a private PipeWire with fake devices, real players, the real app engine.
 Needs pipewire, wireplumber, pipewire-pulse, dbus. Usage: test/linux.py [path of the headless example]"""
-import json, math, os, pathlib, shutil, struct, subprocess, sys, tempfile, time, wave
+import json, math, os, pathlib, re, shutil, struct, subprocess, sys, tempfile, time, wave
 
 here = pathlib.Path(__file__).resolve().parent.parent
 if "SWEET_SPOT_BUS" not in os.environ:
@@ -79,6 +79,10 @@ try:
     check("front left stays left", abs(level(x[0], 400) - TEN) < 0.3 and level(x[1], 400) < -80, f"{level(x[0], 400):.1f} {level(x[1], 400):.1f}")
     check("centre goes to both at 0.71", all(abs(level(c, 600) - TEN + 3) < 0.3 for c in x), f"{level(x[0], 600):.1f}")
     check("surround goes to its side", abs(level(x[0], 800) - TEN + 3) < 0.3 and level(x[1], 800) < -80, f"{level(x[0], 800):.1f} {level(x[1], 800):.1f}")
+    def late(f):
+        r = subprocess.run(["timeout", "1.5", "pw-play", "-v", f], env=env, capture_output=True, text=True)
+        return int((re.findall(r"delay:(-?\d+)", r.stdout + r.stderr) or ["0"])[-1]) / 48
+    told = late(song); check("players are told how late the sound is", 5 <= told <= 60, f"{told:.0f} ms")
     check("lists the program", any(a["id"] == "good" and a["playing"] for a in snap["apps"]), str(snap["apps"]))
     p.terminate()
 

@@ -120,3 +120,45 @@ Reset calibration
 Speakers and soundbars
 Headphones
 Adaptive
+Audio delay
+What you listen with. It tells Sweet Spot how many speakers there are, so it knows which channels to create or join.
+Ready-made sets of adjustments. Pick one, then change what you like. ＋ saves your own.
+Each bar is a channel. Green is fine, red is close to the maximum.|FL FR: front · FC: centre · LFE: subwoofer|SL SR: sides · BL BR: rear · TFL TFR TBL TBR: ceiling
+How loud Sweet Spot plays. 0 changes nothing. Go up in small steps: +6 is already a lot.
+How far apart left and right sound. 1 is the original, 0 puts everything in the middle, more than 1 is wider.
+Holds back sudden peaks that would crackle. Best left on.
+Keeps loud adverts and quiet videos at a similar loudness, so you can leave the volume alone.
+The loudness to aim for. Closer to 0 is louder: -23 is typical of TV, -14 of music streaming.
+How much quiet sound may be raised. High values also bring up background noise.
+Channel Mixer does the work for you.|Matrix Mixer is for experts: in the Matrix tab you write how much of each channel goes where.
+How the sound is taken from the page.|{1}: finds the best way.|{2}: takes the original channels.|{3}: works on more sites, but in stereo only.
+Makes the sound later, for when you hear words before the lips move. It cannot make it earlier: if the voice comes after the lips, leave 0 and move the sound ahead in the video player.
+How the missing channels are made.|{1}: puts each sound in its place. The most precise.|{2}: sends the ambience behind you.|{3}: the same sound from every side.|{4}: adds nothing.
+How loud the created centre is, where voices usually are. In {1} mode, use {2} instead.
+How loud the sound created beside and behind you is. Raise it to feel more surrounded.
+Adds some of the front sound behind you, if the rear sounds thin. Only in {1} mode.
+Brings some of the created surround back to the front, to fill it out. Not used in {1} mode.
+Turns one of the rear sound waves upside down. Try it if the sound behind you seems stuck in one spot. Not used in {1} mode.
+How loud the speakers above you are. Needs virtual headphones or a profile with height channels.
+Makes the sound behind you arrive a moment later, so your attention stays in front. Try 10 to 20.
+How much of what is in the middle, such as voices, goes to the centre speaker. At 0 it stays between left and right.
+Moves the whole scene: below 0 towards your back, above 0 towards the front.
+How far the sound stretches behind you. 0 keeps everything in front.
+How much the front bends around you, like a curved screen. 90 leaves it as it is, more brings it to your sides.
+Above 0, sounds come from sharper points. Below 0, they melt into the room.
+How far apart left and right are in front of you. 1 is the original, 0 joins them in the middle.
+How far apart left and right are behind you. 1 is the original, 0 joins them in the middle.
+How channels are joined when there are more of them than your speakers.|{1}: keeps sounds from cancelling each other. Adds about 11 ms of delay.|{2}: a plain sum, without delay.
+How loud the front channels are: music and effects. Lower it a little if they cover the voices.
+How loud the centre channel is, where film dialogue usually is. Raise it if voices are hard to follow.
+How loud the surround channels are: ambience and effects around you.
+The channel of deep rumbles. At 0 it is left out. Raise it only if your speakers can handle deep bass.
+Turns the surround sound wave upside down before joining it to the front. Try it if something sounds hollow or disappears.
+Lowers everything a little, so that channels added together do not distort.
+Sends the bass to the subwoofer. Turn it off if you do not have one.
+How loud the subwoofer is with film effects and redirected bass.
+How much bass the subwoofer gets from sources that have no channel for it, such as stereo music.
+Moves the deep bass of every speaker to the subwoofer. Useful with small speakers.
+Sounds deeper than this go to the subwoofer. 80 to 100 suits almost everyone, 120 to 150 very small speakers.
+With bass redirection on, the other speakers keep their bass too.
+1 sends the whole channel, 0.5 half, 0 nothing. Below 0 the sound wave is turned upside down.

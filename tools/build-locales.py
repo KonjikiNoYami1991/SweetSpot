@@ -7,7 +7,10 @@ source_capture allSites noteFewer noteMulti upMode upMode_off upMode_copy upMode
 rearDelay fsCenter fsShift fsDepth fsWrap fsFocus fsFrontSep fsRearSep downFront downCenter downRear downLfe normalize useSub subUpVolume bassRedir
 bassFreq satIntact matrixHint matrixOff stIdle stDirect stCapture stWaiting stSilent stShort stLinux stPass stUnsupported stNoDirect stBadFile stWindows stDouble testTitle testHint stNoMedia stSilentFx
 tab_rules ruleSite ruleTab ruleOther rule_auto rule_on rule_off rule_manual ruleList ruleAdd ruleRemove ruleTabHint ruleAccess ruleAllow stReady stRuleOff
-abTitle stBypass presetSave presetName presetSaveDo presetDelete pr_mine rulePreset rulePreset_none siteSound levelOn levelTarget levelMax calTitle calHint calFor calLevel calDelay calCycle calReset grp_speakers grp_headphones downMode_adaptive""".split()
+abTitle stBypass presetSave presetName presetSaveDo presetDelete pr_mine rulePreset rulePreset_none siteSound levelOn levelTarget levelMax calTitle calHint calFor calLevel calDelay calCycle calReset grp_speakers grp_headphones downMode_adaptive
+syncDelay h_profile h_preset h_meters h_volume h_width h_limiter h_levelOn h_levelTarget h_levelMax h_engine h_source h_syncDelay h_upMode
+h_upCenter h_upRear h_frontInRear h_rearInFront h_upInvert h_upHeight h_rearDelay h_fsCenter h_fsShift h_fsDepth h_fsWrap h_fsFocus h_fsFrontSep h_fsRearSep
+h_downMode h_downFront h_downCenter h_downRear h_downLfe h_downInvert h_normalize h_useSub h_subVolume h_subUpVolume h_bassRedir h_bassFreq h_satIntact h_matrix""".split()
 root = pathlib.Path(__file__).resolve().parent
 ref = None; bad = 0
 files = sorted((root / "lang").glob("*.txt"), key=lambda p: p.stem != "en")

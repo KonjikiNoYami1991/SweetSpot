@@ -120,3 +120,45 @@ Atur ulang kalibrasi
 Speaker dan soundbar
 Headphone
 Adaptif
+Jeda audio
+Dengan apa Anda mendengarkan. Dari sini Sweet Spot tahu ada berapa speaker dan kanal mana yang dibuat atau digabung.
+Kumpulan setelan siap pakai. Pilih satu, lalu ubah sesuka Anda. ＋ menyimpan milik Anda.
+Tiap batang adalah satu kanal. Hijau berarti aman, merah mendekati batas.|FL FR: depan · FC: tengah · LFE: subwoofer|SL SR: samping · BL BR: belakang · TFL TFR TBL TBR: langit-langit
+Seberapa keras Sweet Spot berbunyi. 0 tidak mengubah apa pun. Naikkan sedikit demi sedikit: +6 sudah banyak.
+Seberapa jauh kiri dan kanan terdengar terpisah. 1 aslinya, 0 menaruh semua di tengah, lebih dari 1 melebar.
+Menahan lonjakan mendadak yang akan berderak. Sebaiknya tetap aktif.
+Menjaga iklan keras dan video pelan pada kekerasan serupa, jadi volume tak perlu disentuh.
+Kekerasan yang dituju. Makin dekat 0 makin keras: -23 umum untuk TV, -14 untuk streaming musik.
+Seberapa banyak suara pelan boleh dinaikkan. Nilai tinggi juga menaikkan desis latar.
+Channel Mixer mengerjakan semuanya untuk Anda.|Matrix Mixer untuk yang ahli: di tab Matrix Anda menulis sendiri berapa bagian tiap kanal pergi ke mana.
+Cara suara diambil dari halaman.|{1}: mencari jalan terbaik.|{2}: mengambil kanal asli.|{3}: jalan di lebih banyak situs, tetapi hanya stereo.
+Membuat suara datang lebih lambat, bila kata terdengar sebelum bibir bergerak. Tidak bisa memajukannya: jika suara datang setelah bibir, biarkan 0 dan majukan suara di pemutar video.
+Cara kanal yang kurang dibuat.|{1}: menaruh tiap suara di tempatnya. Paling akurat.|{2}: mengirim suasana ke belakang Anda.|{3}: suara yang sama dari semua sisi.|{4}: tidak menambah apa pun.
+Seberapa keras kanal tengah buatan, tempat suara orang biasanya berada. Dalam mode {1}, pakai {2}.
+Seberapa keras suara yang dibuat di samping dan belakang Anda. Naikkan agar terasa lebih dikelilingi.
+Menambah sebagian suara depan ke belakang bila bagian belakang terdengar tipis. Hanya dalam mode {1}.
+Membawa sebagian surround buatan kembali ke depan agar lebih penuh. Tidak dipakai dalam mode {1}.
+Membalik salah satu gelombang suara belakang. Coba bila suara di belakang terasa diam di satu titik. Tidak dipakai dalam mode {1}.
+Seberapa keras speaker di atas Anda. Perlu headphone virtual atau profil dengan kanal ketinggian.
+Membuat suara belakang datang sesaat kemudian, agar perhatian tetap ke depan. Coba 10 sampai 20.
+Berapa bagian dari yang di tengah, misalnya suara orang, pergi ke speaker tengah. Pada 0 tetap di antara kiri dan kanan.
+Menggeser seluruh adegan: di bawah 0 ke arah punggung, di atas 0 ke depan.
+Seberapa jauh suara membentang ke belakang Anda. 0 menahan semuanya di depan.
+Seberapa jauh bagian depan melengkung mengitari Anda, seperti layar lengkung. 90 membiarkannya, lebih besar membawanya ke samping.
+Di atas 0, suara datang dari titik yang lebih tajam. Di bawah 0, suara melebur ke ruangan.
+Seberapa jauh kiri dan kanan di depan Anda. 1 aslinya, 0 menyatukannya di tengah.
+Seberapa jauh kiri dan kanan di belakang Anda. 1 aslinya, 0 menyatukannya di tengah.
+Cara kanal digabung bila jumlahnya melebihi speaker.|{1}: mencegah suara saling meniadakan. Menambah jeda sekitar 11 ms.|{2}: penjumlahan biasa, tanpa jeda.
+Seberapa keras kanal depan: musik dan efek. Turunkan sedikit bila menutupi suara orang.
+Seberapa keras kanal tengah, tempat dialog film biasanya berada. Naikkan bila ucapan sulit diikuti.
+Seberapa keras kanal surround: suasana dan efek di sekitar Anda.
+Kanal gemuruh dalam. Pada 0 dibuang. Naikkan hanya bila speaker Anda kuat menahan bass dalam.
+Membalik gelombang surround sebelum digabung ke depan. Coba bila ada yang terdengar kosong atau hilang.
+Menurunkan semuanya sedikit agar kanal yang dijumlahkan tidak pecah.
+Mengirim bass ke subwoofer. Matikan bila Anda tidak punya.
+Seberapa keras subwoofer untuk efek film dan bass yang dialihkan.
+Berapa banyak bass yang diterima subwoofer dari sumber tanpa kanal khusus, seperti musik stereo.
+Memindahkan bass dalam semua speaker ke subwoofer. Berguna untuk speaker kecil.
+Suara yang lebih rendah dari ini pergi ke subwoofer. 80 sampai 100 cocok untuk hampir semua, 120 sampai 150 untuk speaker sangat kecil.
+Saat pengalihan bass aktif, speaker lain juga tetap menyimpan bassnya.
+1 mengirim seluruh kanal, 0,5 setengahnya, 0 tidak ada. Di bawah 0 gelombang suara dibalik.

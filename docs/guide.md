@@ -210,6 +210,7 @@ The name becomes **Custom** as soon as you change something. Presets do not chan
 | **Volume** | -24 to 12 dB | 0 | Final level of all channels | The upmix or downmix is louder or quieter than you want |
 | **Stereo width** | 0 to 2 | 1 | Spreads the front left and right. 0 makes them identical, 2 exaggerates the difference | The front feels narrow (try 1.2 to 1.5) or too spread |
 | **Limiter (prevents clipping)** | on, off | on | Lowers peaks for an instant when they would distort | Leave it on. Turn it off only if you keep levels low and want untouched peaks |
+| **Audio delay** | 0 to 300 ms | 0 | Makes all the sound arrive later. It cannot make it arrive earlier | You hear the words before the lips move |
 | **Constant volume** | on, off | off | Keeps programmes at a similar loudness (see [below](#constant-volume)) | Adverts or new videos make you jump |
 | **Target loudness** | -30 to -14 LUFS | -20 | The loudness to aim for. Higher is louder | Everything is too soft or too loud with **Constant volume** on |
 | **Maximum boost** | 0 to 12 dB | 6 | How much quiet programmes can be raised. At 0 loud ones are only lowered | Quiet videos stay quiet, or their background noise grows |

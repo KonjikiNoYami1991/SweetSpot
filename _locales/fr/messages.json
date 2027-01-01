@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Adaptatif"
  },
+ "syncDelay": {
+  "message": "Retard audio"
+ },
+ "h_profile": {
+  "message": "Ce avec quoi vous écoutez. Sweet Spot sait ainsi combien d'enceintes il y a, et quels canaux créer ou réunir."
+ },
+ "h_preset": {
+  "message": "Des réglages tout prêts. Choisissez-en un, puis changez ce que vous voulez. ＋ enregistre le vôtre."
+ },
+ "h_meters": {
+  "message": "Chaque barre est un canal. Vert : tout va bien, rouge : proche du maximum.|FL FR : avant · FC : centre · LFE : caisson|SL SR : côtés · BL BR : arrière · TFL TFR TBL TBR : plafond"
+ },
+ "h_volume": {
+  "message": "La puissance de Sweet Spot. 0 ne change rien. Montez par petits pas : +6, c'est déjà beaucoup."
+ },
+ "h_width": {
+  "message": "L'écart entre gauche et droite. 1 est l'original, 0 met tout au milieu, au-delà de 1 c'est plus large."
+ },
+ "h_limiter": {
+  "message": "Retient les pics soudains qui grésilleraient. Mieux vaut le laisser activé."
+ },
+ "h_levelOn": {
+  "message": "Garde les publicités fortes et les vidéos faibles à un volume proche, pour ne plus toucher au volume."
+ },
+ "h_levelTarget": {
+  "message": "Le volume à viser. Plus près de 0, c'est plus fort : -23 est typique de la télé, -14 de la musique en streaming."
+ },
+ "h_levelMax": {
+  "message": "De combien les sons faibles peuvent monter. Les valeurs hautes font aussi ressortir le bruit de fond."
+ },
+ "h_engine": {
+  "message": "Channel Mixer fait tout pour vous.|Matrix Mixer est pour les experts : dans l'onglet Matrix, vous écrivez quelle part de chaque canal va où."
+ },
+ "h_source": {
+  "message": "Comment le son est pris dans la page.|{1} : trouve la meilleure voie.|{2} : prend les canaux d'origine.|{3} : marche sur plus de sites, mais en stéréo seulement."
+ },
+ "h_syncDelay": {
+  "message": "Fait arriver le son plus tard, quand vous entendez les mots avant que les lèvres bougent. Il ne peut pas l'avancer : si la voix arrive après les lèvres, laissez 0 et avancez le son dans le lecteur vidéo."
+ },
+ "h_upMode": {
+  "message": "Comment les canaux manquants sont créés.|{1} : met chaque son à sa place. Le plus précis.|{2} : envoie l'ambiance derrière vous.|{3} : le même son de tous les côtés.|{4} : n'ajoute rien."
+ },
+ "h_upCenter": {
+  "message": "Le niveau du centre créé, où se trouvent d'habitude les voix. En mode {1}, utilisez plutôt {2}."
+ },
+ "h_upRear": {
+  "message": "Le niveau du son créé sur les côtés et derrière vous. Montez-le pour être plus entouré."
+ },
+ "h_frontInRear": {
+  "message": "Ajoute derrière un peu du son avant, si l'arrière semble maigre. Seulement en mode {1}."
+ },
+ "h_rearInFront": {
+  "message": "Ramène à l'avant un peu du surround créé, pour l'étoffer. Pas utilisé en mode {1}."
+ },
+ "h_upInvert": {
+  "message": "Retourne l'une des ondes arrière. Essayez si le son derrière vous semble figé en un point. Pas utilisé en mode {1}."
+ },
+ "h_upHeight": {
+  "message": "Le niveau des enceintes au-dessus de vous. Il faut le casque virtuel ou un profil avec canaux en hauteur."
+ },
+ "h_rearDelay": {
+  "message": "Fait arriver le son arrière un instant plus tard, pour garder l'attention devant. Essayez de 10 à 20."
+ },
+ "h_fsCenter": {
+  "message": "La part de ce qui est au milieu, comme les voix, qui va à l'enceinte centrale. À 0, cela reste entre gauche et droite."
+ },
+ "h_fsShift": {
+  "message": "Déplace toute la scène : sous 0 vers votre dos, au-dessus de 0 vers l'avant."
+ },
+ "h_fsDepth": {
+  "message": "Jusqu'où le son s'étend derrière vous. 0 garde tout devant."
+ },
+ "h_fsWrap": {
+  "message": "À quel point l'avant se courbe autour de vous, comme un écran incurvé. 90 le laisse tel quel, plus l'amène sur les côtés."
+ },
+ "h_fsFocus": {
+  "message": "Au-dessus de 0, les sons viennent de points plus nets. En dessous, ils se fondent dans la pièce."
+ },
+ "h_fsFrontSep": {
+  "message": "L'écart entre gauche et droite devant vous. 1 est l'original, 0 les réunit au milieu."
+ },
+ "h_fsRearSep": {
+  "message": "L'écart entre gauche et droite derrière vous. 1 est l'original, 0 les réunit au milieu."
+ },
+ "h_downMode": {
+  "message": "Comment les canaux sont réunis quand il y en a plus que d'enceintes.|{1} : évite que les sons s'annulent entre eux. Ajoute environ 11 ms de retard.|{2} : une simple somme, sans retard."
+ },
+ "h_downFront": {
+  "message": "Le niveau des canaux avant : musique et effets. Baissez-le un peu s'ils couvrent les voix."
+ },
+ "h_downCenter": {
+  "message": "Le niveau du canal central, où sont d'habitude les dialogues des films. Montez-le si les voix sont difficiles à suivre."
+ },
+ "h_downRear": {
+  "message": "Le niveau des canaux surround : ambiance et effets autour de vous."
+ },
+ "h_downLfe": {
+  "message": "Le canal des grondements profonds. À 0, il est laissé de côté. Montez-le seulement si vos enceintes supportent les graves profonds."
+ },
+ "h_downInvert": {
+  "message": "Retourne l'onde du surround avant de la réunir à l'avant. Essayez si quelque chose sonne creux ou disparaît."
+ },
+ "h_normalize": {
+  "message": "Baisse un peu le tout, pour que les canaux additionnés ne saturent pas."
+ },
+ "h_useSub": {
+  "message": "Envoie les graves au caisson. Désactivez-le si vous n'en avez pas."
+ },
+ "h_subVolume": {
+  "message": "Le niveau du caisson avec les effets des films et les graves redirigés."
+ },
+ "h_subUpVolume": {
+  "message": "La quantité de graves que le caisson reçoit des sources sans canal pour lui, comme la musique stéréo."
+ },
+ "h_bassRedir": {
+  "message": "Déplace les graves profonds de toutes les enceintes vers le caisson. Utile avec de petites enceintes."
+ },
+ "h_bassFreq": {
+  "message": "Les sons plus graves que cela vont au caisson. De 80 à 100 convient à presque tous, de 120 à 150 aux très petites enceintes."
+ },
+ "h_satIntact": {
+  "message": "Avec la redirection activée, les autres enceintes gardent aussi leurs graves."
+ },
+ "h_matrix": {
+  "message": "1 envoie tout le canal, 0,5 la moitié, 0 rien. Sous 0, l'onde est retournée."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

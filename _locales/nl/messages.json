@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Adaptief"
  },
+ "syncDelay": {
+  "message": "Audiovertraging"
+ },
+ "h_profile": {
+  "message": "Waarmee je luistert. Zo weet Sweet Spot hoeveel luidsprekers er zijn en welke kanalen het moet maken of samenvoegen."
+ },
+ "h_preset": {
+  "message": "Kant-en-klare instellingen. Kies er een en pas daarna aan wat je wilt. ＋ bewaart je eigen."
+ },
+ "h_meters": {
+  "message": "Elke balk is een kanaal. Groen is goed, rood zit dicht bij het maximum.|FL FR: voor · FC: midden · LFE: subwoofer|SL SR: zijkanten · BL BR: achter · TFL TFR TBL TBR: plafond"
+ },
+ "h_volume": {
+  "message": "Hoe hard Sweet Spot speelt. 0 verandert niets. Ga in kleine stappen omhoog: +6 is al veel."
+ },
+ "h_width": {
+  "message": "Hoe ver links en rechts uit elkaar klinken. 1 is het origineel, 0 zet alles in het midden, meer dan 1 is breder."
+ },
+ "h_limiter": {
+  "message": "Houdt plotselinge pieken tegen die zouden kraken. Laat dit liever aan."
+ },
+ "h_levelOn": {
+  "message": "Houdt harde reclames en zachte video’s ongeveer even luid, zodat je van het volume af kunt blijven."
+ },
+ "h_levelTarget": {
+  "message": "De luidheid om naar te streven. Dichter bij 0 is luider: -23 is gebruikelijk voor tv, -14 voor muziekstreaming."
+ },
+ "h_levelMax": {
+  "message": "Hoeveel zacht geluid omhoog mag. Hoge waarden halen ook achtergrondruis op."
+ },
+ "h_engine": {
+  "message": "Channel Mixer doet alles voor je.|Matrix Mixer is voor experts: op het tabblad Matrix schrijf je zelf hoeveel van elk kanaal waarheen gaat."
+ },
+ "h_source": {
+  "message": "Hoe het geluid van de pagina komt.|{1}: vindt de beste weg.|{2}: neemt de originele kanalen.|{3}: werkt op meer sites, maar alleen in stereo."
+ },
+ "h_syncDelay": {
+  "message": "Laat het geluid later komen, voor als je woorden hoort voordat de lippen bewegen. Eerder kan niet: komt de stem na de lippen, laat dit op 0 en haal het geluid naar voren in de videospeler."
+ },
+ "h_upMode": {
+  "message": "Hoe ontbrekende kanalen worden gemaakt.|{1}: zet elk geluid op zijn plek. Het nauwkeurigst.|{2}: stuurt de sfeer achter je.|{3}: hetzelfde geluid van alle kanten.|{4}: voegt niets toe."
+ },
+ "h_upCenter": {
+  "message": "Hoe luid het gemaakte midden is, waar meestal de stemmen zitten. Gebruik in de modus {1} liever {2}."
+ },
+ "h_upRear": {
+  "message": "Hoe luid het gemaakte geluid naast en achter je is. Zet het hoger om je meer omringd te voelen."
+ },
+ "h_frontInRear": {
+  "message": "Voegt achter je wat van het voorste geluid toe, als het daar dun klinkt. Alleen in de modus {1}."
+ },
+ "h_rearInFront": {
+  "message": "Brengt wat van de gemaakte surround terug naar voren, voor een voller front. Niet gebruikt in de modus {1}."
+ },
+ "h_upInvert": {
+  "message": "Keert een van de achterste geluidsgolven om. Probeer het als het geluid achter je op één punt blijft hangen. Niet gebruikt in de modus {1}."
+ },
+ "h_upHeight": {
+  "message": "Hoe luid de luidsprekers boven je zijn. Vereist de virtuele hoofdtelefoon of een profiel met hoogtekanalen."
+ },
+ "h_rearDelay": {
+  "message": "Laat het geluid achter je even later komen, zodat je aandacht voor je blijft. Probeer 10 tot 20."
+ },
+ "h_fsCenter": {
+  "message": "Hoeveel van wat in het midden zit, zoals stemmen, naar de middenluidspreker gaat. Bij 0 blijft het tussen links en rechts."
+ },
+ "h_fsShift": {
+  "message": "Verschuift het hele beeld: onder 0 naar achter je, boven 0 naar voren."
+ },
+ "h_fsDepth": {
+  "message": "Hoe ver het geluid achter je doorloopt. 0 houdt alles voor je."
+ },
+ "h_fsWrap": {
+  "message": "Hoe ver het front om je heen buigt, als een gebogen scherm. 90 laat het zoals het is, meer brengt het naar de zijkanten."
+ },
+ "h_fsFocus": {
+  "message": "Boven 0 komen geluiden uit scherpere punten. Onder 0 smelten ze samen met de kamer."
+ },
+ "h_fsFrontSep": {
+  "message": "Hoe ver links en rechts voor je uit elkaar liggen. 1 is het origineel, 0 voegt ze samen in het midden."
+ },
+ "h_fsRearSep": {
+  "message": "Hoe ver links en rechts achter je uit elkaar liggen. 1 is het origineel, 0 voegt ze samen in het midden."
+ },
+ "h_downMode": {
+  "message": "Hoe kanalen samenkomen als er meer zijn dan luidsprekers.|{1}: voorkomt dat geluiden elkaar opheffen. Voegt ongeveer 11 ms vertraging toe.|{2}: een simpele optelsom, zonder vertraging."
+ },
+ "h_downFront": {
+  "message": "Hoe luid de voorste kanalen zijn: muziek en effecten. Zet ze wat lager als ze de stemmen overstemmen."
+ },
+ "h_downCenter": {
+  "message": "Hoe luid het middenkanaal is, waar filmdialogen meestal zitten. Zet het hoger als stemmen lastig te volgen zijn."
+ },
+ "h_downRear": {
+  "message": "Hoe luid de surroundkanalen zijn: sfeer en effecten om je heen."
+ },
+ "h_downLfe": {
+  "message": "Het kanaal voor diep gerommel. Bij 0 valt het weg. Zet het alleen hoger als je luidsprekers diepe bassen aankunnen."
+ },
+ "h_downInvert": {
+  "message": "Keert de surroundgolf om voordat die naar voren gaat. Probeer het als iets hol klinkt of verdwijnt."
+ },
+ "h_normalize": {
+  "message": "Zet alles iets zachter, zodat opgetelde kanalen niet vervormen."
+ },
+ "h_useSub": {
+  "message": "Stuurt de bassen naar de subwoofer. Zet het uit als je er geen hebt."
+ },
+ "h_subVolume": {
+  "message": "Hoe luid de subwoofer is bij filmeffecten en omgeleide bassen."
+ },
+ "h_subUpVolume": {
+  "message": "Hoeveel bas de subwoofer krijgt van bronnen zonder eigen kanaal daarvoor, zoals stereomuziek."
+ },
+ "h_bassRedir": {
+  "message": "Verplaatst de diepe bassen van alle luidsprekers naar de subwoofer. Handig bij kleine luidsprekers."
+ },
+ "h_bassFreq": {
+  "message": "Geluiden lager dan dit gaan naar de subwoofer. 80 tot 100 past bijna altijd, 120 tot 150 bij heel kleine luidsprekers."
+ },
+ "h_satIntact": {
+  "message": "Met basomleiding aan houden de andere luidsprekers ook hun bas."
+ },
+ "h_matrix": {
+  "message": "1 stuurt het hele kanaal, 0,5 de helft, 0 niets. Onder 0 wordt de geluidsgolf omgekeerd."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

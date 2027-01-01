@@ -210,6 +210,7 @@ Il nome diventa **Personalizzato** appena cambi qualcosa. Con **Matrix Mixer** s
 | **Volume** | da -24 a 12 dB | 0 | Livello finale di tutti i canali | L'upmix o il downmix suona più forte o più piano di quanto vuoi |
 | **Ampiezza stereo** | da 0 a 2 | 1 | Allarga gli anteriori sinistro e destro. A 0 sono identici, a 2 la differenza è esagerata | Il fronte sembra stretto (prova da 1,2 a 1,5) o troppo largo |
 | **Limiter (evita il clipping)** | attivo, spento | attivo | Abbassa per un istante i picchi che distorcerebbero | Lascialo attivo. Spegnilo solo se tieni livelli bassi e vuoi i picchi intatti |
+| **Ritardo audio** | da 0 a 300 ms | 0 | Fa arrivare più tardi tutto il suono. Non può farlo arrivare prima | Senti le parole prima che le labbra si muovano |
 | **Volume costante** | attivo, spento | spento | Tiene i programmi a un volume simile (vedi [sotto](#volume-costante)) | Pubblicità o nuovi video ti fanno saltare sul divano |
 | **Volume di riferimento** | da -30 a -14 LUFS | -20 | Il volume a cui puntare. Più è alto, più suona forte | Con **Volume costante** attivo è tutto troppo piano o troppo forte |
 | **Aumento massimo** | da 0 a 12 dB | 6 | Quanto si possono alzare i programmi deboli. A 0 si abbassano solo quelli forti | I video deboli restano deboli, o cresce il loro fruscio |

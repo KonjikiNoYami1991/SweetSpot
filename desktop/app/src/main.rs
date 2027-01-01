@@ -56,7 +56,7 @@ impl App {
             others: app.get("others").and_then(Value::as_bool).unwrap_or(true),
             apps: app.get("apps").and_then(Value::as_object).map(|a| a.iter().filter_map(|(k, v)| Some((k.clone(), v.as_bool()?))).collect()).unwrap_or_default(),
         };
-        self.sys.apply(Setup { on: s.get("on").and_then(Value::as_bool).unwrap_or(false), output: text("output"), capture: text("capture"), rules, share: s.get("share").and_then(Value::as_bool).unwrap_or(false) });
+        self.sys.apply(Setup { on: s.get("on").and_then(Value::as_bool).unwrap_or(false), output: text("output"), capture: text("capture"), rules, share: app.get("share").and_then(Value::as_bool).unwrap_or(false) });
     }
     fn sound(&self) {
         if let Some(p) = lock(&self.store).get("params").and_then(|p| serde_json::from_value::<Params>(p.clone()).ok()) {
@@ -131,6 +131,15 @@ fn state(app: State<App>) -> Value {
         })
     });
     json!({ "on": on, "bypass": app.sys.bypassed(), "status": status, "system": app.sys.snapshot(), "os": std::env::consts::OS })
+}
+/// `async`: these look at other programs' files, which must not hold up the window.
+#[tauri::command]
+async fn players(app: State<'_, App>) -> Result<Vec<sweetspot_sys::players::Player>, ()> {
+    Ok(app.sys.players())
+}
+#[tauri::command]
+async fn connect(app: State<'_, App>, id: String, on: bool) -> Result<Option<sweetspot_sys::players::Refusal>, ()> {
+    Ok(app.sys.connect(&id, on).err())
 }
 #[tauri::command]
 fn autostart(handle: AppHandle, on: Option<bool>) -> bool {
@@ -251,7 +260,7 @@ fn main() {
             .build(),
     );
     let app = builder
-        .invoke_handler(tauri::generate_handler![stored, store, params, power, compare, tone, state, autostart, menu, save, window])
+        .invoke_handler(tauri::generate_handler![stored, store, params, power, compare, tone, state, players, connect, autostart, menu, save, window])
         .setup(move |a| {
             let dir = a.path().app_config_dir()?;
             std::fs::create_dir_all(&dir)?;

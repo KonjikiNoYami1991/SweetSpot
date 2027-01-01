@@ -6,7 +6,7 @@ const CH = ['FL', 'FR', 'FC', 'LFE', 'BL', 'BR', 'SL', 'SR', 'TFL', 'TFR', 'TBL'
 const LAYOUT = globalThis.SweetSpot.NAMES;
 const inVu = new Meters($('inBars')), outVu = new Meters($('outBars'));
 const TABS = {
-  main: [['volume', 'dB'], ['width'], ['limiter'], ['levelOn'], ['levelTarget', 'LUFS'], ['levelMax', 'dB'], ['engine'], ['source']],
+  main: [['volume', 'dB'], ['width'], ['limiter'], ['syncDelay', 'ms'], ['levelOn'], ['levelTarget', 'LUFS'], ['levelMax', 'dB'], ['engine'], ['source']],
   upmix: ['#noteFewer', ['upMode'], ['upCenter'], ['upRear'], ['frontInRear'], ['rearInFront'], ['upInvert'], ['upHeight'], ['rearDelay', 'ms']],
   field: ['#noteFewer', ['fsCenter'], ['fsShift'], ['fsDepth'], ['fsWrap', '°'], ['fsFocus'], ['fsFrontSep'], ['fsRearSep']],
   downmix: ['#noteMulti', ['downMode'], ['downFront'], ['downCenter'], ['downRear'], ['downLfe'], ['downInvert'], ['normalize']],
@@ -73,25 +73,34 @@ const forgetPreset = () => {
   store();
 };
 
+// What the texts of the "?" name: always the words the panel itself uses.
+const NAMED = {
+  source: ['source_auto', 'source_direct', 'source_capture'], upMode: ['upMode_freesurround', 'upMode_surround', 'upMode_copy', 'upMode_off'],
+  upCenter: ['upMode_freesurround', 'fsCenter'], frontInRear: ['upMode_surround'], rearInFront: ['upMode_freesurround'], upInvert: ['upMode_freesurround'],
+  downMode: ['downMode_adaptive', 'downMode_standard'],
+};
+const tip = (k, label = t(k), args = NAMED[k] || []) => Tip(label, t(`h_${k}`, ...args.map((x) => t(x))).replaceAll('|', '\n'));
+const lab = (label, q) => el('span', { className: 'lab' }, label, q);
+
 const control = (k, unit = '') => {
   const [def, a, b] = FIELDS[k], id = `f_${k}`;
   if (typeof def === 'boolean') {
     const box = el('input', { type: 'checkbox', id, onchange: () => change(k, box.checked) });
     bound.push(() => { box.checked = s[k]; });
-    return el('label', { className: 'check' }, box, t(k));
+    return el('div', { className: 'check' }, el('label', { className: 'check' }, box, t(k)), tip(k));
   }
   const label = el('label', { htmlFor: id, textContent: t(k) });
   if (Array.isArray(a)) {
     const sel = el('select', { id, onchange: () => change(k, sel.value) }, ...a.map((v) => el('option', { value: v, textContent: FIXED[`${k}_${v}`] || t(`${k}_${v}`) })));
     bound.push(() => { sel.value = s[k]; });
-    return el('div', { className: 'row' }, label, sel);
+    return el('div', { className: 'row' }, lab(label, tip(k)), sel);
   }
   const step = b - a > 50 ? 1 : b - a > 20 ? 0.5 : 0.01;
   const range = el('input', { type: 'range', min: a, max: b, step, id, oninput: () => change(k, +range.value), ondblclick: () => change(k, def) });
   const num = el('input', { type: 'number', min: a, max: b, step, onchange: () => change(k, num.value === '' ? def : +num.value) });
   num.setAttribute('aria-label', t(k));
   bound.push(() => { range.value = s[k]; if (document.activeElement !== num) num.value = +s[k].toFixed(2); });
-  return el('div', { className: 'row' }, label, range, num, el('span', { className: 'unit', textContent: unit }));
+  return el('div', { className: 'row' }, lab(label, tip(k)), range, num, el('span', { className: 'unit', textContent: unit }));
 };
 const matrix = () => {
   const head = el('tr', {}, el('th'), ...CH.slice(0, 8).map((c) => el('th', { textContent: c, scope: 'col' })));
@@ -107,7 +116,7 @@ const matrix = () => {
     return tr;
   });
   const off = el('p', { className: 'note' });
-  bound.push(() => { off.textContent = s.engine === 'matrix' ? t('matrixHint') : t('matrixOff'); });
+  bound.push(() => { off.replaceChildren(s.engine === 'matrix' ? t('matrixHint') : t('matrixOff'), ' ', tip('matrix', 'Matrix')); });
   const box = el('input', { type: 'checkbox', onchange: () => change('matrixNormalize', box.checked) });
   bound.push(() => { box.checked = s.matrixNormalize; });
   return [off, el('table', {}, head, ...rows), el('label', { className: 'check' }, box, t('normalize'))];
@@ -193,10 +202,12 @@ const build = () => {
   $('profile').replaceChildren(...['speakers', 'headphones'].map((g) => el('optgroup', { label: t(`grp_${g}`) }, ...Object.keys(PROFILES).filter((p) => PROFILES[p].group === g).map((p) => el('option', { value: p, textContent: t(`p_${p}`) })))));
   $('ab').title = t('abTitle'); $('ab').setAttribute('aria-label', t('abTitle')); $('keep').title = t('presetSave'); $('keep').setAttribute('aria-label', t('presetSave'));
   $('forget').title = t('presetDelete'); $('forget').setAttribute('aria-label', t('presetDelete')); $('name').placeholder = t('presetName'); $('name').setAttribute('aria-label', t('presetName'));
+  for (const [id, k] of [['profile', 'device'], ['preset', 'preset']]) { const box = $(id).parentElement.querySelector('.lab'); box.replaceChildren(box.querySelector('label'), tip(id, t(k))); }
+  $('metersTip').replaceChildren(tip('meters', 'VU'));
   $('tabs').replaceChildren(...Object.keys(TABS).map((v) => { const b = el('button', { type: 'button', textContent: t(APP && v === 'rules' ? 'tab_apps' : `tab_${v}`), onclick: () => show(v) }); b.setAttribute('role', 'tab'); b.dataset.v = v; return b; }));
   $('panels').replaceChildren(...Object.entries(TABS).map(([v, list]) => {
-    const kids = v === 'matrix' ? matrix() : v === 'rules' ? (APP ? APP.programs({ el, t, bound }) : automatic()) : list.map((x) => (typeof x === 'string' ? el('p', { className: 'note', textContent: t(x.slice(1)) }) : control(...x)));
-    if (v === 'main') kids.push(...(APP ? APP.devices({ el, t, bound }) : [allSites()]));
+    const kids = v === 'matrix' ? matrix() : v === 'rules' ? (APP ? APP.programs({ el, t, bound, lab, tip }) : automatic()) : list.map((x) => (typeof x === 'string' ? el('p', { className: 'note', textContent: t(x.slice(1)) }) : control(...x)));
+    if (v === 'main') kids.push(...(APP ? APP.devices({ el, t, bound, lab, tip }) : [allSites()]));
     const p = el('section', {}, ...kids); p.setAttribute('role', 'tabpanel'); p.dataset.v = v; return p;
   }));
   show(view);
@@ -215,7 +226,8 @@ const poll = async () => {
   $('outN').textContent = r ? (r.virtual ? `${LAYOUT[r.bus]} → 2.0` : r.name) : '–';
   const word = m ? { upmix: 'Upmix', downmix: 'Downmix', matrix: 'Matrix Mixer', pass: '=' }[m.kind] : '';
   const gain = m && m.level !== null && m.level !== undefined ? `${m.level > 0 ? '+' : ''}${m.level.toFixed(1)} dB` : '';
-  $('kind').replaceChildren(word, ...[gain, m && m.delay ? `${t('calDelay')} ${Math.round(m.delay)} ms` : ''].filter(Boolean).map((x) => el('small', { textContent: x })));
+  const late = m ? Math.round((m.delay || 0) + s.syncDelay) : 0;
+  $('kind').replaceChildren(word, ...[gain, late ? `${t('calDelay')} ${late} ms` : ''].filter(Boolean).map((x) => el('small', { textContent: x })));
   inVu.draw(m && m.input); outVu.draw(m && m.output, r && r.speakers);
   $('ab').setAttribute('aria-pressed', !!(st && st.bypass));
   if (APP && !error) return say(...APP.say(t, st));

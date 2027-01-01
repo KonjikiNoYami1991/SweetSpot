@@ -13,13 +13,13 @@
   <button id="power" type="button" aria-pressed="false"></button>
 </header>
 <section id="flow">
-  <div class="end"><div><span data-t="srcLabel"></span><b id="srcN" dir="ltr">–</b></div><div class="meter" id="inBars"></div></div>
+  <div class="end"><div><span data-t="srcLabel"></span><b id="srcN" dir="ltr">–</b><i id="metersTip"></i></div><div class="meter" id="inBars"></div></div>
   <div class="mid" id="kind"></div>
   <div class="end"><div><span data-t="output"></span><b id="outN" dir="ltr">–</b></div><div class="meter" id="outBars"></div></div>
 </section>
 <p id="status" role="status"></p>
-<div class="row" id="profile-row"><label for="profile" data-t="device"></label><select id="profile"></select></div>
-<div class="row" id="preset-row"><label for="preset" data-t="preset"></label><select id="preset"></select><button type="button" id="keep">＋</button><button type="button" id="forget" hidden>✕</button></div>
+<div class="row" id="profile-row"><span class="lab"><label for="profile" data-t="device"></label></span><select id="profile"></select></div>
+<div class="row" id="preset-row"><span class="lab"><label for="preset" data-t="preset"></label></span><select id="preset"></select><button type="button" id="keep">＋</button><button type="button" id="forget" hidden>✕</button></div>
 <form class="row" id="naming" hidden><input type="text" id="name" maxlength="40"><button type="submit" data-t="presetSaveDo"></button></form>
 <p class="note" id="where" hidden></p>
 <nav role="tablist" id="tabs"></nav>
@@ -37,6 +37,7 @@
 <script src="../lib/sound.js"></script>
 <script src="i18n.js"></script>
 <script src="meters.js"></script>
+<script src="tips.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

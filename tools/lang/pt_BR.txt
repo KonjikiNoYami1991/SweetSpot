@@ -120,3 +120,45 @@ Redefinir calibração
 Caixas e soundbars
 Fones de ouvido
 Adaptativo
+Atraso do áudio
+Com o que você ouve. Diz ao Sweet Spot quantas caixas existem, para saber quais canais criar ou juntar.
+Conjuntos de ajustes prontos. Escolha um e depois mude o que quiser. ＋ salva o seu.
+Cada barra é um canal. Verde está bom, vermelho está perto do máximo.|FL FR: frontais · FC: central · LFE: subwoofer|SL SR: laterais · BL BR: traseiros · TFL TFR TBL TBR: teto
+O volume do Sweet Spot. 0 não muda nada. Suba aos poucos: +6 já é muito.
+O quanto esquerda e direita parecem distantes. 1 é o original, 0 põe tudo no meio, acima de 1 alarga.
+Segura picos repentinos que estalariam. Melhor deixar ligado.
+Mantém propagandas altas e vídeos baixos com volume parecido, para você não precisar mexer.
+O volume a alcançar. Mais perto de 0 é mais alto: -23 é típico da TV, -14 da música por streaming.
+Quanto os sons baixos podem subir. Valores altos também aumentam o ruído de fundo.
+Channel Mixer faz tudo por você.|Matrix Mixer é para especialistas: na aba Matrix você escreve quanto de cada canal vai para onde.
+Como o som é obtido da página.|{1}: acha o melhor caminho.|{2}: usa os canais originais.|{3}: funciona em mais sites, mas só em estéreo.
+Faz o som chegar mais tarde, para quando você ouve as palavras antes de os lábios se moverem. Não pode adiantá-lo: se a voz chega depois dos lábios, deixe 0 e adiante o som no player de vídeo.
+Como os canais que faltam são criados.|{1}: põe cada som no seu lugar. É o mais preciso.|{2}: manda o ambiente para trás de você.|{3}: o mesmo som de todos os lados.|{4}: não acrescenta nada.
+O volume do central criado, onde costumam ficar as vozes. No modo {1}, use {2}.
+O volume do som criado dos lados e atrás de você. Aumente para se sentir mais envolvido.
+Acrescenta atrás um pouco do som da frente, se os traseiros soarem fracos. Só no modo {1}.
+Traz para a frente um pouco do surround criado, para preenchê-la. Não é usado no modo {1}.
+Inverte uma das ondas traseiras. Experimente se o som de trás parecer parado em um ponto. Não é usado no modo {1}.
+O volume das caixas acima de você. Precisa do fone virtual ou de um perfil com canais de altura.
+Faz o som de trás chegar um instante depois, para a atenção ficar na frente. Experimente de 10 a 20.
+Quanto do que está no meio, como as vozes, vai para a caixa central. Em 0 fica entre esquerda e direita.
+Move toda a cena: abaixo de 0 para as suas costas, acima de 0 para a frente.
+Até onde o som se estende atrás de você. 0 mantém tudo na frente.
+Quanto a frente se curva ao seu redor, como uma tela curva. 90 deixa como está, mais leva para os lados.
+Acima de 0, os sons vêm de pontos mais nítidos. Abaixo de 0, se dissolvem na sala.
+O quanto esquerda e direita ficam distantes à sua frente. 1 é o original, 0 junta no meio.
+O quanto esquerda e direita ficam distantes atrás de você. 1 é o original, 0 junta no meio.
+Como os canais são juntados quando há mais canais que caixas.|{1}: evita que os sons se cancelem. Acrescenta cerca de 11 ms de atraso.|{2}: uma soma simples, sem atraso.
+O volume dos canais frontais: música e efeitos. Abaixe um pouco se cobrirem as vozes.
+O volume do canal central, onde costumam ficar os diálogos dos filmes. Aumente se as vozes estiverem difíceis de entender.
+O volume dos canais surround: ambiente e efeitos ao seu redor.
+O canal dos estrondos profundos. Em 0 fica de fora. Aumente só se as suas caixas aguentarem graves profundos.
+Inverte a onda do surround antes de juntá-la à frente. Experimente se algo soar oco ou sumir.
+Abaixa tudo um pouco, para que os canais somados não distorçam.
+Manda os graves para o subwoofer. Desligue se você não tiver um.
+O volume do subwoofer com os efeitos dos filmes e os graves redirecionados.
+Quantos graves o subwoofer recebe de fontes que não têm canal para ele, como música estéreo.
+Leva os graves profundos de todas as caixas para o subwoofer. Útil com caixas pequenas.
+Sons mais graves que isto vão para o subwoofer. De 80 a 100 serve para quase todos, de 120 a 150 para caixas muito pequenas.
+Com o redirecionamento ligado, as outras caixas também mantêm os seus graves.
+1 envia o canal inteiro, 0,5 metade, 0 nada. Abaixo de 0 a onda é invertida.

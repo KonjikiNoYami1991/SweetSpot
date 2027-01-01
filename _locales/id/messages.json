@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Adaptif"
  },
+ "syncDelay": {
+  "message": "Jeda audio"
+ },
+ "h_profile": {
+  "message": "Dengan apa Anda mendengarkan. Dari sini Sweet Spot tahu ada berapa speaker dan kanal mana yang dibuat atau digabung."
+ },
+ "h_preset": {
+  "message": "Kumpulan setelan siap pakai. Pilih satu, lalu ubah sesuka Anda. ＋ menyimpan milik Anda."
+ },
+ "h_meters": {
+  "message": "Tiap batang adalah satu kanal. Hijau berarti aman, merah mendekati batas.|FL FR: depan · FC: tengah · LFE: subwoofer|SL SR: samping · BL BR: belakang · TFL TFR TBL TBR: langit-langit"
+ },
+ "h_volume": {
+  "message": "Seberapa keras Sweet Spot berbunyi. 0 tidak mengubah apa pun. Naikkan sedikit demi sedikit: +6 sudah banyak."
+ },
+ "h_width": {
+  "message": "Seberapa jauh kiri dan kanan terdengar terpisah. 1 aslinya, 0 menaruh semua di tengah, lebih dari 1 melebar."
+ },
+ "h_limiter": {
+  "message": "Menahan lonjakan mendadak yang akan berderak. Sebaiknya tetap aktif."
+ },
+ "h_levelOn": {
+  "message": "Menjaga iklan keras dan video pelan pada kekerasan serupa, jadi volume tak perlu disentuh."
+ },
+ "h_levelTarget": {
+  "message": "Kekerasan yang dituju. Makin dekat 0 makin keras: -23 umum untuk TV, -14 untuk streaming musik."
+ },
+ "h_levelMax": {
+  "message": "Seberapa banyak suara pelan boleh dinaikkan. Nilai tinggi juga menaikkan desis latar."
+ },
+ "h_engine": {
+  "message": "Channel Mixer mengerjakan semuanya untuk Anda.|Matrix Mixer untuk yang ahli: di tab Matrix Anda menulis sendiri berapa bagian tiap kanal pergi ke mana."
+ },
+ "h_source": {
+  "message": "Cara suara diambil dari halaman.|{1}: mencari jalan terbaik.|{2}: mengambil kanal asli.|{3}: jalan di lebih banyak situs, tetapi hanya stereo."
+ },
+ "h_syncDelay": {
+  "message": "Membuat suara datang lebih lambat, bila kata terdengar sebelum bibir bergerak. Tidak bisa memajukannya: jika suara datang setelah bibir, biarkan 0 dan majukan suara di pemutar video."
+ },
+ "h_upMode": {
+  "message": "Cara kanal yang kurang dibuat.|{1}: menaruh tiap suara di tempatnya. Paling akurat.|{2}: mengirim suasana ke belakang Anda.|{3}: suara yang sama dari semua sisi.|{4}: tidak menambah apa pun."
+ },
+ "h_upCenter": {
+  "message": "Seberapa keras kanal tengah buatan, tempat suara orang biasanya berada. Dalam mode {1}, pakai {2}."
+ },
+ "h_upRear": {
+  "message": "Seberapa keras suara yang dibuat di samping dan belakang Anda. Naikkan agar terasa lebih dikelilingi."
+ },
+ "h_frontInRear": {
+  "message": "Menambah sebagian suara depan ke belakang bila bagian belakang terdengar tipis. Hanya dalam mode {1}."
+ },
+ "h_rearInFront": {
+  "message": "Membawa sebagian surround buatan kembali ke depan agar lebih penuh. Tidak dipakai dalam mode {1}."
+ },
+ "h_upInvert": {
+  "message": "Membalik salah satu gelombang suara belakang. Coba bila suara di belakang terasa diam di satu titik. Tidak dipakai dalam mode {1}."
+ },
+ "h_upHeight": {
+  "message": "Seberapa keras speaker di atas Anda. Perlu headphone virtual atau profil dengan kanal ketinggian."
+ },
+ "h_rearDelay": {
+  "message": "Membuat suara belakang datang sesaat kemudian, agar perhatian tetap ke depan. Coba 10 sampai 20."
+ },
+ "h_fsCenter": {
+  "message": "Berapa bagian dari yang di tengah, misalnya suara orang, pergi ke speaker tengah. Pada 0 tetap di antara kiri dan kanan."
+ },
+ "h_fsShift": {
+  "message": "Menggeser seluruh adegan: di bawah 0 ke arah punggung, di atas 0 ke depan."
+ },
+ "h_fsDepth": {
+  "message": "Seberapa jauh suara membentang ke belakang Anda. 0 menahan semuanya di depan."
+ },
+ "h_fsWrap": {
+  "message": "Seberapa jauh bagian depan melengkung mengitari Anda, seperti layar lengkung. 90 membiarkannya, lebih besar membawanya ke samping."
+ },
+ "h_fsFocus": {
+  "message": "Di atas 0, suara datang dari titik yang lebih tajam. Di bawah 0, suara melebur ke ruangan."
+ },
+ "h_fsFrontSep": {
+  "message": "Seberapa jauh kiri dan kanan di depan Anda. 1 aslinya, 0 menyatukannya di tengah."
+ },
+ "h_fsRearSep": {
+  "message": "Seberapa jauh kiri dan kanan di belakang Anda. 1 aslinya, 0 menyatukannya di tengah."
+ },
+ "h_downMode": {
+  "message": "Cara kanal digabung bila jumlahnya melebihi speaker.|{1}: mencegah suara saling meniadakan. Menambah jeda sekitar 11 ms.|{2}: penjumlahan biasa, tanpa jeda."
+ },
+ "h_downFront": {
+  "message": "Seberapa keras kanal depan: musik dan efek. Turunkan sedikit bila menutupi suara orang."
+ },
+ "h_downCenter": {
+  "message": "Seberapa keras kanal tengah, tempat dialog film biasanya berada. Naikkan bila ucapan sulit diikuti."
+ },
+ "h_downRear": {
+  "message": "Seberapa keras kanal surround: suasana dan efek di sekitar Anda."
+ },
+ "h_downLfe": {
+  "message": "Kanal gemuruh dalam. Pada 0 dibuang. Naikkan hanya bila speaker Anda kuat menahan bass dalam."
+ },
+ "h_downInvert": {
+  "message": "Membalik gelombang surround sebelum digabung ke depan. Coba bila ada yang terdengar kosong atau hilang."
+ },
+ "h_normalize": {
+  "message": "Menurunkan semuanya sedikit agar kanal yang dijumlahkan tidak pecah."
+ },
+ "h_useSub": {
+  "message": "Mengirim bass ke subwoofer. Matikan bila Anda tidak punya."
+ },
+ "h_subVolume": {
+  "message": "Seberapa keras subwoofer untuk efek film dan bass yang dialihkan."
+ },
+ "h_subUpVolume": {
+  "message": "Berapa banyak bass yang diterima subwoofer dari sumber tanpa kanal khusus, seperti musik stereo."
+ },
+ "h_bassRedir": {
+  "message": "Memindahkan bass dalam semua speaker ke subwoofer. Berguna untuk speaker kecil."
+ },
+ "h_bassFreq": {
+  "message": "Suara yang lebih rendah dari ini pergi ke subwoofer. 80 sampai 100 cocok untuk hampir semua, 120 sampai 150 untuk speaker sangat kecil."
+ },
+ "h_satIntact": {
+  "message": "Saat pengalihan bass aktif, speaker lain juga tetap menyimpan bassnya."
+ },
+ "h_matrix": {
+  "message": "1 mengirim seluruh kanal, 0,5 setengahnya, 0 tidak ada. Di bawah 0 gelombang suara dibalik."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

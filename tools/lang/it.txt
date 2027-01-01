@@ -120,3 +120,45 @@ Azzera calibrazione
 Casse e soundbar
 Cuffie
 Adattivo
+Ritardo audio
+Con che cosa ascolti. Dice a Sweet Spot quante casse ci sono, così sa quali canali creare o unire.
+Gruppi di regolazioni già pronti. Scegline uno, poi cambia quello che vuoi. ＋ salva il tuo.
+Ogni barra è un canale. Verde va bene, rosso è vicino al massimo.|FL FR: anteriori · FC: centrale · LFE: subwoofer|SL SR: laterali · BL BR: posteriori · TFL TFR TBL TBR: soffitto
+Quanto suona forte Sweet Spot. 0 non cambia nulla. Sali a piccoli passi: +6 è già tanto.
+Quanto sembrano lontani sinistra e destra. 1 è l'originale, 0 mette tutto al centro, oltre 1 allarga.
+Trattiene i picchi improvvisi che gracchierebbero. Meglio lasciarlo attivo.
+Tiene pubblicità forti e video deboli a un volume simile, così non devi toccare il telecomando.
+Il volume a cui puntare. Più vicino a 0 è più forte: -23 è tipico della TV, -14 della musica in streaming.
+Quanto si possono alzare i suoni deboli. Valori alti alzano anche il fruscio di fondo.
+Channel Mixer fa tutto da solo.|Matrix Mixer è per esperti: nella scheda Matrix scrivi tu quanto di ogni canale va dove.
+Come si prende il suono dalla pagina.|{1}: trova la strada migliore.|{2}: prende i canali originali.|{3}: funziona su più siti, ma solo in stereo.
+Fa arrivare il suono più tardi, per quando senti le parole prima che le labbra si muovano. Non può anticiparlo: se la voce arriva dopo le labbra, lascia 0 e anticipa il suono nel lettore video.
+Come si creano i canali che mancano.|{1}: mette ogni suono al suo posto. È la più precisa.|{2}: manda l'ambiente dietro di te.|{3}: lo stesso suono da ogni lato.|{4}: non aggiunge nulla.
+Quanto è forte il centrale creato, dove di solito stanno le voci. In modalità {1} usa invece {2}.
+Quanto è forte il suono creato ai lati e dietro di te. Alzalo per sentirti più avvolto.
+Aggiunge dietro un po' del suono davanti, se i posteriori sembrano sottili. Solo in modalità {1}.
+Riporta davanti un po' del surround creato, per riempire il fronte. Non si usa in modalità {1}.
+Capovolge una delle onde sonore posteriori. Provalo se il suono dietro sembra fermo in un punto. Non si usa in modalità {1}.
+Quanto sono forti le casse sopra di te. Servono le cuffie virtuali o un profilo con canali in altezza.
+Fa arrivare il suono dietro un attimo dopo, così l'attenzione resta davanti. Prova da 10 a 20.
+Quanto di ciò che sta in mezzo, come le voci, va alla cassa centrale. A 0 resta tra sinistra e destra.
+Sposta tutta la scena: sotto 0 verso le tue spalle, sopra 0 verso il fronte.
+Quanto il suono si allunga dietro di te. 0 tiene tutto davanti.
+Quanto il fronte si piega attorno a te, come uno schermo curvo. 90 lo lascia com'è, di più lo porta ai lati.
+Sopra 0 i suoni vengono da punti più netti. Sotto 0 si sciolgono nella stanza.
+Quanto sono lontani sinistra e destra davanti a te. 1 è l'originale, 0 li unisce al centro.
+Quanto sono lontani sinistra e destra dietro di te. 1 è l'originale, 0 li unisce al centro.
+Come si uniscono i canali quando sono più delle tue casse.|{1}: evita che i suoni si cancellino tra loro. Aggiunge circa 11 ms di ritardo.|{2}: una semplice somma, senza ritardo.
+Quanto sono forti i canali anteriori: musica ed effetti. Abbassali un po' se coprono le voci.
+Quanto è forte il canale centrale, dove di solito stanno i dialoghi dei film. Alzalo se fai fatica a seguire le voci.
+Quanto sono forti i canali surround: ambiente ed effetti attorno a te.
+Il canale dei rombi profondi. A 0 viene tolto. Alzalo solo se le tue casse reggono i bassi profondi.
+Capovolge l'onda sonora del surround prima di unirla al fronte. Provalo se qualcosa suona vuoto o sparisce.
+Abbassa un po' tutto, così i canali sommati non distorcono.
+Manda i bassi al subwoofer. Spegnilo se non ne hai uno.
+Quanto è forte il subwoofer con gli effetti dei film e i bassi reindirizzati.
+Quanti bassi riceve il subwoofer dalle sorgenti che non hanno un canale per lui, come la musica stereo.
+Sposta i bassi profondi di tutte le casse nel subwoofer. Utile con casse piccole.
+I suoni più profondi di così vanno al subwoofer. Da 80 a 100 va bene quasi a tutti, da 120 a 150 per casse molto piccole.
+Con il reindirizzamento attivo, anche le altre casse tengono i loro bassi.
+1 manda tutto il canale, 0,5 metà, 0 niente. Sotto 0 l'onda sonora viene capovolta.

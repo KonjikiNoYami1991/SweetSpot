@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Adaptacyjny"
  },
+ "syncDelay": {
+  "message": "Opóźnienie dźwięku"
+ },
+ "h_profile": {
+  "message": "Na czym słuchasz. Dzięki temu Sweet Spot wie, ile jest głośników i które kanały utworzyć lub połączyć."
+ },
+ "h_preset": {
+  "message": "Gotowe zestawy ustawień. Wybierz jeden, a potem zmień, co chcesz. ＋ zapisuje własny."
+ },
+ "h_meters": {
+  "message": "Każdy pasek to kanał. Zielony jest w porządku, czerwony jest blisko maksimum.|FL FR: przód · FC: środek · LFE: subwoofer|SL SR: boki · BL BR: tył · TFL TFR TBL TBR: sufit"
+ },
+ "h_volume": {
+  "message": "Jak głośno gra Sweet Spot. 0 nic nie zmienia. Zwiększaj powoli: +6 to już dużo."
+ },
+ "h_width": {
+  "message": "Jak daleko od siebie brzmią lewa i prawa strona. 1 to oryginał, 0 skupia wszystko w środku, powyżej 1 jest szerzej."
+ },
+ "h_limiter": {
+  "message": "Hamuje nagłe szczyty, które by trzeszczały. Najlepiej zostawić włączone."
+ },
+ "h_levelOn": {
+  "message": "Utrzymuje głośne reklamy i ciche filmy na podobnym poziomie, więc nie musisz ruszać głośności."
+ },
+ "h_levelTarget": {
+  "message": "Docelowa głośność. Bliżej 0 jest głośniej: -23 jest typowe dla telewizji, -14 dla muzyki w streamingu."
+ },
+ "h_levelMax": {
+  "message": "O ile można podnieść ciche dźwięki. Wysokie wartości podnoszą też szum tła."
+ },
+ "h_engine": {
+  "message": "Channel Mixer robi wszystko za ciebie.|Matrix Mixer jest dla znawców: w karcie Matrix wpisujesz, ile każdego kanału gdzie trafia."
+ },
+ "h_source": {
+  "message": "Jak pobierany jest dźwięk ze strony.|{1}: znajduje najlepszy sposób.|{2}: bierze oryginalne kanały.|{3}: działa na większej liczbie stron, ale tylko w stereo."
+ },
+ "h_syncDelay": {
+  "message": "Opóźnia dźwięk, gdy słyszysz słowa, zanim poruszą się usta. Nie może go przyspieszyć: jeśli głos pojawia się po ruchu ust, zostaw 0 i przyspiesz dźwięk w odtwarzaczu wideo."
+ },
+ "h_upMode": {
+  "message": "Jak powstają brakujące kanały.|{1}: umieszcza każdy dźwięk na swoim miejscu. Najdokładniejszy.|{2}: wysyła odgłosy otoczenia za ciebie.|{3}: ten sam dźwięk z każdej strony.|{4}: niczego nie dodaje."
+ },
+ "h_upCenter": {
+  "message": "Jak głośny jest utworzony środek, gdzie zwykle są głosy. W trybie {1} użyj zamiast tego {2}."
+ },
+ "h_upRear": {
+  "message": "Jak głośny jest dźwięk utworzony po bokach i za tobą. Zwiększ, by mocniej cię otaczał."
+ },
+ "h_frontInRear": {
+  "message": "Dodaje z tyłu trochę dźwięku z przodu, jeśli tył brzmi ubogo. Tylko w trybie {1}."
+ },
+ "h_rearInFront": {
+  "message": "Przenosi część utworzonego surround na przód, by go wypełnić. Nieużywane w trybie {1}."
+ },
+ "h_upInvert": {
+  "message": "Odwraca jedną z tylnych fal dźwiękowych. Spróbuj, gdy dźwięk za tobą tkwi w jednym punkcie. Nieużywane w trybie {1}."
+ },
+ "h_upHeight": {
+  "message": "Jak głośne są głośniki nad tobą. Wymaga wirtualnych słuchawek lub profilu z kanałami wysokości."
+ },
+ "h_rearDelay": {
+  "message": "Sprawia, że dźwięk z tyłu dociera chwilę później, więc uwaga zostaje z przodu. Spróbuj od 10 do 20."
+ },
+ "h_fsCenter": {
+  "message": "Ile tego, co jest pośrodku, na przykład głosów, trafia do głośnika centralnego. Przy 0 zostaje między lewą a prawą stroną."
+ },
+ "h_fsShift": {
+  "message": "Przesuwa całą scenę: poniżej 0 za twoje plecy, powyżej 0 do przodu."
+ },
+ "h_fsDepth": {
+  "message": "Jak daleko dźwięk rozciąga się za tobą. 0 zostawia wszystko z przodu."
+ },
+ "h_fsWrap": {
+  "message": "Jak bardzo przód zagina się wokół ciebie, jak zakrzywiony ekran. 90 zostawia bez zmian, więcej przenosi go na boki."
+ },
+ "h_fsFocus": {
+  "message": "Powyżej 0 dźwięki dochodzą z wyraźniejszych punktów. Poniżej 0 rozpływają się w pokoju."
+ },
+ "h_fsFrontSep": {
+  "message": "Jak daleko od siebie są lewa i prawa strona przed tobą. 1 to oryginał, 0 łączy je w środku."
+ },
+ "h_fsRearSep": {
+  "message": "Jak daleko od siebie są lewa i prawa strona za tobą. 1 to oryginał, 0 łączy je w środku."
+ },
+ "h_downMode": {
+  "message": "Jak łączone są kanały, gdy jest ich więcej niż głośników.|{1}: zapobiega wzajemnemu znoszeniu się dźwięków. Dodaje około 11 ms opóźnienia.|{2}: zwykła suma, bez opóźnienia."
+ },
+ "h_downFront": {
+  "message": "Jak głośne są kanały przednie: muzyka i efekty. Zmniejsz trochę, jeśli zagłuszają głosy."
+ },
+ "h_downCenter": {
+  "message": "Jak głośny jest kanał centralny, gdzie zwykle są dialogi filmowe. Zwiększ, jeśli trudno zrozumieć głosy."
+ },
+ "h_downRear": {
+  "message": "Jak głośne są kanały surround: otoczenie i efekty wokół ciebie."
+ },
+ "h_downLfe": {
+  "message": "Kanał głębokich pomruków. Przy 0 jest pomijany. Zwiększ tylko, jeśli twoje głośniki radzą sobie z głębokim basem."
+ },
+ "h_downInvert": {
+  "message": "Odwraca falę surround przed połączeniem z przodem. Spróbuj, gdy coś brzmi pusto lub znika."
+ },
+ "h_normalize": {
+  "message": "Nieco ścisza całość, by zsumowane kanały nie były zniekształcone."
+ },
+ "h_useSub": {
+  "message": "Wysyła bas do subwoofera. Wyłącz, jeśli go nie masz."
+ },
+ "h_subVolume": {
+  "message": "Jak głośny jest subwoofer przy efektach filmowych i przekierowanym basie."
+ },
+ "h_subUpVolume": {
+  "message": "Ile basu dostaje subwoofer ze źródeł bez kanału dla niego, takich jak muzyka stereo."
+ },
+ "h_bassRedir": {
+  "message": "Przenosi głęboki bas ze wszystkich głośników do subwoofera. Przydatne przy małych głośnikach."
+ },
+ "h_bassFreq": {
+  "message": "Dźwięki niższe od tej wartości trafiają do subwoofera. 80–100 pasuje prawie każdemu, 120–150 bardzo małym głośnikom."
+ },
+ "h_satIntact": {
+  "message": "Przy włączonym przekierowaniu pozostałe głośniki też zachowują swój bas."
+ },
+ "h_matrix": {
+  "message": "1 wysyła cały kanał, 0,5 połowę, 0 nic. Poniżej 0 fala dźwiękowa jest odwracana."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

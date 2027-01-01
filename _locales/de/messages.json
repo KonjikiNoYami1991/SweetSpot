@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Adaptiv"
  },
+ "syncDelay": {
+  "message": "Tonverzögerung"
+ },
+ "h_profile": {
+  "message": "Womit du hörst. So weiß Sweet Spot, wie viele Lautsprecher es gibt und welche Kanäle es erzeugen oder zusammenführen soll."
+ },
+ "h_preset": {
+  "message": "Fertige Einstellungen. Wähle eine und ändere dann, was du möchtest. ＋ speichert deine eigene."
+ },
+ "h_meters": {
+  "message": "Jeder Balken ist ein Kanal. Grün ist gut, Rot ist nahe am Maximum.|FL FR: vorn · FC: Mitte · LFE: Subwoofer|SL SR: Seiten · BL BR: hinten · TFL TFR TBL TBR: Decke"
+ },
+ "h_volume": {
+  "message": "Wie laut Sweet Spot spielt. 0 ändert nichts. Geh in kleinen Schritten hoch: +6 ist schon viel."
+ },
+ "h_width": {
+  "message": "Wie weit links und rechts auseinander klingen. 1 ist das Original, 0 legt alles in die Mitte, über 1 wird es breiter."
+ },
+ "h_limiter": {
+  "message": "Hält plötzliche Spitzen zurück, die knacken würden. Am besten eingeschaltet lassen."
+ },
+ "h_levelOn": {
+  "message": "Hält laute Werbung und leise Videos ähnlich laut, damit du die Lautstärke in Ruhe lassen kannst."
+ },
+ "h_levelTarget": {
+  "message": "Die angestrebte Lautheit. Näher an 0 ist lauter: -23 ist typisch fürs Fernsehen, -14 für Musik-Streaming."
+ },
+ "h_levelMax": {
+  "message": "Wie stark leiser Ton angehoben werden darf. Hohe Werte heben auch das Grundrauschen an."
+ },
+ "h_engine": {
+  "message": "Channel Mixer erledigt alles für dich.|Matrix Mixer ist für Fachleute: Im Tab Matrix schreibst du selbst, wie viel von jedem Kanal wohin geht."
+ },
+ "h_source": {
+  "message": "Wie der Ton von der Seite geholt wird.|{1}: findet den besten Weg.|{2}: nimmt die Originalkanäle.|{3}: klappt auf mehr Seiten, aber nur in Stereo."
+ },
+ "h_syncDelay": {
+  "message": "Lässt den Ton später kommen, wenn du Worte hörst, bevor sich die Lippen bewegen. Früher geht nicht: Kommt die Stimme nach den Lippen, lass 0 stehen und zieh den Ton im Videoplayer vor."
+ },
+ "h_upMode": {
+  "message": "Wie fehlende Kanäle entstehen.|{1}: setzt jeden Klang an seinen Platz. Am genauesten.|{2}: schickt die Raumklänge hinter dich.|{3}: derselbe Ton von allen Seiten.|{4}: fügt nichts hinzu."
+ },
+ "h_upCenter": {
+  "message": "Wie laut die erzeugte Mitte ist, wo meist die Stimmen sind. Im Modus {1} nimm stattdessen {2}."
+ },
+ "h_upRear": {
+  "message": "Wie laut der neben und hinter dir erzeugte Ton ist. Höher umgibt er dich stärker."
+ },
+ "h_frontInRear": {
+  "message": "Gibt etwas vom vorderen Ton nach hinten, wenn es dort dünn klingt. Nur im Modus {1}."
+ },
+ "h_rearInFront": {
+  "message": "Holt etwas vom erzeugten Surround nach vorn, damit es dort voller klingt. Im Modus {1} ohne Wirkung."
+ },
+ "h_upInvert": {
+  "message": "Dreht eine der hinteren Schallwellen um. Probier es, wenn der Ton hinter dir an einem Punkt klebt. Im Modus {1} ohne Wirkung."
+ },
+ "h_upHeight": {
+  "message": "Wie laut die Lautsprecher über dir sind. Braucht den virtuellen Kopfhörer oder ein Profil mit Höhenkanälen."
+ },
+ "h_rearDelay": {
+  "message": "Lässt den Ton hinter dir einen Moment später kommen, damit deine Aufmerksamkeit vorn bleibt. Probier 10 bis 20."
+ },
+ "h_fsCenter": {
+  "message": "Wie viel aus der Mitte, etwa Stimmen, zum mittleren Lautsprecher geht. Bei 0 bleibt es zwischen links und rechts."
+ },
+ "h_fsShift": {
+  "message": "Verschiebt die ganze Szene: unter 0 hinter dich, über 0 nach vorn."
+ },
+ "h_fsDepth": {
+  "message": "Wie weit sich der Ton hinter dich ausdehnt. 0 behält alles vorn."
+ },
+ "h_fsWrap": {
+  "message": "Wie weit sich die Front um dich biegt, wie ein gewölbter Bildschirm. 90 lässt sie, wie sie ist, mehr zieht sie zu den Seiten."
+ },
+ "h_fsFocus": {
+  "message": "Über 0 kommen Klänge von schärferen Punkten. Unter 0 verschmelzen sie mit dem Raum."
+ },
+ "h_fsFrontSep": {
+  "message": "Wie weit links und rechts vor dir auseinanderliegen. 1 ist das Original, 0 vereint sie in der Mitte."
+ },
+ "h_fsRearSep": {
+  "message": "Wie weit links und rechts hinter dir auseinanderliegen. 1 ist das Original, 0 vereint sie in der Mitte."
+ },
+ "h_downMode": {
+  "message": "Wie Kanäle zusammenkommen, wenn es mehr sind als Lautsprecher.|{1}: verhindert, dass sich Klänge gegenseitig auslöschen. Fügt etwa 11 ms Verzögerung hinzu.|{2}: eine einfache Summe, ohne Verzögerung."
+ },
+ "h_downFront": {
+  "message": "Wie laut die vorderen Kanäle sind: Musik und Effekte. Etwas senken, wenn sie Stimmen überdecken."
+ },
+ "h_downCenter": {
+  "message": "Wie laut der mittlere Kanal ist, wo meist die Filmdialoge liegen. Anheben, wenn Stimmen schwer zu verstehen sind."
+ },
+ "h_downRear": {
+  "message": "Wie laut die Surround-Kanäle sind: Raumklang und Effekte um dich herum."
+ },
+ "h_downLfe": {
+  "message": "Der Kanal für tiefes Grollen. Bei 0 bleibt er weg. Nur anheben, wenn deine Lautsprecher tiefe Bässe vertragen."
+ },
+ "h_downInvert": {
+  "message": "Dreht die Surround-Schallwelle um, bevor sie nach vorn kommt. Probier es, wenn etwas hohl klingt oder verschwindet."
+ },
+ "h_normalize": {
+  "message": "Senkt alles etwas ab, damit zusammengezählte Kanäle nicht verzerren."
+ },
+ "h_useSub": {
+  "message": "Schickt die Bässe zum Subwoofer. Ausschalten, wenn du keinen hast."
+ },
+ "h_subVolume": {
+  "message": "Wie laut der Subwoofer bei Filmeffekten und umgeleiteten Bässen ist."
+ },
+ "h_subUpVolume": {
+  "message": "Wie viel Bass der Subwoofer aus Quellen ohne eigenen Kanal dafür bekommt, etwa Stereomusik."
+ },
+ "h_bassRedir": {
+  "message": "Verlegt die tiefen Bässe aller Lautsprecher in den Subwoofer. Nützlich bei kleinen Lautsprechern."
+ },
+ "h_bassFreq": {
+  "message": "Tiefere Töne als dieser Wert gehen zum Subwoofer. 80 bis 100 passt fast immer, 120 bis 150 bei sehr kleinen Lautsprechern."
+ },
+ "h_satIntact": {
+  "message": "Bei aktiver Bassumleitung behalten auch die anderen Lautsprecher ihre Bässe."
+ },
+ "h_matrix": {
+  "message": "1 schickt den ganzen Kanal, 0,5 die Hälfte, 0 nichts. Unter 0 wird die Schallwelle umgedreht."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

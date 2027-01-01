@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Uyarlanabilir"
  },
+ "syncDelay": {
+  "message": "Ses gecikmesi"
+ },
+ "h_profile": {
+  "message": "Neyle dinlediğin. Sweet Spot böylece kaç hoparlör olduğunu ve hangi kanalları oluşturup birleştireceğini bilir."
+ },
+ "h_preset": {
+  "message": "Hazır ayar grupları. Birini seç, sonra istediğini değiştir. ＋ kendi ayarını kaydeder."
+ },
+ "h_meters": {
+  "message": "Her çubuk bir kanaldır. Yeşil iyi, kırmızı sınıra yakın demektir.|FL FR: ön · FC: orta · LFE: subwoofer|SL SR: yanlar · BL BR: arka · TFL TFR TBL TBR: tavan"
+ },
+ "h_volume": {
+  "message": "Sweet Spot'un ne kadar yüksek çaldığı. 0 hiçbir şeyi değiştirmez. Azar azar artır: +6 bile çoktur."
+ },
+ "h_width": {
+  "message": "Sol ve sağın birbirinden ne kadar uzak duyulduğu. 1 özgün hâli, 0 her şeyi ortaya toplar, 1'den fazlası genişletir."
+ },
+ "h_limiter": {
+  "message": "Çıtırdayacak ani tepeleri tutar. Açık bırakmak en iyisi."
+ },
+ "h_levelOn": {
+  "message": "Yüksek reklamlarla kısık videoları benzer seste tutar, böylece ses ayarına dokunmazsın."
+ },
+ "h_levelTarget": {
+  "message": "Hedeflenen ses yüksekliği. 0'a yaklaştıkça yükselir: TV için -23, müzik yayını için -14 tipiktir."
+ },
+ "h_levelMax": {
+  "message": "Kısık seslerin ne kadar yükseltilebileceği. Yüksek değerler arka plan gürültüsünü de artırır."
+ },
+ "h_engine": {
+  "message": "Channel Mixer her şeyi senin için yapar.|Matrix Mixer uzmanlar içindir: Matrix sekmesinde her kanalın ne kadarının nereye gideceğini sen yazarsın."
+ },
+ "h_source": {
+  "message": "Sesin sayfadan nasıl alındığı.|{1}: en iyi yolu bulur.|{2}: özgün kanalları alır.|{3}: daha çok sitede çalışır ama yalnızca stereo."
+ },
+ "h_syncDelay": {
+  "message": "Sesi geciktirir; sözleri dudaklar oynamadan duyuyorsan kullan. Öne alamaz: ses dudaklardan sonra geliyorsa 0'da bırak ve sesi video oynatıcıda öne al."
+ },
+ "h_upMode": {
+  "message": "Eksik kanalların nasıl oluşturulduğu.|{1}: her sesi yerine koyar. En hassası.|{2}: ortam seslerini arkana gönderir.|{3}: her yandan aynı ses.|{4}: hiçbir şey eklemez."
+ },
+ "h_upCenter": {
+  "message": "Oluşturulan orta kanalın sesi; konuşmalar genelde oradadır. {1} modunda bunun yerine {2} kullan."
+ },
+ "h_upRear": {
+  "message": "Yanında ve arkanda oluşturulan sesin yüksekliği. Daha çok sarılmak için artır."
+ },
+ "h_frontInRear": {
+  "message": "Arka zayıf duyuluyorsa ön sesin bir kısmını arkaya ekler. Yalnızca {1} modunda."
+ },
+ "h_rearInFront": {
+  "message": "Oluşturulan surround'un bir kısmını öne geri getirip önü doldurur. {1} modunda kullanılmaz."
+ },
+ "h_upInvert": {
+  "message": "Arka ses dalgalarından birini ters çevirir. Arkadaki ses tek noktada takılı kalıyorsa dene. {1} modunda kullanılmaz."
+ },
+ "h_upHeight": {
+  "message": "Üstündeki hoparlörlerin sesi. Sanal kulaklık ya da yükseklik kanallı bir profil gerekir."
+ },
+ "h_rearDelay": {
+  "message": "Arkadaki sesi biraz geç getirir, dikkatin önde kalır. 10 ile 20 arasını dene."
+ },
+ "h_fsCenter": {
+  "message": "Ortadakilerin, örneğin konuşmaların, ne kadarının orta hoparlöre gideceği. 0'da sol ile sağ arasında kalır."
+ },
+ "h_fsShift": {
+  "message": "Tüm sahneyi kaydırır: 0'ın altı arkana, üstü öne doğru."
+ },
+ "h_fsDepth": {
+  "message": "Sesin arkana ne kadar uzandığı. 0 her şeyi önde tutar."
+ },
+ "h_fsWrap": {
+  "message": "Önün, kavisli bir ekran gibi çevrende ne kadar büküldüğü. 90 olduğu gibi bırakır, fazlası yanlara taşır."
+ },
+ "h_fsFocus": {
+  "message": "0'ın üstünde sesler daha net noktalardan gelir. Altında odaya karışır."
+ },
+ "h_fsFrontSep": {
+  "message": "Önünde sol ve sağın ne kadar ayrı olduğu. 1 özgün hâli, 0 ortada birleştirir."
+ },
+ "h_fsRearSep": {
+  "message": "Arkanda sol ve sağın ne kadar ayrı olduğu. 1 özgün hâli, 0 ortada birleştirir."
+ },
+ "h_downMode": {
+  "message": "Hoparlörden çok kanal olduğunda nasıl birleştirildikleri.|{1}: seslerin birbirini yok etmesini önler. Yaklaşık 11 ms gecikme ekler.|{2}: düz toplam, gecikmesiz."
+ },
+ "h_downFront": {
+  "message": "Ön kanalların sesi: müzik ve efektler. Konuşmaları bastırıyorsa biraz kıs."
+ },
+ "h_downCenter": {
+  "message": "Orta kanalın sesi; film diyalogları genelde oradadır. Konuşmaları anlamak zorsa artır."
+ },
+ "h_downRear": {
+  "message": "Surround kanallarının sesi: çevrendeki ortam ve efektler."
+ },
+ "h_downLfe": {
+  "message": "Derin gümbürtülerin kanalı. 0'da dışarıda bırakılır. Yalnızca hoparlörlerin derin bası kaldırıyorsa artır."
+ },
+ "h_downInvert": {
+  "message": "Öne katmadan önce surround dalgasını ters çevirir. Bir şey boş duyuluyor ya da kayboluyorsa dene."
+ },
+ "h_normalize": {
+  "message": "Toplanan kanallar bozulmasın diye her şeyi biraz kısar."
+ },
+ "h_useSub": {
+  "message": "Bası subwoofer'a gönderir. Yoksa kapat."
+ },
+ "h_subVolume": {
+  "message": "Film efektleri ve yönlendirilen bas için subwoofer'ın sesi."
+ },
+ "h_subUpVolume": {
+  "message": "Stereo müzik gibi, subwoofer kanalı olmayan kaynaklardan ona ne kadar bas gideceği."
+ },
+ "h_bassRedir": {
+  "message": "Tüm hoparlörlerin derin basını subwoofer'a taşır. Küçük hoparlörlerde işe yarar."
+ },
+ "h_bassFreq": {
+  "message": "Bundan daha pes sesler subwoofer'a gider. 80-100 neredeyse herkese uyar, 120-150 çok küçük hoparlörlere."
+ },
+ "h_satIntact": {
+  "message": "Yönlendirme açıkken öteki hoparlörler de basını korur."
+ },
+ "h_matrix": {
+  "message": "1 kanalın tamamını, 0,5 yarısını gönderir, 0 hiç göndermez. 0'ın altında ses dalgası ters çevrilir."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

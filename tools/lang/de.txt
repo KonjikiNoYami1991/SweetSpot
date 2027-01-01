@@ -120,3 +120,45 @@ Einmessung zurücksetzen
 Lautsprecher und Soundbars
 Kopfhörer
 Adaptiv
+Tonverzögerung
+Womit du hörst. So weiß Sweet Spot, wie viele Lautsprecher es gibt und welche Kanäle es erzeugen oder zusammenführen soll.
+Fertige Einstellungen. Wähle eine und ändere dann, was du möchtest. ＋ speichert deine eigene.
+Jeder Balken ist ein Kanal. Grün ist gut, Rot ist nahe am Maximum.|FL FR: vorn · FC: Mitte · LFE: Subwoofer|SL SR: Seiten · BL BR: hinten · TFL TFR TBL TBR: Decke
+Wie laut Sweet Spot spielt. 0 ändert nichts. Geh in kleinen Schritten hoch: +6 ist schon viel.
+Wie weit links und rechts auseinander klingen. 1 ist das Original, 0 legt alles in die Mitte, über 1 wird es breiter.
+Hält plötzliche Spitzen zurück, die knacken würden. Am besten eingeschaltet lassen.
+Hält laute Werbung und leise Videos ähnlich laut, damit du die Lautstärke in Ruhe lassen kannst.
+Die angestrebte Lautheit. Näher an 0 ist lauter: -23 ist typisch fürs Fernsehen, -14 für Musik-Streaming.
+Wie stark leiser Ton angehoben werden darf. Hohe Werte heben auch das Grundrauschen an.
+Channel Mixer erledigt alles für dich.|Matrix Mixer ist für Fachleute: Im Tab Matrix schreibst du selbst, wie viel von jedem Kanal wohin geht.
+Wie der Ton von der Seite geholt wird.|{1}: findet den besten Weg.|{2}: nimmt die Originalkanäle.|{3}: klappt auf mehr Seiten, aber nur in Stereo.
+Lässt den Ton später kommen, wenn du Worte hörst, bevor sich die Lippen bewegen. Früher geht nicht: Kommt die Stimme nach den Lippen, lass 0 stehen und zieh den Ton im Videoplayer vor.
+Wie fehlende Kanäle entstehen.|{1}: setzt jeden Klang an seinen Platz. Am genauesten.|{2}: schickt die Raumklänge hinter dich.|{3}: derselbe Ton von allen Seiten.|{4}: fügt nichts hinzu.
+Wie laut die erzeugte Mitte ist, wo meist die Stimmen sind. Im Modus {1} nimm stattdessen {2}.
+Wie laut der neben und hinter dir erzeugte Ton ist. Höher umgibt er dich stärker.
+Gibt etwas vom vorderen Ton nach hinten, wenn es dort dünn klingt. Nur im Modus {1}.
+Holt etwas vom erzeugten Surround nach vorn, damit es dort voller klingt. Im Modus {1} ohne Wirkung.
+Dreht eine der hinteren Schallwellen um. Probier es, wenn der Ton hinter dir an einem Punkt klebt. Im Modus {1} ohne Wirkung.
+Wie laut die Lautsprecher über dir sind. Braucht den virtuellen Kopfhörer oder ein Profil mit Höhenkanälen.
+Lässt den Ton hinter dir einen Moment später kommen, damit deine Aufmerksamkeit vorn bleibt. Probier 10 bis 20.
+Wie viel aus der Mitte, etwa Stimmen, zum mittleren Lautsprecher geht. Bei 0 bleibt es zwischen links und rechts.
+Verschiebt die ganze Szene: unter 0 hinter dich, über 0 nach vorn.
+Wie weit sich der Ton hinter dich ausdehnt. 0 behält alles vorn.
+Wie weit sich die Front um dich biegt, wie ein gewölbter Bildschirm. 90 lässt sie, wie sie ist, mehr zieht sie zu den Seiten.
+Über 0 kommen Klänge von schärferen Punkten. Unter 0 verschmelzen sie mit dem Raum.
+Wie weit links und rechts vor dir auseinanderliegen. 1 ist das Original, 0 vereint sie in der Mitte.
+Wie weit links und rechts hinter dir auseinanderliegen. 1 ist das Original, 0 vereint sie in der Mitte.
+Wie Kanäle zusammenkommen, wenn es mehr sind als Lautsprecher.|{1}: verhindert, dass sich Klänge gegenseitig auslöschen. Fügt etwa 11 ms Verzögerung hinzu.|{2}: eine einfache Summe, ohne Verzögerung.
+Wie laut die vorderen Kanäle sind: Musik und Effekte. Etwas senken, wenn sie Stimmen überdecken.
+Wie laut der mittlere Kanal ist, wo meist die Filmdialoge liegen. Anheben, wenn Stimmen schwer zu verstehen sind.
+Wie laut die Surround-Kanäle sind: Raumklang und Effekte um dich herum.
+Der Kanal für tiefes Grollen. Bei 0 bleibt er weg. Nur anheben, wenn deine Lautsprecher tiefe Bässe vertragen.
+Dreht die Surround-Schallwelle um, bevor sie nach vorn kommt. Probier es, wenn etwas hohl klingt oder verschwindet.
+Senkt alles etwas ab, damit zusammengezählte Kanäle nicht verzerren.
+Schickt die Bässe zum Subwoofer. Ausschalten, wenn du keinen hast.
+Wie laut der Subwoofer bei Filmeffekten und umgeleiteten Bässen ist.
+Wie viel Bass der Subwoofer aus Quellen ohne eigenen Kanal dafür bekommt, etwa Stereomusik.
+Verlegt die tiefen Bässe aller Lautsprecher in den Subwoofer. Nützlich bei kleinen Lautsprechern.
+Tiefere Töne als dieser Wert gehen zum Subwoofer. 80 bis 100 passt fast immer, 120 bis 150 bei sehr kleinen Lautsprechern.
+Bei aktiver Bassumleitung behalten auch die anderen Lautsprecher ihre Bässe.
+1 schickt den ganzen Kanal, 0,5 die Hälfte, 0 nichts. Unter 0 wird die Schallwelle umgedreht.

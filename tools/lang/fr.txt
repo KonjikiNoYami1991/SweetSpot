@@ -120,3 +120,45 @@ Réinitialiser le calibrage
 Enceintes et barres de son
 Casques
 Adaptatif
+Retard audio
+Ce avec quoi vous écoutez. Sweet Spot sait ainsi combien d'enceintes il y a, et quels canaux créer ou réunir.
+Des réglages tout prêts. Choisissez-en un, puis changez ce que vous voulez. ＋ enregistre le vôtre.
+Chaque barre est un canal. Vert : tout va bien, rouge : proche du maximum.|FL FR : avant · FC : centre · LFE : caisson|SL SR : côtés · BL BR : arrière · TFL TFR TBL TBR : plafond
+La puissance de Sweet Spot. 0 ne change rien. Montez par petits pas : +6, c'est déjà beaucoup.
+L'écart entre gauche et droite. 1 est l'original, 0 met tout au milieu, au-delà de 1 c'est plus large.
+Retient les pics soudains qui grésilleraient. Mieux vaut le laisser activé.
+Garde les publicités fortes et les vidéos faibles à un volume proche, pour ne plus toucher au volume.
+Le volume à viser. Plus près de 0, c'est plus fort : -23 est typique de la télé, -14 de la musique en streaming.
+De combien les sons faibles peuvent monter. Les valeurs hautes font aussi ressortir le bruit de fond.
+Channel Mixer fait tout pour vous.|Matrix Mixer est pour les experts : dans l'onglet Matrix, vous écrivez quelle part de chaque canal va où.
+Comment le son est pris dans la page.|{1} : trouve la meilleure voie.|{2} : prend les canaux d'origine.|{3} : marche sur plus de sites, mais en stéréo seulement.
+Fait arriver le son plus tard, quand vous entendez les mots avant que les lèvres bougent. Il ne peut pas l'avancer : si la voix arrive après les lèvres, laissez 0 et avancez le son dans le lecteur vidéo.
+Comment les canaux manquants sont créés.|{1} : met chaque son à sa place. Le plus précis.|{2} : envoie l'ambiance derrière vous.|{3} : le même son de tous les côtés.|{4} : n'ajoute rien.
+Le niveau du centre créé, où se trouvent d'habitude les voix. En mode {1}, utilisez plutôt {2}.
+Le niveau du son créé sur les côtés et derrière vous. Montez-le pour être plus entouré.
+Ajoute derrière un peu du son avant, si l'arrière semble maigre. Seulement en mode {1}.
+Ramène à l'avant un peu du surround créé, pour l'étoffer. Pas utilisé en mode {1}.
+Retourne l'une des ondes arrière. Essayez si le son derrière vous semble figé en un point. Pas utilisé en mode {1}.
+Le niveau des enceintes au-dessus de vous. Il faut le casque virtuel ou un profil avec canaux en hauteur.
+Fait arriver le son arrière un instant plus tard, pour garder l'attention devant. Essayez de 10 à 20.
+La part de ce qui est au milieu, comme les voix, qui va à l'enceinte centrale. À 0, cela reste entre gauche et droite.
+Déplace toute la scène : sous 0 vers votre dos, au-dessus de 0 vers l'avant.
+Jusqu'où le son s'étend derrière vous. 0 garde tout devant.
+À quel point l'avant se courbe autour de vous, comme un écran incurvé. 90 le laisse tel quel, plus l'amène sur les côtés.
+Au-dessus de 0, les sons viennent de points plus nets. En dessous, ils se fondent dans la pièce.
+L'écart entre gauche et droite devant vous. 1 est l'original, 0 les réunit au milieu.
+L'écart entre gauche et droite derrière vous. 1 est l'original, 0 les réunit au milieu.
+Comment les canaux sont réunis quand il y en a plus que d'enceintes.|{1} : évite que les sons s'annulent entre eux. Ajoute environ 11 ms de retard.|{2} : une simple somme, sans retard.
+Le niveau des canaux avant : musique et effets. Baissez-le un peu s'ils couvrent les voix.
+Le niveau du canal central, où sont d'habitude les dialogues des films. Montez-le si les voix sont difficiles à suivre.
+Le niveau des canaux surround : ambiance et effets autour de vous.
+Le canal des grondements profonds. À 0, il est laissé de côté. Montez-le seulement si vos enceintes supportent les graves profonds.
+Retourne l'onde du surround avant de la réunir à l'avant. Essayez si quelque chose sonne creux ou disparaît.
+Baisse un peu le tout, pour que les canaux additionnés ne saturent pas.
+Envoie les graves au caisson. Désactivez-le si vous n'en avez pas.
+Le niveau du caisson avec les effets des films et les graves redirigés.
+La quantité de graves que le caisson reçoit des sources sans canal pour lui, comme la musique stéréo.
+Déplace les graves profonds de toutes les enceintes vers le caisson. Utile avec de petites enceintes.
+Les sons plus graves que cela vont au caisson. De 80 à 100 convient à presque tous, de 120 à 150 aux très petites enceintes.
+Avec la redirection activée, les autres enceintes gardent aussi leurs graves.
+1 envoie tout le canal, 0,5 la moitié, 0 rien. Sous 0, l'onde est retournée.

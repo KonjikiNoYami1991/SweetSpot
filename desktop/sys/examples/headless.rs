@@ -1,5 +1,5 @@
 //! Runs without a window. Reads one JSON object per line: {"setup":{..}} {"params":{..}} {"tone":["speaker",4]}
-//! {"show":true} {"quit":true}. For tests and for servers.
+//! {"show":true} {"players":true} {"connect":["vlc",true]} {"quit":true}. For tests and for servers.
 use std::io::BufRead;
 use sweetspot_core::rack::Tone;
 use sweetspot_sys::System;
@@ -37,6 +37,12 @@ fn main() {
         if v.get("show").is_some() {
             println!("{}", serde_json::to_string(&sys.snapshot()).unwrap_or_default());
             println!("{:?}", sys.status());
+        }
+        if let Some([id, on]) = v.get("connect").and_then(|c| c.as_array()).map(|a| &a[..]) {
+            println!("{}", serde_json::to_string(&sys.connect(id.as_str().unwrap_or(""), on == true).err()).unwrap_or_default());
+        }
+        if v.get("players").is_some() {
+            println!("{}", serde_json::to_string(&sys.players()).unwrap_or_default());
         }
         if v.get("quit").is_some() {
             break;

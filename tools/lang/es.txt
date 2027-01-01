@@ -120,3 +120,45 @@ Restablecer calibración
 Altavoces y barras de sonido
 Auriculares
 Adaptativo
+Retardo del audio
+Con qué escuchas. Le dice a Sweet Spot cuántos altavoces hay, para que sepa qué canales crear o unir.
+Grupos de ajustes ya preparados. Elige uno y luego cambia lo que quieras. ＋ guarda el tuyo.
+Cada barra es un canal. Verde está bien, rojo está cerca del máximo.|FL FR: delanteros · FC: central · LFE: subwoofer|SL SR: laterales · BL BR: traseros · TFL TFR TBL TBR: techo
+Lo fuerte que suena Sweet Spot. 0 no cambia nada. Sube poco a poco: +6 ya es mucho.
+Lo separados que suenan izquierda y derecha. 1 es el original, 0 lo pone todo en el centro, más de 1 lo ensancha.
+Frena los picos repentinos que crujirían. Mejor dejarlo activado.
+Mantiene anuncios fuertes y vídeos flojos a un volumen parecido, para que no tengas que tocarlo.
+El volumen al que apuntar. Más cerca de 0 suena más fuerte: -23 es típico de la TV, -14 de la música en streaming.
+Cuánto se pueden subir los sonidos flojos. Los valores altos también suben el ruido de fondo.
+Channel Mixer lo hace todo por ti.|Matrix Mixer es para expertos: en la pestaña Matrix escribes cuánto de cada canal va a cada sitio.
+Cómo se toma el sonido de la página.|{1}: busca la mejor vía.|{2}: toma los canales originales.|{3}: funciona en más sitios, pero solo en estéreo.
+Hace que el sonido llegue más tarde, para cuando oyes las palabras antes de que se muevan los labios. No puede adelantarlo: si la voz llega después de los labios, deja 0 y adelanta el sonido en el reproductor de vídeo.
+Cómo se crean los canales que faltan.|{1}: pone cada sonido en su sitio. Es el más preciso.|{2}: envía el ambiente detrás de ti.|{3}: el mismo sonido por todos los lados.|{4}: no añade nada.
+Lo fuerte que suena el central creado, donde suelen estar las voces. En el modo {1}, usa {2}.
+Lo fuerte que suena lo creado a los lados y detrás de ti. Súbelo para sentirte más envuelto.
+Añade detrás parte del sonido delantero, si los traseros suenan pobres. Solo en el modo {1}.
+Devuelve al frente parte del surround creado, para rellenarlo. No se usa en el modo {1}.
+Da la vuelta a una de las ondas traseras. Pruébalo si el sonido de detrás parece clavado en un punto. No se usa en el modo {1}.
+Lo fuerte que suenan los altavoces de encima. Necesita auriculares virtuales o un perfil con canales de altura.
+Hace que el sonido de detrás llegue un instante después, para que tu atención siga delante. Prueba de 10 a 20.
+Cuánto de lo que está en medio, como las voces, va al altavoz central. En 0 se queda entre izquierda y derecha.
+Mueve toda la escena: por debajo de 0 hacia tu espalda, por encima de 0 hacia el frente.
+Cuánto se extiende el sonido detrás de ti. 0 lo mantiene todo delante.
+Cuánto se curva el frente a tu alrededor, como una pantalla curva. 90 lo deja igual, más lo lleva a los lados.
+Por encima de 0, los sonidos salen de puntos más nítidos. Por debajo, se funden en la sala.
+Lo separados que están izquierda y derecha delante de ti. 1 es el original, 0 los une en el centro.
+Lo separados que están izquierda y derecha detrás de ti. 1 es el original, 0 los une en el centro.
+Cómo se unen los canales cuando hay más que altavoces.|{1}: evita que los sonidos se anulen entre sí. Añade unos 11 ms de retardo.|{2}: una suma simple, sin retardo.
+Lo fuertes que suenan los canales delanteros: música y efectos. Bájalos un poco si tapan las voces.
+Lo fuerte que suena el canal central, donde suelen estar los diálogos. Súbelo si cuesta entender las voces.
+Lo fuertes que suenan los canales surround: ambiente y efectos a tu alrededor.
+El canal de los retumbos profundos. En 0 se descarta. Súbelo solo si tus altavoces aguantan graves profundos.
+Da la vuelta a la onda del surround antes de unirla al frente. Pruébalo si algo suena hueco o desaparece.
+Baja todo un poco para que los canales sumados no distorsionen.
+Envía los graves al subwoofer. Desactívalo si no tienes.
+Lo fuerte que suena el subwoofer con los efectos de las películas y los graves redirigidos.
+Cuántos graves recibe el subwoofer de fuentes que no tienen canal para él, como la música estéreo.
+Lleva los graves profundos de todos los altavoces al subwoofer. Útil con altavoces pequeños.
+Los sonidos más graves que esto van al subwoofer. De 80 a 100 sirve para casi todos, de 120 a 150 para altavoces muy pequeños.
+Con la redirección activada, los demás altavoces también conservan sus graves.
+1 envía todo el canal, 0,5 la mitad, 0 nada. Por debajo de 0 se da la vuelta a la onda.

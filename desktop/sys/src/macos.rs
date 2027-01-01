@@ -108,8 +108,22 @@ fn outputs() -> Vec<Out> {
 
 struct Process {
     object: Id,
+    pid: u32,
     app: String,
     playing: bool,
+}
+pub fn name_of(pid: u32) -> Option<String> {
+    let mut buf = [0u8; 4096];
+    // SAFETY: the size passed is that of the buffer.
+    let n = unsafe { libc::proc_pidpath(pid as i32, buf.as_mut_ptr().cast(), buf.len() as u32) };
+    app_of(&String::from_utf8_lossy(&buf[..n.max(0) as usize]))
+}
+pub fn running() -> Vec<String> {
+    let mut pids = vec![0i32; 16384];
+    // SAFETY: the size passed is that of the buffer, in bytes.
+    let n = unsafe { libc::proc_listallpids(pids.as_mut_ptr().cast(), (pids.len() * 4) as i32) };
+    pids.truncate(n.max(0) as usize);
+    pids.into_iter().filter_map(|p| name_of(p as u32)).collect()
 }
 fn processes() -> Vec<Process> {
     let me = std::process::id() as i32;
@@ -118,11 +132,7 @@ fn processes() -> Vec<Process> {
         .filter_map(|object| {
             let pid: i32 = value(object, kAudioProcessPropertyPID, ANY)?;
             (pid != me).then_some(())?;
-            let mut buf = [0u8; 4096];
-            // SAFETY: the size passed is that of the buffer.
-            let n = unsafe { libc::proc_pidpath(pid, buf.as_mut_ptr().cast(), buf.len() as u32) };
-            let path = String::from_utf8_lossy(&buf[..n.max(0) as usize]).into_owned();
-            Some(Process { object, app: app_of(&path)?, playing: value::<u32>(object, kAudioProcessPropertyIsRunningOutput, ANY).unwrap_or(0) != 0 })
+            Some(Process { object, pid: pid as u32, app: name_of(pid as u32)?, playing: value::<u32>(object, kAudioProcessPropertyIsRunningOutput, ANY).unwrap_or(0) != 0 })
         })
         .collect()
 }
@@ -382,6 +392,7 @@ pub fn run(shared: Arc<Shared>) {
                 }
             }
             let apps = seen.keys().map(|a| App { id: a.clone(), name: a.clone(), playing: procs.iter().any(|p| p.app == *a && p.playing) }).collect();
+            *lock(&shared.treated) = procs.iter().filter(|p| chain.is_some() && setup.rules.treats(&p.app)).map(|p| (p.pid, p.app.clone())).collect();
             let devices = outs.iter().map(|d| Device { id: d.uid.clone(), name: d.name.clone(), channels: d.channels, default: d.id == default, cable: d.cable }).collect();
             *lock(&shared.snap) = Snapshot { devices, apps, running: chain.is_some(), output: chain.as_ref().map(|c| c.output.clone()), capture: chain.as_ref().map(|c| c.capture.clone()), problem };
         });

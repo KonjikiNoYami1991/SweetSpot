@@ -141,6 +141,15 @@ test('constant volume never pushes the peaks into the limiter', () => {
   assert.ok(e.db < 0.1, `${e.db}`);
 });
 const stage = (o, wetG, dryG, secs, act) => { const s = new OutStage(SR, 2, { on: true, bypass: false, calibration: {}, ...o }), y = [[], []]; for (let b = 0; b < secs * 375; b++) { if (act) act(s, b / 375); const x = Float32Array.from({ length: 128 }, (_, k) => Math.sin(2 * Math.PI * 1000 * (b * 128 + k) / SR)), w = x.map((v) => v * wetG), d = x.map((v) => v * dryG), out = [new Float32Array(128), new Float32Array(128)]; s.process([w, w], [d, d], out, 128); y[0].push(...out[0]); y[1].push(...out[1]); } return y; };
+test('the delay for the lips is exact, and moving it does not click', () => {
+  const still = stage({ sync: 0 }, 0.5, 0.5, 1)[0], late = stage({ sync: 300 }, 0.5, 0.5, 1)[0], n = 0.3 * SR;
+  for (let i = n + 4800; i < SR; i += 7) assert.ok(Math.abs(late[i] - still[i - n]) < 1e-4);
+  assert.ok(late.slice(0, n).every((v) => v === 0));
+  const moved = stage({ sync: 0 }, 0.5, 0.5, 2, (s, t) => { if (t === 1) s.set({ sync: 123 }); })[0];
+  let step = 0; for (let i = 9600; i < moved.length; i++) step = Math.max(step, Math.abs(moved[i] - moved[i - 1]));
+  assert.ok(step < 0.075, step); // 0.065 is the steepest slope of the tone itself
+  for (let i = SR * 1.5; i < SR * 1.9; i += 7) assert.ok(Math.abs(moved[i] - still[i - 0.123 * SR - SR]) < 1e-4); // whole periods of 1 kHz
+});
 test('A/B: the plain sound plays at the loudness of the processed one, both ways', () => {
   for (const [w, d] of [[0.2, 0.05], [0.05, 0.4]]) { const y = stage({}, w, d, 4, (s, t) => { if (t === 2) s.set({ bypass: true }); })[0]; assert.ok(Math.abs(dB(rms(y.slice(48000, 90000)) / rms(y.slice(120000)))) < 0.1); }
 });

@@ -362,6 +362,132 @@
  "downMode_adaptive": {
   "message": "Adaptativo"
  },
+ "syncDelay": {
+  "message": "Atraso do áudio"
+ },
+ "h_profile": {
+  "message": "Com o que você ouve. Diz ao Sweet Spot quantas caixas existem, para saber quais canais criar ou juntar."
+ },
+ "h_preset": {
+  "message": "Conjuntos de ajustes prontos. Escolha um e depois mude o que quiser. ＋ salva o seu."
+ },
+ "h_meters": {
+  "message": "Cada barra é um canal. Verde está bom, vermelho está perto do máximo.|FL FR: frontais · FC: central · LFE: subwoofer|SL SR: laterais · BL BR: traseiros · TFL TFR TBL TBR: teto"
+ },
+ "h_volume": {
+  "message": "O volume do Sweet Spot. 0 não muda nada. Suba aos poucos: +6 já é muito."
+ },
+ "h_width": {
+  "message": "O quanto esquerda e direita parecem distantes. 1 é o original, 0 põe tudo no meio, acima de 1 alarga."
+ },
+ "h_limiter": {
+  "message": "Segura picos repentinos que estalariam. Melhor deixar ligado."
+ },
+ "h_levelOn": {
+  "message": "Mantém propagandas altas e vídeos baixos com volume parecido, para você não precisar mexer."
+ },
+ "h_levelTarget": {
+  "message": "O volume a alcançar. Mais perto de 0 é mais alto: -23 é típico da TV, -14 da música por streaming."
+ },
+ "h_levelMax": {
+  "message": "Quanto os sons baixos podem subir. Valores altos também aumentam o ruído de fundo."
+ },
+ "h_engine": {
+  "message": "Channel Mixer faz tudo por você.|Matrix Mixer é para especialistas: na aba Matrix você escreve quanto de cada canal vai para onde."
+ },
+ "h_source": {
+  "message": "Como o som é obtido da página.|{1}: acha o melhor caminho.|{2}: usa os canais originais.|{3}: funciona em mais sites, mas só em estéreo."
+ },
+ "h_syncDelay": {
+  "message": "Faz o som chegar mais tarde, para quando você ouve as palavras antes de os lábios se moverem. Não pode adiantá-lo: se a voz chega depois dos lábios, deixe 0 e adiante o som no player de vídeo."
+ },
+ "h_upMode": {
+  "message": "Como os canais que faltam são criados.|{1}: põe cada som no seu lugar. É o mais preciso.|{2}: manda o ambiente para trás de você.|{3}: o mesmo som de todos os lados.|{4}: não acrescenta nada."
+ },
+ "h_upCenter": {
+  "message": "O volume do central criado, onde costumam ficar as vozes. No modo {1}, use {2}."
+ },
+ "h_upRear": {
+  "message": "O volume do som criado dos lados e atrás de você. Aumente para se sentir mais envolvido."
+ },
+ "h_frontInRear": {
+  "message": "Acrescenta atrás um pouco do som da frente, se os traseiros soarem fracos. Só no modo {1}."
+ },
+ "h_rearInFront": {
+  "message": "Traz para a frente um pouco do surround criado, para preenchê-la. Não é usado no modo {1}."
+ },
+ "h_upInvert": {
+  "message": "Inverte uma das ondas traseiras. Experimente se o som de trás parecer parado em um ponto. Não é usado no modo {1}."
+ },
+ "h_upHeight": {
+  "message": "O volume das caixas acima de você. Precisa do fone virtual ou de um perfil com canais de altura."
+ },
+ "h_rearDelay": {
+  "message": "Faz o som de trás chegar um instante depois, para a atenção ficar na frente. Experimente de 10 a 20."
+ },
+ "h_fsCenter": {
+  "message": "Quanto do que está no meio, como as vozes, vai para a caixa central. Em 0 fica entre esquerda e direita."
+ },
+ "h_fsShift": {
+  "message": "Move toda a cena: abaixo de 0 para as suas costas, acima de 0 para a frente."
+ },
+ "h_fsDepth": {
+  "message": "Até onde o som se estende atrás de você. 0 mantém tudo na frente."
+ },
+ "h_fsWrap": {
+  "message": "Quanto a frente se curva ao seu redor, como uma tela curva. 90 deixa como está, mais leva para os lados."
+ },
+ "h_fsFocus": {
+  "message": "Acima de 0, os sons vêm de pontos mais nítidos. Abaixo de 0, se dissolvem na sala."
+ },
+ "h_fsFrontSep": {
+  "message": "O quanto esquerda e direita ficam distantes à sua frente. 1 é o original, 0 junta no meio."
+ },
+ "h_fsRearSep": {
+  "message": "O quanto esquerda e direita ficam distantes atrás de você. 1 é o original, 0 junta no meio."
+ },
+ "h_downMode": {
+  "message": "Como os canais são juntados quando há mais canais que caixas.|{1}: evita que os sons se cancelem. Acrescenta cerca de 11 ms de atraso.|{2}: uma soma simples, sem atraso."
+ },
+ "h_downFront": {
+  "message": "O volume dos canais frontais: música e efeitos. Abaixe um pouco se cobrirem as vozes."
+ },
+ "h_downCenter": {
+  "message": "O volume do canal central, onde costumam ficar os diálogos dos filmes. Aumente se as vozes estiverem difíceis de entender."
+ },
+ "h_downRear": {
+  "message": "O volume dos canais surround: ambiente e efeitos ao seu redor."
+ },
+ "h_downLfe": {
+  "message": "O canal dos estrondos profundos. Em 0 fica de fora. Aumente só se as suas caixas aguentarem graves profundos."
+ },
+ "h_downInvert": {
+  "message": "Inverte a onda do surround antes de juntá-la à frente. Experimente se algo soar oco ou sumir."
+ },
+ "h_normalize": {
+  "message": "Abaixa tudo um pouco, para que os canais somados não distorçam."
+ },
+ "h_useSub": {
+  "message": "Manda os graves para o subwoofer. Desligue se você não tiver um."
+ },
+ "h_subVolume": {
+  "message": "O volume do subwoofer com os efeitos dos filmes e os graves redirecionados."
+ },
+ "h_subUpVolume": {
+  "message": "Quantos graves o subwoofer recebe de fontes que não têm canal para ele, como música estéreo."
+ },
+ "h_bassRedir": {
+  "message": "Leva os graves profundos de todas as caixas para o subwoofer. Útil com caixas pequenas."
+ },
+ "h_bassFreq": {
+  "message": "Sons mais graves que isto vão para o subwoofer. De 80 a 100 serve para quase todos, de 120 a 150 para caixas muito pequenas."
+ },
+ "h_satIntact": {
+  "message": "Com o redirecionamento ligado, as outras caixas também mantêm os seus graves."
+ },
+ "h_matrix": {
+  "message": "1 envia o canal inteiro, 0,5 metade, 0 nada. Abaixo de 0 a onda é invertida."
+ },
  "appName": {
   "message": "Sweet Spot"
  },

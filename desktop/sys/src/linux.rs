@@ -14,6 +14,7 @@ use pw::types::ObjectType;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
+use std::sync::atomic::AtomicI64;
 use std::time::{Duration, Instant};
 use sweetspot_core::layout::*;
 use sweetspot_core::rack::standard;
@@ -71,12 +72,16 @@ struct World {
 struct Entry {
     swap: rtrb::Producer<rtrb::Producer<f32>>,
     _listener: StreamListener<(Option<rtrb::Producer<f32>>, rtrb::Consumer<rtrb::Producer<f32>>)>,
-    _stream: StreamRc,
+    stream: StreamRc,
+    /// The delay programs have been told of, in milliseconds.
+    told: i64,
 }
 struct Exit {
     since: Instant,
     target: String,
     pos: Vec<String>,
+    /// What the device adds on its own, in nanoseconds: a Bluetooth speaker, for one.
+    beyond: Arc<AtomicI64>,
     _listener: StreamListener<(Host, rtrb::Consumer<f32>, Vec<f32>)>,
     _stream: StreamRc,
 }
@@ -96,6 +101,42 @@ fn format(pos: &[u32]) -> Vec<u8> {
     p[..pos.len()].copy_from_slice(pos);
     i.set_position(p);
     bytes(Object { type_: SpaTypes::ObjectParamFormat.as_raw(), id: ParamType::EnumFormat.as_raw(), properties: i.into() })
+}
+/// Tells the programs that play to us how late their sound is heard. Players then start it that much
+/// earlier, or show the picture that much later, without knowing anything about Sweet Spot.
+fn tell(sink: &StreamRc, ns: i64) {
+    let p = |key, value| Property::new(key, value);
+    let b = bytes(Object {
+        type_: SpaTypes::ObjectParamLatency.as_raw(),
+        id: ParamType::Latency.as_raw(),
+        properties: vec![
+            p(pw::spa::sys::SPA_PARAM_LATENCY_direction, Value::Id(pw::spa::utils::Id(Direction::Input.as_raw()))),
+            p(pw::spa::sys::SPA_PARAM_LATENCY_minNs, Value::Long(ns)),
+            p(pw::spa::sys::SPA_PARAM_LATENCY_maxNs, Value::Long(ns)),
+        ],
+    });
+    if let Some(p) = Pod::from_bytes(&b) {
+        let _ = sink.update_params(&mut [p]);
+    }
+}
+/// The longest delay named by a `Latency` object that describes what comes after us.
+fn latency(pod: &Pod) -> Option<i64> {
+    let (_, Value::Object(o)) = pw::spa::pod::deserialize::PodDeserializer::deserialize_any_from(pod.as_bytes()).ok()? else { return None };
+    let get = |key| o.properties.iter().find(|p| p.key == key).map(|p| &p.value);
+    if let Some(Value::Id(d)) = get(pw::spa::sys::SPA_PARAM_LATENCY_direction) {
+        if d.0 != Direction::Input.as_raw() {
+            return None;
+        }
+    }
+    let rate = match get(pw::spa::sys::SPA_PARAM_LATENCY_maxRate) {
+        Some(Value::Int(n)) => *n as i64 * 1_000_000_000 / RATE as i64,
+        _ => 0,
+    };
+    let ns = match get(pw::spa::sys::SPA_PARAM_LATENCY_maxNs) {
+        Some(Value::Long(n)) => *n,
+        _ => 0,
+    };
+    Some((rate + ns).clamp(0, 2_000_000_000))
 }
 fn position(name: &str) -> Option<usize> {
     match name {
@@ -137,7 +178,7 @@ fn enter(core: &pw::core::CoreRc) -> Result<Entry, pw::Error> {
         .register()?;
     let f = format(&IDS[..IN]);
     sink.connect(Direction::Input, None, StreamFlags::MAP_BUFFERS | StreamFlags::RT_PROCESS, &mut [Pod::from_bytes(&f).expect("our own pod")])?;
-    Ok(Entry { swap, _listener: listener, _stream: sink })
+    Ok(Entry { swap, _listener: listener, stream: sink, told: 0 })
 }
 fn leave(core: &pw::core::CoreRc, shared: &Shared, entry: &mut Entry, target: &str, pos: &[String]) -> Result<Exit, pw::Error> {
     let host = shared.host(RATE as f64, standard(IN), pos.iter().map(|n| position(n)).collect());
@@ -154,8 +195,15 @@ fn leave(core: &pw::core::CoreRc, shared: &Shared, entry: &mut Entry, target: &s
             "stream.dont-remix" => "true", "channelmix.upmix" => "false", "channelmix.normalize" => "false", "state.restore-target" => "false",
         },
     )?;
+    let beyond = Arc::new(AtomicI64::new(0));
+    let after = beyond.clone();
     let listener = play
         .add_local_listener_with_user_data((host, rx, vec![0.0f32; 16384 * n_out.max(IN)]))
+        .param_changed(move |_, _, id, p| {
+            if let (true, Some(ns)) = (id == ParamType::Latency.as_raw(), p.and_then(latency)) {
+                after.store(ns, Ordering::Relaxed);
+            }
+        })
         .process(move |s, (host, rx, tmp)| {
             // The safe wrapper does not say how much sound this cycle needs.
             // SAFETY: the buffer is ours until it is queued again, at the end of this callback.
@@ -217,7 +265,7 @@ fn leave(core: &pw::core::CoreRc, shared: &Shared, entry: &mut Entry, target: &s
     let f = format(&ids);
     let flags = StreamFlags::AUTOCONNECT | StreamFlags::MAP_BUFFERS | StreamFlags::RT_PROCESS;
     play.connect(Direction::Output, None, flags, &mut [Pod::from_bytes(&f).expect("our own pod")])?;
-    Ok(Exit { since: Instant::now(), target: target.into(), pos: pos.to_vec(), _listener: listener, _stream: play })
+    Ok(Exit { since: Instant::now(), target: target.into(), pos: pos.to_vec(), beyond, _listener: listener, _stream: play })
 }
 
 /// PipeWire fills all of a 7.1 output from a stereo programme by itself. That is our job.
@@ -380,7 +428,18 @@ impl Driver {
         } else {
             self.stop(w, shared);
         }
+        self.tell(shared);
         self.report(w, shared, system(w), problem);
+    }
+    fn tell(&mut self, shared: &Shared) {
+        let (Some(entry), Some(exit)) = (&mut self.entry, &self.exit) else { return };
+        let Some(own) = lock(&shared.sound).remote.as_ref().and_then(|r| r.status()).and_then(|s| s.delay_ms) else { return };
+        let ms = own + exit.beyond.load(Ordering::Relaxed) as f64 / 1e6;
+        // A player answers each change with a small jump: only real ones are worth it.
+        if (ms - entry.told as f64).abs() >= 6.0 {
+            entry.told = (ms / 5.0).round() as i64 * 5;
+            tell(&entry.stream, entry.told * 1_000_000);
+        }
     }
     fn open(&mut self, core: &pw::core::CoreRc, shared: &Shared, target: &str, pos: &[String]) -> Result<(), pw::Error> {
         let mut entry = match self.entry.take() {
@@ -440,6 +499,13 @@ impl Driver {
         let devices = w.sinks.iter().map(|(i, s)| Device { id: s.name.clone(), name: s.label.clone(), channels: w.channels(*i).len(), default: Some(&s.name) == system.as_ref(), cable: false }).collect();
         *lock(&shared.snap) = Snapshot { devices, apps: apps.into_values().collect(), running: self.exit.is_some(), output: self.exit.as_ref().map(|c| c.target.clone()), capture: None, problem };
     }
+}
+
+pub fn name_of(pid: u32) -> Option<String> {
+    Some(std::fs::read_to_string(format!("/proc/{pid}/comm")).ok()?.trim().into())
+}
+pub fn running() -> Vec<String> {
+    Vec::new()
 }
 
 pub fn run(shared: Arc<Shared>) {

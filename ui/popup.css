@@ -27,11 +27,19 @@ button { cursor: pointer; }
 #status { margin: 6px 0 10px; min-height: 18px; color: var(--soft); }
 #status.warn { color: var(--hot); }
 .row { margin: 5px 0; }
-.row > label:first-child { flex: 0 0 clamp(120px, 38%, 280px); overflow-wrap: anywhere; }
+.row > label:first-child, .lab { flex: 0 0 clamp(120px, 38%, 280px); overflow-wrap: anywhere; }
 .row select { flex: 1; min-width: 0; }
 .row input[type=range] { flex: 1; min-width: 0; accent-color: var(--hot); }
 .row input[type=number] { width: 66px; padding: 2px 4px; text-align: end; }
 .row .unit { flex: 0 0 36px; color: var(--soft); }
+.lab { display: flex; align-items: center; gap: 5px; }
+.lab label { min-width: 0; overflow-wrap: anywhere; }
+.check .check { margin: 0; }
+.check .q { margin-top: 1.5px; }
+.q { flex: none; width: 15px; height: 15px; padding: 0; border-radius: 50%; font-size: 10px; line-height: 13px; text-align: center; color: var(--soft); background: none; cursor: help; }
+.q:hover, .q:focus-visible { color: var(--on); background: var(--hot); border-color: var(--hot); }
+#metersTip { font-style: normal; margin-inline-start: 6px; }
+#tip { position: fixed; z-index: 9; width: max-content; max-width: min(320px, 100vw - 12px); max-height: 100vh; overflow: auto; padding: 8px 10px; background: var(--ink); color: var(--bg); border-radius: 6px; font-size: 12.5px; line-height: 1.45; white-space: pre-line; pointer-events: none; }
 .check { display: flex; gap: 8px; margin: 8px 0; align-items: flex-start; }
 .check input { accent-color: var(--hot); margin-top: 2px; }
 nav { display: flex; flex-wrap: wrap; gap: 0 2px; margin-top: 8px; border-bottom: 1px solid var(--line); }

@@ -120,3 +120,45 @@ Phát lần lượt tất cả
 Loa và soundbar
 Tai nghe
 Thích ứng
+Độ trễ âm thanh
+Bạn nghe bằng gì. Nhờ đó Sweet Spot biết có bao nhiêu loa và cần tạo hay gộp kênh nào.
+Các bộ thiết lập có sẵn. Chọn một bộ rồi đổi tùy ý. ＋ lưu bộ của bạn.
+Mỗi thanh là một kênh. Xanh là ổn, đỏ là gần mức tối đa.|FL FR: trước · FC: giữa · LFE: loa siêu trầm|SL SR: bên · BL BR: sau · TFL TFR TBL TBR: trần
+Sweet Spot phát to đến đâu. 0 không đổi gì. Tăng từng chút một: +6 đã là nhiều.
+Trái và phải nghe cách xa nhau đến đâu. 1 là gốc, 0 dồn hết vào giữa, trên 1 thì rộng hơn.
+Giữ lại các đỉnh đột ngột có thể gây rè. Nên để bật.
+Giữ quảng cáo to và video nhỏ ở mức gần nhau, để bạn khỏi chỉnh âm lượng.
+Độ to muốn đạt. Càng gần 0 càng to: -23 thường dùng cho TV, -14 cho nhạc trực tuyến.
+Âm thanh nhỏ được nâng lên bao nhiêu. Giá trị cao cũng làm tiếng ồn nền rõ hơn.
+Channel Mixer làm hết giúp bạn.|Matrix Mixer dành cho người rành: trong thẻ Matrix bạn tự ghi bao nhiêu phần của mỗi kênh đi đâu.
+Cách lấy âm thanh từ trang.|{1}: tìm cách tốt nhất.|{2}: lấy các kênh gốc.|{3}: chạy trên nhiều trang hơn, nhưng chỉ stereo.
+Làm âm thanh đến muộn hơn, khi bạn nghe lời trước khi môi cử động. Không thể làm nó sớm hơn: nếu tiếng đến sau môi, hãy để 0 và cho âm thanh sớm lên trong trình phát video.
+Cách tạo các kênh còn thiếu.|{1}: đặt từng âm thanh vào đúng chỗ. Chính xác nhất.|{2}: đưa không khí xung quanh ra sau bạn.|{3}: cùng một âm thanh từ mọi phía.|{4}: không thêm gì.
+Kênh giữa được tạo to đến đâu, nơi thường có giọng nói. Ở chế độ {1}, hãy dùng {2}.
+Âm thanh được tạo ở hai bên và phía sau to đến đâu. Tăng lên để thấy được bao quanh hơn.
+Thêm một ít âm thanh phía trước ra sau, nếu phía sau nghe mỏng. Chỉ ở chế độ {1}.
+Đưa một phần surround được tạo trở lại phía trước cho đầy hơn. Không dùng ở chế độ {1}.
+Lật ngược một trong các sóng âm phía sau. Thử khi âm thanh phía sau như kẹt tại một điểm. Không dùng ở chế độ {1}.
+Loa phía trên bạn to đến đâu. Cần tai nghe ảo hoặc cấu hình có kênh độ cao.
+Làm âm thanh phía sau đến muộn một chút, để bạn vẫn chú ý phía trước. Thử từ 10 đến 20.
+Bao nhiêu phần ở giữa, như giọng nói, đi ra loa giữa. Ở 0 nó nằm giữa trái và phải.
+Dời cả khung cảnh: dưới 0 về phía lưng bạn, trên 0 về phía trước.
+Âm thanh kéo ra sau bạn xa đến đâu. 0 giữ tất cả ở phía trước.
+Phía trước uốn quanh bạn bao nhiêu, như màn hình cong. 90 giữ nguyên, lớn hơn đưa nó sang hai bên.
+Trên 0, âm thanh đến từ các điểm rõ hơn. Dưới 0, chúng tan vào căn phòng.
+Trái và phải phía trước bạn cách nhau bao xa. 1 là gốc, 0 gộp chúng vào giữa.
+Trái và phải phía sau bạn cách nhau bao xa. 1 là gốc, 0 gộp chúng vào giữa.
+Cách gộp kênh khi chúng nhiều hơn số loa.|{1}: giữ cho âm thanh không triệt tiêu nhau. Thêm khoảng 11 ms độ trễ.|{2}: cộng đơn giản, không trễ.
+Các kênh trước to đến đâu: nhạc và hiệu ứng. Giảm một chút nếu chúng át giọng nói.
+Kênh giữa to đến đâu, nơi thường có lời thoại phim. Tăng lên nếu khó nghe lời.
+Các kênh surround to đến đâu: không khí và hiệu ứng quanh bạn.
+Kênh của tiếng rền trầm. Ở 0 nó bị bỏ. Chỉ tăng nếu loa của bạn chịu được âm trầm sâu.
+Lật ngược sóng surround trước khi gộp vào phía trước. Thử khi có gì nghe rỗng hoặc biến mất.
+Giảm mọi thứ một chút để các kênh cộng lại không bị méo.
+Đưa âm trầm đến loa siêu trầm. Tắt nếu bạn không có.
+Loa siêu trầm to đến đâu với hiệu ứng phim và âm trầm được chuyển hướng.
+Loa siêu trầm nhận bao nhiêu âm trầm từ nguồn không có kênh riêng cho nó, như nhạc stereo.
+Chuyển âm trầm sâu của mọi loa sang loa siêu trầm. Hữu ích với loa nhỏ.
+Âm thanh trầm hơn mức này đi đến loa siêu trầm. 80 đến 100 hợp với hầu hết mọi người, 120 đến 150 với loa rất nhỏ.
+Khi bật chuyển hướng âm trầm, các loa khác vẫn giữ âm trầm của mình.
+1 gửi cả kênh, 0,5 một nửa, 0 không gửi gì. Dưới 0 sóng âm bị lật ngược.

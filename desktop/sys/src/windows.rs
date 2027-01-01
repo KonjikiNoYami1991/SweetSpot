@@ -195,6 +195,13 @@ fn volume(id: &str) -> Option<f32> {
         Some(10f32.powf(v.GetMasterVolumeLevel().ok()? / 20.0))
     }
 }
+/// Programs as the rules know them.
+pub fn name_of(pid: u32) -> Option<String> {
+    program(pid).map(|n| n.to_lowercase())
+}
+pub fn running() -> Vec<String> {
+    tap::Family::now().0.keys().filter_map(|p| program(*p)).collect()
+}
 fn program(pid: u32) -> Option<String> {
     if pid == 0 {
         return None; // system sounds
@@ -702,6 +709,7 @@ pub fn run(shared: Arc<Shared>) {
                 let _ = set_default(&id);
             }
         }
+        *lock(&shared.treated) = list.iter().filter(|(_, n, _)| chain.is_some() && setup.rules.treats(&n.to_lowercase())).map(|(p, n, _)| (*p, n.clone())).collect();
         report(&shared, &outs, &list, &mut programs, system, &chain, problem);
         if quit {
             return;

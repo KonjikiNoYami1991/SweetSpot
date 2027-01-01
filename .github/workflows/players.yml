@@ -1,0 +1,23 @@
+name: Video players
+on:
+  push:
+    branches: [main]
+    paths: ["desktop/players/**", "desktop/sys/src/players.rs", "desktop/sys/src/mpc.rs", "desktop/test/players.ps1", ".github/workflows/players.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run: { working-directory: desktop, shell: pwsh }
+    steps:
+      - uses: actions/checkout@v5
+      - run: cargo build --release --locked -p sweetspot-sys --examples
+      - run: ./test/windows.ps1 devices
+      - run: ./test/players.ps1
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: players, path: desktop/players.png, if-no-files-found: ignore }

@@ -1389,6 +1389,11 @@ pub struct OutStage {
     late: [f64; NB],
     goal_g: [f64; NB],
     goal_d: [f64; NB],
+    /// Delay on everything, in samples: fading from `sync` to `sync_to`, `x` of the way there.
+    sync: usize,
+    sync_to: usize,
+    goal_s: usize,
+    x: f64,
 }
 impl OutStage {
     pub fn new(rate: f64, channels: usize, p: &Params, bypass: bool) -> Self {
@@ -1409,20 +1414,27 @@ impl OutStage {
             hold: if bypass { 30.0 } else { 0.0 },
             m: None,
             buf: vec![[0.0; BLOCK]; channels],
-            line: vec![vec![0.0; LINE]; channels],
+            // The longest delays: 300 ms for the lips, 30 ms of calibration.
+            line: vec![vec![0.0; ((rate * 0.34) as usize).next_power_of_two()]; channels],
             at: 0,
             gain: [1.0; NB],
             late: [0.0; NB],
             goal_g: [1.0; NB],
             goal_d: [0.0; NB],
+            sync: 0,
+            sync_to: 0,
+            goal_s: 0,
+            x: 1.0,
         };
         s.set(p);
+        (s.sync, s.sync_to) = (s.goal_s, s.goal_s);
         s.gain = s.goal_g;
         s.late = s.goal_d;
         s
     }
     pub fn set(&mut self, p: &Params) {
         self.lim.on = p.limiter;
+        self.goal_s = (p.sync_delay * self.rate / 1000.0).round() as usize;
         for (i, &c) in self.map.iter().enumerate() {
             let [db, ms] = p.calibration[c];
             self.goal_g[i] = 10f64.powf(db / 20.0);
@@ -1468,6 +1480,17 @@ impl OutStage {
         self.b = b1;
         let m0 = self.m.unwrap_or(m);
         self.m = Some(m);
+        // A delay for the lips can jump by a lot: fade to the new place instead of stretching the sound.
+        if self.x >= 1.0 {
+            self.sync = self.sync_to;
+            if self.goal_s != self.sync {
+                (self.sync_to, self.x) = (self.goal_s, 0.0);
+            }
+        }
+        let (sa, sb, x0) = (self.sync, self.sync_to, self.x);
+        let x1 = if sa == sb { 1.0 } else { (x0 + n / (self.rate * 0.02)).min(1.0) };
+        self.x = x1;
+        let size = self.line[0].len();
         for c in 0..self.buf.len() {
             let (x, y, z, q) = (&wet[c], &dry[c], &mut self.buf[c], &mut self.line[c]);
             let g0 = self.gain[c];
@@ -1478,21 +1501,27 @@ impl OutStage {
                 let t = i as f64 / n;
                 let (b, s) = (b0 + (b1 - b0) * t, s0 + (s1 - s0) * t);
                 let plain = if b != 0.0 { y[i] as f64 * b * (m0 + (m - m0) * t) } else { 0.0 };
-                q[(self.at + i) & (LINE - 1)] = (s * (x[i] as f64 * (1.0 - b) + plain)) as f32;
+                q[(self.at + i) & (size - 1)] = (s * (x[i] as f64 * (1.0 - b) + plain)) as f32;
                 if late != to {
                     let e: f64 = to - late;
                     late = if e.abs() < 0.05 { to } else { late + e.signum() * 0.05 };
                 }
                 let f = late.floor();
                 let r = late - f;
-                let p = self.at + i + LINE - f as usize;
-                let v = q[p & (LINE - 1)] as f64;
-                let v = if r != 0.0 { v * (1.0 - r) + q[(p - 1) & (LINE - 1)] as f64 * r } else { v };
+                let read = |sync: usize| {
+                    let p = self.at + i + size - f as usize - sync;
+                    let v = q[p & (size - 1)] as f64;
+                    if r != 0.0 { v * (1.0 - r) + q[(p - 1) & (size - 1)] as f64 * r } else { v }
+                };
+                let mut v = read(sa);
+                if sa != sb {
+                    v += (read(sb) - v) * (x0 + (x1 - x0) * t);
+                }
                 z[i] = (v * (g0 + (g1 - g0) * t)) as f32;
             }
             self.late[c] = late;
         }
-        self.at = (self.at + BLOCK) & (LINE - 1);
+        self.at = (self.at + BLOCK) & (size - 1);
         self.lim.process(&self.buf, output);
     }
 }

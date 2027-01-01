@@ -120,3 +120,45 @@ Kalibrasyonu sıfırla
 Hoparlörler ve soundbar'lar
 Kulaklıklar
 Uyarlanabilir
+Ses gecikmesi
+Neyle dinlediğin. Sweet Spot böylece kaç hoparlör olduğunu ve hangi kanalları oluşturup birleştireceğini bilir.
+Hazır ayar grupları. Birini seç, sonra istediğini değiştir. ＋ kendi ayarını kaydeder.
+Her çubuk bir kanaldır. Yeşil iyi, kırmızı sınıra yakın demektir.|FL FR: ön · FC: orta · LFE: subwoofer|SL SR: yanlar · BL BR: arka · TFL TFR TBL TBR: tavan
+Sweet Spot'un ne kadar yüksek çaldığı. 0 hiçbir şeyi değiştirmez. Azar azar artır: +6 bile çoktur.
+Sol ve sağın birbirinden ne kadar uzak duyulduğu. 1 özgün hâli, 0 her şeyi ortaya toplar, 1'den fazlası genişletir.
+Çıtırdayacak ani tepeleri tutar. Açık bırakmak en iyisi.
+Yüksek reklamlarla kısık videoları benzer seste tutar, böylece ses ayarına dokunmazsın.
+Hedeflenen ses yüksekliği. 0'a yaklaştıkça yükselir: TV için -23, müzik yayını için -14 tipiktir.
+Kısık seslerin ne kadar yükseltilebileceği. Yüksek değerler arka plan gürültüsünü de artırır.
+Channel Mixer her şeyi senin için yapar.|Matrix Mixer uzmanlar içindir: Matrix sekmesinde her kanalın ne kadarının nereye gideceğini sen yazarsın.
+Sesin sayfadan nasıl alındığı.|{1}: en iyi yolu bulur.|{2}: özgün kanalları alır.|{3}: daha çok sitede çalışır ama yalnızca stereo.
+Sesi geciktirir; sözleri dudaklar oynamadan duyuyorsan kullan. Öne alamaz: ses dudaklardan sonra geliyorsa 0'da bırak ve sesi video oynatıcıda öne al.
+Eksik kanalların nasıl oluşturulduğu.|{1}: her sesi yerine koyar. En hassası.|{2}: ortam seslerini arkana gönderir.|{3}: her yandan aynı ses.|{4}: hiçbir şey eklemez.
+Oluşturulan orta kanalın sesi; konuşmalar genelde oradadır. {1} modunda bunun yerine {2} kullan.
+Yanında ve arkanda oluşturulan sesin yüksekliği. Daha çok sarılmak için artır.
+Arka zayıf duyuluyorsa ön sesin bir kısmını arkaya ekler. Yalnızca {1} modunda.
+Oluşturulan surround'un bir kısmını öne geri getirip önü doldurur. {1} modunda kullanılmaz.
+Arka ses dalgalarından birini ters çevirir. Arkadaki ses tek noktada takılı kalıyorsa dene. {1} modunda kullanılmaz.
+Üstündeki hoparlörlerin sesi. Sanal kulaklık ya da yükseklik kanallı bir profil gerekir.
+Arkadaki sesi biraz geç getirir, dikkatin önde kalır. 10 ile 20 arasını dene.
+Ortadakilerin, örneğin konuşmaların, ne kadarının orta hoparlöre gideceği. 0'da sol ile sağ arasında kalır.
+Tüm sahneyi kaydırır: 0'ın altı arkana, üstü öne doğru.
+Sesin arkana ne kadar uzandığı. 0 her şeyi önde tutar.
+Önün, kavisli bir ekran gibi çevrende ne kadar büküldüğü. 90 olduğu gibi bırakır, fazlası yanlara taşır.
+0'ın üstünde sesler daha net noktalardan gelir. Altında odaya karışır.
+Önünde sol ve sağın ne kadar ayrı olduğu. 1 özgün hâli, 0 ortada birleştirir.
+Arkanda sol ve sağın ne kadar ayrı olduğu. 1 özgün hâli, 0 ortada birleştirir.
+Hoparlörden çok kanal olduğunda nasıl birleştirildikleri.|{1}: seslerin birbirini yok etmesini önler. Yaklaşık 11 ms gecikme ekler.|{2}: düz toplam, gecikmesiz.
+Ön kanalların sesi: müzik ve efektler. Konuşmaları bastırıyorsa biraz kıs.
+Orta kanalın sesi; film diyalogları genelde oradadır. Konuşmaları anlamak zorsa artır.
+Surround kanallarının sesi: çevrendeki ortam ve efektler.
+Derin gümbürtülerin kanalı. 0'da dışarıda bırakılır. Yalnızca hoparlörlerin derin bası kaldırıyorsa artır.
+Öne katmadan önce surround dalgasını ters çevirir. Bir şey boş duyuluyor ya da kayboluyorsa dene.
+Toplanan kanallar bozulmasın diye her şeyi biraz kısar.
+Bası subwoofer'a gönderir. Yoksa kapat.
+Film efektleri ve yönlendirilen bas için subwoofer'ın sesi.
+Stereo müzik gibi, subwoofer kanalı olmayan kaynaklardan ona ne kadar bas gideceği.
+Tüm hoparlörlerin derin basını subwoofer'a taşır. Küçük hoparlörlerde işe yarar.
+Bundan daha pes sesler subwoofer'a gider. 80-100 neredeyse herkese uyar, 120-150 çok küçük hoparlörlere.
+Yönlendirme açıkken öteki hoparlörler de basını korur.
+1 kanalın tamamını, 0,5 yarısını gönderir, 0 hiç göndermez. 0'ın altında ses dalgası ters çevrilir.

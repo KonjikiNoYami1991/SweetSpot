@@ -246,9 +246,9 @@ fn post_guard() {
 }
 
 /// Who started whom.
-struct Family(HashMap<u32, u32>);
+pub struct Family(pub HashMap<u32, u32>);
 impl Family {
-    fn now() -> Self {
+    pub fn now() -> Self {
         let mut up = HashMap::new();
         // SAFETY: the structure says its own size, the handle is closed once.
         unsafe {

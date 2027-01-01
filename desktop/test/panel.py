@@ -24,7 +24,7 @@ try:
     # The tab with the sound field: every control in it is a slider and a number. Tab goes from one to the next.
     x("mousemove", "--window", win, "155", "306", "click", "1"); time.sleep(0.5)
     seen = set()
-    for i in range(14):
+    for i in range(24):
         x("key", "Tab"); time.sleep(0.1); before = saved(); before = {**before["params"], **before.get("settings", {})}
         x("key", "Down"); x("key", "Down"); time.sleep(0.5); now = saved()
         for k, v in now.get("settings", {}).items():

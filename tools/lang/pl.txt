@@ -120,3 +120,45 @@ Resetuj kalibrację
 Głośniki i soundbary
 Słuchawki
 Adaptacyjny
+Opóźnienie dźwięku
+Na czym słuchasz. Dzięki temu Sweet Spot wie, ile jest głośników i które kanały utworzyć lub połączyć.
+Gotowe zestawy ustawień. Wybierz jeden, a potem zmień, co chcesz. ＋ zapisuje własny.
+Każdy pasek to kanał. Zielony jest w porządku, czerwony jest blisko maksimum.|FL FR: przód · FC: środek · LFE: subwoofer|SL SR: boki · BL BR: tył · TFL TFR TBL TBR: sufit
+Jak głośno gra Sweet Spot. 0 nic nie zmienia. Zwiększaj powoli: +6 to już dużo.
+Jak daleko od siebie brzmią lewa i prawa strona. 1 to oryginał, 0 skupia wszystko w środku, powyżej 1 jest szerzej.
+Hamuje nagłe szczyty, które by trzeszczały. Najlepiej zostawić włączone.
+Utrzymuje głośne reklamy i ciche filmy na podobnym poziomie, więc nie musisz ruszać głośności.
+Docelowa głośność. Bliżej 0 jest głośniej: -23 jest typowe dla telewizji, -14 dla muzyki w streamingu.
+O ile można podnieść ciche dźwięki. Wysokie wartości podnoszą też szum tła.
+Channel Mixer robi wszystko za ciebie.|Matrix Mixer jest dla znawców: w karcie Matrix wpisujesz, ile każdego kanału gdzie trafia.
+Jak pobierany jest dźwięk ze strony.|{1}: znajduje najlepszy sposób.|{2}: bierze oryginalne kanały.|{3}: działa na większej liczbie stron, ale tylko w stereo.
+Opóźnia dźwięk, gdy słyszysz słowa, zanim poruszą się usta. Nie może go przyspieszyć: jeśli głos pojawia się po ruchu ust, zostaw 0 i przyspiesz dźwięk w odtwarzaczu wideo.
+Jak powstają brakujące kanały.|{1}: umieszcza każdy dźwięk na swoim miejscu. Najdokładniejszy.|{2}: wysyła odgłosy otoczenia za ciebie.|{3}: ten sam dźwięk z każdej strony.|{4}: niczego nie dodaje.
+Jak głośny jest utworzony środek, gdzie zwykle są głosy. W trybie {1} użyj zamiast tego {2}.
+Jak głośny jest dźwięk utworzony po bokach i za tobą. Zwiększ, by mocniej cię otaczał.
+Dodaje z tyłu trochę dźwięku z przodu, jeśli tył brzmi ubogo. Tylko w trybie {1}.
+Przenosi część utworzonego surround na przód, by go wypełnić. Nieużywane w trybie {1}.
+Odwraca jedną z tylnych fal dźwiękowych. Spróbuj, gdy dźwięk za tobą tkwi w jednym punkcie. Nieużywane w trybie {1}.
+Jak głośne są głośniki nad tobą. Wymaga wirtualnych słuchawek lub profilu z kanałami wysokości.
+Sprawia, że dźwięk z tyłu dociera chwilę później, więc uwaga zostaje z przodu. Spróbuj od 10 do 20.
+Ile tego, co jest pośrodku, na przykład głosów, trafia do głośnika centralnego. Przy 0 zostaje między lewą a prawą stroną.
+Przesuwa całą scenę: poniżej 0 za twoje plecy, powyżej 0 do przodu.
+Jak daleko dźwięk rozciąga się za tobą. 0 zostawia wszystko z przodu.
+Jak bardzo przód zagina się wokół ciebie, jak zakrzywiony ekran. 90 zostawia bez zmian, więcej przenosi go na boki.
+Powyżej 0 dźwięki dochodzą z wyraźniejszych punktów. Poniżej 0 rozpływają się w pokoju.
+Jak daleko od siebie są lewa i prawa strona przed tobą. 1 to oryginał, 0 łączy je w środku.
+Jak daleko od siebie są lewa i prawa strona za tobą. 1 to oryginał, 0 łączy je w środku.
+Jak łączone są kanały, gdy jest ich więcej niż głośników.|{1}: zapobiega wzajemnemu znoszeniu się dźwięków. Dodaje około 11 ms opóźnienia.|{2}: zwykła suma, bez opóźnienia.
+Jak głośne są kanały przednie: muzyka i efekty. Zmniejsz trochę, jeśli zagłuszają głosy.
+Jak głośny jest kanał centralny, gdzie zwykle są dialogi filmowe. Zwiększ, jeśli trudno zrozumieć głosy.
+Jak głośne są kanały surround: otoczenie i efekty wokół ciebie.
+Kanał głębokich pomruków. Przy 0 jest pomijany. Zwiększ tylko, jeśli twoje głośniki radzą sobie z głębokim basem.
+Odwraca falę surround przed połączeniem z przodem. Spróbuj, gdy coś brzmi pusto lub znika.
+Nieco ścisza całość, by zsumowane kanały nie były zniekształcone.
+Wysyła bas do subwoofera. Wyłącz, jeśli go nie masz.
+Jak głośny jest subwoofer przy efektach filmowych i przekierowanym basie.
+Ile basu dostaje subwoofer ze źródeł bez kanału dla niego, takich jak muzyka stereo.
+Przenosi głęboki bas ze wszystkich głośników do subwoofera. Przydatne przy małych głośnikach.
+Dźwięki niższe od tej wartości trafiają do subwoofera. 80–100 pasuje prawie każdemu, 120–150 bardzo małym głośnikom.
+Przy włączonym przekierowaniu pozostałe głośniki też zachowują swój bas.
+1 wysyła cały kanał, 0,5 połowę, 0 nic. Poniżej 0 fala dźwiękowa jest odwracana.

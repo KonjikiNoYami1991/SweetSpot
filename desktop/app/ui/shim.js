@@ -48,8 +48,42 @@
   const loadSetup = async () => { const { app } = await get('app'); setup = { ...setup, ...app }; };
   const snap = () => (state && state.system) || { devices: [], apps: [] };
 
+  // Video players that can start the sound earlier, by as much as we delay it.
+  let players = [], asked = 0, steady = null;
+  const lips = (el, t, lab, tip) => {
+    const head = el('h2', { textContent: t('syncTitle') });
+    if (state && state.os === 'linux') return [head, el('p', { className: 'note', textContent: t('syncAll') })];
+    const list = el('ul', { id: 'players', className: 'apps' }), said = el('p', { className: 'note', hidden: true });
+    said.setAttribute('role', 'status');
+    follow(list, () => {
+      const now = Date.now();
+      if (list.offsetParent && now - asked > 1000) { asked = now; invoke('players').then((v) => { players = v || []; }); }
+      return players;
+    }, () => list.replaceChildren(...players.map((p) => {
+      const b = el('button', { type: 'button', textContent: t(p.on ? 'syncOff' : 'syncOn'), onclick: async () => {
+        b.disabled = true;
+        const no = await invoke('connect', { id: p.id, on: !p.on });
+        said.textContent = !no ? (p.on ? '' : t('syncNext', p.name)) : no.what === 'open' ? t('syncClose', p.name) : t('syncFail', p.name, no.detail);
+        said.hidden = !said.textContent; said.classList.toggle('warn', !!no);
+        b.blur(); b.disabled = false; asked = 0;
+      } });
+      b.setAttribute('aria-label', `${b.textContent} ${p.name}`);
+      return el('li', {}, el('bdi', {}, p.name, ...(p.ms ? [el('small', { textContent: t('syncLive', p.ms) })] : [])), b);
+    })));
+    // For every other player: the figure to write in its own settings.
+    const line = el('input', { type: 'text', id: 'd_lag', readOnly: true, dir: 'ltr', placeholder: '–' });
+    const copy = el('button', { type: 'button', textContent: t('lagCopy'), onclick: () => { line.select(); document.execCommand('copy'); } });
+    follow(line, () => {
+      const ms = state && state.on && state.status ? state.status.meter.delay : null;
+      if (ms && (steady === null || Math.abs(ms - steady) >= 6)) steady = Math.round(ms / 5) * 5;
+      return steady;
+    }, () => { line.value = steady ? `audio-delay=${-steady / 1000}` : ''; copy.disabled = !steady; });
+    return [head, el('p', { className: 'note', textContent: t('syncHint') }), list, said,
+      el('div', { className: 'row' }, lab(el('label', { htmlFor: 'd_lag', textContent: t('lagTitle') }), tip('lag', t('lagTitle'))), line, copy)];
+  };
+
   globalThis.SweetSpotApp = {
-    programs({ el, t }) {
+    programs({ el, t, lab, tip }) {
       const others = el('select', { id: 'r_others', onchange: () => save({ others: others.value === 'on' }) }, ...['on', 'off'].map((v) => el('option', { value: v, textContent: t(`rule_${v}`) })));
       loadSetup().then(() => { others.value = setup.others ? 'on' : 'off'; redraw(); });
       const list = el('ul', { id: 'sites', className: 'apps' });
@@ -58,10 +92,10 @@
         sel.value = a.id in setup.apps ? (setup.apps[a.id] ? 'on' : 'off') : ''; sel.setAttribute('aria-label', a.name);
         return el('li', {}, el('bdi', { textContent: (a.playing ? '♪ ' : '') + a.name, title: a.name }), sel);
       })));
-      return [el('div', { className: 'row' }, el('label', { htmlFor: 'r_others', textContent: t('appOthers') }), others), list, el('p', { className: 'note', textContent: t('appHint') }), el('p', { className: 'note', textContent: t('appTwice') })];
+      return [el('div', { className: 'row' }, lab(el('label', { htmlFor: 'r_others', textContent: t('appOthers') }), tip('others', t('appOthers'), ['rule_off'])), others), list, el('p', { className: 'note', textContent: t('appHint') }), el('p', { className: 'note', textContent: t('appTwice') }), ...lips(el, t, lab, tip)];
     },
-    devices({ el, t }) {
-      const row = (id, key, sel) => { sel.id = id; return el('div', { className: 'row' }, el('label', { htmlFor: id, textContent: t(key) }), sel); };
+    devices({ el, t, lab, tip }) {
+      const row = (id, key, sel, q) => { sel.id = id; return el('div', { className: 'row' }, lab(el('label', { htmlFor: id, textContent: t(key) }), q), sel); };
       const chooser = (field, first, fits) => {
         const sel = el('select', { onchange: () => { save({ [field]: sel.value || null }); sel.blur(); } });
         return follow(sel, () => [snap().devices, setup[field]], () => {
@@ -70,12 +104,12 @@
           sel.value = setup[field] || '';
         });
       };
-      const out = [row('d_out', 'outDevice', chooser('output', 'outSystem', (d) => !d.cable))];
-      if (state && state.os !== 'linux') out.push(row('d_cap', 'capDevice', chooser('capture', 'capAuto', () => true)));
+      const out = [row('d_out', 'outDevice', chooser('output', 'outSystem', (d) => !d.cable), tip('out', t('outDevice')))];
+      if (state && state.os !== 'linux') out.push(row('d_cap', 'capDevice', chooser('capture', 'capAuto', () => true), tip('cap', t('capDevice'), ['capAuto'])));
       if (state && state.os === 'windows') {
         const share = el('select', { onchange: () => save({ share: share.value === 'yes' }) }, el('option', { value: 'no', textContent: t('shareNo') }), el('option', { value: 'yes', textContent: t('shareYes') }));
         loadSetup().then(() => { share.value = setup.share ? 'yes' : 'no'; });
-        out.push(row('d_share', 'shareTitle', share), el('p', { className: 'note', textContent: t('shareNote') }));
+        out.push(row('d_share', 'shareTitle', share, Tip(t('shareTitle'), t('shareNote'))));
       }
       const auto = el('input', { type: 'checkbox', onchange: () => invoke('autostart', { on: auto.checked }).then((v) => { auto.checked = v; }) });
       invoke('autostart', {}).then((v) => { auto.checked = v; }).catch(() => {});
