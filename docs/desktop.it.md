@@ -136,7 +136,7 @@ L'app non può suonare qualcosa prima che arrivi, ma un lettore video ha tutto i
 
 | Lettore | Come | Provato |
 |---|---|---|
-| App desktop di Jellyfin | **Collega**, a Jellyfin chiuso | ✅ 2.1.0-pre2 su Windows. Su macOS non provata |
+| App desktop di Jellyfin | **Collega**, a Jellyfin chiuso | ✅ 2.1.0-pre2 e Jellyfin Media Player 1.12.0 su Windows. Su macOS non provata |
 | mpv, mpv.net | **Collega**, poi riapri il lettore | ✅ mpv su Windows. mpv.net, e mpv su macOS: non provati |
 | VLC | **Collega**, a VLC chiuso | ✅ Windows. macOS: non provato |
 | MPC-HC, il lettore dei pacchetti K-Lite | **Collega** | ✅ Windows |

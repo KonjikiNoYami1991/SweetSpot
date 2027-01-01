@@ -136,7 +136,7 @@ The app cannot play a sound before it arrives, but a video player has the whole 
 
 | Player | How | Tested |
 |---|---|---|
-| Jellyfin's desktop app | **Connect**, with Jellyfin closed | ✅ 2.1.0-pre2 on Windows. Its 2.x settings on macOS: not tried |
+| Jellyfin's desktop app | **Connect**, with Jellyfin closed | ✅ 2.1.0-pre2 and Jellyfin Media Player 1.12.0 on Windows. macOS: not tried |
 | mpv, mpv.net | **Connect**, then open the player again | ✅ mpv on Windows. mpv.net, and mpv on macOS: not tried |
 | VLC | **Connect**, with VLC closed | ✅ Windows. macOS: not tried |
 | MPC-HC, the player of the K-Lite packs | **Connect** | ✅ Windows |
