@@ -75,11 +75,12 @@ if ($who -eq "mpc") {
 }
 if ($who -eq "jellyfin") {
   $all = gh release list -R jellyfin/jellyfin-desktop -L 8 --json tagName,isPrerelease | ConvertFrom-Json; Write-Host "     $($all.tagName)"
-  foreach ($tag in @($all.tagName | Select-Object -First 1) + "v1.12.0" | Select-Object -Unique) {
+  foreach ($tag in @($all.tagName | Select-Object -First 1) + "v2.0.0", "v1.12.0" | Select-Object -Unique) {
     Write-Host "-- Jellyfin $tag"; $dir = "$tmp\jf-$tag"
     gh release view $tag -R jellyfin/jellyfin-desktop --json assets -q ".assets[].name" | ForEach-Object { Write-Host "     $_" }
     gh release download $tag -R jellyfin/jellyfin-desktop -p "*indows*" -D $dir --clobber
-    $setup = Get-ChildItem $dir\* -Include *.exe, *.msi | Where-Object Name -notmatch "portable|arm64|legacy" | Select-Object -First 1; Write-Host "     using $($setup.Name)"
+    Get-ChildItem $dir\*installer*.zip | ForEach-Object { Expand-Archive $_ $dir -Force }
+    $setup = Get-ChildItem $dir -Recurse -Include *.exe, *.msi | Where-Object Name -notmatch "portable|arm64|legacy" | Select-Object -First 1; Write-Host "     using $($setup.Name)"; if (-not $setup) { Check "installer" $false ""; continue }
     $with = if ((Get-Content $setup.FullName -Raw -Encoding Latin1) -match "Inno Setup") { "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" } else { "/quiet", "/norestart" }
     $i = Start-Process $setup.FullName -ArgumentList $with -PassThru; if (-not $i.WaitForExit(150000)) { Write-Host "     installer hangs"; Look "setup"; $i.Kill() }
     $jf = (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:LOCALAPPDATA\Programs" -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^jellyfin" -and $_.Name -notmatch "unins|helper" } | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
