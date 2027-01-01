@@ -69,6 +69,7 @@ Knowing the order answers many questions:
 - **Presets touch steps 2 to 5,** and the limiter. Your own presets also store **Volume**.
 - **A/B replaces steps 2 to 8** with the original, then calibration and limiter act as usual.
 - **With Matrix Mixer** the grid does the mixing and steps 3 to 5 are skipped.
+- **Audio delay** acts at step 9, with calibration, so it also applies to the original in **A/B**. It is the same for all presets and sites.
 
 <div align="right"><a href="#contents">↑ Contents</a></div>
 
@@ -183,7 +184,7 @@ Sources with 3 channels are read as 3.0 and sources with 5 as 5.0, which is how 
 
 ## Presets
 
-A preset sets the sound in one step. It leaves your device, volume, mixer, audio access and matrix alone. Every other control goes to its starting value, except the ones listed here.
+A preset sets the sound in one step. It leaves your device, volume, audio delay, mixer, audio access and matrix alone. Every other control goes to its starting value, except the ones listed here.
 
 | Preset | What it changes | Good for |
 |---|---|---|
@@ -193,7 +194,7 @@ A preset sets the sound in one step. It leaves your device, volume, mixer, audio
 | **Music** | Upmix: Rear volume 0.6. Sound field: Centre image 0.3, Circular wrap 110. Downmix: Rear 0.6 | A wide front stage |
 | **Night** | Upmix: Rear volume 0.4. Sound field: Centre image 1. Downmix: Centre 1.3, Rear 0.4. Subwoofer: Volume 0.3, Upmixed volume 0 | Low volume, sleeping neighbours |
 
-**Your own presets.** Set the sound you like, press **＋** next to the list, type a name (up to 40 characters) and press **Save**. Your presets come first in the list. They also store volume, mixer and matrix, but not the device, the audio access, constant volume or the calibration. To update one, choose it, change what you want and save it again with the same name. **✕** deletes the chosen one: what you hear does not change, and sites that used it go back to the general sound.
+**Your own presets.** Set the sound you like, press **＋** next to the list, type a name (up to 40 characters) and press **Save**. Your presets come first in the list. They also store volume, mixer and matrix, but not the device, the audio access, the audio delay, constant volume or the calibration. To update one, choose it, change what you want and save it again with the same name. **✕** deletes the chosen one: what you hear does not change, and sites that used it go back to the general sound.
 
 **A preset for each site.** In the [Automatic](#automatic) tab choose **Preset on this site**. From then on the panel tells you that the site has its own sound, and every change you make there stays there. An asterisk in the list of sites means that you changed something after choosing the preset.
 

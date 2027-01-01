@@ -69,6 +69,7 @@ Conoscere l'ordine risponde a molte domande:
 - **I preset toccano i passi da 2 a 5,** e il limiter. I tuoi preset ricordano anche **Volume**.
 - **A/B sostituisce i passi da 2 a 8** con l'originale, poi calibrazione e limiter agiscono come sempre.
 - **Con Matrix Mixer** è la griglia a mixare, e i passi da 3 a 5 vengono saltati.
+- **Ritardo audio** agisce al passo 9, con la calibrazione, quindi vale anche per l'originale in **A/B**. È lo stesso per tutti i preset e i siti.
 
 <div align="right"><a href="#indice">↑ Indice</a></div>
 
@@ -183,7 +184,7 @@ Le sorgenti con 3 canali sono lette come 3.0 e quelle con 5 come 5.0, perché co
 
 ## Preset
 
-Un preset imposta il suono in un colpo solo. Non tocca periferica, volume, mixer, accesso all'audio e matrice. Tutti gli altri comandi tornano al valore iniziale, tranne quelli elencati qui.
+Un preset imposta il suono in un colpo solo. Non tocca periferica, volume, ritardo audio, mixer, accesso all'audio e matrice. Tutti gli altri comandi tornano al valore iniziale, tranne quelli elencati qui.
 
 | Preset | Cosa cambia | Adatto a |
 |---|---|---|
@@ -193,7 +194,7 @@ Un preset imposta il suono in un colpo solo. Non tocca periferica, volume, mixer
 | **Musica** | Upmix: Volume posteriori 0,6. Campo sonoro: Immagine centrale 0,3, Avvolgimento circolare 110. Downmix: Posteriori 0,6 | Un palco anteriore ampio |
 | **Notte** | Upmix: Volume posteriori 0,4. Campo sonoro: Immagine centrale 1. Downmix: Centrale 1,3, Posteriori 0,4. Subwoofer: Volume 0,3, Volume da upmix 0 | Volume basso e vicini che dormono |
 
-**I tuoi preset.** Trova il suono che ti piace, premi **＋** accanto all'elenco, scrivi un nome (fino a 40 caratteri) e premi **Salva**. I tuoi preset sono i primi della lista. Ricordano anche volume, mixer e matrice, ma non la periferica, l'accesso all'audio, il volume costante e la calibrazione. Per aggiornarne uno, sceglilo, cambia quello che vuoi e salvalo di nuovo con lo stesso nome. **✕** elimina quello scelto: ciò che senti non cambia, e i siti che lo usavano tornano al suono generale.
+**I tuoi preset.** Trova il suono che ti piace, premi **＋** accanto all'elenco, scrivi un nome (fino a 40 caratteri) e premi **Salva**. I tuoi preset sono i primi della lista. Ricordano anche volume, mixer e matrice, ma non la periferica, l'accesso all'audio, il ritardo audio, il volume costante e la calibrazione. Per aggiornarne uno, sceglilo, cambia quello che vuoi e salvalo di nuovo con lo stesso nome. **✕** elimina quello scelto: ciò che senti non cambia, e i siti che lo usavano tornano al suono generale.
 
 **Un preset per ogni sito.** Nella scheda [Automatico](#automatico) scegli **Preset su questo sito**. Da quel momento il pannello ti avvisa che il sito ha un suono suo, e ogni modifica fatta lì resta lì. Un asterisco nell'elenco dei siti indica che hai cambiato qualcosa dopo aver scelto il preset.
 
