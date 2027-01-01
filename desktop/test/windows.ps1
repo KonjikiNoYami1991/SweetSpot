@@ -122,8 +122,8 @@ $z = Delay "left out" @{ profile = "s51" } @{ on = $true; rules = @{ others = $t
 $worst = 0; foreach ($i in 1..12) { $o = & $probe delay default 10 good.exe | Out-String; $v = [double]([regex]::Match($o, "added ([\d.]+)").Groups[1].Value); $worst = [Math]::Max($worst, $v); if ($v -gt 0.1) { Write-Host "     again left out $i $($o.Trim())" } }
 Check "never, 12 times" ($worst -lt 0.1) "$worst"
 foreach ($m in "off", "copy", "surround", "freesurround") { $z = Delay "5.1, upmix $m" @{ profile = "s51"; upMode = $m } $all; Check "short, and the app knows" ($z[0] -gt 5 -and $z[0] -lt 75 -and (Near $z[0] $z[2] 14)) "$($z[0]) / $($z[2])" }
-$mute = 0; foreach ($i in 1..30) { Say @{ params = @{ profile = "s51"; upMode = @("off", "copy", "surround", "freesurround")[$i % 4] } }; $o = & $probe delay default 9 good.exe | Out-String; if ($o -notmatch "level 0\.[1-9]") { $mute++; Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); Write-Host "     again $i $($o.Trim()) $($app.StandardOutput.ReadLine())" } }
-Check "never silent, 30 times" ($mute -eq 0) "$mute"
+$mute = 0; foreach ($i in 1..30) { Say @{ params = @{ profile = "s51"; upMode = @("off", "copy", "surround", "freesurround")[$i % 4] } }; $o = & $probe delay default 9 good.exe | Out-String; if ($o -notmatch "level 0\.[1-9]" -or [double]([regex]::Match($o, "added ([\d.]+)").Groups[1].Value) -lt 5) { $mute++; Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); Write-Host "     again $i $($o.Trim()) $($app.StandardOutput.ReadLine())" } }
+Check "never silent and never forgotten, 30 times" ($mute -eq 0) "$mute"
 $null = Delay "headphones, sound field" @{ profile = "headphones"; upMode = "freesurround" } $all
 Close; & $probe layout "CABLE Input" 2; & $probe default "Hi-Fi"
 Write-Host "-- 5.1, on the same device and on another"

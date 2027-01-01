@@ -370,6 +370,8 @@ struct Tap {
     /// When Windows said that the program was making sound, if that sound has not come in yet.
     owed: Option<u64>,
     deaf: bool,
+    /// It had been heard, the last time we looked.
+    known: bool,
 }
 impl Drop for Tap {
     fn drop(&mut self) {
@@ -459,6 +461,8 @@ pub struct Taps {
     into: Sources,
     taps: BTreeMap<u32, Tap>,
     refused: HashMap<u32, (Instant, String)>,
+    /// How many times we started again with a program that plays and was never heard.
+    unheard: HashMap<u32, u32>,
     gates: Gates,
     /// Ancestors of each program, which never change.
     above: HashMap<u32, Vec<u32>>,
@@ -473,7 +477,7 @@ impl Taps {
         watch_over();
         let gates = Gates::default();
         let watch = Watch { gates: gates.clone(), wake: std::thread::current() }.into();
-        Taps { device: device.clone(), into, taps: BTreeMap::new(), refused: HashMap::new(), gates, above: HashMap::new(), down: HashMap::new(), managers: Vec::new(), watch }
+        Taps { device: device.clone(), into, taps: BTreeMap::new(), refused: HashMap::new(), unheard: HashMap::new(), gates, above: HashMap::new(), down: HashMap::new(), managers: Vec::new(), watch }
     }
     fn look(&mut self) -> Vec<Session> {
         let new = managers();
@@ -534,18 +538,26 @@ impl Taps {
         // Windows says a program is making sound and none of it comes in, or none goes on: we would keep
         // it quiet for nothing. We give it its volume back and start again: if still nothing comes in (some
         // protected sound never does) it stays as it was, and is heard.
+        // The same if it was never heard at all, which also happens: it would go on untreated. A few times only,
+        // because a program that records looks the same.
         let t = now();
+        self.unheard.retain(|p, _| playing.contains(p));
         for (p, tap) in &mut self.taps {
             let g = &tap.gate;
             let on = g.came.load(Ordering::Relaxed).min(g.went.load(Ordering::Relaxed));
-            if tap.owed.is_some_and(|o| on + 400 >= o) {
+            let heard = g.heard.load(Ordering::SeqCst);
+            if tap.owed.is_some_and(|o| on + 400 >= o) || heard && !tap.known {
                 tap.owed = None;
             }
+            tap.known = heard;
             if tap.owed.is_some_and(|o| t > o + 600) {
                 eprintln!("nothing from {p} at {t}: came {} went {} after {} open {} heard {}", g.came.load(Ordering::Relaxed), g.went.load(Ordering::Relaxed), g.after.load(Ordering::SeqCst), g.open.load(Ordering::SeqCst), g.heard.load(Ordering::SeqCst));
                 tap.stop.store(true, Ordering::Relaxed);
                 tap.deaf = true;
-            } else if tap.owed.is_none() && all.iter().any(|s| s.device == self.device.id && tap.with.contains(&s.pid) && s.peak() > FAINT * 10.0 && is_down(&s.volume)) {
+                if !heard {
+                    *self.unheard.entry(*p).or_default() += 1;
+                }
+            } else if tap.owed.is_none() && (heard || self.unheard.get(p).is_none_or(|n| *n < 5)) && all.iter().any(|s| s.device == self.device.id && tap.with.contains(&s.pid) && s.peak() > FAINT * 10.0 && (!heard || is_down(&s.volume))) {
                 tap.owed = Some(t);
             }
         }
@@ -603,7 +615,7 @@ fn start(pid: u32, d: &Out, into: &Sources) -> Tap {
     let (stop, failed) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)));
     let (g, d, w) = (gate.clone(), d.clone(), std::thread::current());
     let thread = thread("sweet-spot-tap", &stop, &failed, move |s| pick_up(pid, &d, &g, tx, &when, &w, s));
-    Tap { gate, stop, failed, thread, with: vec![pid], owed: None, deaf: false }
+    Tap { gate, stop, failed, thread, with: vec![pid], owed: None, deaf: false, known: false }
 }
 impl Drop for Taps {
     fn drop(&mut self) {
