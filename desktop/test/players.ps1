@@ -5,7 +5,7 @@ $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples
 $script:bad = 0
 function Check($name, $ok, $detail) { if ($ok) { Write-Host "ok   $name $detail" } else { Write-Host "FAIL $name $detail"; $script:bad++ } }
 $who = $args[0]
-foreach ($p in @("ffmpeg") + @{ mpv = @("mpvio"); vlc = @("vlc"); mpc = @("mpc-hc-clsid2", "mpc-be"); smplayer = @("smplayer"); jellyfin = @() }[$who]) { choco install $p -y --no-progress --limit-output | Select-Object -Last 3 | ForEach-Object { Write-Host "     $_" } }
+foreach ($p in @("ffmpeg") + @{ mpv = @("mpvio"); vlc = @("vlc"); mpc = @("mpc-hc-clsid2", "mpc-be"); smplayer = @("smplayer"); jellyfin = @(); steady = @() }[$who]) { choco install $p -y --no-progress --limit-output | Select-Object -Last 3 | ForEach-Object { Write-Host "     $_" } }
 Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"; Update-SessionEnvironment
 function Find($name) { $c = Get-Command $name -ErrorAction SilentlyContinue; if ($c -and $c.Source -notmatch "chocolatey\\bin") { return $c.Source }; (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:ChocolateyInstall\lib", "$env:LOCALAPPDATA\Programs", "C:\tools" -Recurse -Filter $name -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
 $mpv = Find "mpv.exe"; $vlc = Find "vlc.exe"; $mpc = Find "mpc-hc64.exe"; $be = Find "mpc-be64.exe"
@@ -30,6 +30,16 @@ function On($on) { Say @{ setup = @{ on = $on } } }
 Say @{ params = @{ profile = "stereo" } }; On $true; Start-Sleep 2
 $early = { param($v) $v -le -0.02 -and $v -ge -0.15 }
 
+if ($who -eq "steady") {
+  # Is the figure players get the true one, and does it stay put? On a device that works in steps of 10 ms and on a faster one.
+  Copy-Item $probe ($probe -replace "probe.exe", "good.exe") -Force
+  foreach ($dev in "Hi-Fi", "CABLE Input") { foreach ($up in "off", "freesurround") {
+    & $probe default $dev; Say @{ params = @{ profile = if ($dev -eq "Hi-Fi") { "stereo" } else { "s51" }; upMode = $up } }; Say @{ setup = @{ on = $true; rules = @{ others = $true; apps = @{ probe = $false } } } }; Start-Sleep 1
+    $job = Start-Job { param($d, $p) Set-Location $d; & $p delay default 44 good.exe } -ArgumentList "$pwd", $probe; Start-Sleep 5; $seen = @()
+    while ($job.State -eq "Running") { Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); $m = [regex]::Match($app.StandardOutput.ReadLine(), "delay_ms: Some\(([\d.]+)\).*trouble: \((.*?)\)"); if ($m.Success) { $seen += "$([Math]::Round([double]$m.Groups[1].Value, 1))" + "/" + $m.Groups[2].Value.Replace(" ", "") }; Start-Sleep -Milliseconds 300 }
+    Write-Host "-- $dev, $up`: $($job | Receive-Job)"; Write-Host "     $seen"
+  } }
+}
 if ($who -eq "mpv") {
   Write-Host "-- mpv"
   New-Item "$env:APPDATA\mpv" -ItemType Directory -Force | Out-Null
