@@ -2,7 +2,7 @@ name: Video players
 on:
   push:
     branches: [main]
-    paths: ["desktop/players/**", "desktop/sys/src/players.rs", "desktop/sys/src/mpc.rs", "desktop/test/players.ps1", ".github/workflows/players.yml"]
+    paths: ["desktop/players/**", "desktop/sys/src/**", "desktop/test/players.ps1", ".github/workflows/players.yml"]
   workflow_dispatch:
 permissions:
   contents: read
