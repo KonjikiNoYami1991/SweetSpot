@@ -115,8 +115,8 @@ pub(crate) struct Shared {
     sound: Mutex<Sound>,
     /// Windows and macOS: processes whose sound goes through us now, and the program each belongs to.
     treated: Mutex<Vec<(u32, String)>>,
-    /// How much earlier the players we can talk to start the sound, in milliseconds: Jellyfin, MPC.
-    early: Mutex<(Option<i64>, Option<i64>)>,
+    /// How much earlier the players we can talk to start the sound, in milliseconds: Jellyfin, MPC, SMPlayer.
+    early: Mutex<(Option<i64>, Option<i64>, Option<i64>)>,
     quit: AtomicBool,
 }
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -209,11 +209,12 @@ impl System {
     pub fn players(&self) -> Vec<players::Player> {
         let seen = self.snapshot().apps;
         let mut all = players::Places::here().filter(|_| !cfg!(target_os = "linux")).map(|p| p.list(&seen)).unwrap_or_default();
-        let (jellyfin, mpc) = *lock(&self.shared.early);
+        let (jellyfin, mpc, smplayer) = *lock(&self.shared.early);
         for p in &mut all {
             p.ms = match p.id {
                 "jellyfin" => jellyfin,
                 "mpc" => mpc,
+                "smplayer" => smplayer,
                 _ => None,
             };
         }

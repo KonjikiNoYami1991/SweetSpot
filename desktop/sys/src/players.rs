@@ -47,6 +47,7 @@ pub struct Places {
     mpv_net: Option<PathBuf>,
     /// Settings file, folder for scripts.
     vlc: (PathBuf, PathBuf),
+    smplayer: Option<PathBuf>,
 }
 impl Places {
     pub fn here() -> Option<Self> {
@@ -59,6 +60,7 @@ impl Places {
                 mpv: roaming.join("mpv"),
                 mpv_net: Some(roaming.join("mpv.net")),
                 vlc: (roaming.join("vlc/vlcrc"), roaming.join("vlc/lua/intf")),
+                smplayer: var("USERPROFILE").map(|h| h.join(".smplayer")),
             }
         } else {
             let home = var("HOME")?;
@@ -71,10 +73,11 @@ impl Places {
                     mpv: home.join(".config/mpv"),
                     mpv_net: None,
                     vlc: (lib.join("Preferences/org.videolan.vlc/vlcrc"), data.join("org.videolan.vlc/lua/intf")),
+                    smplayer: None,
                 }
             } else {
                 let data = home.join(".local/share");
-                Places { ours: data.join("Sweet Spot"), jellyfin: vec![data.join("jellyfin-desktop")], mpv: home.join(".config/mpv"), mpv_net: None, vlc: (home.join(".config/vlc/vlcrc"), data.join("vlc/lua/intf")) }
+                Places { ours: data.join("Sweet Spot"), jellyfin: vec![data.join("jellyfin-desktop")], mpv: home.join(".config/mpv"), mpv_net: None, vlc: (home.join(".config/vlc/vlcrc"), data.join("vlc/lua/intf")), smplayer: None }
             }
         })
     }
@@ -117,14 +120,20 @@ impl Places {
             let on = script("vlc") && std::fs::read_to_string(&self.vlc.0).is_ok_and(|s| s.lines().any(|l| l.trim() == VLC_LUA));
             out.push(Player { id: "vlc", name: "VLC", on, ms: None });
         }
-        if has("mpc-hc64") || has("mpc-hc") || has("mpc-be64") || has("mpc-be") || self.mpc().is_file() {
-            out.push(Player { id: "mpc", name: "MPC-HC / MPC-BE", on: self.mpc().is_file(), ms: None });
+        if has("mpc-hc64") || has("mpc-hc") || has("mpc-be64") || has("mpc-be") || self.wanted("mpc") {
+            out.push(Player { id: "mpc", name: "MPC-HC / MPC-BE", on: self.wanted("mpc"), ms: None });
+        }
+        if self.smplayer.as_ref().is_some_and(|d| d.is_dir()) || self.wanted("smplayer") || has("smplayer") || !smplayer_pipes().is_empty() {
+            out.push(Player { id: "smplayer", name: "SMPlayer", on: self.wanted("smplayer"), ms: None });
         }
         out
     }
     /// Nothing to put in these players: this file only says that the person wants it.
-    fn mpc(&self) -> PathBuf {
-        self.ours.join("mpc.on")
+    fn flag(&self, id: &str) -> PathBuf {
+        self.ours.join(format!("{id}.on"))
+    }
+    fn wanted(&self, id: &str) -> bool {
+        self.flag(id).is_file()
     }
     /// `open`: names of the programs that are running.
     pub fn connect(&self, id: &str, on: bool, open: &[String]) -> Result<(), Refusal> {
@@ -151,8 +160,8 @@ impl Places {
                 };
                 replace(&self.vlc.0, &vlcrc(&old, on).ok_or("lua-intf is already in use")?)?;
             }
-            "mpc" if on => replace(&self.mpc(), "")?,
-            "mpc" => std::fs::remove_file(self.mpc())?,
+            "mpc" | "smplayer" if on => replace(&self.flag(id), "")?,
+            "mpc" | "smplayer" => std::fs::remove_file(self.flag(id))?,
             _ => self.put(id, on)?,
         }
         Ok(())
@@ -339,6 +348,15 @@ impl Mpv {
     }
 }
 
+/// SMPlayer starts an mpv of its own for each file, and talks to it through a pipe we can use too.
+fn smplayer_pipes() -> Vec<String> {
+    if !cfg!(windows) {
+        return Vec::new();
+    }
+    let all = std::fs::read_dir(r"\\.\pipe\").into_iter().flatten().flatten();
+    all.filter_map(|p| p.file_name().into_string().ok()).filter(|n| n.contains("smplayer-mpv-")).map(|n| format!(r"\\.\pipe\{n}")).collect()
+}
+
 /// What the scripts read: when it was written, the delay, and who is treated.
 fn note(ms: i64, who: &[(u32, String)]) -> String {
     let mut s = format!("{ms}\n");
@@ -351,8 +369,8 @@ fn note(ms: i64, who: &[(u32, String)]) -> String {
 pub(crate) fn run(shared: Arc<Shared>) {
     let Some(places) = Places::here() else { return };
     let file = places.ours.join(FILE);
-    let (mut told, mut mpv, mut wrote) = (Told::default(), None::<Mpv>, (String::new(), None::<Instant>));
-    let (mut looked, mut scripts, mut jellyfin) = (None::<Instant>, false, false);
+    let (mut told, mut mpv, mut wrote) = (Told::default(), HashMap::<String, Mpv>::new(), (String::new(), None::<Instant>));
+    let (mut looked, mut scripts, mut jellyfin, mut smplayer) = (None::<Instant>, false, false, false);
     #[cfg(windows)]
     let mut mpc = mpc::Mpc::default();
     loop {
@@ -366,25 +384,34 @@ pub(crate) fn run(shared: Arc<Shared>) {
             scripts = places.refresh();
             let conf = places.jellyfin_files();
             jellyfin = !conf.is_empty() && conf.iter().any(|f| jellyfin_has(f));
-            if jellyfin && mpv.is_none() {
-                mpv = Mpv::reach(PIPE).ok();
-            }
-        }
-        if let Some(m) = &mut mpv {
-            let lag = if jellyfin && setup.rules.treats(&m.app) { ms as f64 / 1000.0 } else { 0.0 };
-            match m.step(lag) {
-                Ok(s) => lock(&shared.early).0 = (s > 0.0).then_some((s * 1000.0).round() as i64),
-                Err(_) => {
-                    mpv = None;
-                    lock(&shared.early).0 = None;
+            smplayer = places.wanted("smplayer");
+            let mut at = if smplayer { smplayer_pipes() } else { Vec::new() };
+            at.extend(jellyfin.then(|| PIPE.to_string()));
+            for p in at {
+                if !mpv.contains_key(&p) {
+                    if let Ok(m) = Mpv::reach(&p) {
+                        mpv.insert(p, m);
+                    }
                 }
             }
         }
+        let mut early = (None, None, None);
+        mpv.retain(|at, m| {
+            let (on, shown) = if at == PIPE { (jellyfin, &mut early.0) } else { (smplayer, &mut early.2) };
+            let lag = if on && setup.rules.treats(&m.app) { ms as f64 / 1000.0 } else { 0.0 };
+            // When it does not answer any more, it was closed.
+            let Ok(s) = m.step(lag) else { return false };
+            if s > 0.0 {
+                *shown = Some((s * 1000.0).round() as i64);
+            }
+            true
+        });
         #[cfg(windows)]
         {
-            let now = mpc.step(if places.mpc().is_file() { ms } else { 0 }, &setup.rules);
-            lock(&shared.early).1 = now;
+            let now = mpc.step(if places.wanted("mpc") { ms } else { 0 }, &setup.rules);
+            early.1 = now;
         }
+        *lock(&shared.early) = early;
         if scripts {
             let who: Vec<_> = if ms > 0 { lock(&shared.treated).clone() } else { Vec::new() };
             let text = note(ms, &who);
@@ -413,7 +440,7 @@ mod tests {
     fn places(name: &str) -> Places {
         let d = std::env::temp_dir().join(format!("sweet-spot-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
-        Places { ours: d.join("ours"), jellyfin: vec![d.join("jf")], mpv: d.join("mpv"), mpv_net: None, vlc: (d.join("vlc/vlcrc"), d.join("vlc/lua/intf")) }
+        Places { ours: d.join("ours"), jellyfin: vec![d.join("jf")], mpv: d.join("mpv"), mpv_net: None, vlc: (d.join("vlc/vlcrc"), d.join("vlc/lua/intf")), smplayer: None }
     }
     #[test]
     fn jellyfin_keeps_what_the_person_wrote() {

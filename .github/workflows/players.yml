@@ -10,7 +10,7 @@ jobs:
   windows:
     strategy:
       fail-fast: false
-      matrix: { player: [mpv, vlc, mpc, jellyfin] }
+      matrix: { player: [mpv, vlc, mpc, smplayer, jellyfin] }
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:

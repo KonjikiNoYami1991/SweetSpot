@@ -1,11 +1,11 @@
 # Real video players on Windows, told of the delay. For a throw-away machine, after windows.ps1's devices
-# are in place: it installs the player named: mpv, vlc, mpc or jellyfin.
+# are in place: it installs the player named: mpv, vlc, mpc, smplayer or jellyfin.
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"
 $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples\probe.exe"; $tmp = "$env:TEMP\players"; New-Item $tmp -ItemType Directory -Force | Out-Null
 $script:bad = 0
 function Check($name, $ok, $detail) { if ($ok) { Write-Host "ok   $name $detail" } else { Write-Host "FAIL $name $detail"; $script:bad++ } }
 $who = $args[0]
-foreach ($p in @("ffmpeg") + @{ mpv = @("mpvio"); vlc = @("vlc"); mpc = @("mpc-hc-clsid2", "mpc-be"); jellyfin = @() }[$who]) { choco install $p -y --no-progress --limit-output | Select-Object -Last 3 | ForEach-Object { Write-Host "     $_" } }
+foreach ($p in @("ffmpeg") + @{ mpv = @("mpvio"); vlc = @("vlc"); mpc = @("mpc-hc-clsid2", "mpc-be"); smplayer = @("smplayer"); jellyfin = @() }[$who]) { choco install $p -y --no-progress --limit-output | Select-Object -Last 3 | ForEach-Object { Write-Host "     $_" } }
 Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"; Update-SessionEnvironment
 function Find($name) { $c = Get-Command $name -ErrorAction SilentlyContinue; if ($c -and $c.Source -notmatch "chocolatey\\bin") { return $c.Source }; (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:ChocolateyInstall\lib", "$env:LOCALAPPDATA\Programs", "C:\tools" -Recurse -Filter $name -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
 $mpv = Find "mpv.exe"; $vlc = Find "vlc.exe"; $mpc = Find "mpc-hc64.exe"; $be = Find "mpc-be64.exe"
@@ -73,6 +73,17 @@ if ($who -eq "mpc") {
     $d = Ms; Check "music is left alone" ($null -eq $d) "$d"; $p.Kill(); Start-Sleep 2
   }
 }
+if ($who -eq "smplayer") {
+  $sm = Find "smplayer.exe"; Write-Host "-- SMPlayer $sm"
+  $r = Connect "smplayer" $true; Check "connects" ($r -eq "null") $r
+  function Ms() { (Players | Where-Object id -eq "smplayer").ms }
+  $p = Start-Process $sm -ArgumentList "`"$tmp\film.mkv`"" -PassThru; Start-Sleep 14; Show | Out-Null; Look "smplayer"
+  [IO.Directory]::GetFiles("\\.\pipe\") | Where-Object { $_ -match "smplayer" } | ForEach-Object { Write-Host "     $_" }
+  $d = Ms; Check "a film starts its sound earlier" ($d -ge 20 -and $d -le 150) "$d"
+  Copy-Item $tmp\film.mkv $tmp\second.mkv -Force; Start-Process $sm -ArgumentList "`"$tmp\second.mkv`""; Start-Sleep 10; $d = Ms; Check "so does the next one" ($d -ge 20 -and $d -le 150) "$d"
+  On $false; Start-Sleep 3; $d = Ms; Check "off: as it was" ($null -eq $d) "$d"; On $true
+  Get-Process smplayer, mpv -ErrorAction SilentlyContinue | Stop-Process -Force
+}
 if ($who -eq "jellyfin") {
   $all = gh release list -R jellyfin/jellyfin-desktop -L 8 --json tagName,isPrerelease | ConvertFrom-Json; Write-Host "     $($all.tagName)"
   foreach ($tag in @($all.tagName | Select-Object -First 1) + "v1.12.0" | Select-Object -Unique) {
@@ -83,8 +94,8 @@ if ($who -eq "jellyfin") {
     $setup = Get-ChildItem $dir -Recurse -Include *.exe, *.msi | Where-Object Name -notmatch "portable|arm64|legacy" | Select-Object -First 1; Write-Host "     using $($setup.Name)"; if (-not $setup) { Check "installer" $false ""; continue }
     $with = if ((Get-Content $setup.FullName -Raw -Encoding Latin1) -match "Inno Setup") { "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" } else { "/quiet", "/norestart" }
     $i = Start-Process $setup.FullName -ArgumentList $with -PassThru; if (-not $i.WaitForExit(150000)) { Write-Host "     installer hangs"; Look "setup"; $i.Kill() }
-    $jf = (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:LOCALAPPDATA\Programs" -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^jellyfin" -and $_.Name -notmatch "unins|helper" } | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
-    Write-Host "     $jf"; if (-not $jf) { Check "installed" $false ""; continue }
+    $jf = (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:LOCALAPPDATA\Programs" -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^jellyfin" -and $_.Name -notmatch "unins|helper" -and $_.FullName -ne $before } | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+    $before = $jf; Write-Host "     $jf"; if (-not $jf) { Check "installed" $false ""; continue }
     $p = Start-Process $jf -PassThru; Start-Sleep 15; Look "jellyfin-$tag-1"; Get-Process | Where-Object Name -match "jellyfin" | ForEach-Object { Write-Host "     running: $($_.Name)"; $_ | Stop-Process -Force }; Start-Sleep 3
     Get-ChildItem $env:LOCALAPPDATA -Filter "*ellyfin*" | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter "*.conf" -ErrorAction SilentlyContinue } | ForEach-Object { Write-Host "     $($_.FullName)" }
     $r = Connect "jellyfin" $true; Check "connects" ($r -eq "null") "$r $(Players | ConvertTo-Json -Compress)"
