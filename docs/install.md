@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="../icons/128.png" width="72" alt="Sweet Spot icon">
+<p><img src="../icons/128.png" width="72" alt="Sweet Spot icon"></p>
 
 # Install Sweet Spot
 
 **English** · [Italiano](install.it.md) · [← README](../README.md)
 
 </div>
+
+This page is about the browser extension. For every program on the computer there is the [desktop app](desktop.md#install).
 
 Download the package for your browser from the [latest release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest).
 
@@ -18,6 +20,8 @@ Download the package for your browser from the [latest release](https://github.c
 | [Safari](#safari) | | Not supported |
 
 Sweet Spot is not in any browser store, so it does not update by itself.
+
+**Then:** [First steps](#first-steps) · [What the extension asks for](#what-the-extension-asks-for) · [Move your settings](#move-your-settings) · [Check the download](#check-the-download) · [If something goes wrong](#if-something-goes-wrong) · [Remove it](#remove-it)
 
 ## Chrome, Edge, Brave, Opera, Vivaldi
 
@@ -87,12 +91,41 @@ Not supported.
 3. If you have more than two speakers, [set the channel count](../README.md#set-the-channel-count) in the system.
 4. The [guide](guide.md) explains every control.
 
+## What the extension asks for
+
+| Permission | Why |
+|---|---|
+| `activeTab`, `scripting` | To reach the sound of the tab when you press the icon |
+| `storage` | To remember settings, presets, sites and calibration in the browser |
+| `tabCapture`, `offscreen` (Chromium browsers) | For **Tab capture**, where direct access does not work |
+| `sessions` (Firefox) | To keep the choice fixed on a tab when the session is restored |
+| Access to sites | Never at installation. Only if you ask for [automatic start](guide.md#permissions-for-automatic-start) or for embedded players |
+
+The sound stays in the browser. The extension has no server, collects nothing and contacts nobody.
+
+## Move your settings
+
+**Export** in the panel saves settings, presets, sites and calibration to `sweet-spot.json`. **Import** loads it in another browser, or in the [desktop app](desktop.md#your-settings). It replaces what is there. The browser still asks again for access to the sites.
+
+## Check the download
+
+Next to every file the [releases page](https://github.com/KonjikiNoYami1991/SweetSpot/releases) shows its [SHA-256 digest](https://github.blog/changelog/2025-06-03-releases-now-expose-digests-for-release-assets/). If the one you compute is the same, the file arrived intact.
+
+| System | Command |
+|---|---|
+| Windows (PowerShell) | `Get-FileHash <file>` |
+| macOS | `shasum -a 256 <file>` |
+| Linux | `sha256sum <file>` |
+
 ## If something goes wrong
 
 | Problem | Try |
 |---|---|
 | "Manifest file is missing" | Choose the folder that contains `manifest.json`, not the one above it or the zip |
 | Firefox says the add-on "appears to be corrupt" or cannot be verified | You are using the normal install. Follow the [Firefox](#firefox) steps above |
+| The extension vanished from Firefox | It was loaded as temporary. [Load it again](#firefox), or use [Developer Edition](#firefox-developer-edition-nightly-esr) |
+| The extension stopped working in Chrome | The folder was moved or deleted. Put it back and press the reload arrow |
+| `Alt+Shift+B` does nothing | Another program or extension uses those keys: [change them](guide.md#ab-comparison) |
 | The panel opens but there is no sound | Reload the page, then see [Messages](guide.md#messages) |
 
 ## Remove it

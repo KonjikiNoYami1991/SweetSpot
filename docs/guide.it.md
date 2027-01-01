@@ -1,38 +1,35 @@
 <div align="center">
 
-<img src="../icons/128.png" width="72" alt="Icona di Sweet Spot">
+<p><img src="../icons/128.png" width="72" alt="Icona di Sweet Spot"></p>
 
 # Guida a Sweet Spot
 
-Ogni sezione dell'estensione e ogni comando che contiene.
+Ogni sezione del pannello e ogni comando che contiene.
 
 [English](guide.md) · **Italiano** · [← README](../README.it.md)
 
 </div>
 
-Questa guida descrive la versione 0.6.1. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola.
+Questa guida descrive l'estensione 0.6.1 e l'app 0.1.1. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola. Nella v0.6.0 i comandi sono gli stessi, ma dove qui leggi *circa 11 ms* quella versione ne impiega 43.
+
+> [!TIP]
+> Hai fretta? Vai alla [configurazione per le tue casse](#configurazioni-passo-per-passo), alle [ricette](#ricette) o a [risolvi un problema](#risolvi-un-problema). Il resto può aspettare.
+
+L'[app per computer](desktop.it.md) ha lo stesso pannello. Lì cambia questo:
+
+| Nell'estensione | Nell'app |
+|---|---|
+| Scheda [Automatico](#automatico), con siti e schede | Scheda **Programmi**, con i [programmi](desktop.it.md#come-si-usa) |
+| **Accesso all'audio** | **Riproduci su**, **Preleva da**, **Passthrough** e **Avvia con il computer**, [spiegati qui](desktop.it.md#come-si-usa) |
+| Un preset per ogni sito | Il suono è lo stesso per tutti i programmi |
 
 ## Indice
 
-- [Da dove cominciare](#da-dove-cominciare)
-- [Il pannello in breve](#il-pannello-in-breve)
-- [Periferica di uscita](#periferica-di-uscita)
-- [Preset](#preset)
-- [Principale](#principale)
-- [Volume costante](#volume-costante)
-- [Confronto A/B](#confronto-ab)
-- [Upmix](#upmix)
-- [Campo sonoro](#campo-sonoro)
-- [Downmix](#downmix)
-- [Subwoofer](#subwoofer)
-- [Matrix](#matrix)
-- [Automatico](#automatico)
-- [Finestra VU meter](#finestra-vu-meter)
-- [Prova canali](#prova-canali)
-- [Calibrazione casse](#calibrazione-casse)
-- [Riga in basso](#riga-in-basso)
-- [Messaggi](#messaggi)
-- [Ricette](#ricette)
+**Primi passi:** [Da dove cominciare](#da-dove-cominciare) · [Il percorso del suono](#il-percorso-del-suono) · [Il pannello in breve](#il-pannello-in-breve) · [Configurazioni, passo per passo](#configurazioni-passo-per-passo)<br>
+**Scegliere:** [Periferica di uscita](#periferica-di-uscita) · [Preset](#preset) · [Automatico](#automatico)<br>
+**Il suono:** [Principale](#principale) · [Volume costante](#volume-costante) · [Upmix](#upmix) · [Campo sonoro](#campo-sonoro) · [Downmix](#downmix) · [Subwoofer](#subwoofer) · [Matrix](#matrix)<br>
+**Controllare e confrontare:** [Confronto A/B](#confronto-ab) · [Finestra VU meter](#finestra-vu-meter) · [Prova canali](#prova-canali) · [Calibrazione casse](#calibrazione-casse)<br>
+**Consultare:** [Riga in basso](#riga-in-basso) · [Messaggi](#messaggi) · [Risolvi un problema](#risolvi-un-problema) · [Ricette](#ricette) · [Glossario](#glossario)
 
 ## Da dove cominciare
 
@@ -53,11 +50,31 @@ Questa guida descrive la versione 0.6.1. Nomi, intervalli e valori iniziali sono
 |---|---|---|---|---|---|---|---|
 | Livello | muto | -12 dB | -6 dB | -3 dB | invariato | +3 dB | +6 dB |
 
-Le modifiche si sentono subito e si salvano da sole. **Fai doppio clic su un cursore** per riportarlo al valore iniziale.
+Le modifiche si sentono subito e si salvano da sole.
+
+- **Fai doppio clic su un cursore** per riportarlo al valore iniziale. Svuotare il numero accanto fa lo stesso.
+- **Scrivi un numero** per un valore preciso. Se è fuori dall'intervallo, torna al limite più vicino.
+- **Da tastiera,** le frecce sinistra e destra passano da una scheda all'altra, e da un valore all'altro di un cursore.
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
+## Il percorso del suono
+
+<p><img src="img/chain.it.svg" alt="Dieci passi: sorgente, mix, ampiezza stereo, subwoofer, ritardo posteriori, volume costante, volume, stanza virtuale, calibrazione, limiter"></p>
+
+Conoscere l'ordine risponde a molte domande:
+
+- **Ogni passo lavora su ciò che riceve dal precedente.** Per questo **Volume** non annulla **Volume costante**, e il **Limiter** ha l'ultima parola.
+- **I VU meter di uscita leggono dopo Volume.** Non mostrano calibrazione e limiter.
+- **I preset toccano i passi da 2 a 5,** e il limiter. I tuoi preset ricordano anche **Volume**.
+- **A/B sostituisce i passi da 2 a 8** con l'originale, poi calibrazione e limiter agiscono come sempre.
+- **Con Matrix Mixer** è la griglia a mixare, e i passi da 3 a 5 vengono saltati.
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
 
 ## Il pannello in breve
 
-<img src="guide/it/panel.png" width="440" alt="Il pannello intero durante un upmix da stereo a 7.1">
+<p><img src="guide/it/panel.png" width="440" alt="Il pannello intero durante un upmix da stereo a 7.1"></p>
 
 | Parte | Cosa fa |
 |---|---|
@@ -82,7 +99,52 @@ Le modifiche si sentono subito e si salvano da sole. **Fai doppio clic su un cur
 
 Nel 5.1 le due casse surround sono SL e SR, anche se stanno dietro di te. Nel 4.0 sono BL e BR.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
+## Configurazioni, passo per passo
+
+Scegli la tua e fermati quando suona bene. Con più di due casse, prima [imposta il numero di canali](../README.it.md#imposta-il-numero-di-canali) nel sistema.
+
+### Due casse
+
+1. **Periferica di uscita:** Casse stereo.
+2. Fai partire un film in 5.1. La parola al centro dovrebbe essere **Downmix**. Se c'è **=**, il sito o il programma sta già mandando stereo.
+3. Voci basse: **Downmix > Centrale (dialoghi)** a 1, poi a 1,2.
+4. Casse con buoni bassi: **Downmix > Subwoofer (LFE)** a 0,5.
+
+### Cuffie
+
+1. Spegni ogni altro surround virtuale: Windows Sonic, Dolby Atmos, DTS, o quello delle cuffie.
+2. **Periferica di uscita:** Cuffie (7.1.4 virtuale). In **Uscita** dovresti leggere `7.1.4 → 2.0`.
+3. Premi **A/B** qualche volta con una musica che conosci.
+4. Troppa stanza attorno alla musica: **Upmix > Volume altezza** a 0,2 e **Volume posteriori** a 0,5. Per i film lasciali come sono.
+
+### Casse 5.1 o 7.1
+
+1. **Periferica di uscita:** Casse 5.1 o Casse 7.1. Controlla che **Uscita** mostri lo stesso numero.
+2. Apri **Prova canali** e premi ogni pulsante. Se risponde la cassa sbagliata, sistema prima i cavi o le impostazioni del sistema.
+3. Scorri in basso e fai la [calibrazione](#calibrazione-casse).
+4. Metti musica stereo. Se i posteriori sono timidi, alza **Campo sonoro > Profondità** a 1,5.
+5. Casse piccole: **Subwoofer > Reindirizzamento bassi** attivo, **Frequenza di taglio** da 100 a 120.
+
+### Una soundbar
+
+1. **Periferica di uscita:** Soundbar (5.1 / 7.1). Se **Uscita** resta su 2.0, il sistema vede solo lo stereo su quel collegamento.
+2. Scegli il modo audio più neutro della soundbar, se ce l'ha. Il suo upmix e il nostro si sommerebbero.
+3. Fai la **Prova canali**. Una barra senza casse posteriori riproduce SL e SR come può.
+4. Usa la **Calibrazione** solo per i livelli, se la barra corregge già le distanze.
+
+### 2.1, 3.0, 3.1, 4.1 o 5.0
+
+1. Imposta il sistema su 5.1, anche se alcune casse non ci sono.
+2. **Periferica di uscita:** il profilo corrispondente.
+3. Senza subwoofer: alza **Downmix > Subwoofer (LFE)** a 0,5 per non perdere gli effetti bassi.
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Periferica di uscita
+
+<p><img src="img/layouts.it.svg" alt="Otto stanze viste dall'alto, dal 2.0 al 7.1.4, con la posizione e il nome di ogni cassa"></p>
 
 Dice a Sweet Spot cosa mandare. Se la periferica accetta meno canali, l'uscita scende alla disposizione successiva e il pannello lo segnala.
 
@@ -117,6 +179,8 @@ Le sorgenti con 3 canali sono lette come 3.0 e quelle con 5 come 5.0, perché co
 
 **Il 7.1.4 virtuale.** Dodici casse virtuali stanno attorno alla testa: anteriori a 30°, laterali a 100°, posteriori a 145°, quattro sopra di te, più centrale e subwoofer. Come una testa sente ciascuna viene dalle [misure del MIT Media Lab](https://sound.media.mit.edu/resources/KEMAR.html). Metti **Volume altezza** a 0 se sopra non vuoi nulla. Lo stereo passa prima dall'upmix, quindi in cuffia funzionano le schede Upmix, Campo sonoro e Subwoofer. I livelli di anteriori, centrale e posteriori della scheda Downmix lì non hanno effetto, perché ogni canale ha la sua cassa virtuale.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Preset
 
 Un preset imposta il suono in un colpo solo. Non tocca periferica, volume, mixer, accesso all'audio e matrice. Tutti gli altri comandi tornano al valore iniziale, tranne quelli elencati qui.
@@ -129,15 +193,17 @@ Un preset imposta il suono in un colpo solo. Non tocca periferica, volume, mixer
 | **Musica** | Upmix: Volume posteriori 0,6. Campo sonoro: Immagine centrale 0,3, Avvolgimento circolare 110. Downmix: Posteriori 0,6 | Un palco anteriore ampio |
 | **Notte** | Upmix: Volume posteriori 0,4. Campo sonoro: Immagine centrale 1. Downmix: Centrale 1,3, Posteriori 0,4. Subwoofer: Volume 0,3, Volume da upmix 0 | Volume basso e vicini che dormono |
 
-**I tuoi preset.** Trova il suono che ti piace, premi **＋** accanto all'elenco, scrivi un nome e premi **Salva**. I tuoi preset sono i primi della lista. Ricordano anche volume, mixer e matrice, ma non la periferica, l'accesso all'audio, il volume costante e la calibrazione. Per aggiornarne uno, sceglilo, cambia quello che vuoi e salvalo di nuovo con lo stesso nome. **✕** elimina quello scelto: ciò che senti non cambia, e i siti che lo usavano tornano al suono generale.
+**I tuoi preset.** Trova il suono che ti piace, premi **＋** accanto all'elenco, scrivi un nome (fino a 40 caratteri) e premi **Salva**. I tuoi preset sono i primi della lista. Ricordano anche volume, mixer e matrice, ma non la periferica, l'accesso all'audio, il volume costante e la calibrazione. Per aggiornarne uno, sceglilo, cambia quello che vuoi e salvalo di nuovo con lo stesso nome. **✕** elimina quello scelto: ciò che senti non cambia, e i siti che lo usavano tornano al suono generale.
 
 **Un preset per ogni sito.** Nella scheda [Automatico](#automatico) scegli **Preset su questo sito**. Da quel momento il pannello ti avvisa che il sito ha un suono suo, e ogni modifica fatta lì resta lì. Un asterisco nell'elenco dei siti indica che hai cambiato qualcosa dopo aver scelto il preset.
 
 Il nome diventa **Personalizzato** appena cambi qualcosa. Con **Matrix Mixer** scelto, i preset non cambiano quello che senti.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Principale
 
-<img src="guide/it/main.png" width="440" alt="Scheda Principale">
+<p><img src="guide/it/main.png" width="440" alt="Scheda Principale"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
@@ -162,6 +228,8 @@ Il nome diventa **Personalizzato** appena cambi qualcosa. Con **Matrix Mixer** s
 
 Firefox ha solo l'accesso diretto, quindi lì questa riga non c'è.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Volume costante
 
 Misura il volume percepito come fanno le emittenti (ITU-R BS.1770) e lo sposta piano verso il riferimento.
@@ -173,6 +241,8 @@ Misura il volume percepito come fanno le emittenti (ITU-R BS.1770) e lo sposta p
 
 Va d'accordo con gli altri comandi. **Normalizzazione automatica** e preset agiscono per primi e decidono l'equilibrio tra i canali; questo uniforma il risultato; poi si applica il tuo **Volume**, quindi se lo cambi la modifica non viene annullata. L'impostazione vale per tutti i siti e i preset.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Confronto A/B
 
 Quasi sempre ciò che suona più forte sembra migliore. **A/B** riproduce il suono originale a pari volume, così giudichi l'effetto e non il volume. Premilo di nuovo per tornare indietro.
@@ -183,11 +253,13 @@ Quasi sempre ciò che suona più forte sembra migliore. **A/B** riproduce il suo
 - Se l'originale non si può alzare abbastanza senza distorcere, per un po' si abbassano entrambi. È normale.
 - La calibrazione delle casse vale da entrambe le parti. Mentre senti l'originale, sull'icona compare **A/B**.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Upmix
 
 Riempie le casse per cui la sorgente non ha un canale. Ciò che la sorgente ha già resta com'è. Funziona con ogni sorgente che ha meno canali dell'uscita, vedi [cosa nasce da cosa](#cosa-nasce-da-cosa).
 
-<img src="guide/it/upmix.png" width="440" alt="Scheda Upmix">
+<p><img src="guide/it/upmix.png" width="440" alt="Scheda Upmix"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
@@ -240,13 +312,17 @@ Il mono resta al centro: non ha un ambiente da distribuire. Le coppie aggiunte h
 
 **Come viene riconosciuta la sorgente.** Molti programmi mandano un flusso 5.1 o 7.1 qualunque cosa riproducano. Sweet Spot ascolta quali canali portano suono. I canali nuovi contano subito. Dopo una pausa lo stereo è riconosciuto in circa 0,3 secondi, senza pausa in circa uno. Da 7.1 o canali in altezza a 5.1 servono da uno a tre secondi. Il 3.0 e il 4.0 dentro un flusso più grande ne richiedono da 4 a 10, perché un film in 5.1 lascia spesso muto il surround per un po'. Il passaggio è una breve dissolvenza.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Campo sonoro
 
 Regolazione fine della modalità **Campo sonoro**. Questi comandi non fanno nulla nelle altre modalità. Agiscono su ciò che si ricava dagli anteriori sinistro e destro, quindi non su una sorgente 5.1.
 
 Immagina una stanza quadrata vista dall'alto, con te al centro. Ogni suono ha un posto, e questi comandi lo spostano.
 
-<img src="guide/it/sound-field.png" width="440" alt="Scheda Campo sonoro">
+<p><img src="img/sound-field.it.svg" alt="Sei piccole stanze, una per comando: immagine centrale, spostamento, profondità, avvolgimento, focalizzazione, separazione"></p>
+
+<p><img src="guide/it/sound-field.png" width="440" alt="Scheda Campo sonoro"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
@@ -262,11 +338,13 @@ Nei sistemi 7.1 le due casse **posteriori** si dividono l'ambiente con le latera
 
 Nel 4.0 non c'è una cassa centrale, quindi **Immagine centrale** non ha effetto.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Downmix
 
 Riduce una sorgente a meno canali. Vengono ridistribuiti solo i canali che non hanno una cassa propria, dalla sorgente vera direttamente all'uscita vera, mai passando dallo stereo.
 
-<img src="guide/it/downmix.png" width="440" alt="Scheda Downmix">
+<p><img src="guide/it/downmix.png" width="440" alt="Scheda Downmix"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
@@ -289,11 +367,13 @@ I livelli iniziali sono quelli di [ITU-R BS.775](https://www.itu.int/rec/R-REC-B
 
 Con i valori iniziali e la normalizzazione attiva, da 5.1 a stereo il suono scende di circa 7,7 dB. È il prezzo per non andare mai in sovraccarico. Se la spegni, tieni attivo il **Limiter**.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Subwoofer
 
 Funziona quando l'uscita ha un canale subwoofer: 5.1, 7.1, 5.1.4, 7.1.4 e cuffie virtuali. Con lo stereo e il 4.0 non ha effetto.
 
-<img src="guide/it/subwoofer.png" width="440" alt="Scheda Subwoofer">
+<p><img src="guide/it/subwoofer.png" width="440" alt="Scheda Subwoofer"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
@@ -306,11 +386,13 @@ Funziona quando l'uscita ha un canale subwoofer: 5.1, 7.1, 5.1.4, 7.1.4 e cuffie
 
 Quando è attivo, **Reindirizzamento bassi** prende il posto di **Volume da upmix**.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Matrix
 
 Una griglia di instradamento libera. Funziona solo con **Mixer** impostato su **Matrix Mixer** nella scheda Principale.
 
-<img src="guide/it/matrix.png" width="440" alt="Scheda Matrix con le uscite nelle righe e i canali della sorgente nelle colonne">
+<p><img src="guide/it/matrix.png" width="440" alt="Scheda Matrix con le uscite nelle righe e i canali della sorgente nelle colonne"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa | Quando cambiarlo |
 |---|---|---|---|---|
@@ -323,11 +405,13 @@ Una griglia di instradamento libera. Funziona solo con **Mixer** impostato su **
 - Una sorgente stereo ha solo le colonne FL e FR.
 - **Volume** e **Limiter** restano attivi. Upmix, Campo sonoro, Downmix, Subwoofer e Ampiezza stereo no.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Automatico
 
 Decide dove Sweet Spot parte da solo. Finché non cambi nulla qui, parte solo quando lo attivi tu.
 
-<img src="guide/it/automatic.png" width="440" alt="Scheda Automatico con tre siti salvati">
+<p><img src="guide/it/automatic.png" width="440" alt="Scheda Automatico con tre siti salvati"></p>
 
 | Comando | Scelte | Iniziale | Cosa fa |
 |---|---|---|---|
@@ -346,11 +430,26 @@ Decide dove Sweet Spot parte da solo. Finché non cambi nulla qui, parte solo qu
 
 L'avvio automatico usa sempre l'accesso diretto, perché la cattura scheda richiede un clic.
 
+### Permessi per l'avvio automatico
+
+Per partire senza un clic serve l'accesso al sito. Il browser lo chiede quando scegli, e solo per ciò che serve:
+
+| Scegli | Il browser chiede l'accesso a |
+|---|---|
+| Un sito **Sempre attivo** | Quel sito |
+| Questa scheda, o gli altri siti, **Sempre attivo** | Tutti i siti |
+| Qualsiasi cosa **Sempre spento** | Niente |
+| Un player incorporato da un altro dominio | Tutti i siti, con l'interruttore in fondo alla scheda [Principale](#principale) |
+
+Se hai rifiutato, **Consenti** lo chiede di nuovo.
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Finestra VU meter
 
 Il pannello si chiude quando fai clic altrove. Questa finestra resta aperta e segue la scheda da cui l'hai aperta.
 
-<img src="guide/it/vu-meter.png" width="640" alt="Finestra VU meter con due canali in ingresso e otto in uscita">
+<p><img src="guide/it/vu-meter.png" width="640" alt="Finestra VU meter con due canali in ingresso e otto in uscita"></p>
 
 | Elemento | Significato |
 |---|---|
@@ -361,21 +460,25 @@ Il pannello si chiude quando fai clic altrove. Questa finestra resta aperta e se
 
 L'uscita è misurata dopo **Volume** e prima del **Limiter**. Lì una linea rossa vuol dire che il limiter sta lavorando: se succede spesso, abbassa **Volume**.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Prova canali
 
 Riproduce un rumore su un canale di una sorgente 5.1, con le tue impostazioni attuali. Premi di nuovo un pulsante per fermarlo.
 
-<img src="guide/it/channel-test.png" width="440" alt="Prova canali con il centrale in riproduzione">
+<p><img src="guide/it/channel-test.png" width="440" alt="Prova canali con il centrale in riproduzione"></p>
 
 - La riga in alto mostra il percorso, per esempio `5.1 → 7.1`. Compare quando premi il primo pulsante. Il primo numero è sempre 5.1, perché la prova crea da sé la sorgente 5.1.
 - Con un'uscita 7.1, SL e SR suonano anche dalle casse posteriori, a meno che la **Modalità** dell'upmix sia **Spento**.
 - Con un'uscita stereo, **LFE** è muto con i valori iniziali. Per sentirlo alza **Subwoofer (LFE)** nella scheda Downmix.
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Calibrazione casse
 
 Sta nella metà inferiore della pagina Prova canali. Compensa le casse più vicine, più lontane o più deboli delle altre.
 
-<img src="guide/it/calibration.png" width="440" alt="Calibrazione di un impianto 5.1, con la cassa laterale sinistra in riproduzione">
+<p><img src="guide/it/calibration.png" width="440" alt="Calibrazione di un impianto 5.1, con la cassa laterale sinistra in riproduzione"></p>
 
 | Comando | Intervallo | Iniziale | Cosa fa |
 |---|---|---|---|
@@ -389,9 +492,15 @@ Sta nella metà inferiore della pagina Prova canali. Compensa le casse più vici
 2. Premi **Suona tutte a turno** e regola ogni **Livello** finché le casse sembrano tutte ugualmente forti. Abbassare quelle forti è più sicuro che alzare quelle deboli.
 3. Misura le distanze. La cassa più lontana resta a 0 ms; alle altre aggiungi 3 ms per ogni metro in meno.
 
+| Più vicina della più lontana di | 0,5 m | 1 m | 1,5 m | 2 m | 3 m |
+|---|---|---|---|---|---|
+| **Ritardo** da impostare | 1,5 ms | 3 ms | 4,5 ms | 6 ms | 9 ms |
+
 **Esempio:** anteriori a 3 m, posteriori a 1,5 m. Le posteriori sono più vicine di 1,5 m, quindi dai loro 4,5 ms.
 
-La calibrazione è salvata per ogni periferica di uscita e non cambia con preset e siti. Il **Ritardo posteriori** della scheda Upmix è una questione di gusto e si somma a questa. Se la soundbar o l'amplificatore correggono già le distanze, non correggerle due volte.
+La calibrazione è salvata per ogni profilo di **Periferica di uscita** e non cambia con preset e siti. Due periferiche con lo stesso profilo la condividono. Il **Ritardo posteriori** della scheda Upmix è una questione di gusto e si somma a questa. Se la soundbar o l'amplificatore correggono già le distanze, non correggerle due volte.
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
 
 ## Riga in basso
 
@@ -399,9 +508,11 @@ La calibrazione è salvata per ogni periferica di uscita e non cambia con preset
 |---|---|
 | **Ripristina** | Riporta ogni comando del suono al valore iniziale, compresi volume, mixer, matrice e volume costante. Su un sito con un preset suo, toglie solo le modifiche fatte lì. Conserva periferica, lingua, preset, siti salvati e calibrazione |
 | **Importa** | Carica un file creato con Esporta. Sostituisce le impostazioni attuali. Sostituisce anche preset, siti e calibrazione, se il file li contiene. I file delle versioni precedenti funzionano |
-| **Esporta** | Salva impostazioni, preset, siti e calibrazione in `sweet-spot.json` |
+| **Esporta** | Salva impostazioni, preset, siti e calibrazione in `sweet-spot.json`. Nell'app lascia fuori periferiche e programmi |
 | **Prova canali** | Apre la [prova canali](#prova-canali) |
 | Lingua | 22 lingue. **Auto** segue il browser |
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
 
 ## Messaggi
 
@@ -424,6 +535,27 @@ La calibrazione è salvata per ogni periferica di uscita e non cambia con preset
 | Questa pagina non può essere elaborata. | Le pagine del browser e i negozi di estensioni sono vietati |
 | Questo file non contiene impostazioni valide. | Scegli un file creato con **Esporta** |
 
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
+## Risolvi un problema
+
+| Senti o vedi | Motivo probabile | Prova |
+|---|---|---|
+| Niente di niente | Il sito o il browser blocca il suono | Leggi la riga sotto gli indicatori e cercala nei [Messaggi](#messaggi) |
+| Un'eco, o troppo di tutto | Il suono viene elaborato due volte | Escludi il browser dall'app, o spegni l'estensione. Spegni gli altri surround virtuali |
+| Suonano solo le casse davanti | Il sistema offre solo lo stereo | Guarda **Uscita**. Se dice 2.0, [imposta il numero di canali](../README.it.md#imposta-il-numero-di-canali) |
+| I posteriori si sentono appena | Dallo stereo lì va solo l'ambiente | Campo sonoro: **Profondità** da 1,5 a 2. Upmix: **Volume posteriori** 1 |
+| Le voci si perdono | Il centrale è basso nel mix | Verso lo stereo: **Centrale (dialoghi)** 1,2. Verso 5.1 o più: **Immagine centrale** 1 |
+| È tutto più basso di prima | **Normalizzazione automatica** lascia spazio alla somma | Alza **Volume**, con il **Limiter** attivo |
+| Suono aspro o che pompa | Livello troppo alto | Abbassa **Volume** finché le linee dei VU meter di uscita non diventano più rosse |
+| Il subwoofer tace | L'uscita non ha un canale subwoofer, o non gli arrivano bassi | Cerca **LFE** in **Uscita**, poi controlla **Usa subwoofer** e **Volume da upmix** |
+| Dall'alto non arriva nulla | Periferica o browser non accettano canali in altezza | Servono il profilo 5.1.4 o 7.1.4, 10 o 12 canali e non Firefox, oppure le cuffie |
+| Labbra e voci fuori tempo | L'elaborazione richiede tempo | Upmix **Surround**, Downmix **Standard**. Nell'app vedi [Ritardo](desktop.it.md#ritardo) |
+| Un comando non cambia nulla | Appartiene a un'altra modalità | Guarda [quali schede contano](#da-dove-cominciare), e che **Mixer** sia su Channel Mixer |
+| In Firefox è tutto tornato all'inizio | Un componente temporaneo perde le impostazioni | [Esporta prima di chiudere](install.it.md#firefox) |
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
 ## Ricette
 
 Punti di partenza, poi regola a orecchio.
@@ -439,3 +571,27 @@ Punti di partenza, poi regola a orecchio.
 | Tarda serata | Preset **Notte**, con **Volume costante** attivo |
 | Film in un modo, musica in un altro | Dai a ogni sito il suo preset nella scheda Automatico |
 | Una soundbar 3.1 | Periferica **Casse 3.1**, sistema impostato su 5.1 |
+
+<div align="right"><a href="#indice">↑ Indice</a></div>
+
+## Glossario
+
+| Parola | Significato |
+|---|---|
+| **2.0, 5.1, 7.1.4** | Casse attorno a te, poi subwoofer, poi casse in alto. 7.1.4 vuol dire sette, uno e quattro |
+| **Ambiente** | Ciò che cambia tra sinistra e destra: stanza, riverbero, applausi, pioggia |
+| **Canale** | Un segnale separato, di solito destinato a una cassa |
+| **Clipping** | La distorsione di un segnale che supera il livello massimo |
+| **dB, dBFS** | I decibel misurano il livello. In dBFS lo 0 è il massimo per un segnale digitale |
+| **Downmix** | Ridurre molti canali a meno canali |
+| **Fase** | Il tempo di un'onda. Due suoni uguali in fase opposta si cancellano |
+| **Frequenza di taglio** | La frequenza a cui il subwoofer prende il posto delle casse |
+| **HRTF** | Come testa e orecchie cambiano un suono a seconda di dove arriva. È ciò che rende possibili le casse virtuali |
+| **LFE** | Effetti a bassa frequenza: il canale dei bassi profondi, il ".1" |
+| **LUFS** | Il volume come lo percepiscono le persone, mediato nel tempo |
+| **Passthrough** | Il lettore manda il suono compresso così com'è, e lo decodifica la soundbar o l'amplificatore. Sweet Spot non può elaborarlo |
+| **PCM** | Suono semplice, non compresso. È quello su cui lavora Sweet Spot |
+| **Satelliti** | Le casse che non sono il subwoofer |
+| **Upmix** | Creare più canali di quelli che ha la sorgente |
+
+<div align="right"><a href="#indice">↑ Indice</a></div>

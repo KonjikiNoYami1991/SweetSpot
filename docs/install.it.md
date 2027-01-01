@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="../icons/128.png" width="72" alt="Icona di Sweet Spot">
+<p><img src="../icons/128.png" width="72" alt="Icona di Sweet Spot"></p>
 
 # Installare Sweet Spot
 
 [English](install.md) · **Italiano** · [← README](../README.it.md)
 
 </div>
+
+Questa pagina parla dell'estensione per browser. Per tutti i programmi del computer c'è l'[app](desktop.it.md#installazione).
 
 Scarica il pacchetto per il tuo browser dall'[ultima release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest).
 
@@ -18,6 +20,8 @@ Scarica il pacchetto per il tuo browser dall'[ultima release](https://github.com
 | [Safari](#safari) | | Non supportato |
 
 Sweet Spot non è in nessun negozio di estensioni, quindi non si aggiorna da sola.
+
+**Poi:** [Primi passi](#primi-passi) · [Cosa chiede l'estensione](#cosa-chiede-lestensione) · [Spostare le impostazioni](#spostare-le-impostazioni) · [Controllare il file scaricato](#controllare-il-file-scaricato) · [Se qualcosa non va](#se-qualcosa-non-va) · [Rimuoverla](#rimuoverla)
 
 ## Chrome, Edge, Brave, Opera, Vivaldi
 
@@ -87,12 +91,41 @@ Non supportati.
 3. Se hai più di due casse, [imposta il numero di canali](../README.it.md#imposta-il-numero-di-canali) nel sistema.
 4. La [guida](guide.it.md) spiega ogni comando.
 
+## Cosa chiede l'estensione
+
+| Permesso | Perché |
+|---|---|
+| `activeTab`, `scripting` | Per raggiungere l'audio della scheda quando premi l'icona |
+| `storage` | Per ricordare impostazioni, preset, siti e calibrazione nel browser |
+| `tabCapture`, `offscreen` (browser Chromium) | Per la **Cattura scheda**, dove l'accesso diretto non funziona |
+| `sessions` (Firefox) | Per conservare la scelta fissata su una scheda quando la sessione viene ripristinata |
+| Accesso ai siti | Mai all'installazione. Solo se chiedi l'[avvio automatico](guide.it.md#permessi-per-lavvio-automatico) o i player incorporati |
+
+Il suono resta nel browser. L'estensione non ha un server, non raccoglie nulla e non contatta nessuno.
+
+## Spostare le impostazioni
+
+**Esporta** nel pannello salva impostazioni, preset, siti e calibrazione in `sweet-spot.json`. **Importa** lo carica in un altro browser, o nell'[app per computer](desktop.it.md#le-tue-impostazioni). Sostituisce ciò che c'è. L'accesso ai siti va comunque consentito di nuovo.
+
+## Controllare il file scaricato
+
+Accanto a ogni file la [pagina delle release](https://github.com/KonjikiNoYami1991/SweetSpot/releases) mostra la sua [impronta SHA-256](https://github.blog/changelog/2025-06-03-releases-now-expose-digests-for-release-assets/). Se quella che calcoli è uguale, il file è arrivato intatto.
+
+| Sistema | Comando |
+|---|---|
+| Windows (PowerShell) | `Get-FileHash <file>` |
+| macOS | `shasum -a 256 <file>` |
+| Linux | `sha256sum <file>` |
+
 ## Se qualcosa non va
 
 | Problema | Prova |
 |---|---|
 | "Il file manifest è mancante" | Scegli la cartella che contiene `manifest.json`, non quella sopra né lo zip |
 | Firefox dice che il componente è danneggiato o non verificato | Stai usando l'installazione normale. Segui i passi di [Firefox](#firefox) qui sopra |
+| L'estensione è sparita da Firefox | Era caricata come temporanea. [Ricaricala](#firefox), o usa la [Developer Edition](#firefox-developer-edition-nightly-esr) |
+| In Chrome l'estensione non funziona più | La cartella è stata spostata o cancellata. Rimettila al suo posto e premi la freccia di ricarica |
+| `Alt+Shift+B` non fa nulla | Un altro programma o un'altra estensione usa quei tasti: [cambiali](guide.it.md#confronto-ab) |
 | Il pannello si apre ma non si sente nulla | Ricarica la pagina, poi guarda i [Messaggi](guide.it.md#messaggi) |
 
 ## Rimuoverla

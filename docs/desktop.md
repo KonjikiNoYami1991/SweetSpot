@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../icons/128.png" width="72" alt="Sweet Spot icon">
+<p><img src="../icons/128.png" width="72" alt="Sweet Spot icon"></p>
 
 # Sweet Spot for the desktop
 
@@ -13,7 +13,9 @@ The same sound engine as the browser extension, for everything the computer play
 <p align="center"><img src="desktop-main.png" width="420" alt="The app's window with meters, profile, preset and output device"> <img src="desktop-programs.png" width="420" alt="The Programs tab: each program follows the general rule, or is always on or always off"></p>
 
 > [!NOTE]
-> This is a first version, tested with simulated devices. See [what has been tested](#what-has-been-tested).
+> This page describes app 0.1.1. It is young and mostly tested with simulated devices: see [what has been tested](#what-has-been-tested). App 0.1.0, in release v0.6.0, has a longer delay, does not show it, and has no **Passthrough** choice.
+
+**Contents:** [App or extension?](#app-or-extension) · [Install](#install) · [Use it](#use-it) · [Delay](#delay) · [Passthrough and exclusive mode](#passthrough-and-exclusive-mode) · [Messages](#messages) · [Solve a problem](#solve-a-problem) · [Your settings](#your-settings) · [Known limits](#known-limits) · [What has been tested](#what-has-been-tested) · [Build it](#build-it)
 
 ## App or extension?
 
@@ -41,6 +43,14 @@ You need PipeWire 0.3.65 or later with WirePlumber, the standard on current desk
 | `.rpm` | Fedora, openSUSE |
 | `.AppImage` | Any other. Make it executable, then open it |
 
+From a terminal, in the folder of the download:
+
+```sh
+sudo apt install ./Sweet.Spot_*_amd64.deb        # Debian, Ubuntu, Mint
+sudo dnf install ./Sweet.Spot-*.x86_64.rpm       # Fedora
+chmod +x Sweet.Spot_*_amd64.AppImage && ./Sweet.Spot_*_amd64.AppImage
+```
+
 Press **Turn on**. A device called *Sweet Spot* appears and becomes the system's output. When you turn the app off or close it, your previous output comes back.
 
 ### Windows
@@ -52,9 +62,14 @@ You need Windows 10 version 2004 or later. No driver and no virtual cable.
 3. For surround, open `mmsys.cpl`, select your speakers, press **Configure** and choose 5.1 or 7.1. Programs send only the channels you set there.
 4. Press **Turn on**.
 
-For scripts: `/S` installs silently, with `/AllUsers` or `/CurrentUser` to choose. Before removing an app installed for everyone, close it in the other users' sessions too.
+<details>
+<summary><b>Silent installation, and removal from a shared computer</b></summary>
 
-While the app is on, each program plays 80 dB lower, too low to hear, and the app plays its sound at full level. When you turn the app off, close it, or it stops unexpectedly, the programs get their volume back. If the computer is switched off with the app on, Windows runs the app once at the next login to do the same. If a program ever stays silent, open Sweet Spot.
+`/S` installs silently, with `/AllUsers` or `/CurrentUser` to choose. Before removing an app installed for everyone, close it in the other users' sessions too.
+
+</details>
+
+**What happens to the programs.** While the app is on, each program plays 80 dB lower, too low to hear, and the app plays its sound at full level. When you turn the app off, close it, or it stops unexpectedly, the programs get their volume back. If the computer is switched off with the app on, Windows runs the app once at the next login to do the same. If a program ever stays silent, open Sweet Spot.
 
 **5.1 films on stereo headphones.** Programs see a stereo device and send stereo. To get all the channels they need to play to a surround output: a real one you do not use, such as a free HDMI output, or a virtual cable such as [VB-CABLE](https://vb-audio.com/Cable/). Set it to 5.1 or 7.1 in `mmsys.cpl` and choose it in **Pick up from**. This is optional.
 
@@ -72,32 +87,121 @@ With a stereo output, programs already send stereo. To receive real 5.1 or 7.1 i
 
 ## Use it
 
-The panel is the extension's own, so the [guide to every control](guide.md) applies. These parts are different.
+The panel is the extension's own, so the [guide to every control](guide.md) applies. These parts are different. The first four are at the bottom of the **Main** tab.
 
 | Control | What it does |
 |---|---|
 | **Play on** | The device that plays the result. *As the system* follows the one you had |
 | **Pick up from** (Windows, macOS) | The output programs play to. *Automatic* suits almost everyone: on Windows it picks up each program by itself |
+| **Passthrough** (Windows) | What to do when a player wants the device all for itself, see [below](#passthrough-and-exclusive-mode) |
 | **Start with the computer** | Opens the app hidden, with the sound as you left it |
 | **Programs > Other programs** | What happens to programs without a choice of their own |
 | **Programs > the list** | *Always on* or *Always off* for one program. It takes effect while it plays |
 
 - **To process one program only,** set *Other programs* to *Always off* and that program to *Always on*.
 - **If you chose an output in Pick up from on Windows,** some programs follow your choice only when they start again.
-- **Each device remembers its profile.** Plug in the headphones and their profile comes back.
+- **A program missing from the list** appears after it has played something. A ♪ marks the ones playing now.
+- **Each device remembers its profile.** Plug in the headphones and their profile comes back. A device never seen before starts from its number of channels: two give *Stereo speakers*, six *5.1 speakers*.
 - **Closing the window** leaves the sound on. Use **Quit** in the icon near the clock to stop. If your Linux desktop has no such icons, open the app again to get the window back.
 - **`Alt+Shift+B`** compares with the original from any program on Windows and macOS.
 
+## Delay
+
+Sound that goes through the app arrives a little later. The panel shows how much, live, between **Source** and **Output** (*Delay NN ms*). It is an estimate, good to about 10 ms.
+
+| On a Windows test machine with a virtual device | App 0.1.0 | App 0.1.1 |
+|---|---|---|
+| Nothing to mix | 98 ms | 42 to 51 ms |
+| Sound field upmix | 131 ms | 48 to 62 ms |
+| An excluded program | | **0 ms** |
+
+Most of it is Windows handing over and taking back the sound, and cannot be removed. Outputs that only work in steps of 10 ms need a little more. Linux and macOS have not been measured this way.
+
+**Games and calls.** Exclude them in the **Programs** tab: they get no added delay at all.
+
+**Films and concerts.** The app cannot play a sound before it arrives, but a player has the whole file and can send it earlier:
+
+| Player | What to do |
+|---|---|
+| mpv | [`audio-delay`](https://github.com/mpv-player/mpv/blob/master/DOCS/man/options.rst) with a negative value in seconds: `audio-delay=-0.05` for 50 ms |
+| Jellyfin's desktop app | The same line in [*Manual MPV Configuration*](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json) (read in its code, not tried) |
+
+Use the number you read in the panel.
+
+**A few milliseconds less.** Upmix **Surround** and Downmix **Standard** avoid the 11 ms of the finer modes.
+
+## Passthrough and exclusive mode
+
+This is about Windows. With **passthrough** a player sends the compressed sound straight to the soundbar or receiver. With **exclusive mode** a program takes the device all for itself. Either way that sound skips the app and cannot be processed. Passthrough does this even in a player whose exclusive mode is off.
+
+Under **Passthrough** in the **Main** tab you choose what happens:
+
+| Choice | What happens | Good to know |
+|---|---|---|
+| **Let it through untouched** | Sweet Spot says so, waits, and starts again by itself when the device is free | The soundbar decodes by itself, Atmos and DTS:X included if it can |
+| **Try to process it** | While Sweet Spot is on, Windows refuses exclusive mode on that output, so players fall back to plain channels, if they can | mpv and Jellyfin are made to. Others may show an error or stay silent. Height channels of Atmos and DTS:X are lost |
+
+The setting of Windows goes back to what it was when you change your mind or close the app.
+
+**The sure way** is to turn both off in the player and have it send all its channels. In [Jellyfin's desktop app](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json), for example:
+
+| Setting | Value |
+|---|---|
+| Every *Passthrough* | Off |
+| *Exclusive* | Off |
+| *Device Type* | *Basic* |
+| *Channels* | *5.1* or *7.1* |
+
+To forbid it to every program, open `mmsys.cpl`, then your speakers' **Properties > Advanced**, and clear **Allow applications to take exclusive control of this device**.
+
+## Messages
+
+The line under the meters. The ones shared with the extension are in the [guide](guide.md#messages).
+
+| Message | What to do |
+|---|---|
+| On: the sound of the computer goes through Sweet Spot. | Nothing, all is well |
+| Off: the computer sounds as usual. | Press **Turn on** |
+| This device accepts …, so the output is … | Set the device to 5.1 or 7.1 in the system, or choose a smaller profile |
+| No sound arrives. In System Settings, Privacy & Security, allow Sweet Spot to record system audio. | macOS only: do that, see [macOS](#macos) |
+| Passthrough or exclusive mode: the sound of a program goes straight to the device, untouched. … | Nothing, or [change what happens](#passthrough-and-exclusive-mode) |
+| A program still has the device for itself. … | Stop its playback and start it again |
+| No output device found. | Connect one, or look for it in the system's sound settings |
+| The system's audio does not answer: … | On Linux check that PipeWire and WirePlumber are running. Otherwise open the app again |
+| The output of a program could not be changed: … | Close that program and open it again |
+
+## Solve a problem
+
+| Problem | Try |
+|---|---|
+| A program is silent on Windows after the app closed badly | Open Sweet Spot: it gives the programs their volume back |
+| **Output** stays at 2.0 with surround speakers | On Windows, `mmsys.cpl` > your speakers > **Configure**. On Linux, the device's surround profile. On macOS, **Audio MIDI Setup** |
+| A 5.1 film shows **Source** 2.0 | The player sends stereo. Ask it for 5.1, and turn off passthrough |
+| The browser sounds echoey | The extension works there too: set the browser to *Always off* in **Programs** |
+| A protected film is silent | Set that program to *Always off* |
+| Games or calls feel late | Exclude them, see [Delay](#delay) |
+| The window does not come back | Click the icon near the clock, or open the app again |
+
+More about the sound itself in the [guide](guide.md#solve-a-problem).
+
+## Your settings
+
+The app keeps them in `settings.json`, in this folder:
+
+| System | Folder |
+|---|---|
+| Windows | `%APPDATA%\io.github.konjikinoyami1991.sweetspot` |
+| Linux | `~/.config/io.github.konjikinoyami1991.sweetspot` |
+| macOS | `~/Library/Application Support/io.github.konjikinoyami1991.sweetspot` |
+
+- **Backup.** Close the app and copy the file. It holds everything, programs and devices included.
+- **Between the app and the extension.** **Export** in one and **Import** in the other carries sound, presets and calibration. Devices and programs stay behind.
+- **Privacy.** Once installed, the app contacts no server. On Windows the installer may download [Microsoft's WebView2](https://developer.microsoft.com/microsoft-edge/webview2/), which draws the window, if the system lacks it.
+
 ## Known limits
 
-- **Delay.** Sound that goes through the app arrives a little later. The panel shows how much, live, under the kind of sound (*Delay NN ms*): it is an estimate, good to about 10 ms. On Windows, on a test machine, the app adds about 50 ms, of which about 11 are the sound field upmix or the adaptive downmix; version 0.1.0 added 98 to 131 ms on the same machine. Outputs that only work in steps of 10 ms need a little more. Most of it is Windows handing over and taking back the sound, and cannot be removed. **An excluded program gets no added delay at all**: do that for games and calls. For films and concerts, players can play the sound earlier to make up for it: in mpv it is [`audio-delay`](https://github.com/mpv-player/mpv/blob/master/DOCS/man/options.rst) with a negative value in seconds, such as `audio-delay=-0.05` for 50 ms. In Jellyfin's desktop app the same line goes in [*Manual MPV Configuration*](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json) (read from its code, not tried).
 - **Dolby Atmos and DTS:X streams** are not decoded. Players must send plain channels (PCM), so turn off passthrough.
 - **Protected services** such as Netflix may stay silent on Windows and macOS. Not tested yet: exclude the program if it happens.
-- **Exclusive mode and passthrough** on Windows skip the app, and that sound cannot be processed: the player has the device all for itself. Passthrough does this by itself, even in a player whose exclusive mode is off. Sweet Spot says so, waits, and starts again by itself when the device is free.
-
-  Under **Passthrough** in the app you choose what happens. *Let it through* is the above. *Try to process it* makes Windows refuse exclusive mode on that output while Sweet Spot is on, so that players fall back to plain channels, if they can: mpv and Jellyfin are made to, others may show an error or stay silent. The setting of Windows goes back to what it was when you change your mind or close the app.
-
-  The sure way is to turn both off in the player and have it send all its channels. In [Jellyfin's desktop app](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json), for example: every *Passthrough* and *Exclusive* off, *Device Type* on *Basic*, *Channels* on *5.1* or *7.1*. To forbid it to every program, open `mmsys.cpl`, then your speakers' **Properties > Advanced**, and clear **Allow applications to take exclusive control of this device**.
 - **On Windows the first moment of a program** is not processed: the app steps in when it hears something, then stays.
 - **A program that starts others** (a game launcher, for example) is processed together with them on Windows. If you leave one of those out, the launcher is left out too.
 - **Recording on Windows.** Programs that only record the computer's sound are left alone. A program that records *another program* hears it 80 dB lower while Sweet Spot is on.
@@ -107,16 +211,16 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 
 | | Status |
 |---|---|
-| Sound engine | Compared with the extension's on 160 random settings: same samples |
-| Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | Tested, on every change |
-| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown, waiting while a program holds the device in exclusive mode, refusing it on request, added delay | Tested on GitHub's machines with simulated devices, on every change |
-| Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1, real 5.1 files in foobar2000 and a film with 5.1 AC3 sound in Jellyfin's desktop app (passthrough off), recognised at once | Works, reported by a user |
-| Windows installer: for one user, for all, from one to the other, update, removal | Tested on GitHub's machines, on every change |
-| Windows with *Pick up from* | Same |
-| macOS 26, with a virtual device: levels, choosing programs | Tested on GitHub's machines. Not on a real Mac yet |
-| Packages for Windows, macOS and Linux (AppImage) | Installed and opened |
-| Sources with more than two channels on macOS | Not tested yet |
-| Real headphones, and real devices on Linux and macOS | Not tested yet |
+| Sound engine | ✅ Compared with the extension's on 160 random settings: same samples |
+| Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | ✅ Tested, on every change |
+| Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown, waiting while a program holds the device in exclusive mode, refusing it on request, added delay | ✅ Tested on GitHub's machines with simulated devices, on every change |
+| Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1, real 5.1 files in foobar2000 and a film with 5.1 AC3 sound in Jellyfin's desktop app (passthrough off), recognised at once | 👤 Works, reported by a user |
+| Windows installer: for one user, for all, from one to the other, update, removal | ✅ Tested on GitHub's machines, on every change |
+| Windows with *Pick up from* | ✅ Same |
+| macOS 26, with a virtual device: levels, choosing programs | ✅ Tested on GitHub's machines. Not on a real Mac yet |
+| Packages for Windows, macOS and Linux (AppImage) | ✅ Installed and opened |
+| Sources with more than two channels on macOS | ❌ Not tested yet |
+| Real headphones, and real devices on Linux and macOS | ❌ Not tested yet |
 
 ## Build it
 

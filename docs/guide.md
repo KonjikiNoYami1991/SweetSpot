@@ -1,38 +1,35 @@
 <div align="center">
 
-<img src="../icons/128.png" width="72" alt="Sweet Spot icon">
+<p><img src="../icons/128.png" width="72" alt="Sweet Spot icon"></p>
 
 # Sweet Spot guide
 
-Every section of the extension and every control in it.
+Every section of the panel and every control in it.
 
 **English** · [Italiano](guide.it.md) · [← README](../README.md)
 
 </div>
 
-This guide describes version 0.6.1. Names, ranges and starting values are the ones you see in the panel.
+This guide describes extension 0.6.1 and app 0.1.1. Names, ranges and starting values are the ones you see in the panel. In v0.6.0 the controls are the same, but where you read *about 11 ms* here, that version takes 43.
+
+> [!TIP]
+> In a hurry? Go to the [setup for your speakers](#setups-step-by-step), the [recipes](#recipes) or [solve a problem](#solve-a-problem). Everything else can wait.
+
+The [desktop app](desktop.md) has the same panel. What differs there:
+
+| In the extension | In the app |
+|---|---|
+| [Automatic](#automatic) tab, with sites and tabs | **Programs** tab, with [programs](desktop.md#use-it) |
+| **Audio access** | **Play on**, **Pick up from**, **Passthrough** and **Start with the computer**, [explained here](desktop.md#use-it) |
+| A preset for each site | The sound is the same for every program |
 
 ## Contents
 
-- [Start here](#start-here)
-- [The panel at a glance](#the-panel-at-a-glance)
-- [Output device](#output-device)
-- [Presets](#presets)
-- [Main](#main)
-- [Constant volume](#constant-volume)
-- [A/B comparison](#ab-comparison)
-- [Upmix](#upmix)
-- [Sound field](#sound-field)
-- [Downmix](#downmix)
-- [Subwoofer](#subwoofer)
-- [Matrix](#matrix)
-- [Automatic](#automatic)
-- [VU meter window](#vu-meter-window)
-- [Channel test](#channel-test)
-- [Speaker calibration](#speaker-calibration)
-- [Bottom row](#bottom-row)
-- [Messages](#messages)
-- [Recipes](#recipes)
+**First steps:** [Start here](#start-here) · [The path of the sound](#the-path-of-the-sound) · [The panel at a glance](#the-panel-at-a-glance) · [Setups, step by step](#setups-step-by-step)<br>
+**Choose:** [Output device](#output-device) · [Presets](#presets) · [Automatic](#automatic)<br>
+**The sound:** [Main](#main) · [Constant volume](#constant-volume) · [Upmix](#upmix) · [Sound field](#sound-field) · [Downmix](#downmix) · [Subwoofer](#subwoofer) · [Matrix](#matrix)<br>
+**Check and compare:** [A/B comparison](#ab-comparison) · [VU meter window](#vu-meter-window) · [Channel test](#channel-test) · [Speaker calibration](#speaker-calibration)<br>
+**Look up:** [Bottom row](#bottom-row) · [Messages](#messages) · [Solve a problem](#solve-a-problem) · [Recipes](#recipes) · [Glossary](#glossary)
 
 ## Start here
 
@@ -53,11 +50,31 @@ This guide describes version 0.6.1. Names, ranges and starting values are the on
 |---|---|---|---|---|---|---|---|
 | Level | silent | -12 dB | -6 dB | -3 dB | unchanged | +3 dB | +6 dB |
 
-Changes are heard at once and saved automatically. **Double-click a slider** to put it back to its starting value.
+Changes are heard at once and saved automatically.
+
+- **Double-click a slider** to put it back to its starting value. Emptying the number beside it does the same.
+- **Type a number** for a precise value. One outside the range is brought back to the nearest limit.
+- **From the keyboard,** the left and right arrows move between tabs, and between the values of a slider.
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
+## The path of the sound
+
+<p><img src="img/chain.en.svg" alt="Ten steps: source, mix, stereo width, subwoofer, rear delay, constant volume, volume, virtual room, calibration, limiter"></p>
+
+Knowing the order answers many questions:
+
+- **Each step works on what the one before hands over.** That is why **Volume** does not undo **Constant volume**, and why the **Limiter** has the last word.
+- **The output meters read after Volume.** They do not show calibration and limiter.
+- **Presets touch steps 2 to 5,** and the limiter. Your own presets also store **Volume**.
+- **A/B replaces steps 2 to 8** with the original, then calibration and limiter act as usual.
+- **With Matrix Mixer** the grid does the mixing and steps 3 to 5 are skipped.
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
 
 ## The panel at a glance
 
-<img src="guide/en/panel.png" width="440" alt="The whole panel while a stereo source is upmixed to 7.1">
+<p><img src="guide/en/panel.png" width="440" alt="The whole panel while a stereo source is upmixed to 7.1"></p>
 
 | Part | What it does |
 |---|---|
@@ -82,7 +99,52 @@ Changes are heard at once and saved automatically. **Double-click a slider** to 
 
 In 5.1 the two surround speakers are SL and SR, even if they stand behind you. In 4.0 they are BL and BR.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
+## Setups, step by step
+
+Pick yours and stop when it sounds right. Before the ones with more than two speakers, [set the channel count](../README.md#set-the-channel-count) in the system.
+
+### Two speakers
+
+1. **Output device:** Stereo speakers.
+2. Play a 5.1 film. The word in the middle should be **Downmix**. If it says **=**, the site or program is already sending stereo.
+3. Voices too quiet: **Downmix > Centre (dialogue)** to 1, then 1.2.
+4. Speakers with good bass: **Downmix > Subwoofer (LFE)** to 0.5.
+
+### Headphones
+
+1. Turn off any other virtual surround: Windows Sonic, Dolby Atmos, DTS, or the headset's own.
+2. **Output device:** Headphones (virtual 7.1.4). **Output** should read `7.1.4 → 2.0`.
+3. Press **A/B** a few times on music you know.
+4. Too much room around the music: **Upmix > Height volume** to 0.2 and **Rear volume** to 0.5. For films leave them as they are.
+
+### 5.1 or 7.1 speakers
+
+1. **Output device:** 5.1 or 7.1 speakers. Check that **Output** shows the same number.
+2. Open **Channel test** and press each button. If the wrong speaker answers, fix the cables or the system's settings first.
+3. Scroll down and [calibrate](#speaker-calibration).
+4. Play stereo music. If the rears are shy, raise **Sound field > Depth** to 1.5.
+5. Small speakers: **Subwoofer > Bass redirection** on, **Crossover frequency** 100 to 120.
+
+### A soundbar
+
+1. **Output device:** Soundbar (5.1 / 7.1). If **Output** stays at 2.0, the system sees only stereo on that connection.
+2. Choose the soundbar's plainest sound mode, if it has one. Its own upmix and ours would add up.
+3. Run the **Channel test**. A bar without rear speakers plays SL and SR as well as it can.
+4. Use **Calibration** for the levels only, if the bar already corrects distances.
+
+### 2.1, 3.0, 3.1, 4.1 or 5.0
+
+1. Set the system to 5.1, even if some speakers are not there.
+2. **Output device:** the matching profile.
+3. No subwoofer: raise **Downmix > Subwoofer (LFE)** to 0.5 to keep the bass effects.
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Output device
+
+<p><img src="img/layouts.en.svg" alt="Eight rooms seen from above, from 2.0 to 7.1.4, with the position and the name of each speaker"></p>
 
 This tells Sweet Spot what to send. If the device takes fewer channels, the output drops to the next layout and the panel says so.
 
@@ -117,6 +179,8 @@ Sources with 3 channels are read as 3.0 and sources with 5 as 5.0, which is how 
 
 **About virtual 7.1.4.** Twelve virtual speakers stand around your head: front at 30°, sides at 100°, back at 145°, four above you, plus centre and subwoofer. How a head hears each one comes from [measurements by the MIT Media Lab](https://sound.media.mit.edu/resources/KEMAR.html). Set **Height volume** to 0 if you prefer nothing above. Stereo is upmixed to them first, so the Upmix, Sound field and Subwoofer tabs all work with headphones. The Downmix levels for front, centre and rear have no effect there, because every channel has its own virtual speaker.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Presets
 
 A preset sets the sound in one step. It leaves your device, volume, mixer, audio access and matrix alone. Every other control goes to its starting value, except the ones listed here.
@@ -129,15 +193,17 @@ A preset sets the sound in one step. It leaves your device, volume, mixer, audio
 | **Music** | Upmix: Rear volume 0.6. Sound field: Centre image 0.3, Circular wrap 110. Downmix: Rear 0.6 | A wide front stage |
 | **Night** | Upmix: Rear volume 0.4. Sound field: Centre image 1. Downmix: Centre 1.3, Rear 0.4. Subwoofer: Volume 0.3, Upmixed volume 0 | Low volume, sleeping neighbours |
 
-**Your own presets.** Set the sound you like, press **＋** next to the list, type a name and press **Save**. Your presets come first in the list. They also store volume, mixer and matrix, but not the device, the audio access, constant volume or the calibration. To update one, choose it, change what you want and save it again with the same name. **✕** deletes the chosen one: what you hear does not change, and sites that used it go back to the general sound.
+**Your own presets.** Set the sound you like, press **＋** next to the list, type a name (up to 40 characters) and press **Save**. Your presets come first in the list. They also store volume, mixer and matrix, but not the device, the audio access, constant volume or the calibration. To update one, choose it, change what you want and save it again with the same name. **✕** deletes the chosen one: what you hear does not change, and sites that used it go back to the general sound.
 
 **A preset for each site.** In the [Automatic](#automatic) tab choose **Preset on this site**. From then on the panel tells you that the site has its own sound, and every change you make there stays there. An asterisk in the list of sites means that you changed something after choosing the preset.
 
 The name becomes **Custom** as soon as you change something. Presets do not change what you hear while **Matrix Mixer** is selected.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Main
 
-<img src="guide/en/main.png" width="440" alt="Main tab">
+<p><img src="guide/en/main.png" width="440" alt="Main tab"></p>
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
@@ -162,6 +228,8 @@ The name becomes **Custom** as soon as you change something. Presets do not chan
 
 Firefox has only direct access, so this row is not shown there.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Constant volume
 
 It measures loudness the way broadcasters do (ITU-R BS.1770) and moves the volume slowly towards the target.
@@ -173,6 +241,8 @@ It measures loudness the way broadcasters do (ITU-R BS.1770) and moves the volum
 
 It works together with the other controls. **Automatic normalisation** and the presets act first and set the balance between channels; this evens out the result; then your **Volume** is applied, so a change of volume is not undone. The setting is shared by all sites and presets.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## A/B comparison
 
 Louder almost always seems better. **A/B** plays the original sound at the same loudness, so you judge the effect and not the volume. Press it again to go back.
@@ -183,11 +253,13 @@ Louder almost always seems better. **A/B** plays the original sound at the same 
 - If the original cannot be raised that far without distorting, both sounds are lowered for a while. That is normal.
 - Speaker calibration applies to both sides. The badge on the icon shows **A/B** while you hear the original.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Upmix
 
 Fills the speakers that the source has no channel for. What the source does have is left as it is. It works on any source with fewer channels than the output, see [what is made from what](#what-is-made-from-what).
 
-<img src="guide/en/upmix.png" width="440" alt="Upmix tab">
+<p><img src="guide/en/upmix.png" width="440" alt="Upmix tab"></p>
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
@@ -240,13 +312,17 @@ Mono stays in the centre: it has no ambience to spread. Added pairs get slightly
 
 **How the source is recognised.** Many programs send a 5.1 or 7.1 stream whatever they play. Sweet Spot listens for which channels carry sound. New channels count at once. After a pause, stereo is recognised in about 0.3 seconds, without a pause in about one. Dropping from 7.1 or height channels to 5.1 takes one to three seconds. 3.0 and 4.0 inside a larger stream take 4 to 10 seconds, because a 5.1 film often leaves its surrounds silent for a while. The change is a short crossfade.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Sound field
 
 Fine control of the **Sound field** mode. These controls do nothing in the other modes. They act on what is made from the front left and right channels, so not on a 5.1 source.
 
 Think of a square room seen from above, with you in the middle. Each sound gets a place in it, and these controls move that place.
 
-<img src="guide/en/sound-field.png" width="440" alt="Sound field tab">
+<p><img src="img/sound-field.en.svg" alt="Six small rooms, one for each control: centre image, front and back shift, depth, circular wrap, focus, separation"></p>
+
+<p><img src="guide/en/sound-field.png" width="440" alt="Sound field tab"></p>
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
@@ -262,11 +338,13 @@ On 7.1 systems the two **back** speakers share the ambience with the sides. Rais
 
 On 4.0 there is no centre speaker, so **Centre image** has no effect.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Downmix
 
 Folds a source into fewer channels. Only channels without a speaker of their own are folded, from the real source straight to the real output, never through stereo.
 
-<img src="guide/en/downmix.png" width="440" alt="Downmix tab">
+<p><img src="guide/en/downmix.png" width="440" alt="Downmix tab"></p>
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
@@ -289,11 +367,13 @@ The starting levels are those of [ITU-R BS.775](https://www.itu.int/rec/R-REC-BS
 
 With the starting values and normalisation on, 5.1 to stereo comes out about 7.7 dB lower. That is the price of never overloading. If you turn it off, keep the **Limiter** on.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Subwoofer
 
 Works when the output has a subwoofer channel: 5.1, 7.1, 5.1.4, 7.1.4 and virtual headphones. It has no effect on stereo or 4.0.
 
-<img src="guide/en/subwoofer.png" width="440" alt="Subwoofer tab">
+<p><img src="guide/en/subwoofer.png" width="440" alt="Subwoofer tab"></p>
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
@@ -306,11 +386,13 @@ Works when the output has a subwoofer channel: 5.1, 7.1, 5.1.4, 7.1.4 and virtua
 
 While **Bass redirection** is on, it replaces **Upmixed volume**.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Matrix
 
 A free routing grid. It works only with **Mixer** set to **Matrix Mixer** in the Main tab.
 
-<img src="guide/en/matrix.png" width="440" alt="Matrix tab with rows for outputs and columns for source channels">
+<p><img src="guide/en/matrix.png" width="440" alt="Matrix tab with rows for outputs and columns for source channels"></p>
 
 | Control | Range | Start | What it does | Change it when |
 |---|---|---|---|---|
@@ -323,11 +405,13 @@ A free routing grid. It works only with **Mixer** set to **Matrix Mixer** in the
 - A stereo source has only the FL and FR columns.
 - **Volume** and **Limiter** still work. Upmix, Sound field, Downmix, Subwoofer and Stereo width do not.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Automatic
 
 Decides where Sweet Spot starts by itself. Until you change something here, it starts only when you turn it on.
 
-<img src="guide/en/automatic.png" width="440" alt="Automatic tab with three saved sites">
+<p><img src="guide/en/automatic.png" width="440" alt="Automatic tab with three saved sites"></p>
 
 | Control | Choices | Start | What it does |
 |---|---|---|---|
@@ -346,11 +430,26 @@ Decides where Sweet Spot starts by itself. Until you change something here, it s
 
 Automatic start always uses direct access, because tab capture needs a click.
 
+### Permissions for automatic start
+
+Starting without a click needs access to the site. The browser asks when you choose, and only for what is needed:
+
+| You choose | The browser asks for |
+|---|---|
+| A site **Always on** | That site |
+| This tab, or other sites, **Always on** | All sites |
+| Anything **Always off** | Nothing |
+| A player embedded from another domain | All sites, with the switch at the bottom of the [Main](#main) tab |
+
+If you refused, **Allow access** asks again.
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## VU meter window
 
 The panel closes when you click elsewhere. This window stays open and follows the tab you opened it from.
 
-<img src="guide/en/vu-meter.png" width="640" alt="VU meter window with two source and eight output channels">
+<p><img src="guide/en/vu-meter.png" width="640" alt="VU meter window with two source and eight output channels"></p>
 
 | Element | Meaning |
 |---|---|
@@ -361,21 +460,25 @@ The panel closes when you click elsewhere. This window stays open and follows th
 
 Output is measured after **Volume** and before the **Limiter**. A red line there means that the limiter is working: lower **Volume** if it happens often.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Channel test
 
 Plays noise on one channel of a 5.1 source, through your current settings. Press a button again to stop.
 
-<img src="guide/en/channel-test.png" width="440" alt="Channel test with the centre playing">
+<p><img src="guide/en/channel-test.png" width="440" alt="Channel test with the centre playing"></p>
 
 - The line at the top shows the route, for example `5.1 → 7.1`. It appears when you press the first button. The first number is always 5.1, because the test creates its own 5.1 source.
 - On a 7.1 output, SL and SR also play on the back speakers, unless the upmix **Mode** is **Off**.
 - On a stereo output, **LFE** is silent at the starting values. Raise **Subwoofer (LFE)** in the Downmix tab to hear it.
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Speaker calibration
 
 In the lower half of the channel test page. It makes up for speakers that are closer, farther or weaker than the others.
 
-<img src="guide/en/calibration.png" width="440" alt="Calibration of a 5.1 set, with the side left speaker playing">
+<p><img src="guide/en/calibration.png" width="440" alt="Calibration of a 5.1 set, with the side left speaker playing"></p>
 
 | Control | Range | Start | What it does |
 |---|---|---|---|
@@ -389,9 +492,15 @@ In the lower half of the channel test page. It makes up for speakers that are cl
 2. Press **Play all in turn** and adjust each **Level** until all speakers seem equally loud. Lowering the loud ones is safer than raising the weak ones.
 3. Measure the distances. The farthest speaker stays at 0 ms; add 3 ms to the others for every metre they are closer.
 
+| Closer than the farthest by | 0.5 m | 1 m | 1.5 m | 2 m | 3 m |
+|---|---|---|---|---|---|
+| **Delay** to set | 1.5 ms | 3 ms | 4.5 ms | 6 ms | 9 ms |
+
 **Example:** front speakers at 3 m, rears at 1.5 m. The rears are 1.5 m closer, so give them 4.5 ms.
 
-The calibration is saved for each output device and does not change with presets or sites. The **Rear delay** in the Upmix tab is a matter of taste and is added to it. If your soundbar or receiver already corrects distances, do not correct them twice.
+The calibration is saved for each **Output device** profile and does not change with presets or sites. Two devices that use the same profile share it. The **Rear delay** in the Upmix tab is a matter of taste and is added to it. If your soundbar or receiver already corrects distances, do not correct them twice.
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
 
 ## Bottom row
 
@@ -399,9 +508,11 @@ The calibration is saved for each output device and does not change with presets
 |---|---|
 | **Reset** | Puts every sound control back to its starting value, volume, mixer, matrix and constant volume included. On a site with its own preset, it only drops the changes made there. It keeps your device, language, presets, saved sites and calibration |
 | **Import** | Loads a file made with Export. It replaces the current settings. Presets, sites and calibration are replaced too, if the file has them. Files from older versions work |
-| **Export** | Saves settings, presets, sites and calibration to `sweet-spot.json` |
+| **Export** | Saves settings, presets, sites and calibration to `sweet-spot.json`. In the app it leaves out devices and programs |
 | **Channel test** | Opens the [channel test](#channel-test) |
 | Language | 22 languages. **Auto** follows the browser |
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
 
 ## Messages
 
@@ -424,6 +535,27 @@ The calibration is saved for each output device and does not change with presets
 | This page can't be processed. | Browser pages and add-on stores are off limits |
 | This file is not a valid settings file. | Choose a file made with **Export** |
 
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
+## Solve a problem
+
+| You hear or see | Likely reason | Try |
+|---|---|---|
+| Nothing at all | The site or the browser blocks the sound | Read the line under the meters and look it up in [Messages](#messages) |
+| An echo, or too much of everything | The sound is processed twice | Leave the browser out of the app, or turn the extension off. Turn off other virtual surround |
+| Only the front speakers play | The system offers only stereo | Look at **Output**. If it says 2.0, [set the channel count](../README.md#set-the-channel-count) |
+| The rears are very faint | In stereo only the ambience goes there | Sound field: **Depth** 1.5 to 2. Upmix: **Rear volume** 1 |
+| Voices get lost | Centre too low in the mix | To stereo: **Centre (dialogue)** 1.2. To 5.1 or more: **Centre image** 1 |
+| Everything is quieter than before | **Automatic normalisation** leaves room for the sum | Raise **Volume**, with the **Limiter** on |
+| Harsh or pumping sound | Level too high | Lower **Volume** until the lines on the output meters stop turning red |
+| The subwoofer is silent | No subwoofer channel in the output, or no bass sent to it | Check for **LFE** in **Output**, then **Use subwoofer** and **Upmixed volume** |
+| The ceiling is silent | The device or the browser takes no height channels | You need the 5.1.4 or 7.1.4 profile, 10 or 12 channels and not Firefox, or headphones |
+| Lips and voices out of step | Processing takes time | Upmix **Surround**, Downmix **Standard**. In the app see [Delay](desktop.md#delay) |
+| A control changes nothing | It belongs to another mode | See [which tabs matter](#start-here), and check that **Mixer** is on Channel Mixer |
+| In Firefox everything is back to the start | A temporary add-on loses its settings | [Export before closing](install.md#firefox) |
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
 ## Recipes
 
 Starting points to adjust by ear.
@@ -439,3 +571,27 @@ Starting points to adjust by ear.
 | Late evening | Preset **Night**, with **Constant volume** on |
 | Films one way, music another | Give each site its own preset in the Automatic tab |
 | A 3.1 soundbar | Device **3.1 speakers**, system set to 5.1 |
+
+<div align="right"><a href="#contents">↑ Contents</a></div>
+
+## Glossary
+
+| Word | Meaning |
+|---|---|
+| **2.0, 5.1, 7.1.4** | Speakers around you, then subwoofers, then speakers above. 7.1.4 is seven, one and four |
+| **Ambience** | What differs between left and right: room, reverb, applause, rain |
+| **Channel** | One separate signal, usually meant for one speaker |
+| **Clipping** | Distortion from a signal that goes past full level |
+| **Crossover** | The frequency where the subwoofer takes over from the speakers |
+| **dB, dBFS** | Decibels measure level. In dBFS, 0 is the loudest a digital signal can be |
+| **Downmix** | Folding many channels into fewer |
+| **HRTF** | How head and ears change a sound according to where it comes from. It makes virtual speakers possible |
+| **LFE** | Low-frequency effects: the channel for deep bass, the ".1" |
+| **LUFS** | Loudness as people hear it, averaged over time |
+| **Passthrough** | The player sends the compressed sound as it is, and the soundbar or receiver decodes it. Sweet Spot cannot process it |
+| **PCM** | Plain, uncompressed sound. What Sweet Spot works on |
+| **Phase** | The timing of a wave. Two equal sounds in opposite phase cancel out |
+| **Satellites** | The speakers that are not the subwoofer |
+| **Upmix** | Making more channels than the source has |
+
+<div align="right"><a href="#contents">↑ Contents</a></div>

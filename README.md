@@ -1,76 +1,86 @@
 <div align="center">
 
-<img src="icons/128.png" width="96" alt="Sweet Spot icon">
+<h1><img src="docs/img/hero.en.svg" alt="Sweet Spot: any source, on any speakers or headphones"></h1>
 
-# Sweet Spot
+[![Latest release](https://img.shields.io/github/v/release/KonjikiNoYami1991/SweetSpot?label=release&color=c2410c)](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest)
+[![Extension tests](https://github.com/KonjikiNoYami1991/SweetSpot/actions/workflows/extension.yml/badge.svg?branch=main)](https://github.com/KonjikiNoYami1991/SweetSpot/actions/workflows/extension.yml)
+[![App tests](https://github.com/KonjikiNoYami1991/SweetSpot/actions/workflows/desktop.yml/badge.svg?branch=main)](https://github.com/KonjikiNoYami1991/SweetSpot/actions/workflows/desktop.yml)
+[![Licence: GPL v3](https://img.shields.io/badge/licence-GPLv3-c2410c)](LICENSE)
 
-**Any source on any speakers, from mono to 7.1.4, in the browser and in every program.**
-
-Adjustable downmix, real upmix, virtual 7.1.4 for headphones and a VU meter on every channel.
-
-**[Download](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest)** · **[Install the extension](docs/install.md)** · **[Desktop app](docs/desktop.md)** · **[Guide to every control](docs/guide.md)**
+**[Download](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest)** · **[Install the extension](docs/install.md)** · **[Install the app](docs/desktop.md#install)** · **[Guide to every control](docs/guide.md)**
 
 **English** · [Italiano](README.it.md)
 
 </div>
 
+Your music is stereo and you own a soundbar. Your film is in 5.1 and you own two speakers, or just headphones. Sweet Spot stands in between and fits one to the other: it spreads sound over the speakers you have, or folds it into fewer without losing the voices.
+
+It comes in two forms with the same sound engine: a **browser extension** and an **app** for Windows, Linux and macOS.
+
 <table>
 <tr>
-<td width="50%"><img src="docs/panel-upmix.png" alt="Panel upmixing a stereo source to 7.1, with the sound field controls"></td>
-<td width="50%"><img src="docs/panel-downmix.png" alt="Panel downmixing a 5.1 source to stereo, with a level for each group of channels"></td>
+<td width="50%" align="center" valign="top"><img src="docs/desktop-main.png" alt="The desktop app turning stereo into 5.1, with a meter for each channel"></td>
+<td width="50%" align="center" valign="top"><img src="docs/guide/en/panel.png" alt="The extension's panel turning stereo into 7.1"></td>
 </tr>
 <tr>
-<td align="center">Stereo source, 7.1 output</td>
-<td align="center">5.1 source, stereo output</td>
+<td align="center"><b>The app:</b> every program on the computer</td>
+<td align="center"><b>The extension:</b> the sites you choose</td>
 </tr>
 </table>
 
 > [!NOTE]
-> Version 0.6.1 is a prototype. See [what has been tested](#what-has-been-tested) before relying on it.
-
-> [!TIP]
-> **New: Sweet Spot is also an app for Linux, Windows and macOS.** It works on all the sound of the computer, and you choose which programs to include or leave out. [Read about the desktop app](docs/desktop.md). This page is about the browser extension.
+> Sweet Spot is a young project. Before relying on it, see [what has been tested](#what-has-been-tested). These pages describe extension 0.6.1 and app 0.1.1: if the [latest release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest) is still v0.6.0, a few things are [not there yet](#versions).
 
 ## Contents
 
-- [Features](#features)
-- [Install](#install)
-- [Pick your output device](#pick-your-output-device)
-- [Set the channel count](#set-the-channel-count)
-- [Automatic start and exclusions](#automatic-start-and-exclusions)
-- [Controls](#controls)
-- [Known limits](#known-limits)
-- [What has been tested](#what-has-been-tested)
-- [Development](#development)
-- [Licence](#licence)
+**Start:** [App or extension?](#app-or-extension) · [Install](#install) · [Pick your output device](#pick-your-output-device) · [Set the channel count](#set-the-channel-count)<br>
+**Know more:** [Features](#features) · [How it works](#how-it-works) · [Automatic start](#automatic-start) · [Coming from foobar2000](#coming-from-foobar2000) · [Privacy](#privacy)<br>
+**Before you rely on it:** [Known limits](#known-limits) · [What has been tested](#what-has-been-tested) · [Versions](#versions)<br>
+**Project:** [Documentation](#documentation) · [Development](#development) · [Licence](#licence)
 
-## Features
+## App or extension?
 
-- **Downmix you control.** Channels are lined up before they are added, so nothing cancels. Set the level of front, centre, rear and subwoofer when 5.1 or 7.1 becomes stereo. Raise the centre when dialogue is too quiet.
-- **Upmix that listens.** It fills whatever your speakers have and the source lacks: stereo to 5.1, 5.1 to 7.1 or 7.1.4, 3.0, 4.0. Each frequency is placed by level and phase: voices stay in front, ambience goes to the sides, rear and ceiling.
-- **Virtual 7.1.4 for any headphones.** Twelve speakers around and above you, rendered with ear measurements from the MIT Media Lab. No vendor software needed.
-- **Profiles for every device.** Headphones, soundbars, stereo, 2.1, 3.0, 3.1, 4.0, 4.1, 5.0, 5.1, 7.1, 5.1.4 and 7.1.4.
-- **Your own presets.** Save them by name and give each site its own sound.
-- **Honest A/B comparison.** Switch to the original at the same loudness with `Alt+Shift+B`.
-- **Constant volume.** Adverts and new videos no longer make you jump, while quiet scenes stay quiet.
-- **Speaker calibration.** Level and delay for each speaker, set by ear.
-- **Starts where you want.** Keep a site or a tab always on or always off.
-- **VU meters.** One per channel, for source and output, also in a separate window.
-- **Channel test.** Play one channel at a time and hear where it lands.
-- **22 languages,** including right-to-left Arabic and Persian.
+| | App | Extension |
+|---|---|---|
+| **Best for** | Films, concerts and music outside the browser | Streaming sites |
+| **Works on** | Every program, and you choose which to include or leave out | Sites and tabs, each with its own rule and sound |
+| **Runs on** | Windows 10 (2004) or later, Linux with PipeWire, macOS 14.2 or later | Chrome, Edge, Brave, Opera, Vivaldi, Firefox |
+| **Original 5.1 from a site** | Only if the browser sends it | Yes, where the site allows it |
+| **Added delay** | About 50 ms on a Windows test machine, [details](docs/desktop.md#delay) | Up to about 11 ms of processing |
 
-![VU meter window with two source channels and eight output channels](docs/vu-meter.png)
+You can keep both. In that case leave the browser out of the app, in its **Programs** tab, or that sound is processed twice.
 
 ## Install
 
-| Browser | How |
-|---|---|
-| Chrome, Edge, Brave, Opera, Vivaldi | One zip for all, loaded as an unpacked extension. It stays installed |
-| Firefox | Temporary load only: **Firefox removes it when it closes**, because the package is not signed by Mozilla yet |
-| Firefox Developer Edition, Nightly, ESR | Permanent install after setting `xpinstall.signatures.required` to `false` in `about:config` ([how](docs/install.md#firefox-developer-edition-nightly-esr)) |
-| Safari | Not supported, [here is why](docs/install.md#safari) |
+### The app
 
-**[Step-by-step instructions for each browser](docs/install.md)**
+| System | File in the [latest release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest) | Good to know |
+|---|---|---|
+| Windows | `…_x64-setup.exe` | Not signed: choose **More info**, then **Run anyway** |
+| macOS | `…_universal.dmg` | Not notarised: allow it in **Privacy & Security** |
+| Debian, Ubuntu, Mint | `…_amd64.deb` | PipeWire 0.3.65 or later |
+| Fedora, openSUSE | `….x86_64.rpm` | PipeWire 0.3.65 or later |
+| Other Linux systems | `…_amd64.AppImage` | Make it executable first |
+
+**[The app, step by step](docs/desktop.md#install)**
+
+### The extension
+
+| Browser | File | Does it stay installed? |
+|---|---|---|
+| Chrome, Edge, Brave, Opera, Vivaldi | `…-chrome.zip` | Yes |
+| Firefox | `…-firefox.xpi` | **No.** Mozilla has not signed it yet, so Firefox removes it when it closes |
+| Firefox Developer Edition, Nightly, ESR | `…-firefox.xpi` | Yes, after [changing one setting](docs/install.md#firefox-developer-edition-nightly-esr) |
+| Safari | | Not supported, [here is why](docs/install.md#safari) |
+
+**[The extension, step by step](docs/install.md)**
+
+### The first minute
+
+1. Play something and press **Turn on**.
+2. Choose your **Output device** with the table below.
+3. Watch the meters: **Source** is what arrives, **Output** is what your speakers get.
+4. Press **A/B** to compare with the original at the same loudness.
 
 ## Pick your output device
 
@@ -85,9 +95,11 @@ Adjustable downmix, real upmix, virtual 7.1.4 for headphones and a VU meter on e
 
 If the device takes fewer channels than the profile needs, the panel says so and the output adapts.
 
+<p><img src="docs/img/layouts.en.svg" alt="Eight rooms seen from above, from 2.0 to 7.1.4, with the position and the name of each speaker"></p>
+
 ## Set the channel count
 
-The browser can only send the channels that the system offers.
+Browsers and programs can only send the channels that the system offers.
 
 <details>
 <summary><b>Windows</b></summary>
@@ -134,28 +146,47 @@ Open **Audio MIDI Setup**, select the device and use **Configure Speakers**.
 
 </details>
 
-## Automatic start and exclusions
+## Features
 
-Open the **Automatic** tab in the panel. Until you change something there, Sweet Spot starts only when you turn it on.
+**Sound**
 
-| Choice | What it does |
-|---|---|
-| This site | Always on or always off here, subdomains included. `music.youtube.com` can differ from `youtube.com` |
-| This tab | Always on or always off in this tab, whatever site it shows |
-| Other sites | What happens everywhere else. Choose **Always on** and mark the exceptions **Always off** |
-| Saved sites | The full list. Add, change or remove a site without visiting it |
+- **Upmix that listens.** It fills whatever your speakers have and the source lacks: stereo to 5.1, 5.1 to 7.1 or 7.1.4. Each frequency is placed by level and phase: voices stay in front, ambience goes to the sides, rear and ceiling.
+- **Downmix you control.** Channels are lined up before they are added, so nothing cancels. Front, centre, rear and subwoofer each have a level. Dialogue too quiet? Raise the centre.
+- **Virtual 7.1.4 for any headphones.** Twelve speakers around and above you, rendered with ear measurements from the MIT Media Lab. No vendor software needed.
+- **Constant volume.** Adverts and new videos no longer make you jump, while quiet scenes stay quiet.
 
-- **Order.** This tab, then the main button on the current site, then saved sites, then other sites. Pressing the main button clears the choice for this tab.
-- **How long a tab choice lasts.** Until you close the tab. Firefox also keeps it when it restores your session after a restart. Chrome forgets it when the browser closes, so use a saved site for something permanent.
-- **Permission.** Starting without a click needs access to the site. The browser asks for the sites you mark, or for all sites if you choose **Always on** for a tab or for other sites. Marking a site **Always off** needs none.
-- **Embedded players** on another domain need access to all sites.
-- **Direct access only.** Tab capture needs a click, so it never starts by itself.
+**Control**
 
-Each site can also have its own preset. Export and Import include sites, presets and calibration.
+- **Profiles** for headphones, soundbars and speakers: stereo, 2.1, 3.0, 3.1, 4.0, 4.1, 5.0, 5.1, 7.1, 5.1.4 and 7.1.4.
+- **Presets.** Five ready ones, plus your own. In the extension each site can have its own sound.
+- **Rules.** Always on or always off, for a program in the app, for a site or a tab in the extension.
+- **Calibration.** Level and delay for each speaker, set by ear.
+- **Matrix.** A free grid for any routing you can think of.
 
-## Controls
+**See and compare**
 
-The [guide](docs/guide.md) explains every control: what it does, its range, its starting value and when to change it.
+- **VU meters** on every channel, source and output, also in a separate window.
+- **Honest A/B.** `Alt+Shift+B` switches to the original at the same loudness.
+- **Channel test.** One channel at a time, to hear where it lands.
+- **22 languages,** including right-to-left Arabic and Persian.
+
+<p><img src="docs/guide/en/vu-meter.png" alt="VU meter window with two source channels and eight output channels"></p>
+
+## How it works
+
+<p><img src="docs/img/chain.en.svg" alt="The sound goes through source, mix, stereo width, subwoofer, rear delay, constant volume, volume, virtual room, calibration and limiter"></p>
+
+Sweet Spot first listens for which channels really carry sound, because many programs send a 5.1 stream even for stereo music. Then it goes straight from that layout to yours, never through stereo. If the two already match, the channels are not remixed at all.
+
+The [guide](docs/guide.md) explains every control along the way: what it does, its range, its starting value and when to change it.
+
+## Automatic start
+
+Until you say otherwise, the extension starts only when you turn it on. In its **Automatic** tab you can keep a site or a tab always on or always off, turn it on everywhere with a few exceptions, and give each site its own preset. The [guide](docs/guide.md#automatic) has the details, and explains [which permissions](docs/guide.md#permissions-for-automatic-start) this needs.
+
+The app has a **Programs** tab instead, and can [start with the computer](docs/desktop.md#use-it).
+
+## Coming from foobar2000
 
 The panel follows foobar2000's channel components, so the names should feel familiar.
 
@@ -167,9 +198,13 @@ The panel follows foobar2000's channel components, so the names should feel fami
 
 All the code here is original. FreeSurround is GPL software: only its documented parameter names and ranges were used as a reference. This project is not affiliated with foobar2000.
 
-**Reading the meters.** The bar is the average level with VU timing (300 ms). The line is the peak, held for 1.5 seconds. The scale runs from -60 to 0 dBFS. Output is measured before the limiter and, with headphones, on the virtual speakers.
+## Privacy
+
+Sound is processed on your computer and is never recorded or sent. There is no account, no telemetry and no update check: once installed, nothing here contacts a server. Settings stay in the browser or in [a file on your computer](docs/desktop.md#your-settings). What each browser permission is for is explained [here](docs/install.md#what-the-extension-asks-for).
 
 ## Known limits
+
+These are about the extension. The app has [its own list](docs/desktop.md#known-limits).
 
 - **Stereo sites stay stereo at the source.** YouTube does not list browsers among its 5.1 devices. Upmix simulates space; it cannot recover a mix that was never sent.
 - **Direct access** keeps the original channels. It does not work when a site serves media from another domain without permission (CORS).
@@ -180,30 +215,51 @@ All the code here is original. FreeSurround is GPL software: only its documented
 
 ## What has been tested
 
+This table is about the extension. The app has [its own](docs/desktop.md#what-has-been-tested).
+
 | | Status |
 |---|---|
-| Chromium on Linux, test signals, virtual outputs from stereo to 7.1.4 | Tested |
-| Firefox engine (Floorp 12.21, Gecko 162) on Linux, same signals, outputs from 2.1 to 7.1 | Tested |
-| Mozilla's own Firefox 161 on Linux: a real page, in stereo and in headphones | Tested |
-| PulseAudio | Tested |
-| PipeWire settings | Taken from its source code, not run |
-| Windows, macOS | Not tested yet |
-| Netflix and other protected services | Not tested yet |
-| Stereo upmixed to 5.1 and the channel test on a real soundbar | Reported working by a user (0.4.0) |
-| Edge, Brave, Opera, Vivaldi | Same package as Chrome, not tested one by one |
-| Other real headphones, speakers and soundbars | Not tested yet |
-| Real 5.1 content on a real device | Works in the [desktop app](docs/desktop.md#what-has-been-tested). Not tested yet with the extension |
-| Translations | Not reviewed by native speakers |
+| Chromium on Linux, test signals, virtual outputs from stereo to 7.1.4 | ✅ Tested |
+| Firefox engine (Floorp 12.21, Gecko 162) on Linux, same signals, outputs from 2.1 to 7.1 | ✅ Tested |
+| Mozilla's own Firefox 161 on Linux: a real page, in stereo and in headphones | ✅ Tested |
+| PulseAudio | ✅ Tested |
+| Stereo upmixed to 5.1 and the channel test on a real soundbar | 👤 Reported working by a user (0.4.0) |
+| Edge, Brave, Opera, Vivaldi | ➖ Same package as Chrome, not tested one by one |
+| PipeWire settings for Chrome | ➖ Taken from its source code, not run |
+| Windows and macOS, by us | ❌ Not yet |
+| Netflix and other protected services | ❌ Not yet |
+| Other real headphones, speakers and soundbars | ❌ Not yet |
+| Real 5.1 content on a real device | ❌ Not yet. It works in the [app](docs/desktop.md#what-has-been-tested), reported by a user |
+| Translations | ❌ Not reviewed by native speakers |
+
+## Versions
+
+The [releases page](https://github.com/KonjikiNoYami1991/SweetSpot/releases) has every package. New since v0.6.0, in extension 0.6.1 and app 0.1.1:
+
+- The sound field upmix and the adaptive downmix add about 11 ms. In v0.6.0 they add 43.
+- The app is faster overall, and shows its delay in the panel.
+- On Windows the app copes with [passthrough and exclusive mode](docs/desktop.md#passthrough-and-exclusive-mode), and you choose how.
+
+## Documentation
+
+| Page | What you find |
+|---|---|
+| [Install the extension](docs/install.md) | Each browser step by step, updates, permissions, problems |
+| [The desktop app](docs/desktop.md) | Installation, programs, devices, delay, passthrough |
+| [Guide to every control](docs/guide.md) | Each tab and slider, setups for your speakers, recipes, glossary |
+
+Something missing or wrong? [Open an issue](https://github.com/KonjikiNoYami1991/SweetSpot/issues) and say your system, your browser or program, your output device and the line you read under the meters.
 
 ## Development
 
-No dependencies. In Chrome load the folder as it is; for Firefox run the build, which writes its own manifest.
+These steps are for the extension, which has no dependencies. In Chrome load the folder as it is; for Firefox run the build, which writes its own manifest. To build the app see [its page](docs/desktop.md#build-it).
 
 ```sh
 node --test test/*.test.js       # audio engine, rules and guide tests
 python3 test/firefox.py          # the packed extension in Firefox, recorded (Linux)
 python3 tools/build-locales.py   # rebuild _locales/ from tools/lang/
 python3 tools/build-zip.py       # create the Chrome zip and the Firefox xpi in dist/
+python3 tools/build-art.py       # redraw the pictures in docs/img/
 ```
 
 | Path | What it does |
