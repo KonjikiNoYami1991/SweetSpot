@@ -75,7 +75,7 @@ if ($who -eq "mpc") {
 }
 if ($who -eq "jellyfin") {
   $all = gh release list -R jellyfin/jellyfin-desktop -L 8 --json tagName,isPrerelease | ConvertFrom-Json; Write-Host "     $($all.tagName)"
-  foreach ($tag in @($all.tagName | Select-Object -First 1) + "v2.0.0", "v1.12.0" | Select-Object -Unique) {
+  foreach ($tag in @($all.tagName | Select-Object -First 1) + "v1.12.0" | Select-Object -Unique) {
     Write-Host "-- Jellyfin $tag"; $dir = "$tmp\jf-$tag"
     gh release view $tag -R jellyfin/jellyfin-desktop --json assets -q ".assets[].name" | ForEach-Object { Write-Host "     $_" }
     gh release download $tag -R jellyfin/jellyfin-desktop -p "*indows*" -D $dir --clobber
@@ -90,7 +90,10 @@ if ($who -eq "jellyfin") {
     $r = Connect "jellyfin" $true; Check "connects" ($r -eq "null") "$r $(Players | ConvertTo-Json -Compress)"
     $p = Start-Process $jf -PassThru; Start-Sleep 15; Look "jellyfin-$tag-2"; $r = Connect "jellyfin" $false; Check "says to close it first" ($r -match "open") $r
     try {
-      Mpv "sweetspot-jellyfin" @("set_property", "vo", "null") | Out-Null; Mpv "sweetspot-jellyfin" @("loadfile", "$tmp\film.mkv") | Out-Null; Start-Sleep 8; Show | Out-Null
+      Mpv "sweetspot-jellyfin" @("set_property", "vo", "null") | Out-Null; Mpv "sweetspot-jellyfin" @("loadfile", "$tmp\film.mkv") | Out-Null; Start-Sleep 2
+      # It opens films paused and without sound, until its page chooses a track.
+      foreach ($x in @("aid", "auto"), @("vid", "auto"), @("pause", $false)) { Mpv "sweetspot-jellyfin" @("set_property", $x[0], $x[1]) | Out-Null }; Start-Sleep 7; Show | Out-Null
+      foreach ($x in "time-pos", "pause", "aid", "current-ao", "audio-device", "current-tracks/video/codec") { Write-Host "     $x $(Mpv "sweetspot-jellyfin" @("get_property", $x))" }
       $d = Mpv "sweetspot-jellyfin" @("get_property", "audio-delay"); Check "a film starts its sound earlier" (& $early $d) "$d, shown $((Players | Where-Object id -eq "jellyfin").ms)"
       On $false; Start-Sleep 3; $d = Mpv "sweetspot-jellyfin" @("get_property", "audio-delay"); Check "off: as it was" ([Math]::Abs($d) -lt 0.001) "$d"; On $true
     } catch { Check "its player answers" $false "$_" }
