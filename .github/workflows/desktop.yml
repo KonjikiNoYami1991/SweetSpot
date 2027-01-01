@@ -72,9 +72,9 @@ jobs:
         run: |
           $dir = "..\target\release\bundle\nsis"; $new = (Get-ChildItem $dir\*-setup.exe).FullName; New-Item ..\old -ItemType Directory | Out-Null
           Move-Item $new ..\new-setup.exe
-          Set-Content old.json '{"bundle":{"windows":{"nsis":{"installMode":"currentUser","installerHooks":null}}}}'
+          Set-Content old.json '{"version":"0.1.2","bundle":{"windows":{"nsis":{"installMode":"currentUser","installerHooks":null}}}}'
           npx --yes @tauri-apps/cli@2 bundle --bundles nsis --config old.json; if ($LASTEXITCODE) { exit 1 }
-          Move-Item $new ..\old\setup.exe; Move-Item ..\new-setup.exe $new
+          Move-Item $dir\*_0.1.2_*-setup.exe ..\old\setup.exe; Move-Item ..\new-setup.exe $new
           cd ..; ./test/setup.ps1 $new "$pwd\old\setup.exe"
       # Install the package as a person would, open the app and look at it.
       - if: runner.os == 'Windows'

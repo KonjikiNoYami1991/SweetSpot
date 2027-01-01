@@ -10,7 +10,7 @@ Every section of the panel and every control in it.
 
 </div>
 
-This guide describes extension 0.6.2 and app 0.1.2. Names, ranges and starting values are the ones you see in the panel. The **?** next to a name gives a short version of what you read here. v0.6.0 has neither those nor **Audio delay**, and where you read *about 11 ms* here it takes 43.
+This guide describes version 0.6.3 of the app and of the extension. You find your version in the panel, under the name. Names, ranges and starting values are the ones you see in the panel. The **?** next to a name gives a short version of what you read here. v0.6.0 has neither those nor **Audio delay**, and where you read *about 11 ms* here it takes 43.
 
 > [!TIP]
 > In a hurry? Go to the [setup for your speakers](#setups-step-by-step), the [recipes](#recipes) or [solve a problem](#solve-a-problem). Everything else can wait.

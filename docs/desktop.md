@@ -13,7 +13,7 @@ The same sound engine as the browser extension, for everything the computer play
 <p align="center"><img src="desktop-main.png" width="420" alt="The app's window with meters, profile, preset and output device"> <img src="desktop-programs.png" width="420" alt="The Programs tab: each program follows the general rule, or is always on or always off"></p>
 
 > [!NOTE]
-> This page describes app 0.1.2. It is young and mostly tested with simulated devices: see [what has been tested](#what-has-been-tested). App 0.1.0, in release v0.6.0, has a longer delay, does not show it, and has no **Passthrough** choice, **Audio delay** or **Lips in time**.
+> This page describes app 0.6.3. It is young and mostly tested with simulated devices: see [what has been tested](#what-has-been-tested). The app in release v0.6.0, which called itself 0.1.0, has a longer delay, does not show it, and has no **Passthrough** choice, **Audio delay** or **Lips in time**.
 
 **Contents:** [App or extension?](#app-or-extension) · [Install](#install) · [Use it](#use-it) · [Delay](#delay) · [Lips in time](#lips-in-time) · [Passthrough and exclusive mode](#passthrough-and-exclusive-mode) · [Messages](#messages) · [Solve a problem](#solve-a-problem) · [Your settings](#your-settings) · [Known limits](#known-limits) · [What has been tested](#what-has-been-tested) · [Build it](#build-it)
 
@@ -110,7 +110,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 
 Sound that goes through the app arrives a little later. The panel shows how much, live, between **Source** and **Output** (*Delay NN ms*). It is an estimate, good to about 10 ms.
 
-| On a Windows test machine with a virtual device | App 0.1.0 | Since 0.1.1 |
+| On a Windows test machine with a virtual device | v0.6.0 | Now |
 |---|---|---|
 | Nothing to mix | 98 ms | 42 to 51 ms |
 | Sound field upmix | 131 ms | 48 to 62 ms |
@@ -149,6 +149,8 @@ The app cannot play a sound before it arrives, but a video player has the whole 
 | Browsers, Windows *Media Player*, streaming apps | No way to send sound earlier is known to us | |
 
 "Tested" means the real player on GitHub's Windows machines, with a simulated sound device: the player does start its sound earlier by the delay Sweet Spot reports. On a real PC, a user reports an almost negligible delay with Jellyfin. The others have not been judged by eye and ear yet.
+
+**Fine tuning**, in the same place, is for your ear: if lips and voices still do not match, move it in steps of 5 ms, from -100 to +100. Positive values bring the sound earlier. It starts from 0.
 
 **By hand.** Use the number you read in the panel, as a negative value. For players based on mpv, **For the video player** in the same place gives the line ready to copy, such as `audio-delay=-0.05` for 50 ms. Remove it when you stop using Sweet Spot, and do not use it together with **Connect**.
 

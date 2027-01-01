@@ -20,6 +20,14 @@ fn main() {
         copy(&root.join(d), &web.join(d));
     }
     copy(Path::new("ui"), &web.join("ui"));
+    // App and extension carry the same number, and show it.
+    let (version, manifest) = (std::env::var("CARGO_PKG_VERSION").unwrap(), fs::read_to_string(root.join("manifest.json")).unwrap());
+    println!("cargo:rerun-if-changed=../../manifest.json");
+    assert!(manifest.contains(&format!("\"version\": \"{version}\"")), "manifest.json and desktop/Cargo.toml must have the same version");
+    let shim = web.join("ui/shim.js");
+    let s = fs::read_to_string(&shim).unwrap();
+    assert!(s.contains("'VERSION'"), "shim.js changed shape");
+    fs::write(&shim, s.replacen("'VERSION'", &format!("'{version}'"), 1)).unwrap();
     for page in ["popup", "vu", "test"] {
         let f = web.join("ui").join(format!("{page}.html"));
         let s = fs::read_to_string(&f).unwrap();

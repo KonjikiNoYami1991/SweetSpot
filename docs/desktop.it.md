@@ -13,7 +13,7 @@ Lo stesso motore audio dell'estensione, per tutto ciò che il computer suona: le
 <p align="center"><img src="desktop-main.it.png" width="420" alt="La finestra dell'app con indicatori, profilo, preset e periferica"> <img src="desktop-programs.it.png" width="420" alt="La scheda Programmi: ogni programma segue la regola generale, oppure è sempre attivo o sempre spento"></p>
 
 > [!NOTE]
-> Questa pagina descrive l'app 0.1.2. È giovane e provata soprattutto con periferiche simulate: guarda [cosa è stato provato](#cosa-è-stato-provato). L'app 0.1.0, nella release v0.6.0, ha un ritardo maggiore, non lo mostra e non ha la scelta **Passthrough**, **Ritardo audio** e **Labbra a tempo**.
+> Questa pagina descrive l'app 0.6.3. È giovane e provata soprattutto con periferiche simulate: guarda [cosa è stato provato](#cosa-è-stato-provato). L'app della release v0.6.0, che si chiamava 0.1.0, ha un ritardo maggiore, non lo mostra e non ha la scelta **Passthrough**, **Ritardo audio** e **Labbra a tempo**.
 
 **Indice:** [App o estensione?](#app-o-estensione) · [Installazione](#installazione) · [Come si usa](#come-si-usa) · [Ritardo](#ritardo) · [Labbra a tempo](#labbra-a-tempo) · [Passthrough e modalità esclusiva](#passthrough-e-modalità-esclusiva) · [Messaggi](#messaggi) · [Risolvi un problema](#risolvi-un-problema) · [Le tue impostazioni](#le-tue-impostazioni) · [Limiti noti](#limiti-noti) · [Cosa è stato provato](#cosa-è-stato-provato) · [Compilarla](#compilarla)
 
@@ -110,7 +110,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 
 Il suono che passa dall'app arriva un po' più tardi. Il pannello mostra di quanto, dal vivo, tra **Sorgente** e **Uscita** (*Ritardo NN ms*). È una stima, precisa entro circa 10 ms.
 
-| Su un computer di prova Windows con una periferica virtuale | App 0.1.0 | Dalla 0.1.1 |
+| Su un computer di prova Windows con una periferica virtuale | v0.6.0 | Ora |
 |---|---|---|
 | Niente da mixare | 98 ms | da 42 a 51 ms |
 | Upmix con campo sonoro | 131 ms | da 48 a 62 ms |
@@ -149,6 +149,8 @@ L'app non può suonare qualcosa prima che arrivi, ma un lettore video ha tutto i
 | Browser, *Lettore multimediale* di Windows, app di streaming | Non conosciamo un modo per anticipare l'audio | |
 
 "Provato" significa il lettore vero sulle macchine Windows di GitHub, con una periferica audio simulata: il lettore fa davvero partire l'audio prima, del ritardo che Sweet Spot dichiara. Su un PC vero, un utente riferisce un ritardo quasi trascurabile con Jellyfin. Gli altri non sono ancora stati giudicati a occhio e orecchio.
+
+**Regolazione fine**, nello stesso punto, è per il tuo orecchio: se labbra e voci non coincidono ancora, spostala a passi di 5 ms, da -100 a +100. I valori positivi anticipano l'audio. Parte da 0.
 
 **A mano.** Usa il numero che leggi nel pannello, come valore negativo. Per i lettori basati su mpv, **Per il lettore video** nello stesso punto ti dà la riga già pronta da copiare, per esempio `audio-delay=-0.05` per 50 ms. Toglila quando smetti di usare Sweet Spot, e non usarla insieme a **Collega**.
 

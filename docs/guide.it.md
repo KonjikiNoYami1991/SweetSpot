@@ -10,7 +10,7 @@ Ogni sezione del pannello e ogni comando che contiene.
 
 </div>
 
-Questa guida descrive l'estensione 0.6.2 e l'app 0.1.2. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola. Il **?** accanto a un nome dà in breve quello che leggi qui. La v0.6.0 non ha né quelli né **Ritardo audio**, e dove qui leggi *circa 11 ms* ne impiega 43.
+Questa guida descrive la versione 0.6.3 dell'app e dell'estensione. La tua la leggi nel pannello, sotto il nome. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola. Il **?** accanto a un nome dà in breve quello che leggi qui. La v0.6.0 non ha né quelli né **Ritardo audio**, e dove qui leggi *circa 11 ms* ne impiega 43.
 
 > [!TIP]
 > Hai fretta? Vai alla [configurazione per le tue casse](#configurazioni-passo-per-passo), alle [ricette](#ricette) o a [risolvi un problema](#risolvi-un-problema). Il resto può aspettare.

@@ -16,6 +16,7 @@ const TABS = {
 };
 // Options that are product terms stay untranslated.
 const FIXED = { engine_mixer: 'Channel Mixer', engine_matrix: 'Matrix Mixer' };
+document.getElementById('version').textContent = chrome.runtime.getManifest().version;
 const CAN_CAPTURE = !!chrome.runtime.getManifest().permissions.includes('tabCapture');
 if (!CAN_CAPTURE) TABS.main.pop(); // Firefox has one way in, so no choice to show
 // `all` is what is stored, `site` the saved site that has its own sound here, `s` what the panel shows.

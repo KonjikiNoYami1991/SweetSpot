@@ -38,7 +38,9 @@ if ($who -eq "steady") {
     & $probe default $dev; Say @{ params = @{ profile = if ($dev -eq "Hi-Fi") { "stereo" } else { "s51" }; upMode = $up } }; Say @{ setup = @{ on = $true; rules = @{ others = $true; apps = @{ probe = $false } } } }; Start-Sleep 1
     $job = Start-Job { param($d, $p) Set-Location $d; & $p delay default 24 good.exe } -ArgumentList "$pwd", $probe; Start-Sleep 5; $seen = @()
     while ($job.State -eq "Running") { Say @{ show = 1 }; $null = $app.StandardOutput.ReadLine(); $m = [regex]::Match($app.StandardOutput.ReadLine(), "delay_ms: Some\(([\d.]+)\).*trouble: \((.*?)\)"); if ($m.Success) { $seen += "$([Math]::Round([double]$m.Groups[1].Value, 1))" + "/" + $m.Groups[2].Value.Replace(" ", "") }; Start-Sleep -Milliseconds 300 }
-    Write-Host "-- $dev, $up`: $($job | Receive-Job)"; Write-Host "     $seen"
+    $o = "$($job | Receive-Job)"; Write-Host "-- $dev, $up`: $o"; Write-Host "     $seen"
+    $real = [double][regex]::Match($o, "added ([\d.]+)").Groups[1].Value; $last = $seen | Select-Object -Last 8 | ForEach-Object { [double]($_ -split "/")[0] }
+    $far = ($last | ForEach-Object { [Math]::Abs($_ - $real) } | Measure-Object -Maximum).Maximum; Check "the app knows its delay" ($last.Count -eq 8 -and $far -le 5) "off by $([Math]::Round($far, 1)) at most"
   } }
 }
 if ($who -eq "mpv") {

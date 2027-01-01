@@ -266,17 +266,35 @@ fn vlcrc(old: &str, on: bool) -> Option<String> {
     Some(lines.join("\n") + "\n")
 }
 
-/// What players hear about our delay: whole steps, and only when it really changed, since a player
-/// answers each change with a small jump.
+/// What players hear about our delay. A player answers each change with a small jump, even a picture that
+/// slows down for a moment: when a film starts nobody minds, later only a real change is worth it.
 #[derive(Default)]
-struct Told(i64);
+struct Told {
+    said: i64,
+    /// A slow average, and how many times we listened since the sound started.
+    mean: f64,
+    heard: u32,
+}
 impl Told {
+    /// To be called twice a second.
     fn hear(&mut self, ms: Option<f64>) -> i64 {
         // Nothing plays: what was true before the pause will be true after it.
-        if let Some(ms) = ms.filter(|ms| (ms - self.0 as f64).abs() >= 6.0) {
-            self.0 = (ms / 5.0).round() as i64 * 5;
+        let Some(ms) = ms else {
+            self.heard = 0;
+            return self.said;
+        };
+        // Another mode or another device.
+        if (ms - self.mean).abs() > 20.0 {
+            self.heard = 0;
         }
-        self.0
+        self.heard += 1;
+        let early = self.heard <= 12;
+        self.mean += (ms - self.mean) / self.heard.min(if early { 4 } else { 20 }) as f64;
+        let bear = if early { 3.0 } else { 10.0 };
+        if (self.mean - self.said as f64).abs() >= bear {
+            self.said = self.mean.round() as i64;
+        }
+        self.said
     }
 }
 
@@ -481,7 +499,11 @@ mod tests {
     #[test]
     fn small_changes_are_not_worth_a_jump() {
         let mut t = Told::default();
-        assert_eq!([Some(48.0), Some(52.0), None, Some(46.0), Some(61.0)].map(|m| t.hear(m)), [50, 50, 50, 50, 60]);
+        assert_eq!([Some(48.0), Some(50.0), None].map(|m| t.hear(m)), [48; 3]);
+        // A figure that sways by ten is told once, and a new mode at once.
+        let sway: Vec<_> = (0..200).map(|i| t.hear(Some(61.0 + 5.0 * (i as f64 / 9.0).sin()))).collect();
+        assert!(sway[12..].iter().all(|m| *m == sway[12]) && (56..=66).contains(&sway[12]), "{sway:?}");
+        assert_eq!([t.hear(Some(100.0)), t.hear(None)], [100; 2]);
     }
     /// Needs mpv: a real one is driven, as Jellyfin's would be.
     #[test]

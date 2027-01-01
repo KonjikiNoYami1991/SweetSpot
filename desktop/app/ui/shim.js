@@ -24,7 +24,7 @@
   const open = ({ url }) => invoke('window', { page: page(url) });
   globalThis.chrome = {
     runtime: {
-      getManifest: () => ({ permissions: [] }), getURL: (p) => `/${p}`, getPlatformInfo: async () => ({ os: 'app' }),
+      getManifest: () => ({ permissions: [], version: 'VERSION' }), getURL: (p) => `/${p}`, getPlatformInfo: async () => ({ os: 'app' }),
       sendMessage: async ({ cmd }) => (commands[cmd] ? commands[cmd]() : null),
     },
     i18n: { getUILanguage: () => navigator.language },
