@@ -13,9 +13,9 @@ Lo stesso motore audio dell'estensione, per tutto ciò che il computer suona: le
 <p align="center"><img src="desktop-main.it.png" width="420" alt="La finestra dell'app con indicatori, profilo, preset e periferica"> <img src="desktop-programs.it.png" width="420" alt="La scheda Programmi: ogni programma segue la regola generale, oppure è sempre attivo o sempre spento"></p>
 
 > [!NOTE]
-> Questa pagina descrive l'app 0.1.1. È giovane e provata soprattutto con periferiche simulate: guarda [cosa è stato provato](#cosa-è-stato-provato). L'app 0.1.0, nella release v0.6.0, ha un ritardo maggiore, non lo mostra e non ha la scelta **Passthrough**.
+> Questa pagina descrive l'app 0.1.2. È giovane e provata soprattutto con periferiche simulate: guarda [cosa è stato provato](#cosa-è-stato-provato). L'app 0.1.0, nella release v0.6.0, ha un ritardo maggiore, non lo mostra e non ha la scelta **Passthrough**, **Ritardo audio** e **Labbra a tempo**.
 
-**Indice:** [App o estensione?](#app-o-estensione) · [Installazione](#installazione) · [Come si usa](#come-si-usa) · [Ritardo](#ritardo) · [Passthrough e modalità esclusiva](#passthrough-e-modalità-esclusiva) · [Messaggi](#messaggi) · [Risolvi un problema](#risolvi-un-problema) · [Le tue impostazioni](#le-tue-impostazioni) · [Limiti noti](#limiti-noti) · [Cosa è stato provato](#cosa-è-stato-provato) · [Compilarla](#compilarla)
+**Indice:** [App o estensione?](#app-o-estensione) · [Installazione](#installazione) · [Come si usa](#come-si-usa) · [Ritardo](#ritardo) · [Labbra a tempo](#labbra-a-tempo) · [Passthrough e modalità esclusiva](#passthrough-e-modalità-esclusiva) · [Messaggi](#messaggi) · [Risolvi un problema](#risolvi-un-problema) · [Le tue impostazioni](#le-tue-impostazioni) · [Limiti noti](#limiti-noti) · [Cosa è stato provato](#cosa-è-stato-provato) · [Compilarla](#compilarla)
 
 ## App o estensione?
 
@@ -87,7 +87,7 @@ Con un'uscita stereo i programmi mandano già stereo. Per ricevere 5.1 o 7.1 ver
 
 ## Come si usa
 
-Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](guide.it.md). Queste parti sono diverse. Le prime quattro sono in fondo alla scheda **Principale**.
+Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](guide.it.md). Queste parti sono diverse. Le prime quattro sono in fondo alla scheda **Principale**. Il **?** accanto a un nome lo spiega.
 
 | Comando | Cosa fa |
 |---|---|
@@ -97,6 +97,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 | **Avvia con il computer** | Apre l'app nascosta, con l'audio come l'avevi lasciato |
 | **Programmi > Altri programmi** | Cosa succede ai programmi senza una scelta propria |
 | **Programmi > l'elenco** | *Sempre attivo* o *Sempre spento* per un programma. Ha effetto mentre suona |
+| **Programmi > Labbra a tempo** | Permette ai lettori video di anticipare l'audio, vedi [sotto](#labbra-a-tempo) |
 
 - **Per elaborare un solo programma** metti *Altri programmi* su Sempre spento e quel programma su *Sempre attivo*.
 - **Se su Windows hai scelto un'uscita in Preleva da,** alcuni programmi seguono la tua scelta solo quando ripartono.
@@ -109,7 +110,7 @@ Il pannello è quello dell'estensione, quindi vale la [guida a tutti i comandi](
 
 Il suono che passa dall'app arriva un po' più tardi. Il pannello mostra di quanto, dal vivo, tra **Sorgente** e **Uscita** (*Ritardo NN ms*). È una stima, precisa entro circa 10 ms.
 
-| Su un computer di prova Windows con una periferica virtuale | App 0.1.0 | App 0.1.1 |
+| Su un computer di prova Windows con una periferica virtuale | App 0.1.0 | Dalla 0.1.1 |
 |---|---|---|
 | Niente da mixare | 98 ms | da 42 a 51 ms |
 | Upmix con campo sonoro | 131 ms | da 48 a 62 ms |
@@ -119,16 +120,37 @@ La maggior parte è Windows che consegna e riprende il suono, e non si può togl
 
 **Giochi e chiamate.** Escludili nella scheda **Programmi**: non hanno nessun ritardo aggiunto.
 
-**Film e concerti.** L'app non può suonare qualcosa prima che arrivi, ma un lettore ha tutto il file e può mandarlo in anticipo:
+**Film e concerti.** L'app lo recupera con l'aiuto del lettore, vedi [Labbra a tempo](#labbra-a-tempo).
 
-| Lettore | Cosa fare |
-|---|---|
-| mpv | [`audio-delay`](https://github.com/mpv-player/mpv/blob/master/DOCS/man/options.rst) con un valore negativo in secondi: `audio-delay=-0.05` per 50 ms |
-| App desktop di Jellyfin | La stessa riga in [*Manual MPV Configuration*](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json) (letto nel suo codice, non provato) |
-
-Usa il numero che leggi nel pannello.
+**Più tardi, apposta.** Se senti le parole prima che si muovano le labbra, alza **Ritardo audio** nella scheda **Principale**, da 0 a 300 ms. I lettori non lo compensano.
 
 **Qualche millisecondo in meno.** L'upmix **Surround** e il downmix **Standard** evitano gli 11 ms dei modi più raffinati.
+
+## Labbra a tempo
+
+L'app non può suonare qualcosa prima che arrivi, ma un lettore video ha tutto il file e può mandare l'audio in anticipo. Sweet Spot gli dice di quanto, e lo aggiorna se il ritardo cambia. Succede solo mentre c'è un video. La musica e i programmi che hai escluso non vengono toccati.
+
+**Su Linux** non c'è niente da impostare: Sweet Spot dichiara il suo ritardo al sistema, e i lettori che tengono insieme audio e immagini lo leggono lì.
+
+**Su Windows e macOS** apri la scheda **Programmi**, cerca **Labbra a tempo** e premi **Collega** accanto al tuo lettore. Il pulsante compare per i lettori trovati nel computer. **Scollega** rimette tutto com'era.
+
+| Lettore | Come | Provato |
+|---|---|---|
+| App desktop di Jellyfin | **Collega**, a Jellyfin chiuso | ✅ 2.1.0-pre2 su Windows. Su macOS non provata |
+| mpv, mpv.net | **Collega**, poi riapri il lettore | ✅ mpv su Windows. mpv.net, e mpv su macOS: non provati |
+| VLC | **Collega**, a VLC chiuso | ✅ Windows. macOS: non provato |
+| MPC-HC, il lettore dei pacchetti K-Lite | **Collega** | ✅ Windows |
+| MPC-BE | **Collega** | ✅ Windows |
+| SMPlayer, con mpv al suo interno | **Collega** | ✅ Windows |
+| Lettori su Linux | Da soli | ✅ Il ritardo arriva al sistema. mpv e gli altri non verificati uno per uno |
+| IINA (macOS) | A mano: `audio-delay` tra le opzioni aggiuntive di mpv, nelle sue impostazioni avanzate | ❌ Non provato |
+| Kodi | A mano: [*Audio offset*](https://kodi.wiki/view/Audio_and_Subtitle_Settings) durante un film, poi *Set as default for all videos*. Qui è al contrario: scegli *Ahead by*, un valore positivo | ❌ Non provato |
+| Plex HTPC, PotPlayer e altri con un'impostazione del ritardo audio | A mano, con un valore negativo | ❌ Non provati |
+| Browser, *Lettore multimediale* di Windows, app di streaming | Non conosciamo un modo per anticipare l'audio | |
+
+"Provato" significa il lettore vero sulle macchine Windows di GitHub, con una periferica audio simulata: il lettore fa davvero partire l'audio prima, del ritardo che Sweet Spot dichiara. Nessuno l'ha ancora giudicato a occhio e orecchio su casse vere.
+
+**A mano.** Usa il numero che leggi nel pannello, come valore negativo. Per i lettori basati su mpv, **Per il lettore video** nello stesso punto ti dà la riga già pronta da copiare, per esempio `audio-delay=-0.05` per 50 ms. Toglila quando smetti di usare Sweet Spot, e non usarla insieme a **Collega**.
 
 ## Passthrough e modalità esclusiva
 
@@ -180,6 +202,7 @@ La riga sotto gli indicatori. I messaggi in comune con l'estensione sono nella [
 | Il browser sembra rimbombare | Lì lavora anche l'estensione: metti il browser su *Sempre spento* in **Programmi** |
 | Un film protetto è muto | Metti quel programma su *Sempre spento* |
 | Giochi o chiamate sembrano in ritardo | Escludili, vedi [Ritardo](#ritardo) |
+| Nei film le voci arrivano dopo le labbra | [Labbra a tempo](#labbra-a-tempo) |
 | La finestra non torna | Fai clic sull'icona vicino all'orologio, o riapri l'app |
 
 Altro sul suono vero e proprio nella [guida](guide.it.md#risolvi-un-problema).
@@ -215,6 +238,7 @@ L'app le tiene in `settings.json`, in questa cartella:
 | Linux, PipeWire con periferiche simulate da stereo a 5.1.4: includere ed escludere programmi, cambiare periferica, spegnere | ✅ Provato, a ogni modifica |
 | Windows senza cavo: livelli, 5.1, mixer volume, scelta dei programmi, volumi ripristinati dopo un blocco o uno spegnimento, attesa mentre un programma tiene la periferica in modalità esclusiva, rifiutarla su richiesta, ritardo aggiunto | ✅ Provato sulle macchine di GitHub con periferiche simulate, a ogni modifica |
 | PC Windows con una soundbar vera, 5.1: prova canali, stereo da YouTube a 5.1, file 5.1 veri in foobar2000 e un film con audio AC3 5.1 nell'app desktop di Jellyfin (passthrough spento), riconosciuti subito | 👤 Funziona secondo un utente |
+| Lettori video veri su Windows che anticipano l'audio | Vedi [Labbra a tempo](#labbra-a-tempo) |
 | Programma di installazione Windows: per un utente, per tutti, dall'uno all'altro, aggiornamento, rimozione | ✅ Provato sulle macchine di GitHub, a ogni modifica |
 | Windows con *Preleva da* | ✅ Come sopra |
 | macOS 26, con una periferica virtuale: livelli, scelta dei programmi | ✅ Provato sulle macchine di GitHub. Non ancora su un Mac vero |

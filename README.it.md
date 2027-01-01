@@ -29,7 +29,7 @@ Ha due forme, con lo stesso motore audio: un'**estensione per browser** e un'**a
 </table>
 
 > [!NOTE]
-> Sweet Spot è un progetto giovane. Prima di farci affidamento guarda [cosa è stato provato](#cosa-è-stato-provato). Queste pagine descrivono l'estensione 0.6.1 e l'app 0.1.1: se l'[ultima release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest) è ancora la v0.6.0, qualcosa [non c'è ancora](#versioni).
+> Sweet Spot è un progetto giovane. Prima di farci affidamento guarda [cosa è stato provato](#cosa-è-stato-provato). Queste pagine descrivono l'estensione 0.6.2 e l'app 0.1.2: se l'[ultima release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest) è ancora la v0.6.0, qualcosa [non c'è ancora](#versioni).
 
 ## Indice
 
@@ -234,10 +234,13 @@ Questa tabella riguarda l'estensione. L'app ha [la sua](docs/desktop.it.md#cosa-
 
 ## Versioni
 
-Nella [pagina delle release](https://github.com/KonjikiNoYami1991/SweetSpot/releases) trovi tutti i pacchetti. Novità rispetto alla v0.6.0, nell'estensione 0.6.1 e nell'app 0.1.1:
+Nella [pagina delle release](https://github.com/KonjikiNoYami1991/SweetSpot/releases) trovi tutti i pacchetti. Novità rispetto alla v0.6.0, nell'estensione 0.6.2 e nell'app 0.1.2:
 
 - L'upmix con campo sonoro e il downmix adattivo aggiungono circa 11 ms. Nella v0.6.0 ne aggiungono 43.
 - L'app è più rapida nel complesso, e mostra il suo ritardo nel pannello.
+- Nei film l'app fa [partire prima l'audio](docs/desktop.it.md#labbra-a-tempo) a Jellyfin, mpv, VLC, MPC-HC, MPC-BE e altri lettori, così labbra e voci coincidono.
+- **Ritardo audio**, da 0 a 300 ms, nell'app e nell'estensione.
+- Un **?** accanto a ogni comando tecnico lo spiega, in tutte le 22 lingue.
 - Su Windows l'app gestisce [passthrough e modalità esclusiva](docs/desktop.it.md#passthrough-e-modalità-esclusiva), e scegli tu come.
 
 ## Documentazione

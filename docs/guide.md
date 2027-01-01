@@ -10,7 +10,7 @@ Every section of the panel and every control in it.
 
 </div>
 
-This guide describes extension 0.6.1 and app 0.1.1. Names, ranges and starting values are the ones you see in the panel. In v0.6.0 the controls are the same, but where you read *about 11 ms* here, that version takes 43.
+This guide describes extension 0.6.2 and app 0.1.2. Names, ranges and starting values are the ones you see in the panel. The **?** next to a name gives a short version of what you read here. v0.6.0 has neither those nor **Audio delay**, and where you read *about 11 ms* here it takes 43.
 
 > [!TIP]
 > In a hurry? Go to the [setup for your speakers](#setups-step-by-step), the [recipes](#recipes) or [solve a problem](#solve-a-problem). Everything else can wait.
@@ -551,7 +551,7 @@ The calibration is saved for each **Output device** profile and does not change 
 | Harsh or pumping sound | Level too high | Lower **Volume** until the lines on the output meters stop turning red |
 | The subwoofer is silent | No subwoofer channel in the output, or no bass sent to it | Check for **LFE** in **Output**, then **Use subwoofer** and **Upmixed volume** |
 | The ceiling is silent | The device or the browser takes no height channels | You need the 5.1.4 or 7.1.4 profile, 10 or 12 channels and not Firefox, or headphones |
-| Lips and voices out of step | Processing takes time | Upmix **Surround**, Downmix **Standard**. In the app see [Delay](desktop.md#delay) |
+| Lips and voices out of step | Processing takes time | Upmix **Surround**, Downmix **Standard**. In the app see [Lips in time](desktop.md#lips-in-time) |
 | A control changes nothing | It belongs to another mode | See [which tabs matter](#start-here), and check that **Mixer** is on Channel Mixer |
 | In Firefox everything is back to the start | A temporary add-on loses its settings | [Export before closing](install.md#firefox) |
 

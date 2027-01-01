@@ -13,9 +13,9 @@ The same sound engine as the browser extension, for everything the computer play
 <p align="center"><img src="desktop-main.png" width="420" alt="The app's window with meters, profile, preset and output device"> <img src="desktop-programs.png" width="420" alt="The Programs tab: each program follows the general rule, or is always on or always off"></p>
 
 > [!NOTE]
-> This page describes app 0.1.1. It is young and mostly tested with simulated devices: see [what has been tested](#what-has-been-tested). App 0.1.0, in release v0.6.0, has a longer delay, does not show it, and has no **Passthrough** choice.
+> This page describes app 0.1.2. It is young and mostly tested with simulated devices: see [what has been tested](#what-has-been-tested). App 0.1.0, in release v0.6.0, has a longer delay, does not show it, and has no **Passthrough** choice, **Audio delay** or **Lips in time**.
 
-**Contents:** [App or extension?](#app-or-extension) · [Install](#install) · [Use it](#use-it) · [Delay](#delay) · [Passthrough and exclusive mode](#passthrough-and-exclusive-mode) · [Messages](#messages) · [Solve a problem](#solve-a-problem) · [Your settings](#your-settings) · [Known limits](#known-limits) · [What has been tested](#what-has-been-tested) · [Build it](#build-it)
+**Contents:** [App or extension?](#app-or-extension) · [Install](#install) · [Use it](#use-it) · [Delay](#delay) · [Lips in time](#lips-in-time) · [Passthrough and exclusive mode](#passthrough-and-exclusive-mode) · [Messages](#messages) · [Solve a problem](#solve-a-problem) · [Your settings](#your-settings) · [Known limits](#known-limits) · [What has been tested](#what-has-been-tested) · [Build it](#build-it)
 
 ## App or extension?
 
@@ -87,7 +87,7 @@ With a stereo output, programs already send stereo. To receive real 5.1 or 7.1 i
 
 ## Use it
 
-The panel is the extension's own, so the [guide to every control](guide.md) applies. These parts are different. The first four are at the bottom of the **Main** tab.
+The panel is the extension's own, so the [guide to every control](guide.md) applies. These parts are different. The first four are at the bottom of the **Main** tab. The **?** next to a name explains it.
 
 | Control | What it does |
 |---|---|
@@ -97,6 +97,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 | **Start with the computer** | Opens the app hidden, with the sound as you left it |
 | **Programs > Other programs** | What happens to programs without a choice of their own |
 | **Programs > the list** | *Always on* or *Always off* for one program. It takes effect while it plays |
+| **Programs > Lips in time** | Lets video players start the sound earlier, see [below](#lips-in-time) |
 
 - **To process one program only,** set *Other programs* to *Always off* and that program to *Always on*.
 - **If you chose an output in Pick up from on Windows,** some programs follow your choice only when they start again.
@@ -109,7 +110,7 @@ The panel is the extension's own, so the [guide to every control](guide.md) appl
 
 Sound that goes through the app arrives a little later. The panel shows how much, live, between **Source** and **Output** (*Delay NN ms*). It is an estimate, good to about 10 ms.
 
-| On a Windows test machine with a virtual device | App 0.1.0 | App 0.1.1 |
+| On a Windows test machine with a virtual device | App 0.1.0 | Since 0.1.1 |
 |---|---|---|
 | Nothing to mix | 98 ms | 42 to 51 ms |
 | Sound field upmix | 131 ms | 48 to 62 ms |
@@ -119,16 +120,37 @@ Most of it is Windows handing over and taking back the sound, and cannot be remo
 
 **Games and calls.** Exclude them in the **Programs** tab: they get no added delay at all.
 
-**Films and concerts.** The app cannot play a sound before it arrives, but a player has the whole file and can send it earlier:
+**Films and concerts.** The app makes up for it with the help of the player, see [Lips in time](#lips-in-time).
 
-| Player | What to do |
-|---|---|
-| mpv | [`audio-delay`](https://github.com/mpv-player/mpv/blob/master/DOCS/man/options.rst) with a negative value in seconds: `audio-delay=-0.05` for 50 ms |
-| Jellyfin's desktop app | The same line in [*Manual MPV Configuration*](https://github.com/jellyfin/jellyfin-desktop/blob/master/resources/settings/settings_description.json) (read in its code, not tried) |
-
-Use the number you read in the panel.
+**Later on purpose.** If you hear the words before the lips move, raise **Audio delay** in the **Main** tab, 0 to 300 ms. Players do not make up for it.
 
 **A few milliseconds less.** Upmix **Surround** and Downmix **Standard** avoid the 11 ms of the finer modes.
+
+## Lips in time
+
+The app cannot play a sound before it arrives, but a video player has the whole file and can send its sound earlier. Sweet Spot tells it how much, and keeps telling it if the delay changes. This happens only while a video plays. Music, and programs you excluded, are left alone.
+
+**On Linux** there is nothing to set: Sweet Spot reports its delay to the system, and players that keep sound and picture together read it there.
+
+**On Windows and macOS** open the **Programs** tab, find **Lips in time** and press **Connect** next to your player. The button appears for the players found on the computer. **Disconnect** puts everything back.
+
+| Player | How | Tested |
+|---|---|---|
+| Jellyfin's desktop app | **Connect**, with Jellyfin closed | ✅ 2.1.0-pre2 on Windows. Its 2.x settings on macOS: not tried |
+| mpv, mpv.net | **Connect**, then open the player again | ✅ mpv on Windows. mpv.net, and mpv on macOS: not tried |
+| VLC | **Connect**, with VLC closed | ✅ Windows. macOS: not tried |
+| MPC-HC, the player of the K-Lite packs | **Connect** | ✅ Windows |
+| MPC-BE | **Connect** | ✅ Windows |
+| SMPlayer, with mpv inside | **Connect** | ✅ Windows |
+| Players on Linux | By themselves | ✅ The delay reaches the system. mpv and the others not checked one by one |
+| IINA (macOS) | By hand: `audio-delay` among the extra mpv options in its advanced settings | ❌ Not tried |
+| Kodi | By hand: [*Audio offset*](https://kodi.wiki/view/Audio_and_Subtitle_Settings) during a film, then *Set as default for all videos*. Here it is the other way round: choose *Ahead by*, a positive value | ❌ Not tried |
+| Plex HTPC, PotPlayer and others with a sound delay setting | By hand, with a negative value | ❌ Not tried |
+| Browsers, Windows *Media Player*, streaming apps | No way to send sound earlier is known to us | |
+
+"Tested" means the real player on GitHub's Windows machines, with a simulated sound device: the player does start its sound earlier by the delay Sweet Spot reports. Nobody has judged it by eye and ear on real speakers yet.
+
+**By hand.** Use the number you read in the panel, as a negative value. For players based on mpv, **For the video player** in the same place gives the line ready to copy, such as `audio-delay=-0.05` for 50 ms. Remove it when you stop using Sweet Spot, and do not use it together with **Connect**.
 
 ## Passthrough and exclusive mode
 
@@ -180,6 +202,7 @@ The line under the meters. The ones shared with the extension are in the [guide]
 | The browser sounds echoey | The extension works there too: set the browser to *Always off* in **Programs** |
 | A protected film is silent | Set that program to *Always off* |
 | Games or calls feel late | Exclude them, see [Delay](#delay) |
+| In films the voices come after the lips | [Lips in time](#lips-in-time) |
 | The window does not come back | Click the icon near the clock, or open the app again |
 
 More about the sound itself in the [guide](guide.md#solve-a-problem).
@@ -215,6 +238,7 @@ The app keeps them in `settings.json`, in this folder:
 | Linux, PipeWire with simulated devices from stereo to 5.1.4: include and exclude programs, change device, turn off | ✅ Tested, on every change |
 | Windows without a cable: levels, 5.1, volume mixer, choosing programs, volumes given back after a crash or a shutdown, waiting while a program holds the device in exclusive mode, refusing it on request, added delay | ✅ Tested on GitHub's machines with simulated devices, on every change |
 | Windows PC with a real soundbar, 5.1: channel test, stereo from YouTube to 5.1, real 5.1 files in foobar2000 and a film with 5.1 AC3 sound in Jellyfin's desktop app (passthrough off), recognised at once | 👤 Works, reported by a user |
+| Real video players on Windows starting their sound earlier | See [Lips in time](#lips-in-time) |
 | Windows installer: for one user, for all, from one to the other, update, removal | ✅ Tested on GitHub's machines, on every change |
 | Windows with *Pick up from* | ✅ Same |
 | macOS 26, with a virtual device: levels, choosing programs | ✅ Tested on GitHub's machines. Not on a real Mac yet |

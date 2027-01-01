@@ -29,7 +29,7 @@ It comes in two forms with the same sound engine: a **browser extension** and an
 </table>
 
 > [!NOTE]
-> Sweet Spot is a young project. Before relying on it, see [what has been tested](#what-has-been-tested). These pages describe extension 0.6.1 and app 0.1.1: if the [latest release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest) is still v0.6.0, a few things are [not there yet](#versions).
+> Sweet Spot is a young project. Before relying on it, see [what has been tested](#what-has-been-tested). These pages describe extension 0.6.2 and app 0.1.2: if the [latest release](https://github.com/KonjikiNoYami1991/SweetSpot/releases/latest) is still v0.6.0, a few things are [not there yet](#versions).
 
 ## Contents
 
@@ -234,10 +234,13 @@ This table is about the extension. The app has [its own](docs/desktop.md#what-ha
 
 ## Versions
 
-The [releases page](https://github.com/KonjikiNoYami1991/SweetSpot/releases) has every package. New since v0.6.0, in extension 0.6.1 and app 0.1.1:
+The [releases page](https://github.com/KonjikiNoYami1991/SweetSpot/releases) has every package. New since v0.6.0, in extension 0.6.2 and app 0.1.2:
 
 - The sound field upmix and the adaptive downmix add about 11 ms. In v0.6.0 they add 43.
 - The app is faster overall, and shows its delay in the panel.
+- In films the app has Jellyfin, mpv, VLC, MPC-HC, MPC-BE and other players [start the sound earlier](docs/desktop.md#lips-in-time), so that lips and voices match.
+- **Audio delay**, 0 to 300 ms, in the app and in the extension.
+- A **?** next to each technical control explains it, in all 22 languages.
 - On Windows the app copes with [passthrough and exclusive mode](docs/desktop.md#passthrough-and-exclusive-mode), and you choose how.
 
 ## Documentation

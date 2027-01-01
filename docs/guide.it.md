@@ -10,7 +10,7 @@ Ogni sezione del pannello e ogni comando che contiene.
 
 </div>
 
-Questa guida descrive l'estensione 0.6.1 e l'app 0.1.1. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola. Nella v0.6.0 i comandi sono gli stessi, ma dove qui leggi *circa 11 ms* quella versione ne impiega 43.
+Questa guida descrive l'estensione 0.6.2 e l'app 0.1.2. Nomi, intervalli e valori iniziali sono quelli che vedi nel pannello. A seconda del browser, i decimali possono apparire con il punto o con la virgola. Il **?** accanto a un nome dà in breve quello che leggi qui. La v0.6.0 non ha né quelli né **Ritardo audio**, e dove qui leggi *circa 11 ms* ne impiega 43.
 
 > [!TIP]
 > Hai fretta? Vai alla [configurazione per le tue casse](#configurazioni-passo-per-passo), alle [ricette](#ricette) o a [risolvi un problema](#risolvi-un-problema). Il resto può aspettare.
@@ -551,7 +551,7 @@ La calibrazione è salvata per ogni profilo di **Periferica di uscita** e non ca
 | Suono aspro o che pompa | Livello troppo alto | Abbassa **Volume** finché le linee dei VU meter di uscita non diventano più rosse |
 | Il subwoofer tace | L'uscita non ha un canale subwoofer, o non gli arrivano bassi | Cerca **LFE** in **Uscita**, poi controlla **Usa subwoofer** e **Volume da upmix** |
 | Dall'alto non arriva nulla | Periferica o browser non accettano canali in altezza | Servono il profilo 5.1.4 o 7.1.4, 10 o 12 canali e non Firefox, oppure le cuffie |
-| Labbra e voci fuori tempo | L'elaborazione richiede tempo | Upmix **Surround**, Downmix **Standard**. Nell'app vedi [Ritardo](desktop.it.md#ritardo) |
+| Labbra e voci fuori tempo | L'elaborazione richiede tempo | Upmix **Surround**, Downmix **Standard**. Nell'app vedi [Labbra a tempo](desktop.it.md#labbra-a-tempo) |
 | Un comando non cambia nulla | Appartiene a un'altra modalità | Guarda [quali schede contano](#da-dove-cominciare), e che **Mixer** sia su Channel Mixer |
 | In Firefox è tutto tornato all'inizio | Un componente temporaneo perde le impostazioni | [Esporta prima di chiudere](install.it.md#firefox) |
 
