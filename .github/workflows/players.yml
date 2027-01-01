@@ -8,6 +8,9 @@ permissions:
   contents: read
 jobs:
   windows:
+    strategy:
+      fail-fast: false
+      matrix: { player: [mpv, vlc, mpc, jellyfin] }
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
@@ -16,8 +19,8 @@ jobs:
       - uses: actions/checkout@v5
       - run: cargo build --release --locked -p sweetspot-sys --examples
       - run: ./test/windows.ps1 devices
-      - run: ./test/players.ps1
+      - run: ./test/players.ps1 ${{ matrix.player }}
         env: { GH_TOKEN: "${{ github.token }}" }
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: players, path: desktop/players.png, if-no-files-found: ignore }
+        with: { name: "players-${{ matrix.player }}", path: "desktop/players-*.png", if-no-files-found: ignore }

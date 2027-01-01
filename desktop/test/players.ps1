@@ -1,16 +1,15 @@
 # Real video players on Windows, told of the delay. For a throw-away machine, after windows.ps1's devices
-# are in place: it installs mpv, VLC, MPC-HC and Jellyfin's desktop app.
+# are in place: it installs the player named: mpv, vlc, mpc or jellyfin.
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"
 $exe = "target\release\examples\headless.exe"; $probe = "target\release\examples\probe.exe"; $tmp = "$env:TEMP\players"; New-Item $tmp -ItemType Directory -Force | Out-Null
 $script:bad = 0
 function Check($name, $ok, $detail) { if ($ok) { Write-Host "ok   $name $detail" } else { Write-Host "FAIL $name $detail"; $script:bad++ } }
-foreach ($p in "ffmpeg", "mpvio", "vlc", "mpc-hc-clsid2") { choco install $p -y --no-progress --limit-output | Select-Object -Last 3 | ForEach-Object { Write-Host "     $_" } }
+$who = $args[0]
+foreach ($p in @("ffmpeg") + @{ mpv = @("mpvio"); vlc = @("vlc"); mpc = @("mpc-hc-clsid2", "mpc-be"); jellyfin = @() }[$who]) { choco install $p -y --no-progress --limit-output | Select-Object -Last 3 | ForEach-Object { Write-Host "     $_" } }
 Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"; Update-SessionEnvironment
 function Find($name) { $c = Get-Command $name -ErrorAction SilentlyContinue; if ($c -and $c.Source -notmatch "chocolatey\\bin") { return $c.Source }; (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:ChocolateyInstall\lib", "$env:LOCALAPPDATA\Programs", "C:\tools" -Recurse -Filter $name -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
-gh release download -R jellyfin/jellyfin-desktop -p "*x64*.exe" -D $tmp\jf --clobber; $setup = Get-ChildItem $tmp\jf\*.exe | Where-Object Name -notmatch "portable|arm" | Select-Object -First 1; Write-Host "     $($setup.Name)"
-if ($setup) { $i = Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -PassThru; if (-not $i.WaitForExit(120000)) { $i.Kill() } }
-$mpv = Find "mpv.exe"; $vlc = Find "vlc.exe"; $mpc = Find "mpc-hc64.exe"; $jf = (Get-ChildItem "C:\Program Files", "$env:LOCALAPPDATA\Programs" -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^jellyfin" -and $_.Name -notmatch "unins|helper" } | Select-Object -First 1).FullName
-Write-Host "     $mpv | $vlc | $mpc | $jf"
+$mpv = Find "mpv.exe"; $vlc = Find "vlc.exe"; $mpc = Find "mpc-hc64.exe"; $be = Find "mpc-be64.exe"
+Write-Host "     $mpv | $vlc | $mpc | $be"
 & ffmpeg -v error -y -f lavfi -i "testsrc=s=320x240:r=25:d=90" -f lavfi -i "sine=440:d=90" -c:v mpeg4 -c:a aac -ac 2 $tmp\film.mkv; & ffmpeg -v error -y -i $tmp\film.mkv -vn -c:a flac $tmp\music.flac
 
 & $probe default "Hi-Fi"
@@ -31,8 +30,8 @@ function On($on) { Say @{ setup = @{ on = $on } } }
 Say @{ params = @{ profile = "stereo" } }; On $true; Start-Sleep 2
 $early = { param($v) $v -le -0.02 -and $v -ge -0.15 }
 
-Write-Host "-- mpv"
-if ($mpv) {
+if ($who -eq "mpv") {
+  Write-Host "-- mpv"
   New-Item "$env:APPDATA\mpv" -ItemType Directory -Force | Out-Null
   Check "connects" ((Connect "mpv" $true) -eq "null") (Players | ConvertTo-Json -Compress)
   $p = Start-Process $mpv -ArgumentList "--vo=null", "--ao=wasapi", "--input-ipc-server=\\.\pipe\t1", $tmp\film.mkv -PassThru; Start-Sleep 8; Show | Out-Null
@@ -41,10 +40,9 @@ if ($mpv) {
   $d = Mpv "t1" @("get_property", "audio-delay"); Check "not when it is left out" ([Math]::Abs($d) -lt 0.001) "$d"; On $true; $p.Kill()
   $p = Start-Process $mpv -ArgumentList "--vo=null", "--ao=wasapi", "--input-ipc-server=\\.\pipe\t2", $tmp\music.flac -PassThru; Start-Sleep 6
   $d = Mpv "t2" @("get_property", "audio-delay"); Check "music is left alone" ($d -eq 0) "$d"; $p.Kill()
-} else { Check "mpv installed" $false "" }
-
-Write-Host "-- VLC"
-if ($vlc) {
+}
+if ($who -eq "vlc") {
+  Write-Host "-- VLC"
   New-Item "$env:APPDATA\vlc" -ItemType Directory -Force | Out-Null
   $r = Connect "vlc" $true; Check "connects" ($r -eq "null") $r
   $with = "--extraintf=http:luaintf", "--http-password=x", "--http-port=8099", "--no-qt-privacy-ask", "--aout=mmdevice"
@@ -56,33 +54,48 @@ if ($vlc) {
   # As a person opens it, from the settings file alone.
   $p = Start-Process $vlc -ArgumentList "--http-password=x", "--no-qt-privacy-ask", "--file-logging", "--logfile=$tmp\vlc.txt", "--log-verbose=2", "$tmp\film.mkv" -PassThru; Start-Sleep 8; $p.Kill(); Start-Sleep 1
   Check "the script starts from the settings" ((Get-Content $tmp\vlc.txt -Raw) -match "sweetspot\.lua") ""
-} else { Check "VLC installed" $false "" }
-
-Write-Host "-- MPC-HC"
-if ($mpc) {
-  Check "connects" ((Connect "mpc" $true) -eq "null") ""
-  $p = Start-Process $mpc -ArgumentList "`"$tmp\film.mkv`"", "/new" -PassThru; Start-Sleep 10; Show | Out-Null; $p.Refresh(); Write-Host "     $($p.MainWindowTitle)"
-  $d = (Players | Where-Object id -eq "mpc").ms; Check "a film starts its sound earlier" ($d -ge 20 -and $d -le 150) "$d"
-  On $false; Start-Sleep 3; $d = (Players | Where-Object id -eq "mpc").ms; Check "off: as it was" ($null -eq $d) "$d"; On $true; Start-Sleep 4
-  $d = (Players | Where-Object id -eq "mpc").ms; Check "on again" ($d -ge 20 -and $d -le 150) "$d"
-  Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = [Drawing.Bitmap]::new($b.Width, $b.Height); [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$pwd\players.png")
-  $p.Kill(); Start-Sleep 2; $p = Start-Process $mpc -ArgumentList "`"$tmp\music.flac`"", "/new" -PassThru; Start-Sleep 7
-  $d = (Players | Where-Object id -eq "mpc").ms; Check "music is left alone" ($null -eq $d) "$d"; $p.Kill()
-} else { Check "MPC-HC installed" $false "" }
-
-Write-Host "-- Jellyfin"
-if ($jf) {
-  $p = Start-Process $jf -PassThru; Start-Sleep 15; Get-Process | Where-Object Name -match "jellyfin" | Stop-Process -Force; Start-Sleep 3
-  Get-ChildItem $env:LOCALAPPDATA -Filter "*ellyfin*" | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter "*.conf" -ErrorAction SilentlyContinue } | ForEach-Object { Write-Host "     $($_.FullName)" }
-  $r = Connect "jellyfin" $true; Check "connects" ($r -eq "null") "$r $(Players | ConvertTo-Json -Compress)"
-  $p = Start-Process $jf -PassThru; Start-Sleep 15
-  try {
-    Mpv "sweetspot-jellyfin" @("set_property", "vo", "null") | Out-Null; Mpv "sweetspot-jellyfin" @("loadfile", "$tmp\film.mkv") | Out-Null; Start-Sleep 8; Show | Out-Null
-    $d = Mpv "sweetspot-jellyfin" @("get_property", "audio-delay"); Check "a film starts its sound earlier" (& $early $d) "$d $((Players | Where-Object id -eq "jellyfin").ms)"
-    On $false; Start-Sleep 3; $d = Mpv "sweetspot-jellyfin" @("get_property", "audio-delay"); Check "off: as it was" ([Math]::Abs($d) -lt 0.001) "$d"
-  } catch { Check "its player answers" $false "$_" }
-  Get-Process | Where-Object Name -match "jellyfin" | Stop-Process -Force
-} else { Check "Jellyfin installed" $false "" }
+}
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+function Look($name) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = [Drawing.Bitmap]::new($b.Width, $b.Height); [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$pwd\players-$name.png") }
+if ($who -eq "mpc") {
+  # Neither may ask about updates: nobody is there to answer.
+  foreach ($k in "HKCU:\Software\MPC-HC\MPC-HC\Settings", "HKCU:\Software\MPC-BE\Settings") { New-Item $k -Force | Out-Null; foreach ($v in "UpdaterAutoCheck", "UpdaterDelay") { Set-ItemProperty $k $v 0 -Type DWord } }
+  $r = Connect "mpc" $true; Check "connects" ($r -eq "null") $r
+  function Ms() { (Players | Where-Object id -eq "mpc").ms }
+  foreach ($x in @($mpc, $be)) {
+    Write-Host "-- $x"; if (-not $x) { Check "installed" $false ""; continue }
+    $p = Start-Process $x -ArgumentList "`"$tmp\film.mkv`"" -PassThru; Start-Sleep 10; Show | Out-Null; $p.Refresh(); Write-Host "     $($p.MainWindowTitle)"; Look (Split-Path $x -LeafBase)
+    $d = Ms; Check "a film starts its sound earlier" ($d -ge 20 -and $d -le 150) "$d"
+    Copy-Item $tmp\film.mkv $tmp\second.mkv -Force; Start-Process $x -ArgumentList "`"$tmp\second.mkv`""; Start-Sleep 6; $p.Refresh(); $d = Ms; Check "so does the next one" ($d -ge 20 -and $d -le 150) "$d $($p.MainWindowTitle)"; Look "$(Split-Path $x -LeafBase)-2"
+    On $false; Start-Sleep 3; $d = Ms; Check "off: as it was" ($null -eq $d) "$d"; On $true; Start-Sleep 5
+    $d = Ms; Check "on again" ($d -ge 20 -and $d -le 150) "$d"
+    $p.Kill(); Start-Sleep 2; $p = Start-Process $x -ArgumentList "`"$tmp\music.flac`"" -PassThru; Start-Sleep 7
+    $d = Ms; Check "music is left alone" ($null -eq $d) "$d"; $p.Kill(); Start-Sleep 2
+  }
+}
+if ($who -eq "jellyfin") {
+  $all = gh release list -R jellyfin/jellyfin-desktop -L 8 --json tagName,isPrerelease | ConvertFrom-Json; Write-Host "     $($all.tagName)"
+  foreach ($tag in @($all.tagName | Select-Object -First 1) + "v1.12.0" | Select-Object -Unique) {
+    Write-Host "-- Jellyfin $tag"; $dir = "$tmp\jf-$tag"
+    gh release view $tag -R jellyfin/jellyfin-desktop --json assets -q ".assets[].name" | ForEach-Object { Write-Host "     $_" }
+    gh release download $tag -R jellyfin/jellyfin-desktop -p "*indows*" -D $dir --clobber
+    $setup = Get-ChildItem $dir\* -Include *.exe, *.msi | Where-Object Name -notmatch "portable|arm64|legacy" | Select-Object -First 1; Write-Host "     using $($setup.Name)"
+    $with = if ((Get-Content $setup.FullName -Raw -Encoding Latin1) -match "Inno Setup") { "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" } else { "/quiet", "/norestart" }
+    $i = Start-Process $setup.FullName -ArgumentList $with -PassThru; if (-not $i.WaitForExit(150000)) { Write-Host "     installer hangs"; Look "setup"; $i.Kill() }
+    $jf = (Get-ChildItem "C:\Program Files", "C:\Program Files (x86)", "$env:LOCALAPPDATA\Programs" -Recurse -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^jellyfin" -and $_.Name -notmatch "unins|helper" } | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+    Write-Host "     $jf"; if (-not $jf) { Check "installed" $false ""; continue }
+    $p = Start-Process $jf -PassThru; Start-Sleep 15; Look "jellyfin-$tag-1"; Get-Process | Where-Object Name -match "jellyfin" | ForEach-Object { Write-Host "     running: $($_.Name)"; $_ | Stop-Process -Force }; Start-Sleep 3
+    Get-ChildItem $env:LOCALAPPDATA -Filter "*ellyfin*" | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter "*.conf" -ErrorAction SilentlyContinue } | ForEach-Object { Write-Host "     $($_.FullName)" }
+    $r = Connect "jellyfin" $true; Check "connects" ($r -eq "null") "$r $(Players | ConvertTo-Json -Compress)"
+    $p = Start-Process $jf -PassThru; Start-Sleep 15; Look "jellyfin-$tag-2"; $r = Connect "jellyfin" $false; Check "says to close it first" ($r -match "open") $r
+    try {
+      Mpv "sweetspot-jellyfin" @("set_property", "vo", "null") | Out-Null; Mpv "sweetspot-jellyfin" @("loadfile", "$tmp\film.mkv") | Out-Null; Start-Sleep 8; Show | Out-Null
+      $d = Mpv "sweetspot-jellyfin" @("get_property", "audio-delay"); Check "a film starts its sound earlier" (& $early $d) "$d, shown $((Players | Where-Object id -eq "jellyfin").ms)"
+      On $false; Start-Sleep 3; $d = Mpv "sweetspot-jellyfin" @("get_property", "audio-delay"); Check "off: as it was" ([Math]::Abs($d) -lt 0.001) "$d"; On $true
+    } catch { Check "its player answers" $false "$_" }
+    Get-Process | Where-Object Name -match "jellyfin" | Stop-Process -Force; Start-Sleep 2
+  }
+}
 Say @{ quit = 1 }; $app.WaitForExit(5000) | Out-Null
 Check "nothing left behind" (-not (Test-Path "$env:LOCALAPPDATA\Sweet Spot\lag.txt")) ""
 Write-Host "$bad failed"; exit [int]($bad -gt 0)
