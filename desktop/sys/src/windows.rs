@@ -426,8 +426,9 @@ fn listen(d: &Out, mut tx: rtrb::Producer<f32>, when: &AtomicU64, stop: &AtomicB
     Ok(client.stop_stream()?)
 }
 /// Windows keeps the sound of a single program for about this long before it stamps it, in milliseconds.
-/// Measured with `probe delay` against the original in the same mix.
-const HAND: f64 = 9.0;
+/// Measured with `probe delay` against the original in the same mix: from 2 to 12, another each time a
+/// program starts, since it hands it over in packets of 10.
+const HAND: f64 = 7.0;
 /// The longest queue of a device we believe in, in milliseconds.
 const EXTRA: f64 = 25.0;
 fn speak(d: &Out, mut host: Host, from: &Mutex<Mix>, gain: &AtomicU32, stop: &AtomicBool) -> Res {
